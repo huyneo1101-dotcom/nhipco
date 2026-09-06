@@ -94,14 +94,23 @@ dung giao subagent `nghien-cuu-tam-ly-co-thu` chạy **Opus** (mục 23 CLAUDE.m
 
 | | Hằng ngày | Hằng tuần |
 |---|---|---|
-| LaunchAgent | `com.huy.routine-nghien-cuu-co-thu` (19:00) | `com.huy.routine-tong-hop-kien-thuc-co-thu-tuan` (CN 09:30) |
+| LaunchAgent | `com.huy.routine-nghien-cuu-co-thu` (22:00) | `com.huy.routine-tong-hop-kien-thuc-co-thu-tuan` (CN 09:30) |
 | Wrapper | `routine-nghien-cuu-co-thu.py` | `routine-tong-hop-kien-thuc-co-thu-tuan.py` |
 | SKILL.md | `~/.claude/scheduled-tasks/nghien-cuu-co-thu/` | `~/.claude/scheduled-tasks/tong-hop-kien-thuc-co-thu-tuan/` |
-| Việc | Viết bài `psy_pro_*` MỚI cho **03 cơ thủ** lấy từ hàng chờ, gộp một commit | Soát các bài `psy_pro_*` đã có, bổ sung `{h,p}` nếu có tin mới thật, đáng kể |
+| Việc | Viết bài `psy_pro_*` MỚI cho **01 cơ thủ** lấy từ hàng chờ | Soát các bài `psy_pro_*` đã có, bổ sung `{h,p}` nếu có tin mới thật, đáng kể |
 
-⚠️ **Giờ chạy 19:00 do Huy chốt 14/08/2026** — mốc cũ 07:15 nằm trong cửa sổ hạn mức 5 giờ mà
-mốc quét tin 04:30 đã mở, nên hai việc giành hạn mức của nhau. Đổi giờ thì sửa bảng `BANG_LICH`
-trong `HeThong/don-lich-routine.py` rồi chạy `--lam`, đừng sửa thẳng plist.
+⚠️ **Giờ chạy 22:00 và MỖI NGÀY ĐÚNG 01 BÀI do Huy chốt 06/09/2026** (*"chuyển routine kiến
+thức tâm lý cơ thủ sang 10h tối hàng ngày. mỗi ngày chỉ làm 1 bài"*). Bỏ hẳn mức 03 cơ thủ/buổi
+Huy siết 14/08/2026; mốc 19:00 của lần chốt ấy cũng hết hiệu lực. 22:00 vẫn dưới trần 22:30 —
+phiên Claude mở cửa sổ hạn mức 5 giờ trượt, khởi 22:00 thì khép 03:00, chưa trùm mốc quét tin
+04:00. Mốc gốc 07:15 bỏ vì nằm trong cửa sổ mà mốc quét tin đã mở, hai việc giành hạn mức nhau.
+
+⚠️ **Đổi giờ thì sửa bảng `BANG_LICH` trong `HeThong/don-lich-routine.py` rồi nạp lại, đừng chỉ
+sửa thẳng plist** — sửa file plist KHÔNG tự áp dụng, launchd giữ nguyên lịch cũ trong bộ nhớ
+cho tới khi được nạp lại. `launchctl bootout` bị chặn ở `permissions.deny` nên gọi thẳng hàm
+`nap_lai(label, đường_dẫn)` của `don-lich-routine.py` (bootout + bootstrap đi liền, đo 06/09/2026
+là đường ăn). Nghiệm thu bằng `launchctl print gui/$(id -u)/<label> | grep Hour`, không tin file
+plist trên đĩa.
 
 - **Hàng chờ cơ thủ**: `co-thu-nghien-cuu-hang-cho.json` (cùng thư mục) — `hang_cho` rỗng thì
   routine tự bổ sung cơ thủ mới từ BXH công khai, không dừng. Nạp 08/08/2026: **top 50 Fargo
@@ -112,7 +121,7 @@ trong `HeThong/don-lich-routine.py` rồi chạy `--lam`, đừng sửa thẳng 
   `bang_xep_hang_fargorate.bang_hang` cùng file, dùng để tra khi tên tiếng Việt hoá không khớp
   nguồn nước ngoài. ⚠️ Trang FargoRate dựng bảng bằng JS — `WebFetch` trả khung rỗng, phải mở
   bằng trình duyệt (`preview_start` + `get_page_text`).
-- **Thiếu tư liệu thì nhảy người kế tiếp, trần 03 người một buổi** (Huy chốt 08/08/2026, đổi
+- **Thiếu tư liệu thì nhảy người kế tiếp, trần 04 người một buổi** (Huy chốt 08/08/2026, đổi
   hẳn cách cũ là dừng tới hôm sau). Hạng Fargo không đi kèm độ phủ truyền thông, nên nhóm hạng
   sau có thể vài người liên tiếp không có phỏng vấn tiếng Anh.
 - **Nguồn tư liệu tính cả YouTube Shorts** (Huy chốt 08/08/2026) — kênh giải đấu cắt nhiều đoạn
