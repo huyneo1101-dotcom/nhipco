@@ -99,7 +99,54 @@ def soi(thu=THU_APP, dung_lai=True):
 
     # ── luật 6: lớp chạy nền và manifest ──────────────────────────────────────
     loi += _soi_vo(thu)
+
+    # ── luật 7: đường bi cái nảy đúng luật phản xạ khi chạm băng ──────────────
+    loi += _soi_duong_bi(jsx)
     return loi
+
+
+def _soi_duong_bi(jsx):
+    """`reflectPath2` phải nảy đúng luật phản xạ khi bi cái chạm băng.
+
+    Đường vẽ lên bàn cho người dùng ngắm dựa thẳng vào hàm này; sai một dấu ở bước
+    đảo hướng lúc chạm băng là bi vẽ ra đi xuyên tường hoặc dừng sai chỗ, mà hàm vẫn
+    chạy xong và luôn trả về một mảng điểm — không lỗi nào bật lên để báo.
+
+    Thử bằng Node thật (không suy từ mã): bi đi thẳng theo trục X trong khung
+    100×50, xuất phát x=10, quãng đường 250 — gấp gần 3 lần bề rộng 90 nên chắc
+    chắn nảy qua lại nhiều lượt. Điểm cuối tính tay bằng công thức gấp phản xạ
+    (triangle wave) phải khớp điểm cuối Node trả về.
+    """
+    m = re.search(r'function reflectPath2\(p0,d,len,RX\)\{.*?\n\}', jsx, re.S)
+    if not m:
+        return ['không tìm thấy hàm reflectPath2 — không đo được đường bi có còn '
+                'nảy đúng luật phản xạ không']
+    x0, x1 = 0.0, 100.0
+    p0x, budget = 10.0, 250.0
+    span = x1 - x0
+    pos = (p0x - x0 + budget) % (2 * span)
+    ky_vong_x = x0 + (2 * span - pos if pos > span else pos)
+    kich_ban = (
+        m.group(0) +
+        "\nconst r = reflectPath2({x:%r,y:25.0}, {x:1.0,y:0}, %r, [%r,%r,0,50]);\n"
+        "console.log(JSON.stringify(r[r.length-1]));\n" % (p0x, budget, x0, x1)
+    )
+    try:
+        p = subprocess.run(['node', '-e', kich_ban], capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError) as e:
+        return ['không chạy được Node để thử reflectPath2: %s' % e]
+    if p.returncode != 0:
+        return ['reflectPath2 chạy lỗi trong Node: %s' % (p.stderr or '').strip()[:200]]
+    try:
+        diem = json.loads(p.stdout.strip())
+        x_that = float(diem['x'])
+    except (ValueError, KeyError, TypeError):
+        return ['không đọc được điểm cuối reflectPath2 trả về: %r' % p.stdout.strip()[:120]]
+    if abs(x_that - ky_vong_x) > 0.5:
+        return ['reflectPath2 nảy sai luật phản xạ: điểm cuối x=%.2f, tính tay theo '
+                'công thức gấp phải ra %.2f — đường bi vẽ lên bàn sẽ lệch chỗ'
+                % (x_that, ky_vong_x)]
+    return []
 
 
 def _soi_dung_lai(thu):
@@ -363,8 +410,11 @@ def chay_ca():
             do.append(12)
 
     # ── luật 6: lớp chạy nền ──────────────────────────────────────────────────
-    with app_hong({'sw.js': lambda s: s.replace("const CACHE = 'nhipco-v54';",
-                                                "const CACHE = 'kho';", 1)}) as t:
+    # Bẻ theo đúng khuôn dòng khai CACHE hiện có, không chép số cứng — số kho tăng
+    # theo mỗi lần dựng, chép cứng một mốc là ca này câm ngay lần bump kế tiếp
+    # (đã vấp thật: mốc cũ v54, kho đã lên v65 mà không ai biết ca 13 hết răng).
+    with app_hong({'sw.js': lambda s: re.sub(
+            r"const CACHE\s*=\s*'[\w.-]+-v\d+';", "const CACHE = 'kho';", s, count=1)}) as t:
         if not _ca(13, 'PHẢI CHẶN: tên kho không đánh số ⇒ máy đã cài mãi chạy bản cũ',
                    _co(soi(t, dung_lai=False), 'không theo khuôn')):
             do.append(13)
@@ -381,14 +431,22 @@ def chay_ca():
                    _co(soi(t, dung_lai=False), 'manifest khai icon')):
             do.append(16)
 
+    # ── luật 7: đường bi nảy đúng luật phản xạ ────────────────────────────────
+    with app_hong({'nguon/app.jsx': lambda s: s.replace(
+            'if(t>=twall-1e-9){ if(t===tx)dx=-dx; if(t===ty)dy=-dy; } else break;',
+            'if(t>=twall-1e-9){ if(t===ty)dy=-dy; } else break;', 1)}) as t:
+        if not _ca(17, 'PHẢI CHẶN: reflectPath2 quên đảo hướng X khi chạm băng dọc',
+                   _co(soi(t, dung_lai=False), 'nảy sai luật phản xạ')):
+            do.append(17)
+
     # ── ĐƯỜNG GẮN ─────────────────────────────────────────────────────────────
     with app_hong({'index.html': lambda s: s.replace('</body>', '<!-- sửa tay --></body>', 1)}) as t:
         p = subprocess.run([sys.executable, os.path.abspath(__file__),
                             '--thu-muc', t, '--khong-dung-lai'],
                            capture_output=True, text=True)
-        if not _ca(17, 'ĐƯỜNG GẮN: chạy thẳng trên bản hỏng thì thoát khác 0',
+        if not _ca(18, 'ĐƯỜNG GẮN: chạy thẳng trên bản hỏng thì thoát khác 0',
                    p.returncode != 0):
-            do.append(17)
+            do.append(18)
     return do
 
 
@@ -445,7 +503,7 @@ BAN_HONG = (
     ('bỏ nhánh so vân tay — index.html sửa tay không ai kêu',
      "    elif moc != van_tay(index):\n        loi.append('index.html đã bị sửa tay",
      "    elif False:\n        loi.append('index.html đã bị sửa tay",
-     (2, 17)),
+     (2, 18)),
 
     ('mốc vân tay trống được coi là bình thường (fail-open ở nhánh không đo được)',
      "    if not moc:\n        loi.append('nguon/.van-tay trống",
@@ -530,10 +588,16 @@ BAN_HONG = (
      "            loi.append('manifest khai icon",
      (16,)),
 
+    ('bỏ nhánh soi đường bi nảy đúng luật phản xạ',
+     "    # ── luật 7: đường bi cái nảy đúng luật phản xạ khi chạm băng ──────────────\n"
+     "    loi += _soi_duong_bi(jsx)",
+     "    pass",
+     (17,)),
+
     ('main() không gọi cổng nữa, luôn thoát 0 — cổng dựng xong mà nằm không',
      "    loi = soi(thu, dung_lai='--khong-dung-lai' not in sys.argv)\n    if not loi:",
      "    loi = []\n    if not loi:",
-     (17,)),
+     (18,)),
 )
 
 
