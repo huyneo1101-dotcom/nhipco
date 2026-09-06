@@ -22,7 +22,27 @@ def nap():
     return mod
 
 
+# Lịch LaunchAgent vẫn nổ mỗi Chủ Nhật 09:30, nhưng cổng dưới chỉ cho qua Chủ Nhật đầu
+# tháng — tức hằng THÁNG. Huy chốt 06/09/2026 qua bảng chọn "cắt 02 job bi-a": lượt này
+# ăn 21,7 triệu quy đổi, ĐẮT NHẤT MỖI LƯỢT trong toàn bộ 13 routine có gọi model, mà việc
+# nó làm chỉ là soát lại 46 bài đã có để bổ sung tin mới — chi phí tăng dần theo số bài
+# trong khi thu về giảm dần. Hạ sang hằng tháng cắt ~49 triệu mỗi 14 ngày.
+def cong_tan_suat() -> bool:
+    """True nếu hôm nay được chạy. Chặn TRƯỚC khi nạp module headless nên tốn 0 token."""
+    sys.path.insert(0, HERE)
+    try:
+        from routine_lib import hom_nay_co_chay
+    except Exception:
+        return True  # thiếu thư viện thì cứ chạy, đừng chết âm thầm
+    chay, ly_do = hom_nay_co_chay(chi_tuan_dau_thang=True)
+    if not chay:
+        print('bỏ lượt: %s' % ly_do)
+    return chay
+
+
 if __name__ == '__main__':
+    if not cong_tan_suat():
+        sys.exit(0)
     try:
         mod = nap()
     except Exception as e:

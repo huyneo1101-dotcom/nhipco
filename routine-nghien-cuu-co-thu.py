@@ -29,7 +29,30 @@ def nap():
     return mod
 
 
+# Thứ được chạy: Thứ Hai · Thứ Tư · Thứ Sáu (quy ước Python 0 = Thứ Hai).
+# Huy chốt 06/09/2026 qua bảng chọn "cắt 02 job bi-a": routine này ăn 109,2 triệu quy đổi
+# trong 14 ngày (8,4 triệu mỗi lượt, hằng ngày), đứng đầu bảng tiêu thụ của mọi routine.
+# Hạ xuống 03 lần/tuần cắt ~62 triệu mỗi 14 ngày; đổi lại mục Kiến thức cơ thủ của CueZen
+# dài ra chậm hơn — hàng chờ ~50 người đầy trong ~4 tháng thay vì ~50 ngày.
+THU_DUOC_CHAY = (0, 2, 4)
+
+
+def cong_tan_suat() -> bool:
+    """True nếu hôm nay được chạy. Chặn TRƯỚC khi nạp module headless nên tốn 0 token."""
+    sys.path.insert(0, HERE)
+    try:
+        from routine_lib import hom_nay_co_chay
+    except Exception:
+        return True  # thiếu thư viện thì cứ chạy, đừng chết âm thầm
+    chay, ly_do = hom_nay_co_chay(thu_duoc_chay=THU_DUOC_CHAY)
+    if not chay:
+        print('bỏ lượt: %s' % ly_do)
+    return chay
+
+
 if __name__ == '__main__':
+    if not cong_tan_suat():
+        sys.exit(0)
     try:
         mod = nap()
     except Exception as e:
