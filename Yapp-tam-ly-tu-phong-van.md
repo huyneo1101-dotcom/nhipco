@@ -388,3 +388,15 @@ Cách đọc này là suy luận của người lập hồ sơ: **chữ "may m�
 ## Cập nhật 16/08/2026
 
 **Mặt trái của lý thuyết may mắn: lúc anh thấy nó cạn.** Hai tuần sau ngày lên số 1 thế giới, Yapp thua sớm ở cả Florida Open lẫn Arizona Open. Bị loại ở vòng 32 ngày 15/08/2026 (Denis Grabe thắng 10-5), anh gọi tên chính xác thứ đang thiếu (World Nineball Tour, 15/08/2026 — hạng A): *"Today was tough. I didn't feel my best and I'm still trying to adjust to my new equipment. It sucks to have days like this, especially when you feel like you've lost a bit of the luck you had before. […] That's just how the game goes sometimes. I have to take it, learn from it and move forward."* (Hôm nay là một ngày khó. Tôi không thấy mình ở trạng thái tốt nhất, và tôi vẫn đang cố làm quen với bộ đồ nghề mới. Có những ngày như vậy thì chán lắm, nhất là khi anh thấy như mình đã mất đi một phần cái may mắn trước đây từng có. Cuộc chơi đôi khi là vậy. Tôi phải nhận lấy, học từ đó và đi tiếp.) Đáng ghi là hôm trước đó (14/08/2026), lúc vừa thắng Max Eberle 10-7, anh cũng không tự khen: *"I'm relieved to get the win, but I'm not happy with my performance. I struggled with my break, so that's something I need to improve before tomorrow."* Nguồn: https://worldnineballtour.com/news/world-no-1-yapp-bows-out-as-van-boening-continues-charge-2026-arizona-open-pool-championship/ và https://worldnineballtour.com/news/van-boening-hunts-new-title-as-arizona-open-delivers-day-one-drama-2026-arizona-open-pool-championship/
+
+## Cập nhật 06/09/2026
+
+**Nhận là mình đang chịu sức nặng của chính cái nhãn "số 1 thế giới".** Cuối tháng 08/2026, bảo vệ danh hiệu US Open với tư cách số 1 thế giới, Yapp thua David Alcaide 7-10 ngay vòng 64 (Frisco, Texas). Nguồn: bản tin ngày US Open 2026 của World Nineball Tour, đọc qua bản đăng lại trên Kozoom TV, đăng khoảng 29/08/2026 — hạng A, trích trực tiếp (AZBilliards đăng cùng bài trả 403 khi lấy).
+
+> *"I've genuinely felt the pressure of being defending champion these past few tournaments, plus being world number one. I'm also still adjusting to my new equipment and haven't felt as confident as I'd like."*
+> (Mấy giải gần đây tôi thật sự thấy áp lực của việc là đương kim vô địch, cộng thêm chuyện là số 1 thế giới. Tôi cũng đang phải làm quen với bộ đồ nghề mới và chưa thấy tự tin như mình muốn.)
+
+> *"Now is the time to go back to the drawing board, get back to practice, and work on regaining my confidence. I want to stay at the top."*
+> (Giờ là lúc gạt lại từ đầu, quay về tập, và làm việc để lấy lại sự tự tin. Tôi muốn trụ được ở trên đỉnh.)
+
+Đáng chú ý: ba tuần trước đó, sau trận thua mở màn Florida Open (Cập nhật trước, mục "Thua trận mở màn khi đang là số 1"), anh khai đã bỏ được đúng hai nhãn ấy — *"tôi không còn nghĩ tới chuyện bảo vệ danh hiệu hay chuyện là số 1 thế giới nữa"*. Việc dời tiêu điểm khỏi thứ hạng làm được trong MỘT trận thì dễ, giữ được qua cả một mùa thì không.

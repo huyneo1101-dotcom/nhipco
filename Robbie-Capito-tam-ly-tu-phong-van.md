@@ -394,3 +394,26 @@ Thái độ trong cùng thông cáo với trận thua sau đó thì ngắn gọn
 14. Absolute Pool 17/08/2026 — https://absolute-pool.com/2026/08/17/robbie-capito-slams-lack-of-attention-and-understanding-from-referee-in-soft-break-incident/
 
 **Các đường tìm tư liệu đã đi qua:** (i) tìm kiếm web theo từ khoá tâm lý, áp lực, tự tin, tư duy; (ii) trang chủ giải đấu — Matchroom Pool và World Nineball Tour; (iii) báo chuyên bi-a — Absolute Pool, 77.billiards, AZBilliards; (iv) báo phổ thông — SCMP, Spin.ph; (v) YouTube phỏng vấn dài và Shorts, quét bằng `yt-dlp` (25 kết quả cho "Robbie Capito interview", 20 kết quả cho "post match interview"); (vi) trang chính thức của tổ chức chủ quản (HKSI). Hai video từng cân nhắc nhưng **không dùng**: bản tin RTHK 10/08/2026 (không có phụ đề nào) và các clip Shorts, vốn chỉ là pha đánh hay chứ không có nội dung hỏi-đáp. Buổi phỏng vấn Level2Billiards mà trang 77.billiards từng giới thiệu qua Facebook chính là nguồn 11, đã lấy được bản đầy đủ trên YouTube.
+
+## Cập nhật 06/09/2026
+
+**US Open 2026: dẫn 7-0 vẫn không cho mình thả, rồi nói câu tự tin mạnh nhất đời — và thua hill-hill.** Vào chung kết US Open 2026 (Frisco, Texas), Capito hạ Fedor Gorst 10-8 rồi Aleksa Pecelj 10-5. Nguồn: World Nineball Tour/Matchroom, *"Ruiz And Capito Set For Epic US Open Final Live On ESPN2"*, khoảng 30/08/2026 — hạng A, trích trực tiếp (bản đọc được tại tv.kozoom.com; AZBilliards cùng bài trả 403).
+
+> *"Even against Aleksa, he's been playing really well lately, and even when I was up 7-0, I knew he could come back if I gave him a chance. I just had to stay focused and keep doing what I was doing."*
+> (Cả trận với Aleksa cũng vậy. Cậu ấy dạo này đánh rất hay, và kể cả khi tôi dẫn 7-0, tôi biết cậu ấy vẫn quay lại được nếu tôi cho cậu ấy một cơ hội. Tôi chỉ phải giữ tập trung và tiếp tục làm đúng thứ mình đang làm.)
+
+Đây chính là bài học nhìn từ phía bên kia của trận ngược dòng từ 1-7 trước Kaçi năm 17 tuổi (mục "Cú vung cơ kệ đi"): anh biết rõ một trận thua chắc gỡ lại được thế nào, nên khi cầm thế dẫn anh không cho phép mình nghỉ tay. Trước trận cuối, anh nói câu tự tin mạnh nhất trong toàn bộ tư liệu về mình:
+
+> *"It's now just me and one major title. If I play my game, I don't think anyone can beat me. No one is taking that title from me."*
+> (Giờ chỉ còn đúng một trận giữa tôi và một danh hiệu major nữa. Nếu tôi đánh đúng sức mình, tôi tin không ai thắng nổi tôi. Không ai lấy được danh hiệu đó khỏi tay tôi.)
+
+Anh thua Sánchez Ruiz 12-13 ở ván quyết định — không tìm được phát biểu trực tiếp nào của Capito sau trận thua này. Hai câu đứng cạnh nhau (7-0 vẫn đề phòng, rồi "không ai thắng nổi tôi") cho thấy tầng tự tin công bố là công cụ để bước vào trận, không phải lời tiên tri.
+
+Vài ngày sau (03/09/2026), Capito được chọn dự Reyes Cup 2026 với tư cách cầu thủ châu Á hàng đầu. Nguồn: Absolute Pool, *"Capito earns Reyes Cup debut on Asian team alongside 'father figure' Biado"*, 03/09/2026.
+
+> *"Proud and honoured to announce that I have been selected for the Reyes Cup Asia team as the top Asian player. To be named alongside Carlo Biado — my mentor, my father figure in this sport — makes this moment mean something far beyond just a selection."*
+> (Tự hào và vinh dự thông báo đã được chọn vào đội châu Á dự Reyes Cup với tư cách cầu thủ châu Á hàng đầu. Được xướng tên cạnh Carlo Biado — người thầy của tôi, người cha của tôi trong môn này — làm khoảnh khắc này mang ý nghĩa vượt xa một suất tuyển chọn.)
+
+Khép lại đúng mạch việc anh hụt suất Reyes Cup 2024 và tự nhận "that's on me" (đã có trong hồ sơ).
+
+Nguồn: https://tv.kozoom.com/en/all-cue-sports/news/ruiz-and-capito-set-for-epic-us-open-final-live-on-espn-2-2026-us-open-pool-championship · https://absolute-pool.com/2026/09/03/capito-earns-reyes-cup-debut-on-asian-team-alongside-father-figure-biado/

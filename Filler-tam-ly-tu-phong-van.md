@@ -202,6 +202,22 @@ Câu này khớp đúng khuôn "tự tin dựng có chủ đích" ở mục 1, n
 
 ---
 
+## Bổ sung 06/09/2026 — US Open 2026: mục tiêu đổi từ trạng thái sang danh hiệu, kèm một cái đồng hồ tự đặt
+
+**Nguồn:** bản tin ban tổ chức World Nineball Tour ngày 28/08/2026, *"Gorst, Filler And Ruiz Hunt Second Crowns As Final Eight Emerges | 2026 US Open Pool Championship"*, đăng lại trên spmbilliardsmedia.com và Kozoom TV (WebFetch worldnineballtour.com/AZBilliards đều trả 403, nội dung đối chiếu khớp trên hai bản đăng lại). Kết cục lấy từ bản tin bán kết ngày 30/08/2026, *"Ruiz And Capito Set For Epic US Open Final Live On ESPN2"*.
+
+Bối cảnh: US Open Pool Championship 2026 (Frisco, Texas, 25-30/08/2026). Trước tứ kết:
+
+> *"Today was definitely the toughest day. Once single elimination starts, you know you have to stay focused because one mistake can send you home."*
+> (Hôm nay chắc chắn là ngày khó nhất. Một khi đã bắt đầu đánh loại trực tiếp, bạn biết mình phải giữ tập trung, vì một sai lầm là bị đuổi về nhà.)
+
+> *"Winning the title for a second time would be really special. You see players like Shane and Earl winning it five times and it inspires you to try and do the same. It's been seven years since I last won it, so it feels like it's about time I won it again."*
+> (Thắng danh hiệu này lần thứ hai sẽ rất đặc biệt. Nhìn những người như Shane và Earl thắng nó năm lần, mình cũng muốn làm được như vậy. Đã bảy năm kể từ lần cuối tôi vô địch, nên có cảm giác là đến lúc phải thắng lại rồi.)
+
+Đối chiếu với mục 10 (năm 2024, anh từ chối đặt mục tiêu theo danh hiệu, chỉ đặt theo trạng thái: *"khó đặt mục tiêu… nên mục tiêu của tôi là cứ giữ tập trung, giữ tích cực"*): lời tháng 08/2026 đặt thẳng một danh hiệu cụ thể, một mốc so sánh với kỷ lục người khác (Van Boening và Strickland, mỗi người 5 lần vô địch US Open), và một hạn tự áp ("bảy năm"). Hai ngày sau, đang dẫn Francisco Sánchez Ruiz 9-7 ở tứ kết, một cú phá trắng mở đường cho đối thủ gỡ liền hai ván cuối và loại anh — các nguồn ghi tỷ số chung cuộc lệch nhau (10-9 / 9-8) nên không nêu tỷ số cuối, chỉ nêu diễn biến mọi nguồn khớp. Cách đọc rằng cái đồng hồ "bảy năm" tự đặt có phần trong cú hụt ấy là suy luận của người lập hồ sơ, không phải lời Filler.
+
+---
+
 ## Về ba điều rút ra được cho người tập
 
 1. **Sự tự tin có thể là thứ dựng lên có chủ đích.** Filler không chờ cảm giác tự tin đến rồi mới thi đấu tốt; anh tuyên bố nó với chính mình như một điều kiện làm việc, đồng thời vẫn giữ riêng một bản đánh giá tỉnh táo về xác suất thật.

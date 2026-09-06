@@ -238,3 +238,17 @@ Phần này ghi ra để hồ sơ không bị đọc quá lời.
 **2. Xếp việc hồi phục thành một hạng mục có chỗ trong lịch, không phải thứ tự nó xảy ra.** Macioł thua một trận tệ vào buổi sáng rồi vô địch ngay chiều hôm đó, và cách anh kể lại có hẳn một bước ở giữa: *"sau trận đó tôi cố hồi lại tốt nhất có thể"*. Anh cũng nói *"tôi sẽ dành thêm thời gian hồi phục nữa"* ngay sau khi vừa vô địch. Người tập thường chỉ lên lịch cho phần đánh; phần giữa hai trận thì bỏ trống. Điều đáng thử: khi có hai trận trong một buổi, định trước sẽ làm gì trong khoảng nghỉ, và làm đúng thế kể cả khi trận đầu thắng.
 
 **3. Chẩn đoán bằng một bộ phận kỹ thuật cụ thể trước khi đổ cho tâm lý.** Bị dẫn 0-3, câu anh nói là *"tôi biết cậu ấy đang phá bi rất tốt và tôi cũng cần cải thiện cú phá của mình"*, rồi sửa đúng chỗ đó và thắng 9-3. Bị đuổi từ 8-5 về 8-7, câu anh nói là *"cú mở bi của tôi ngừng ăn"*. Cách nói này giữ cho vấn đề ở dạng có thể sửa được ngay trong trận. Một chẩn đoán kiểu "hôm nay tôi mất tự tin" thì đúng cũng chẳng làm gì được với nó trong 10 phút tới; một chẩn đoán kiểu "cú phá của tôi đang ra bi cụm" thì có việc để làm ở cú tiếp theo.
+
+## Cập nhật 06/09/2026
+
+**Không đặt mục tiêu cho cả năm, chỉ đặt cho từng giải.** Trở lại sau kỳ nghỉ hè, tại Longoni Italian Open ở Treviso (21/08/2026), Macioł được hỏi về mục tiêu mùa giải. Nguồn: EPBF, *"Day Two Completes For Men In Treviso As Women Get Underway"*, đăng 21/08/2026 — hạng A, trích trực tiếp (bản đồng đăng AZBilliards bị chặn WAF).
+
+> *"I feel very satisfied with my performance so far, with two wins. The summer break was very important to me; I had free time so I was spending time practicing, with friends, with my fiancée, so I feel prepared for the upcoming tournaments and I'm looking forward to it."*
+> (Tôi thấy rất hài lòng với phong độ của mình cho tới lúc này, với hai trận thắng. Kỳ nghỉ hè rất quan trọng với tôi; tôi có thời gian rảnh nên dành nó để tập, ở bên bạn bè, bên vị hôn thê, nên tôi thấy mình đã sẵn sàng cho những giải sắp tới.)
+
+> *"I don't give myself any specific goals for the year. In the upcoming months, there are so many tournaments coming up so I just try to focus on every single one but in the beginning of the year, I had good results, double European Champion and second place in the teams in Vegas so the year is going fine for me and I hope to make it even better in the next months."*
+> (Tôi không tự đặt cho mình mục tiêu cụ thể nào cho cả năm. Mấy tháng tới có quá nhiều giải nên tôi chỉ cố tập trung vào từng giải một, nhưng đầu năm tôi đã có kết quả tốt, vô địch châu Âu hai nội dung và về nhì đồng đội ở Vegas, nên năm nay đang ổn với tôi và tôi hy vọng sẽ còn tốt hơn trong những tháng tới.)
+
+Đặt cạnh thói quen đặt mục tiêu cụ thể tới mức lẻ ngay giữa một giải đang diễn ra ("mục tiêu của tôi, sau danh hiệu này, là thành cơ thủ xuất sắc nhất giải"), chỗ này cho thấy anh chia độ mục tiêu theo thang thời gian: càng gần thì càng cụ thể, càng xa thì càng để trống. Cách đọc này là suy luận của người lập hồ sơ.
+
+Nguồn: https://www.epbf.com/news/article/401/

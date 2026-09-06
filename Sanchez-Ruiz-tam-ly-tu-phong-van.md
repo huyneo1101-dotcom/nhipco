@@ -317,6 +317,25 @@ Một chỗ phải khai rõ về độ tin cậy: đây là trích dẫn nằm t
 
 ---
 
+## 17. Về US Open 2026: đổi cách nghĩ GIỮA giải, không phải trước giải (bổ sung 06/09/2026)
+
+Ngày 30/08/2026 tại Frisco, Texas, Sánchez Ruiz thắng Robbie Capito 13-12 ở ván quyết định, giành áo khoác xanh US Open lần thứ hai sau 2022, thành người thứ 10 trong 49 năm lịch sử giải vô địch nhiều hơn một lần. Nguồn: PhilBoxing (đăng lại bản tin World Nineball Tour/Matchroom Pool), *"Sanchez Ruiz Makes History With Second US Open Title After Epic Hill-Hill Thriller"*, đăng 31/08/2026 — hai câu trích đối chiếu khớp nguyên văn với Kozoom TV (**hạng A**, giống hạng nguồn của mục 16).
+
+> *"I had a tough week. Early in the tournament I struggled a lot, but I changed my mindset and just tried to enjoy every match, whatever happens happens."*
+> (Tôi có một tuần vất vả. Đầu giải tôi vật lộn ghê lắm, nhưng tôi đổi cách nghĩ và chỉ cố tận hưởng từng trận, chuyện gì xảy ra thì xảy ra.)
+
+> *"When he was on the hill, I just stayed focused, believed in myself and believed in my game until the very end. I never gave up."*
+> (Lúc cậu ấy ở hill, tôi chỉ giữ tập trung, tin vào bản thân và tin vào lối đánh của mình cho tới tận cùng. Tôi không hề bỏ cuộc.)
+
+> *"The crowd gave me so much energy. I felt like they had my back, especially when I was making my comeback in the final."*
+> (Khán giả tiếp cho tôi rất nhiều năng lượng. Tôi cảm nhận được họ đứng sau lưng mình, nhất là lúc tôi đang gỡ lại ở trận chung kết.)
+
+**Ba chỗ nối được vào hồ sơ sẵn có mà không lặp:** (i) nối mục 9 (chuyển từ *phải thắng* sang *chơi khá hơn thì danh hiệu tự tới*) — toàn bộ bằng chứng cũ cho nét này là lời kể lại từ xa; đây là lần đầu ghi được nó ở dạng thao tác NGAY GIỮA GIẢI, khi khởi đầu tệ rồi đổi cách nghĩ giữa chừng, kết thúc bằng danh hiệu; (ii) nối mục 3 (áp lực nặng nhất thì anh thắng, dẫn chứng cũ là trận hill-hill với Carlo Biado) — nay có ca thứ hai cùng dạng, quy mô lớn hơn hẳn, và lần này anh mô tả quy trình chứ không mô tả trạng thái tê liệt; (iii) điểm MỚI hoàn toàn — đám đông. Hồ sơ cũ chỉ có hai mảnh về khán giả, cả hai theo hướng chịu đựng (mục 8, mục 10 — làm rơi bi cái ngay cú đầu ở Mosconi Cup 2022 vì choáng trước gần 3.000 khán giả). Câu 08/2026 đảo dấu: đám đông thành nhiên liệu, đúng vào đoạn anh đang gỡ điểm. Chuyển biến đáng theo dõi tiếp, chưa đủ nguồn để gọi là ổn định.
+
+Suy luận của người soát, không phải lời anh: chi tiết "Capito đã tới hill trước" rút ra từ cụm "when he was on the hill" cộng tỷ số 13-12; bản tin không mô tả riêng diễn biến từng ván. Cùng hạn chế về độ tin cậy như mục 16: bản tin do truyền thông giải soạn, đã cắt gọt.
+
+---
+
 ## Về hai chỗ mâu thuẫn cần ghi rõ
 
 **Thứ nhất, "không còn thấy áp lực" và "áp lực khủng khiếp" cùng tồn tại.** Ở mục 1 và mục 2 anh nói sau bước ngoặt thì *"tôi không thấy áp lực nữa"*. Ở mục 3 và mục 9 anh mô tả áp lực nặng tới mức không cử động nổi, và nói phải cảm thấy áp lực mới đúng. Hai câu này không loại trừ nhau nếu đọc kỹ ngữ cảnh: thứ biến mất là **áp lực về kết quả trước trận** (nỗi lo mình chưa từng vô địch, phải thắng cho bằng được), còn thứ ở lại là **áp lực trong khoảnh khắc ở bàn**. Cách đọc này là suy luận của người lập hồ sơ.

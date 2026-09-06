@@ -357,3 +357,21 @@ Ngày 14/08/2026, thua Sun Yi Hsuan 7-10 ngay vòng đầu Arizona Open, anh nó
 Đáng chú ý là lần này không có một chữ nào về bi cái, ánh sáng bàn hay nhịp đánh của đối thủ — khác hẳn cách anh truy nguyên nhân ra bên ngoài sau trận thua giải thế giới 2025. Đây là đối chứng đáng ghi cho mục "tách đánh dở khỏi thua" ở trên: lần này anh nhận lỗi thẳng vào chính mình, không có sổ nào đổ cho bên ngoài.
 
 Nguồn: https://worldnineballtour.com/florida-open-pool-championship/van-boening-chases-redemption-as-florida-open-final-four-is-set-2026-florida-open-pool-championship/ và https://worldnineballtour.com/news/van-boening-hunts-new-title-as-arizona-open-delivers-day-one-drama-2026-arizona-open-pool-championship/
+
+## Cập nhật 06/09/2026
+
+**Chọc phá đối thủ như một công cụ — và tự cười vào nó khi thua.** US Open 2026, ngày mở màn, Kaçi thua Earl Strickland 8-9 ở ván quyết định, ở nhánh thắng, rồi đi tiếp qua nhánh thua tới vòng 16 mới thua Felix Vogel 8-10 (chức vô địch thuộc về Francisco Sánchez Ruiz). Nguồn: Absolute Pool, *"'You're a shark' — Strickland's antics on show in Kaci shock at US Open"*, đăng 26/08/2026 — bài báo có trích dẫn trực tiếp phỏng vấn sau trận, kèm dẫn lại nguyên văn bài đăng mạng xã hội của Kaçi (hai loại nguồn khác nhau, tách ghi riêng).
+
+Strickland gây sự ngay tại bàn ("You're a shark"), Kaçi đáp lại gọn lỏn: *"Here, you can borrow my extension."* (Đây, tôi cho ông mượn cái nối cơ của tôi.) Ngay sau trận:
+
+> *"I gave him a few easy games, the 9-ball was sitting in the pocket. He played pretty good today and made some good shots. It's fun playing Earl, it's good to see he's still competing."*
+> (Tôi cho ông ấy mấy ván dễ, bi 9 nằm sẵn miệng lỗ. Ông ấy hôm nay đánh khá hay và ghi được vài cú tốt. Đánh với Earl vui lắm, nhìn ông ấy vẫn còn thi đấu là vui rồi.)
+
+Trên trang cá nhân, anh tự bóc cả bộ đồ nghề tâm lý của mình:
+
+> *"I did everything to get The Pearl off his game — talking trash, walking around while he was down on his shot, drinking water while he was thinking, stopping him from shooting the wrong ball just to make him look bad, and calling two timeouts to break his rhythm. And still couldn't win — how strong is a 65-year-old man?"*
+> (Tôi đã làm mọi cách để kéo The Pearl ra khỏi lối đánh của ông ấy — nói kháy, đi lại lúc ông ấy đang cúi xuống, uống nước lúc ông ấy đang nghĩ, ngăn ông ấy đánh nhầm bi chỉ để ông ấy trông kém đi, và xin hai lần tạm dừng để phá nhịp. Thế mà vẫn không thắng nổi — một ông 65 tuổi mà mạnh cỡ đó thì thế nào?)
+
+Chỗ đáng học không nằm ở mấy trò kia, mà ở chỗ anh gọi tên chúng ra bằng giọng đùa: thứ đã dùng mà không thắng được thì nó chỉ còn là một chi tiết buồn cười, không phải một cái cớ. Đây là đối chứng tiếp theo cho mục "tách đánh dở khỏi thua" — cộng với bản cập nhật 23/08, đây là lần thứ hai liên tiếp trong một tháng Kaçi thua mà không đổ cho điều kiện bàn hay bi.
+
+Nguồn: https://absolute-pool.com/2026/08/26/youre-a-shark-stricklands-antics-on-show-in-kaci-shock-at-us-open/ · bối cảnh kết quả giải: https://www.azbilliards.com/strickland-shines-as-us-open-title-chase-begins-in-style/

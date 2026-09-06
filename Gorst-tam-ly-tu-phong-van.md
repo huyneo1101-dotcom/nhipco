@@ -3,6 +3,8 @@
 **Ngày lập:** 08/08/2026
 **Nguồn:** phụ đề 22 video (tổng 959.000 ký tự), trải từ 06/2021 tới 03/2026. Trọng tâm là 04 nguồn dài nơi Gorst tự nói: *The Joe Rogan Experience* #1917 (136 phút) và #2371 (27/08/2025, 135 phút), *At The Top #1* (Việt Nam, 28/05/2025, 91 phút), *The Champs* (Vietnam Billiards Promotion, 59 phút). Bổ sung: *Doggin' It* (07/2022), Al Arabiya English (21/07/2025), phỏng vấn Matchroom 2021 và 2024, cùng 06 tập podcast riêng của Gorst *The Real Pool Talks*. Mọi trích dẫn dưới đây là nguyên văn lời Gorst, trừ chỗ ghi rõ là lời người khác.
 
+**Cập nhật 06/09/2026** (đợt soát tin mới hằng tuần): bổ sung mục 15, 16 và 17 từ 02 nguồn mới trong khoảng 29-30/08/2026 — bản tin ngày thi đấu của Matchroom Pool/World Nineball Tour tại US Open 2026 (Frisco, Texas) và buổi phỏng vấn Gorst dài ~5 phút do cơ thủ nghiệp dư Christopher Sharier thực hiện, đăng trên kênh YouTube "Lil' Chris".
+
 ---
 
 ## Về kết luận tổng quát
@@ -216,6 +218,70 @@ Còn về việc thua cả hai trận chung kết lớn năm 2025, thái độ c
 > *"I don't really care that I lost those two finals… I finished runner-up in both the World Championships and US Open, I think it's still a great achievement. I'll take it all day long."*
 
 Mục tiêu 2026 anh nêu gọn: thắng ít nhất một giải lớn, và khi bị hỏi giải nào — *"I really want to win them all. Simple as that."*
+
+---
+
+## 15. Về kinh nghiệm bàn lớn: theo Gorst, thứ đó chỉ mua được bằng những trận thua
+
+*(Bổ sung 06/09/2026, từ đợt soát tin mới. Nguồn: kênh YouTube **Lil' Chris** — cơ thủ nghiệp dư Christopher Sharier, người bốc thăm gặp Gorst ngay vòng đầu US Open 2026 trên bàn truyền hình. Video "2026 US Open 9-Ball VLOG", dài 28 phút, đăng **30/08/2026**; đoạn phỏng vấn Gorst nằm ở phút 17:29-22:10. Trích dẫn lấy từ phụ đề tự động **tiếng Anh gốc** (`en-orig` — ngôn ngữ gốc của video là tiếng Anh, không phải bản dịch máy; bản `en` thường của video này LÀ bản dịch máy và cho ra chữ sai, đã loại). Phụ đề tự động vẫn nghe sót vài chữ, nên chỗ nào máy nghe không chắc đã bị lược khỏi phần trích dẫn.)*
+
+Sharier hỏi Gorst có lời khuyên nào cho người nghiệp dư bị đẩy lên bàn truyền hình gặp cơ thủ đỉnh cao. Gorst không đưa mẹo kỹ thuật nào. Anh mở đầu bằng việc xác nhận rằng cảnh đó là bất lợi có thật:
+
+> *"Every amateur, if you put them on the main TV at day one with the shot clock and bright lights and fans in the stands, it's going to be a really difficult day."*
+> (Bất kỳ tay nghiệp dư nào, nếu đẩy họ lên bàn truyền hình chính ngay ngày đầu, có đồng hồ bấm giờ, đèn chiếu gắt và khán giả ngồi kín, thì đó sẽ là một ngày rất khó.)
+
+Rồi anh nêu cách duy nhất anh cho là có tác dụng:
+
+> *"There are ways for you guys to prepare for that, but it's just a big experience that people don't get to experience those kind of matches, because you just need to lose them."*
+> (Có những cách để các anh chuẩn bị cho chuyện đó, nhưng đây là một trải nghiệm lớn mà người ta không có dịp trải qua, bởi đơn giản là các anh cần phải thua những trận như thế.)
+
+Anh nói tiếp rằng việc phải làm sau đó là ngồi lại hỏi mình vì sao thua và lần tới sẽ cố khác chỗ nào — cùng đúng một thao tác đã mô tả ở mục 6. Điểm mới nằm ở chỗ anh coi **bản thân trận thua trên sân khấu lớn là món phải mua**, chứ không phải tai nạn phải tránh.
+
+**Và anh bác thẳng cách tập giả lập áp lực:**
+
+> *"Even if you are alone, let's say you put your smartphone on video and you're listening to the crowd while you're shooting, or you're trying to focus on your fundamentals, it's still not going to be exactly the same, cuz there's obviously the importance of the tournament on the line and everybody's watching."*
+> (Kể cả khi anh ở một mình, giả sử anh bật điện thoại quay lại, mở tiếng khán giả lúc đang đánh, hay cố tập trung vào nền tảng kỹ thuật, thì nó vẫn không thể giống hệt được, vì rõ ràng còn có sức nặng của giải đấu đặt trên bàn và có tất cả mọi người đang nhìn.)
+
+⚠️ **Đây là chỗ vênh với chính lời anh nói một năm trước.** Với Al Arabiya English (07/2025, mục 2 ở trên), Gorst kể cách chuẩn bị cho áp lực chung kết gồm *"trying to recreate somewhat pressure during practice sessions just to rely on fundamentals when it's needed"* — tức là có dựng lại áp lực trong buổi tập. Tới 08/2026 anh nói việc dựng lại đó không thể giống thật. Hai câu không loại trừ nhau hoàn toàn: một câu nói về **việc mình làm**, câu kia nói về **giới hạn của việc đó khi khuyên người khác**. Nhưng cần ghi cả hai, đừng chọn một bên.
+
+**Về lối tìm mẹo thần kỳ**, Gorst nói khá gay gắt và nêu đích danh môi trường bi-a Mỹ:
+
+> *"They think that there's one thing that will change everything, with one advice that's going to change their life."*
+> (Họ nghĩ có một thứ duy nhất sẽ thay đổi được tất cả, một lời khuyên duy nhất sẽ đổi đời họ.)
+
+Anh so với phòng tập tạ: muốn to thì phải tập hết mọi nhóm cơ, bỏ ngày tập chân thì thân hình sẽ méo — *"It's the same thing in everything you do. You just got to practice everything, and you just got to break it up and analyze what you can get better at."* (Việc gì cũng vậy thôi. Phải tập tất cả, và phải chẻ nó ra rồi phân tích xem mình khá lên được ở chỗ nào.)
+
+
+## 16. Về một lời thú nhận hiếm: chính Gorst cũng bị hồi hộp bóp hẹp tầm nhìn ở trận đầu giải
+
+Cùng buổi phỏng vấn trên (Lil' Chris, 30/08/2026), Sharier hỏi lại đúng ván anh thắng được: Gorst có bi 6 khó, đường nhảy qua bi 9 gần như hiển nhiên, nhưng Gorst chọn đánh băng và trượt. Câu trả lời của Gorst đáng ghi vì nó cho biết **nỗi hồi hộp làm gì với khâu chọn cú đánh**, chứ không chỉ làm gì với tay:
+
+> *"It's my first match here… Obviously, I was also nervous, so I'm trying to gain my rhythm. I'm trying to show what I can do, but I was just trying to focus on making the ball here than anything else. So I should have been thinking about jumping over the ball first."*
+> (Đó là trận đầu của tôi ở đây… Rõ ràng là tôi cũng hồi hộp, nên tôi đang cố tìm lại nhịp. Tôi cố cho thấy mình làm được gì, nhưng tôi chỉ chăm chăm vào việc ăn cho được bi này hơn mọi thứ khác. Đáng lẽ tôi phải nghĩ tới chuyện nhảy qua bi trước.)
+
+Cơ chế ở đây khác với "con quỷ sợ trượt" ở mục 1. Ở mục 1, nỗi sợ tấn công lúc đã cúi xuống và làm hỏng cú đánh đã chọn. Ở đây, nỗi hồi hộp tấn công **sớm hơn một nhịp**: nó thu hẹp mục tiêu xuống còn "ăn cho được bi này", khiến phương án tốt hơn không được đem ra cân. *(Việc tách hai cơ chế này là suy luận của người lập hồ sơ; Gorst không tự phân biệt chúng.)*
+
+Anh cũng giải thích luôn phần kỹ thuật của cú trượt, cho thấy anh đọc lại chính mình rất chi tiết: *"Because I was trying to land early. If I land later or closer to the object ball, I would probably miss it… and that's the difference."*
+
+## 17. Về việc thi đấu khi đang ốm, và một cách hạ áp trước trận
+
+*(Nguồn: bản tin ngày thi đấu thứ tư của Matchroom Pool / World Nineball Tour, **29/08/2026**, US Open Pool Championship tại Frisco, Texas — bài "Gorst, Filler and Ruiz hunt second crowns as final eight emerges", phần trích dẫn trực tiếp sau trận Gorst thắng Shane Van Boening 10-7 ở vòng 32. Đây là báo/trang giải, không phải video.)*
+
+> *"Today was tough. I'm battling a sickness, so it definitely feels harder than usual. I knew going up against Shane was going to be brutal."*
+> (Hôm nay nặng. Tôi đang chống chọi với một cơn bệnh nên rõ ràng thấy khó hơn thường lệ. Tôi biết trước gặp Shane sẽ là một trận tàn khốc.)
+
+Chi tiết đáng giá nhất là câu kế tiếp — một thao tác trước trận mà Gorst chưa từng kể ở nguồn nào trong tập cũ:
+
+> *"I actually said before the match that if I lost, I would be rooting for Shane to get his sixth title. But it didn't go that way."*
+> (Thật ra trước trận tôi đã nói rằng nếu tôi thua thì tôi sẽ cổ vũ cho Shane giành danh hiệu thứ sáu. Nhưng nó đã không diễn ra như vậy.)
+
+Đọc theo nghĩa hẹp thì đây chỉ là một câu lịch sự dành cho đồng đội Mosconi Cup. Nhưng đặt cạnh mục 1 và mục 6 thì nó là **thao tác chấp nhận trước kịch bản thua**, tức gỡ bớt sức nặng của trận đấu ngay trước khi bước vào. *(Cách đọc này là suy luận của người lập hồ sơ; Gorst không mô tả đó là một kỹ thuật tâm lý.)*
+
+Phần cuối cho thấy quãng hụt động lực ở mục 5 đã qua — chữ "hungry" quay lại, sau khi chính anh thừa nhận năm 2025 rằng mình đang thiếu kỷ luật:
+
+> *"Now I'm back in the quarterfinals for a fourth year in a row and I'm hungry to go all the way again. Tomorrow won't be easy, but I'm going to rest, hopefully feel better and give myself the best chance."*
+
+**Kết cục cần ghi cho đủ:** hôm sau, ngày 30/08/2026, Gorst thua Robbie Capito 8-10 ở tứ kết. Theo bản tin Matchroom cùng ngày, đó là **lần thứ sáu liên tiếp Capito thắng Gorst** trên hệ thống World Nineball Tour. Gorst không có phát biểu nào sau trận thua này trong các nguồn tra được. Con số sáu lần liên tiếp là số liệu do Matchroom nêu, không phải lời Gorst — nhưng nó đáng đặt cạnh nét 7 phần so sánh với Filler, nơi Gorst tự gọi Filler là "kryptonite" của mình, vì nay đã có một cái tên thứ hai khớp mô tả đó rõ hơn.
 
 ---
 

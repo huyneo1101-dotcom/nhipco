@@ -399,3 +399,19 @@ Chỗ này khác hẳn Filler, người dựng hẳn một nhân vật sân kh�
 2. **Giới hạn thứ được phép biết, chứ không cố ngăn mình nghĩ.** Anh không tự nhủ "đừng lo về đối thủ vòng sau"; anh đơn giản là không tra danh sách đối thủ trước khi đi ngủ, và chỉ mở điện thoại xem vào sáng hôm sau. Với suất tuyển và bảng xếp hạng cũng vậy — anh coi việc để 15% chú ý sang đó là đủ để hỏng cả giải. Đây là cách chặn ở đầu vào, rẻ hơn nhiều so với việc đè một ý nghĩ đã vào đầu rồi.
 
 3. **Câu tự nhắc nên gọi đúng tên mình và ra một mệnh lệnh cơ học.** Câu Alcaide dùng ở cú khó nhất trận chung kết là *"David, đây là cú phải đánh"* rồi *"đừng động đậy"* — không phải "bình tĩnh nào", không phải "phải ăn quả này". Một cái tên riêng tạo khoảng cách giữa người ra lệnh và người thi hành; một mệnh lệnh về thân thể thì kiểm chứng được ngay, còn một mệnh lệnh về cảm xúc thì không.
+
+## Cập nhật 06/09/2026
+
+**Tự tin cộng dồn trong một ngày ba trận — và vẫn không cho phép nghĩ tới chức vô địch.** US Open 2026 ở Frisco, Texas: Alcaide loại đương kim vô địch kiêm số 1 thế giới Aloysius Yapp ở vòng 64, rồi thắng tiếp Chang Yu-Lung và Jayson Shaw trong cùng một ngày để vào tứ kết. Nguồn: World Nineball Tour, *"Gorst, Filler And Ruiz Hunt Second Crowns As Final Eight Emerges | 2026 US Open Pool Championship"*, đăng 29/08/2026 (mốc `article:published_time` đọc trực tiếp trong mã trang) — hạng A, trích trực tiếp.
+
+> *"It was a long day with three tough matches, but I'm feeling really good right now. My break wasn't working in the first match, but it got a lot better as the day went on. I felt myself getting better and more confident after every win."*
+> (Một ngày dài với ba trận rất nặng, nhưng giờ tôi thấy rất ổn. Trận đầu cú phá bi của tôi không ăn, nhưng tới cuối ngày thì nó khá lên nhiều. Tôi thấy mình khá lên sau từng trận và tự tin hơn sau mỗi lần thắng.)
+
+Rồi anh tự chặn mình lại đúng theo nguyên tắc "không nghĩ tới suất tuyển/vòng sau" (mục "Nghĩ tới suất tuyển là mất giải"):
+
+> *"I don't want to think about winning it just yet, although of course it would be really special if I did. I remember seeing my friend Francisco win this event back in 2022 and how special it was for him. I would love to feel that."*
+> (Tôi chưa muốn nghĩ tới chuyện vô địch, dù tất nhiên nếu được thì sẽ rất đặc biệt. Tôi vẫn nhớ hồi thấy bạn tôi Francisco vô địch giải này năm 2022, nó đặc biệt với cậu ấy thế nào. Tôi rất muốn được nếm cảm giác đó.)
+
+Hai ngày sau anh dừng ở bán kết, thua 6-10 trước chính Sánchez Ruiz (World Nineball Tour, *"Ruiz And Capito Set For Epic US Open Final Live On ESPN2"*, 30/08/2026) — nguồn cảm hứng và người chặn đường là cùng một người. Điểm mới so với hồ sơ cũ: tự tin ở đây được mô tả như thứ tích luỹ theo từng trận trong MỘT ngày, gắn với một chỉ số kỹ thuật cụ thể (cú phá bi hỏng ở trận đầu, khá lên tới cuối ngày), chứ không phải trạng thái mang sẵn từ lúc bước vào giải.
+
+Nguồn: https://worldnineballtour.com/major/gorst-filler-and-ruiz-hunt-second-crowns-as-final-eight-emerges-2026-us-open-pool-championship/ · https://worldnineballtour.com/news/ruiz-and-capito-set-for-epic-us-open-final-live-on-espn2-2026-us-open-pool-championship/
