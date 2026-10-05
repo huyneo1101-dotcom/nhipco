@@ -17,7 +17,9 @@ import sys
 import unicodedata
 from collections import Counter
 
-DUONG = '/Users/Huy/Claude/App/NhipCo/index.html'
+# Đo trên NGUỒN, không đo bản dựng: từ 10/08/2026 index.html do dung.py sinh ra và viết
+# 'const KNOWLEDGE = [' có dấu cách, nên đo index.html chỉ ra "chưa đo được" (gặp 05/10/2026).
+DUONG = '/Users/Huy/Claude/App/NhipCo/nguon/app.jsx'
 # Các tag có mục riêng; mọi tag KHÁC đều rơi vào mục Thể chất — đúng như bộ lọc
 # nhánh 'phys' trong index.html (secOf). Vì thế PHYS_SUBCATS khai tag là None:
 # thêm một tag mới mà quên khai nhóm con thì phép đo phải kêu, không được im.
