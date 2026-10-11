@@ -5173,13 +5173,32 @@ const IconPin=({on})=>(<svg viewBox="0 0 24 24" fill={on?'currentColor':'none'} 
 const KNOW_TITLE_TO_KEY=Object.fromEntries(KNOWLEDGE.map(a=>[a.title,a.key]));
 // Dò các cụm "..." trong văn bản: khớp đúng tiêu đề một bài đã có thì biến thành link bấm mở bài đó;
 // không khớp (vd tên gạch đầu dòng, hay "...ở tab Rèn luyện") thì giữ nguyên chữ thường.
+// Riêng trong khuôn (Xem ...) còn nhận TIỀN TỐ DUY NHẤT của tiêu đề (bỏ nháy, không phân hoa thường),
+// vì nội dung hay ghi tên rút gọn; chỗ mơ hồ (≥2 bài cùng tiền tố) thì không link. Khuôn
+// (Xem "tên GẠCH" trong "tên BÀI") chỉ link cụm cuối, cụm đầu là gạch đầu dòng chứ không phải bài.
+const knowNorm=s=>s.normalize('NFC').toLowerCase().replace(/["“”]/g,'').replace(/\s+/g,' ').trim();
+const KNOW_NORM_TITLES=KNOWLEDGE.map(a=>[knowNorm(a.title),a.key]);
+function knowKeyByPrefix(q){
+  const n=knowNorm(q);
+  if(!n) return null;
+  const hit=KNOW_NORM_TITLES.filter(([t])=>t.startsWith(n));
+  return hit.length===1?hit[0][1]:null;
+}
 function renderKnowText(text){
-  return text.split(/("[^"]+")/g).map((part,i)=>{
-    if(part.charAt(0)==='"' && part.charAt(part.length-1)==='"'){
-      const key=KNOW_TITLE_TO_KEY[part.slice(1,-1)];
-      if(key) return <span key={i} className="klink" onClick={(e)=>{e.stopPropagation();navToKnowArticle(key);}}>{part}</span>;
-    }
-    return part;
+  const link=(part,key,i)=><span key={i} className="klink" onClick={(e)=>{e.stopPropagation();navToKnowArticle(key);}}>{part}</span>;
+  return text.split(/(\(Xem[^)]*\))/g).map((seg,si)=>{
+    const xem=/^\(Xem/.test(seg) && !/bài tập/.test(seg);
+    const quoted=(seg.match(/"[^"]+"/g)||[]).length;
+    let qi=0;
+    return seg.split(/("[^"]+")/g).map((part,i)=>{
+      if(part.charAt(0)==='"' && part.charAt(part.length-1)==='"'){
+        qi++;
+        let key=KNOW_TITLE_TO_KEY[part.slice(1,-1)];
+        if(!key && xem && (qi===quoted || !/ trong /.test(seg))) key=knowKeyByPrefix(part.slice(1,-1));
+        if(key) return link(part,key,si+'-'+i);
+      }
+      return part;
+    });
   });
 }
 /* ---------- Bôi đen một đoạn trong bài Kiến thức → lưu thành câu Nhắc nhở ---------- */

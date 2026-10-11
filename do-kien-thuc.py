@@ -58,14 +58,14 @@ def main():
         print('✗ chưa đo được: %s' % e)
         return 2
 
-    moc = [m.start() for m in re.finditer(r"^  \{key:'", seg, re.M)] + [len(seg)]
+    moc = [m.start() for m in re.finditer(r"^  \{\s*key:\s*'", seg, re.M)] + [len(seg)]
     bai = []
     for i in range(len(moc) - 1):
         b = seg[moc[i]:moc[i + 1]]
         bai.append({
-            'key': re.search(r"key:'([^']+)'", b).group(1),
-            'tag': re.search(r"tag:'([^']+)'", b).group(1),
-            'title': chuan(re.search(r"title:'([^']+)'", b).group(1)),
+            'key': re.search(r"key:\s*'([^']+)'", b).group(1),
+            'tag': re.search(r"tag:\s*'([^']+)'", b).group(1),
+            'title': chuan(re.search(r"title:\s*'([^']+)'", b).group(1)),
             'gach': [chuan(h) for h in re.findall(r"\{h:'([^']*)'", b)],
             'than': b,
         })
@@ -116,8 +116,19 @@ def main():
     # (2) Trỏ chéo hỏng + (3) bài không bài nào trỏ tới.
     duoc_tro = set()
     tong = hong = 0
+    khong_bam = 0
     for a in bai:
         for m in re.finditer(r'\(Xem[^)]*\)', a['than']):
+            qs = re.findall(r'"([^"]+)"', m.group(0))
+            for j, ten in enumerate(qs):
+                # Ca "bấm được" phản chiếu renderKnowText trong app: tiêu đề đúng, hoặc tiền tố
+                # DUY NHẤT; khuôn "gạch trong BÀI" chỉ cụm cuối là bài; bài tập thì không link.
+                q0 = chuan(ten)
+                if 'bài tập' in m.group(0) or ('trong' in m.group(0) and j < len(qs) - 1):
+                    continue
+                if not [x for x in bai if x['title'] == q0] and len([x for x in bai if x['title'].startswith(q0)]) != 1:
+                    khong_bam += 1
+                    print('  ✗ KHÔNG BẤM ĐƯỢC trong bài %s: "%s"' % (a['key'], ten))
             for mm in re.finditer(r'"([^"]+)"', m.group(0)):
                 q = chuan(mm.group(1))
                 tong += 1
@@ -128,6 +139,8 @@ def main():
                     print('  ✗ HỎNG trong bài %s: "%s"' % (a['key'], mm.group(1)))
     print(('✓' if not hong else '✗') + ' trỏ chéo: %d cụm, %d hỏng' % (tong, hong))
     lech += 1 if hong else 0
+    print(('✓' if not khong_bam else '✗') + ' trỏ chéo bấm được: %d cụm không bấm được' % khong_bam)
+    lech += 1 if khong_bam else 0
 
     mo_coi = [a['key'] for a in bai if a['key'] not in duoc_tro]
     if mo_coi:
