@@ -26,7 +26,8 @@ DUONG = '/Users/Huy/Claude/App/NhipCo/nguon/app.jsx'
 # ⚠️ Thêm tag có mục riêng trong index.html thì phải thêm vào ĐÂY cùng lượt, nếu
 # không phép đo tính tag đó vào mục Thể chất rồi kêu oan. Tag 'Cơ thủ' (mục coThu,
 # phẳng không nhóm con) đã vào danh sách này ngày 08/08/2026 vì đúng lý do đó.
-TAG_RIENG = ('Tâm lý', 'Cơ thủ', 'Chiến thuật', 'Kỹ thuật')
+# Tag 'Kiến thức khác' (mục other, phẳng, bài rút từ phỏng vấn YouTube) vào ngày 04/11/2026.
+TAG_RIENG = ('Tâm lý', 'Cơ thủ', 'Chiến thuật', 'Kỹ thuật', 'Kiến thức khác')
 MUC = [
     ('PSY_SUBCATS', ('Tâm lý',)),
     ('TAC_SUBCATS', ('Chiến thuật',)),
