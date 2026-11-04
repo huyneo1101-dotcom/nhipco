@@ -154,3 +154,11 @@ Huy chốt cùng ngày: **không đầu tư thêm vào hướng nguồn tiếng 
 nghe lại bằng `mlx_whisper` và bỏ, vì cỡ model `small` chạy 25 phút vẫn chưa xong một video
 23,5 phút trên máy M1 8GB. Cơ thủ không có phỏng vấn tiếng Anh thì cứ xếp `khong_du_tu_lieu`
 theo quy trình cũ, đừng dựng lại đường nghe lại.
+
+⛔ **Phụ đề tiếng Anh cũng phải lấy khoá `en-orig`, cấm `en`** (đo 03/11/2026, kênh Bullseye
+Billiards). Video có rãnh lồng tiếng tự động thì khoá `en` của yt-dlp gom bản gốc lẫn hàng chục
+bản dịch máy `tlang=en` từ các rãnh lồng tiếng, rồi lấy nguồn ĐẦU: 06/08 file `.en.vtt` tải về là
+bản dịch, có tập câu đảo trật tự không đọc được, có tập ra "taco" (tiếng Tây Ban Nha) thay cho
+"cue". Bản dịch trôi chảy vẫn hỏng vì phần chép nguyên văn không khớp lời thật. Đúng một bản
+`en.vtt` khớp từng byte với `en-orig.vtt`, nên không thể suy từ một video ra cả kênh.
+
