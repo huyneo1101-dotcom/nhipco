@@ -21,3 +21,12 @@ __pycache__/
 
 # Nhật ký chạy của routine — sinh lại mỗi lần chạy, repo này PUBLIC
 logs/
+
+# Routine bài từ video YouTube (dựng 30/11/2026): sổ, lô, lời thoại tải về, bài nháp là dữ liệu
+# sinh lại, lời thoại là chữ của người khác — repo này PUBLIC nên không đưa lên. Mã thì có commit.
+video-kien-thuc/so-video.json
+video-kien-thuc/so-video.json.tam
+video-kien-thuc/lo/
+video-kien-thuc/loi-thoai/
+video-kien-thuc/bai/
+video-kien-thuc/_thu/

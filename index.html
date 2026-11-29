@@ -3098,7 +3098,23 @@ function NotifBell() {
 /* ================= App ================= */
 function App() {
   const [order, setOrder] = useState(() => mergeOrder(store.get('nc.taborder', null)));
-  const [tab, setTab] = useState(() => mergeOrder(store.get('nc.taborder', null))[0]);
+  // Link `?bai=<key>` (tin Zalo báo bài mới) mở thẳng bài đó ở tab Kiến thức, rồi gỡ tham số
+  // khỏi thanh địa chỉ để lần tải lại sau về màn mặc định. Key lạ thì bỏ qua, mở như thường.
+  const [tab, setTab] = useState(() => {
+    try {
+      const k = new URLSearchParams(location.search).get('bai');
+      if (k && KNOWLEDGE.some(a => a.key === k)) {
+        _knowNavKey = k;
+        _pendingSeg = {
+          tab: 'know',
+          seg: 'read'
+        };
+        history.replaceState(null, '', location.pathname);
+        return 'know';
+      }
+    } catch (e) {}
+    return mergeOrder(store.get('nc.taborder', null))[0];
+  });
   const [theme, setTheme] = useState(store.get('nc.theme', 'felt'));
   const [fsize, setFsize] = useState(store.get('nc.fontsize', FS_MAC_DINH));
   const [settings, setSettings] = useState(false);
