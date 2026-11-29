@@ -162,3 +162,47 @@ bản dịch, có tập câu đảo trật tự không đọc được, có tậ
 "cue". Bản dịch trôi chảy vẫn hỏng vì phần chép nguyên văn không khớp lời thật. Đúng một bản
 `en.vtt` khớp từng byte với `en-orig.vtt`, nên không thể suy từ một video ra cả kênh.
 
+## Routine bài Kiến thức khác từ video YouTube bi-a (dựng 30/11/2026)
+
+Huy giao 30/11/2026: *"Tìm các kênh về bi a trên youtube… không phải clip trận đấu mà các clip
+có thể thu thập kiến thức về bi a… Mỗi ngày tự tìm các video mới để update thêm bài. Gửi noti
+qua bot zalo justus khi có bài mới."* Mỗi ngày ĐÚNG 01 bài, tag `Kiến thức khác`, key `oth_v_*`,
+chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`).
+
+| Chặng | Ai làm | File |
+|---|---|---|
+| Lịch | LaunchAgent `com.huy.routine-bai-video-bi-a` 21:15 hằng ngày, bọc `caffeinate -i` | `routine-bai-video-bi-a.py` |
+| 1. Quét | máy, 0 token, chạy bằng `TomTatYouTube/.venv/bin/python` | `video-kien-thuc/quet.py` |
+| 2. Viết | phiên `claude -p --model opus --effort high`, KHOÁ CÔNG CỤ: chỉ đọc, chỉ ghi `video-kien-thuc/bai/**`, chỉ chạy `kiem-bai.py` | `~/.claude/scheduled-tasks/bai-video-bi-a/SKILL.md` |
+| 3. Chèn | máy: kiểm lại, chèn, tăng `CACHE`, `dung.py`, `kiem-cuezen.py`, commit theo đường dẫn, đẩy `main`, chờ Pages, gửi Zalo | `video-kien-thuc/chen-bai.py` |
+| Cổng | bài phải `DAT` mới vào app | `video-kien-thuc/kiem-bai.py` |
+| Bộ ca | 20 ca · 16 bản hỏng, nạp `khoe.py` | `video-kien-thuc/test-bai-video.py --tu-kiem` |
+
+- **Nguồn kênh**: 106 kênh nhóm `bia` của `TomTatYouTube/kenh.json` (danh sách lokidj360 đăng
+  ký). `video-kien-thuc/kenh.json` khai 43 kênh `day` (dạy hoặc podcast, cộng điểm) và 29 kênh
+  `bo` (chỉ phát trận, highlight, không phải bi-a), phân theo TÊN kênh, chưa đo nội dung. Thêm
+  kênh ngoài danh sách đăng ký: khoá `them`.
+- **Lọc clip trận đấu bằng tiêu đề**: dấu hiệu trận (vs, highlights, final, race to, chung kết…)
+  mà không có từ dạy học thì bỏ; `training session` bỏ HẲN (Huy chốt 03/11/2026 với Bullseye).
+  Phán xét cuối là của phiên Opus (`dung`/`bo`/`de_sau`).
+- ⚠ **YouTube chặn lấy phụ đề theo địa chỉ mạng rất hay** (đo 30/11/2026 00:2x: cả
+  `youtube-transcript-api` lẫn `yt-dlp` cùng `IpBlocked`/429; bản tin YouTube 19:00 bị chặn ở
+  bước thử nhiều đêm). Máy xin tối đa 06 lần, bị chặn 02 lần thì thôi xin và nhặt từ **kho phụ
+  đề sẵn**: 99 video Bullseye `en-orig` ở `_tam/bullseye/txt/` (88 chưa dùng). Video bị chặn
+  KHÔNG bị ghi "không phụ đề", lượt sau xin lại. Kho sẵn cạn mà vẫn bị chặn thì máy báo Telegram
+  và không mở phiên (0 token).
+- **Tin Zalo đi hộ `justus_huy`** («Bot JustUs», CHỈ Huy nhận), không phải `vochong` (02 người).
+  Link trong tin là `…/nhipco/?bai=<key>`: `App` đọc tham số `bai`, mở thẳng bài ở tab Kiến
+  thức rồi gỡ tham số khỏi thanh địa chỉ. Máy chỉ gửi sau khi Pages đã phục vụ bản có bài
+  (trần 06 phút), quá trần vẫn gửi kèm dòng "bản mạng chưa kịp cập nhật".
+- **Sổ** `video-kien-thuc/so-video.json` (ngoài git, repo PUBLIC): `ung_vien` là kho chờ,
+  `da_xu_ly` ghi mọi video đã loại hoặc đã viết, `bai_da_xu_ly[ngày]` chặn chạy hai lần một
+  ngày. Lô, lời thoại, bài nháp cũng ngoài git. Bài trượt chặng 3 (file nguồn bẩn quá 60 phút,
+  đẩy lỗi) thì lượt sau tự chèn lại trước khi quét.
+- ⚠ **`launchd` không có `/opt/homebrew/bin` trong PATH** mà `dung.py`, `kiem-cuezen.py` gọi
+  `node` trần: `chen-bai.py` tự nối PATH. Chạy tay `kiem-cuezen.py` từ shell thiếu PATH đó cũng
+  ra lỗi "No such file: node" giả.
+- `QuanSu/khu-mui-ai.py` KHÔNG dùng làm cổng ở đây: bài Kiến thức khác đang có chấm 117-121
+  điểm (ngưỡng 10) vì máy chấm đo theo bài quân sự, gắn vào là chặn mọi bài.
+- Chi phí: phiên Opus đọc 01-03 phần đầu lời thoại + 01 lời thoại đầy đủ (podcast dài nhất
+  ~60.000 ký tự), trả bằng hạn mức gói Claude của ví routine. Đo lượt đầu 30/11/2026 00:50 (nhật ký `routine-claude-headless`): **363 nghìn token quy đổi**, phiên ~15 phút, bài `oth_v_choke_easy` qua cổng ngay vòng đầu; so với routine cơ thủ 8,4 triệu mỗi lượt thì rẻ hơn ~23 lần.
