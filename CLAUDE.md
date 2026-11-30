@@ -202,6 +202,7 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
 - ⚠ **`launchd` không có `/opt/homebrew/bin` trong PATH** mà `dung.py`, `kiem-cuezen.py` gọi
   `node` trần: `chen-bai.py` tự nối PATH. Chạy tay `kiem-cuezen.py` từ shell thiếu PATH đó cũng
   ra lỗi "No such file: node" giả.
+- ⛔ **Bài CueZen PHẢI khử mùi A.I** (Huy chốt 30/11/2026: *"Khi viết bài cho app Cuezen phải khử mùi A.I"*). Áp cho MỌI bài Kiến thức, kể cả routine cơ thủ. Hiện mới là luật 6 trong SKILL `bai-video-bi-a` (phiên rà bài theo `~/.claude/luat/giong-van.md`); cổng máy riêng cho bài CueZen chưa có, đang chờ dựng.
 - `QuanSu/khu-mui-ai.py` KHÔNG dùng làm cổng ở đây: bài Kiến thức khác đang có chấm 117-121
   điểm (ngưỡng 10) vì máy chấm đo theo bài quân sự, gắn vào là chặn mọi bài.
 - Chi phí: phiên Opus đọc 01-03 phần đầu lời thoại + 01 lời thoại đầy đủ (podcast dài nhất
