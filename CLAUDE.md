@@ -175,8 +175,8 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
 | 1. Quét | máy, 0 token, chạy bằng `TomTatYouTube/.venv/bin/python` | `video-kien-thuc/quet.py` |
 | 2. Viết | phiên `claude -p --model opus --effort high`, KHOÁ CÔNG CỤ: chỉ đọc, chỉ ghi `video-kien-thuc/bai/**`, chỉ chạy `kiem-bai.py` | `~/.claude/scheduled-tasks/bai-video-bi-a/SKILL.md` |
 | 3. Chèn | máy: kiểm lại, chèn, tăng `CACHE`, `dung.py`, `kiem-cuezen.py`, commit theo đường dẫn, đẩy `main`, chờ Pages, gửi Zalo | `video-kien-thuc/chen-bai.py` |
-| Cổng | bài phải `DAT` mới vào app | `video-kien-thuc/kiem-bai.py` |
-| Bộ ca | 20 ca · 16 bản hỏng, nạp `khoe.py` | `video-kien-thuc/test-bai-video.py --tu-kiem` |
+| Cổng | bài phải `DAT` mới vào app, gồm cả soát mùi A.I | `video-kien-thuc/kiem-bai.py` |
+| Bộ ca | 27 ca · 25 bản hỏng, nạp `khoe.py` | `video-kien-thuc/test-bai-video.py --tu-kiem` |
 
 - **Nguồn kênh**: 106 kênh nhóm `bia` của `TomTatYouTube/kenh.json` (danh sách lokidj360 đăng
   ký). `video-kien-thuc/kenh.json` khai 43 kênh `day` (dạy hoặc podcast, cộng điểm) và 29 kênh
@@ -202,8 +202,25 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
 - ⚠ **`launchd` không có `/opt/homebrew/bin` trong PATH** mà `dung.py`, `kiem-cuezen.py` gọi
   `node` trần: `chen-bai.py` tự nối PATH. Chạy tay `kiem-cuezen.py` từ shell thiếu PATH đó cũng
   ra lỗi "No such file: node" giả.
-- ⛔ **Bài CueZen PHẢI khử mùi A.I** (Huy chốt 30/11/2026: *"Khi viết bài cho app Cuezen phải khử mùi A.I"*). Áp cho MỌI bài Kiến thức, kể cả routine cơ thủ. Hiện mới là luật 6 trong SKILL `bai-video-bi-a` (phiên rà bài theo `~/.claude/luat/giong-van.md`); cổng máy riêng cho bài CueZen chưa có, đang chờ dựng.
-- `QuanSu/khu-mui-ai.py` KHÔNG dùng làm cổng ở đây: bài Kiến thức khác đang có chấm 117-121
-  điểm (ngưỡng 10) vì máy chấm đo theo bài quân sự, gắn vào là chặn mọi bài.
+- ⛔ **Bài CueZen PHẢI khử mùi A.I** (Huy chốt 30/11/2026: *"Khi viết bài cho app Cuezen phải khử mùi A.I"*). Áp cho MỌI bài Kiến thức, kể cả routine cơ thủ. Cổng máy dựng 30/11/2026, nằm trong
+  `kiem-bai.py` (hàm `mui_ai`); soát riêng một bài bất kỳ (JSON bài, object `{title,intro,body}`
+  hoặc `.md`): `python3 video-kien-thuc/kiem-bai.py --mui <file>`. Bật lại routine cơ thủ thì
+  gắn đúng lệnh này vào bước tự kiểm của nó.
+  - Mẫu lấy thẳng từ bảng của `QuanSu/khu-mui-ai.py` (bản gốc duy nhất), KHÔNG dùng điểm và
+    ngưỡng 10 của file ấy: ngưỡng đo theo bài quân sự, bài CueZen chấm 117-121 mà phần lớn là
+    chặn oan. Ở đây mỗi chỗ dính là một dòng LOI, không ngưỡng.
+  - GIỮ (mùi thật, đo trên 03 bài 30/11): "không phải A mà B" · "chứ không phải" · "X không A,
+    X B" · phủ định kép · "Điều này cho thấy" · "người tổng hợp" tự xưng · ẩn dụ tự bịa ("vế còn
+    lại"). BỎ, vì chặn oan giọng dạy xưng "bạn": khẩu ngữ ("bi cái" là thuật ngữ; "rồi · thì ·
+    chạy bi" đúng thể) · "cú ấy" · khuôn tự chế · ngoặc kép thẳng (trỏ chéo bắt buộc) · khuôn tổng
+    quát "không A mà B" ("đánh mạnh mà cơ dừng sớm") · họ âm tiết lẻ ("làm bạn khổ", "bị hổ
+    đuổi") · "vòng cung" (đường đưa cơ) · "vào tới hạng ba". Lý do từng mẫu ghi tại `LOAI_TRU`.
+  - Bảng gốc bên QuanSu đổi mẫu thì khoá loại trừ hết khớp, mẫu được ÁP (cổng chặt lên chứ không
+    lỏng đi); ca C22 báo khoá lệch. Không nạp được file gốc thì mọi bài bị chặn (ca C23).
+  - Gốc của mùi cũ: luật 1 của SKILL từng DẠY phiên viết "Điều này cho thấy, theo nhận xét của
+    người tổng hợp" để tách ý nối khỏi lời người dạy. Đã sửa luật 1 cùng ngày.
+  - 08 bài `oth_*` chấm 30/11/2026: `oth_v_choke_easy` (13 chỗ) đã sửa sạch, `oth_routine` sạch;
+    06 bài podcast còn 03-04 chỗ mỗi bài (`oth_practice` 4 · `oth_stroke` 4 · `oth_decide` 4 ·
+    `oth_learn` 4 · `oth_pressure` 3 · `oth_tour` 3), chưa sửa. Bài Cơ thủ, Tâm lý… chưa chấm.
 - Chi phí: phiên Opus đọc 01-03 phần đầu lời thoại + 01 lời thoại đầy đủ (podcast dài nhất
   ~60.000 ký tự), trả bằng hạn mức gói Claude của ví routine. Đo lượt đầu 30/11/2026 00:50 (nhật ký `routine-claude-headless`): **363 nghìn token quy đổi**, phiên ~15 phút, bài `oth_v_choke_easy` qua cổng ngay vòng đầu; so với routine cơ thủ 8,4 triệu mỗi lượt thì rẻ hơn ~23 lần.

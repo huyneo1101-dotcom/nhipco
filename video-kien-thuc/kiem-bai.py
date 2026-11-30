@@ -2,6 +2,7 @@
 """Cổng kiểm bài CueZen viết từ video YouTube, trước khi chèn vào `nguon/app.jsx`.
 
     python3 kiem-bai.py <bai/ngày.json> <lo/ngày.json>
+    python3 kiem-bai.py --mui <bài.json | bài.md>     chỉ soát mùi A.I một bài
     Thoát 0 = đạt · 1 = còn lỗi (in từng lỗi một dòng) · 2 = không đọc được file.
 
 Phiên Claude viết bài chạy cổng này rồi tự sửa cho tới khi đạt; `chen-bai.py` chạy lại đúng cổng
@@ -37,6 +38,74 @@ CHU_VIET = re.compile(r'[ăâđêôơưáàảãạấầẩẫậắằẳẵ�
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿\U0001F000-\U0001F2FF]')
 MAU_XEM = re.compile(r'\(Xem "([^"]+)"(?: trong "([^"]+)")?\.\)')
 
+# ── KHỬ MÙI A.I (Huy chốt 30/11/2026: "Khi viết bài cho app Cuezen phải khử mùi A.I") ──────────
+# Mẫu lấy thẳng từ `QuanSu/khu-mui-ai.py`, bản gốc duy nhất của bảng từ Huy đã chê; ở đây chỉ CHỌN
+# nhóm áp được cho văn dạy kỹ thuật xưng "bạn". Không dùng điểm và ngưỡng 10 của file ấy: ngưỡng đo
+# theo bài quân sự, bài CueZen chấm 117-121 mà phần lớn điểm là chặn oan. Ở đây mỗi chỗ dính là
+# một dòng LOI, phiên viết lại đúng câu đó.
+# Đo 30/11/2026 trên 03 bài thật (oth_decide, oth_practice, oth_v_choke_easy):
+#   GIỮ, chỗ dính là mùi thật: "không phải A mà B" 3-8 chỗ/bài · "Điều này cho thấy" 1-2 · phủ định
+#   kép 1 · "theo nhận xét của người tổng hợp" 2 (người viết tự xưng giữa bài).
+#   BỎ CẢ NHÓM, chặn oan giọng dạy: khẩu ngữ (31-56 chỗ/bài: "bi cái" là thuật ngữ, "rồi · thì ·
+#   chạy bi · kiểu" là văn nói đúng thể) · khâu nối hồi chỉ ("cú ấy · trận ấy") · khuôn tự chế
+#   (5/8 chỗ oan: "đứng ở chỗ muốn đặt bi cái", "câu hỏi đúng là") · vân tay hình thức (trỏ chéo
+#   bắt buộc dùng nháy kép thẳng; gạch dài đã có phép riêng ở trên) · tự khai thiếu nguồn ("phụ đề
+#   không nói rõ" là việc luật cấm bịa đòi) · chép ví dụ luật, các phép cấp đoạn (đo theo bài quân sự).
+#   BỎ TỪNG MẪU trong nhóm giữ: liệt kê ở LOAI_TRU, mỗi mẫu một lý do.
+KHU_MUI = '/Users/Huy/Claude/App/QuanSu/khu-mui-ai.py'
+HAM_MUI = [
+    ('không phải A mà B', 'do_khong_phai_ma_la'),
+    ('phủ định kép', 'do_phu_dinh_kep'),
+]
+BANG_MUI = [
+    ('giọng giảng giải', 'GIANG_GIAI'),
+    ('quy chuẩn IV', 'QUY_CHUAN_IV'),
+    ('dịch sát', 'DICH_SAT_DANH_HOA'),
+    ('ẩn dụ tự bịa', 'AN_DU_TU_BIA'),
+    ('cụm thừa', 'THUA'),
+    ('chủ ngữ tự chế', 'CHU_NGU_TU_CHE'),
+    ('danh hoá chủ ngữ', 'DANH_HOA_CHU_NGU'),
+    ('hệ quả tất yếu', 'HE_QUA_TAT_YEU'),
+    ('làm yếu ý', 'LAM_YEU_Y'),
+    ('động từ vận động', 'DONG_TU_VAN_DONG'),
+    ('nói vòng', 'NOI_VONG_VE_THUA'),
+    ('ngoặc Pháp', 'DAU_NGOAC_PHAP'),
+]
+# Khoá = chuỗi con của regex gốc. Regex gốc bị sửa thì khoá hết khớp và mẫu được ÁP (cổng chặt hơn,
+# không lỏng đi); ca C22 của bộ test báo khoá lệch để dọn.
+LOAI_TRU = {
+    'GIANG_GIAI': {r'hãy (hình dung|tưởng tượng|thử)': 'bài dạy xưng "bạn", "hãy thử" là lời hướng dẫn đúng thể'},
+    'QUY_CHUAN_IV': {
+        r'(?:[Ôô]ng|[Bb]à)\s+(?!Rịa': 'gọi "ông/bà + tên" là cách dẫn lời người dạy trong bài',
+        r'\bphù hợp với\b': '"cơ phù hợp với tay" là cách nói thường của bài dạy',
+        r'\bgắn với\b': 'giong-van.md xếp "gắn với" vào nhóm đọc bằng mắt, máy bắt thì chặn nhầm',
+        r'\btheo hướng\b': 'hướng đi của bi là nghĩa đen',
+        r'đáng kể|mạnh mẽ|sâu sắc': '"lệch đáng kể", "đánh tương đối nhẹ" là mô tả cú đánh',
+        r'\bkhông chỉ\b[^.;:]{1,120}\bmà còn\b': 'giong-van.md: chỉ sai khi một vế không mang tin, máy không phân được',
+        r'\bvừa (?!qua': '"vừa đưa cơ vừa thở ra" là mô tả động tác',
+    },
+    'DICH_SAT_DANH_HOA': {
+        r'\bphần\b(?!': '"phần ngọn cơ", "phần bình luận" là danh từ thường',
+        r'(lên|xuống|ra|vào|sang) (tới|đến)': '"vào tới chung kết, hạng ba" là cách nói kết quả giải',
+    },
+    'AN_DU_TU_BIA': {
+        r'\brời\b(?!': '"đầu bạn rời khỏi cú đánh" là nghĩa thường',
+        r'\bvòng cung\b': '"cú vung vòng cung" là thuật ngữ đường đưa cơ (stroke arc)',
+    },
+    'NOI_VONG_VE_THUA': {r'(ngày|giờ|phút|đồng|người|lần|ai) nào\b': '"không trượt lần nào" là cách ghi kết quả bài tập'},
+}
+# Bỏ cả HỌ mẫu theo lý do ghi ở bảng gốc (phải khớp ≥01 mẫu, ca C22 canh).
+# Họ "âm tiết lẻ là nửa từ ghép" (22 mẫu): văn nói dùng động từ một âm tiết là đúng thể. Đo 30/11
+# trên 08 bài: 04/04 chỗ dính đều oan ("các trò 9 bi", "làm bạn khổ", "bị hổ đuổi").
+LOAI_TRU_HO = {'AN_DU_TU_BIA': 'là nửa của từ ghép'}
+# Mẫu riêng của bài CueZen, không có trong bảng quân sự.
+MUI_RIENG = [
+    (r'\bngười tổng hợp\b', 'người viết tự xưng giữa bài; ý nối của người viết thì nói thẳng ý, '
+                            'còn lời ai thì ghi tên người đó'),
+]
+BO_KHUON = '"không A (,) mà B"'
+_KM = {}
+
 
 def nfc(s):
     return unicodedata.normalize('NFC', s or '')
@@ -50,6 +119,80 @@ def bai_dang_co(duong=APP_JSX):
         keys.add(m.group(1))
         titles.add(nfc(m.group(3).replace("\\'", "'")))
     return keys, titles
+
+
+def nap_khu_mui():
+    if 'm' not in _KM:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('khu_mui_ai', KHU_MUI)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        _KM['m'] = m
+    return _KM['m']
+
+
+def mau_ap(km, ten_bang):
+    """Các dòng của một bảng sau khi bỏ mẫu loại trừ."""
+    bo = LOAI_TRU.get(ten_bang, {})
+    ho = LOAI_TRU_HO.get(ten_bang)
+    return [d for d in getattr(km, ten_bang)
+            if not any(k in d[0] for k in bo) and not (ho and ho in d[1])]
+
+
+def loai_tru_lech(km, loai_tru=None):
+    """Khoá loại trừ nào khớp khác ĐÚNG 01 mẫu gốc ⇒ trả về để dọn (ca C22)."""
+    lech = []
+    for ten_bang, bo in (LOAI_TRU if loai_tru is None else loai_tru).items():
+        bang = getattr(km, ten_bang, [])
+        for k in bo:
+            so = sum(1 for d in bang if k in d[0])
+            if so != 1:
+                lech.append('%s: khoá %r khớp %d mẫu' % (ten_bang, k, so))
+    if loai_tru is None:
+        for ten_bang, ho in LOAI_TRU_HO.items():
+            if not any(ho in d[1] for d in getattr(km, ten_bang, [])):
+                lech.append('%s: họ %r khớp 0 mẫu' % (ten_bang, ho))
+    return lech
+
+
+def chu_de_soi(b):
+    """Tiêu đề, mở bài, thân bài trừ đoạn Nguồn; bỏ ruột trỏ chéo (đó là tiêu đề bài khác)."""
+    phan = [b.get('title'), b.get('intro')]
+    for d in b.get('body') or []:
+        if isinstance(d, dict) and nfc(d.get('h')) != 'Nguồn':
+            phan += [d.get('h'), d.get('p')]
+    chu = '.\n'.join(nfc(x) for x in phan if x)
+    return MAU_XEM.sub('', chu)
+
+
+def mui_ai(chu):
+    """Trả danh sách chỗ còn mùi A.I. Không nạp được bảng gốc thì KÊU, không cho qua."""
+    chu = nfc(chu)
+    try:
+        km = nap_khu_mui()
+    except Exception as e:
+        return ['không nạp được cổng mùi %s (%r): bài chưa được soát, sửa cổng trước' % (KHU_MUI, e)]
+    loi = []
+    for nhan, ham in HAM_MUI:
+        _d, ghi = getattr(km, ham)(chu)
+        for g in ghi:
+            if not g.startswith('    "'):
+                continue
+            # Bỏ khuôn tổng quát "không A (,) mà B" (bài quân sự cấm cứng theo QD-199 dù biết chặn
+            # oan). Ở văn dạy, "mà" hay mang nghĩa "nhưng" hoặc "thiếu": "rút không về vì đánh mạnh
+            # mà cơ dừng sớm", "chơi 9 bi mà không phấn" (đo 30/11: 04/06 chỗ riêng của khuôn này
+            # là oan, 02 chỗ còn lại trùng chỗ khuôn "không phải… mà" đã bắt).
+            if BO_KHUON in g:
+                continue
+            loi.append('[%s] %s' % (nhan, g.strip()))
+    dong_mau = [(nhan, d) for nhan, ten in BANG_MUI for d in mau_ap(km, ten)]
+    dong_mau += [('CueZen', d) for d in MUI_RIENG]
+    for nhan, d in dong_mau:
+        for m in re.finditer(d[0], chu, re.I):
+            a, z = max(0, m.start() - 30), min(len(chu), m.end() + 30)
+            ngu_canh = ' '.join(chu[a:z].split())
+            loi.append('[%s] "%s" trong «…%s…» — %s' % (nhan, m.group(0)[:40], ngu_canh, d[1][:120]))
+    return loi
 
 
 def kiem(bai_file, lo, keys, titles):
@@ -141,10 +284,28 @@ def kiem(bai_file, lo, keys, titles):
         dich = m.group(2) or m.group(1)
         if nfc(dich) not in hop_le:
             loi.append('trỏ chéo (Xem "%s") không khớp ĐÚNG NGUYÊN tiêu đề bài nào' % dich)
+    loi += ['mùi A.I ' + x for x in mui_ai(chu_de_soi(b))]
     return loi
 
 
 def main(argv):
+    if len(argv) == 2 and argv[0] == '--mui':
+        # Chỉ soát mùi một bài: file bài của routine, object bài {title,intro,body}, hoặc chữ trần.
+        try:
+            chu = open(argv[1], encoding='utf-8').read()
+        except OSError as e:
+            print('KHONG_DOC_DUOC %r' % (e,))
+            return 2
+        try:
+            o = json.loads(chu)
+            chu = chu_de_soi(o.get('bai', o))
+        except (ValueError, AttributeError):
+            pass
+        loi = mui_ai(chu)
+        for l in loi:
+            print('LOI mùi A.I', l)
+        print('DAT' if not loi else 'TRUOT %d chỗ' % len(loi))
+        return 0 if not loi else 1
     if len(argv) != 2:
         print(__doc__.split('\n\n')[1])
         return 2

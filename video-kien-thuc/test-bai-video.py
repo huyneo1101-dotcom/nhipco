@@ -128,6 +128,70 @@ def _(m):
     assert any('không nằm trong lô' in x for x in kb.kiem(b, LO, KEYS, TITLES))
 
 
+def them_cau(b, cau):
+    b['bai']['body'][0]['p'] += ' ' + cau
+    return b
+
+
+@ca('C18 mùi A.I "không phải A mà là B" phải CHẶN')
+def _(m):
+    kb, _q, _c = M(m)
+    b = them_cau(bai_tot(), 'Lỗi này không phải do tay yếu mà là do đầu nghĩ quá nhiều.')
+    assert any('mùi A.I [không phải A mà B]' in x for x in kb.kiem(b, LO, KEYS, TITLES))
+
+
+@ca('C19 mùi A.I "Điều này cho thấy" phải CHẶN')
+def _(m):
+    kb, _q, _c = M(m)
+    b = them_cau(bai_tot(), 'Điều này cho thấy lực tay ít quan trọng hơn đường cơ.')
+    assert any('mùi A.I [quy chuẩn IV]' in x for x in kb.kiem(b, LO, KEYS, TITLES))
+
+
+@ca('C20 người viết tự xưng "người tổng hợp" phải CHẶN')
+def _(m):
+    kb, _q, _c = M(m)
+    b = them_cau(bai_tot(), 'Theo nhận xét của người tổng hợp, cú rút cần cổ tay lỏng.')
+    assert any('mùi A.I [CueZen]' in x for x in kb.kiem(b, LO, KEYS, TITLES))
+
+
+@ca('C21 phủ định kép phải CHẶN')
+def _(m):
+    kb, _q, _c = M(m)
+    b = them_cau(bai_tot(), 'Không phải người không biết run mới đánh tốt.')
+    assert any('mùi A.I [phủ định kép]' in x for x in kb.kiem(b, LO, KEYS, TITLES))
+
+
+@ca('A04 giọng dạy bi-a (bi cái, rồi, thì, cú ấy, hãy thử, các trò 9 bi, mà không phấn) phải QUA (đối chứng)')
+def _(m):
+    kb, _q, _c = M(m)
+    b = them_cau(bai_tot(), 'Bi cái đứng ở chỗ ấy rồi thì hãy thử rút nhẹ. Ở các trò 9 bi, đánh mà không '
+                            'phấn thì bi cái lệch. Đầu bạn rời khỏi cú đánh. Mười cú không trượt lần nào '
+                            'thì lùi xa thêm. Chọn cơ phù hợp với tay, cú ấy đi theo hướng băng dài. '
+                            'Cú vung vòng cung làm lệch bi, tự trách chỉ làm bạn khổ, não như bị hổ '
+                            'đuổi. Đội ấy vẫn vào tới hạng ba.')
+    assert kb.kiem(b, LO, KEYS, TITLES) == [], kb.kiem(b, LO, KEYS, TITLES)
+
+
+@ca('C22 khoá loại trừ mẫu lệch bảng gốc khu-mui-ai.py phải bị BÁO')
+def _(m):
+    kb, _q, _c = M(m)
+    km = kb.nap_khu_mui()
+    assert kb.loai_tru_lech(km) == [], kb.loai_tru_lech(km)
+    assert kb.loai_tru_lech(km, {'GIANG_GIAI': {'xqzxqz không khớp mẫu nào': 'x'}})
+
+
+@ca('C23 không nạp được khu-mui-ai.py thì phải CHẶN, không cho qua im lặng')
+def _(m):
+    kb, _q, _c = M(m)
+    goc, kb.KHU_MUI = kb.KHU_MUI, '/khong/co/khu-mui-ai.py'
+    kb._KM.clear()
+    try:
+        assert any('không nạp được cổng mùi' in x for x in kb.kiem(bai_tot(), LO, KEYS, TITLES))
+    finally:
+        kb.KHU_MUI = goc
+        kb._KM.clear()
+
+
 @ca('A02 ngày không có bài, chấm đủ video, phải QUA (đối chứng)')
 def _(m):
     kb, _q, _c = M(m)
@@ -264,6 +328,16 @@ HONG = [
     ('kiem-bai.py', "        if nfc(dich) not in hop_le:", "        if False:", 'C06'),
     ('kiem-bai.py', "        if not isinstance(d, dict) or d.get('id') not in id_lo:",
      "        if not isinstance(d, dict):", 'C07'),
+    ('kiem-bai.py', "    ('không phải A mà B', 'do_khong_phai_ma_la'),\n", "", 'C18'),
+    ('kiem-bai.py', "    ('quy chuẩn IV', 'QUY_CHUAN_IV'),\n", "", 'C19'),
+    ('kiem-bai.py', "    (r'\\bngười tổng hợp\\b',", "    (r'xqzxqz',", 'C20'),
+    ('kiem-bai.py', "    ('phủ định kép', 'do_phu_dinh_kep'),\n", "", 'C21'),
+    ('kiem-bai.py', "LOAI_TRU_HO = {'AN_DU_TU_BIA': 'là nửa của từ ghép'}", "LOAI_TRU_HO = {}", 'A04'),
+    ('kiem-bai.py', "        r'\\bvòng cung\\b': '", "        r'xqzxqz': '", 'A04'),
+    ('kiem-bai.py', "            if BO_KHUON in g:", "            if False:", 'A04'),
+    ('kiem-bai.py', "            if so != 1:", "            if False:", 'C22'),
+    ('kiem-bai.py', "        return ['không nạp được cổng mùi", "        return [] or ['", 'C23'),
+    ('kiem-bai.py', "    loi += ['mùi A.I ' + x for x in mui_ai(chu_de_soi(b))]", "    pass", 'C18'),
     ('quet.py', "    if la_tran(v.get('tieu_de')) and tu == 0:", "    if False:", 'C08'),
     ('quet.py', "MAU_BO_HAN = re.compile(r'training session')", "MAU_BO_HAN = re.compile(r'xqzxqz')", 'C09'),
     ('quet.py', "    if g < GIAY_MIN:", "    if False:", 'C10'),
