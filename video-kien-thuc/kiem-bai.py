@@ -103,6 +103,25 @@ MUI_RIENG = [
     (r'\bngười tổng hợp\b', 'người viết tự xưng giữa bài; ý nối của người viết thì nói thẳng ý, '
                             'còn lời ai thì ghi tên người đó'),
 ]
+# Thuật ngữ bi-a dịch sát chữ Anh mà Huy sửa tay trên bản 06 bài Kiến thức, 30/11/2026
+# (Huy chỉ sửa 01-02 chỗ làm mẫu cho mỗi lỗi; bảng đủ ở NhipCo/CLAUDE.md mục thuật ngữ).
+THUAT_NGU = [
+    (r'\bcú rút\b', 'draw gọi là "cú trô"'),
+    (r'\bthoát băng\b', 'kick gọi là "a băng"'),
+    (r'\bném bi ra\b', 'gọi là "rải bi ra"'),
+    (r'\bđi hết bàn\b', 'runout gọi là "dọn bàn"'),
+    (r'\bbi trong tay\b', 'ball in hand gọi là "đặt bi"'),
+    (r'\btheo cơ\b', 'follow-through gọi là "đưa cơ"'),
+    (r'\bphòng bi\b(?!-)', 'pool hall gọi là "quán bi-a"'),
+    (r'\bgieo xúc xắc\b', 'thành ngữ dịch sát, viết "chấp nhận rủi ro"'),
+    (r'\bbán cú\b', 'sell out gọi là "ra phơi"'),
+    (r'\bdâng bàn\b', 'gọi là "biếu bàn"'),
+    (r'\b(?:đánh|hôm|đêm) liên đoàn\b', 'league gọi là "đánh giải"'),
+    (r'\bđi cặp với\b', 'viết "đi kèm với"'),
+    (r'\btrận ở ghế\b', 'chair game gọi là "kỹ năng ngồi chờ"'),
+    (r'\bđiểm\s*\(diamond\)|\bmỗi điểm\b|\b(?:lùi|tiến)(?: lại| thêm)? (?:một|nửa) điểm\b',
+     'diamond gọi là "chấm"'),
+]
 BO_KHUON = '"không A (,) mà B"'
 _KM = {}
 
@@ -187,6 +206,7 @@ def mui_ai(chu):
             loi.append('[%s] %s' % (nhan, g.strip()))
     dong_mau = [(nhan, d) for nhan, ten in BANG_MUI for d in mau_ap(km, ten)]
     dong_mau += [('CueZen', d) for d in MUI_RIENG]
+    dong_mau += [('thuật ngữ bi-a', d) for d in THUAT_NGU]
     for nhan, d in dong_mau:
         for m in re.finditer(d[0], chu, re.I):
             a, z = max(0, m.start() - 30), min(len(chu), m.end() + 30)

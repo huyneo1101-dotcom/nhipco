@@ -38,7 +38,7 @@ def bai_tot():
             'danh_gia': [{'id': 'AAAAAAAAAAA', 'ket': 'dung', 'ly_do': 'dạy cụ thể cách rút bi'},
                          {'id': 'BBBBBBBBBBB', 'ket': 'de_sau', 'ly_do': 'tốt, để hôm khác'}],
             'bai': {'key': 'oth_v_rut_bi', 'tag': 'Kiến thức khác',
-                    'title': 'Cú rút: giữ cơ thẳng và đưa cơ hết đà',
+                    'title': 'Cú trô: giữ cơ thẳng và đưa cơ hết đà',
                     'intro': ('Nhiều người chơi phong trào rút bi không về vì đánh mạnh mà cơ dừng sớm. '
                               'Bài này rút từ video của kênh Pool School, người dạy giải thích vì sao '
                               'đưa cơ hết đà quan trọng hơn lực tay.'),
@@ -159,6 +159,16 @@ def _(m):
     kb, _q, _c = M(m)
     b = them_cau(bai_tot(), 'Không phải người không biết run mới đánh tốt.')
     assert any('mùi A.I [phủ định kép]' in x for x in kb.kiem(b, LO, KEYS, TITLES))
+
+
+@ca('C24 thuật ngữ bi-a dịch sát Huy đã sửa (cú rút, thoát băng, theo cơ, đi hết bàn…) phải CHẶN')
+def _(m):
+    kb, _q, _c = M(m)
+    for cau in ['Hôm nay tập cú rút ngắn.', 'Ép đối thủ phải thoát băng.', 'Giữ tay yên khi theo cơ.',
+                'Phá rồi cố đi hết bàn.', 'Đối thủ được bi trong tay.', 'Mỗi điểm đánh 10 cú.',
+                'Trượt thì biết mình đã gieo xúc xắc.', 'Ông sang một phòng bi khác.']:
+        loi = kb.kiem(them_cau(bai_tot(), cau), LO, KEYS, TITLES)
+        assert any('mùi A.I [thuật ngữ bi-a]' in x for x in loi), cau
 
 
 @ca('A04 giọng dạy bi-a (bi cái, rồi, thì, cú ấy, hãy thử, các trò 9 bi, mà không phấn) phải QUA (đối chứng)')
@@ -338,6 +348,7 @@ HONG = [
     ('kiem-bai.py', "            if so != 1:", "            if False:", 'C22'),
     ('kiem-bai.py', "        return ['không nạp được cổng mùi", "        return [] or ['", 'C23'),
     ('kiem-bai.py', "    loi += ['mùi A.I ' + x for x in mui_ai(chu_de_soi(b))]", "    pass", 'C18'),
+    ('kiem-bai.py', "    dong_mau += [('thuật ngữ bi-a', d) for d in THUAT_NGU]\n", "", 'C24'),
     ('quet.py', "    if la_tran(v.get('tieu_de')) and tu == 0:", "    if False:", 'C08'),
     ('quet.py', "MAU_BO_HAN = re.compile(r'training session')", "MAU_BO_HAN = re.compile(r'xqzxqz')", 'C09'),
     ('quet.py', "    if g < GIAY_MIN:", "    if False:", 'C10'),

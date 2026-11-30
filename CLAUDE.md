@@ -176,7 +176,7 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
 | 2. Viết | phiên `claude -p --model opus --effort high`, KHOÁ CÔNG CỤ: chỉ đọc, chỉ ghi `video-kien-thuc/bai/**`, chỉ chạy `kiem-bai.py` | `~/.claude/scheduled-tasks/bai-video-bi-a/SKILL.md` |
 | 3. Chèn | máy: kiểm lại, chèn, tăng `CACHE`, `dung.py`, `kiem-cuezen.py`, commit theo đường dẫn, đẩy `main`, chờ Pages, gửi Zalo | `video-kien-thuc/chen-bai.py` |
 | Cổng | bài phải `DAT` mới vào app, gồm cả soát mùi A.I | `video-kien-thuc/kiem-bai.py` |
-| Bộ ca | 27 ca · 25 bản hỏng, nạp `khoe.py` | `video-kien-thuc/test-bai-video.py --tu-kiem` |
+| Bộ ca | 28 ca · 27 bản hỏng, nạp `khoe.py` | `video-kien-thuc/test-bai-video.py --tu-kiem` |
 
 - **Nguồn kênh**: 106 kênh nhóm `bia` của `TomTatYouTube/kenh.json` (danh sách lokidj360 đăng
   ký). `video-kien-thuc/kenh.json` khai 43 kênh `day` (dạy hoặc podcast, cộng điểm) và 29 kênh
@@ -222,5 +222,27 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
   - 08 bài `oth_*` chấm 30/11/2026: `oth_v_choke_easy` (13 chỗ) đã sửa sạch, `oth_routine` sạch;
     06 bài podcast còn 03-04 chỗ mỗi bài (`oth_practice` 4 · `oth_stroke` 4 · `oth_decide` 4 ·
     `oth_learn` 4 · `oth_pressure` 3 · `oth_tour` 3), chưa sửa. Bài Cơ thủ, Tâm lý… chưa chấm.
+- ⛔ **Thuật ngữ bi-a Việt — Huy sửa tay 30/11/2026** trên bản Word 06 bài `oth_*` (57 chỗ sửa;
+  Huy chỉ sửa 01-02 chỗ làm mẫu cho mỗi lỗi, chỗ lặp còn lại phải tự sửa theo). Gốc lỗi: luật 3
+  của SKILL routine từng DẠY bản dịch sát (draw = rút, kick = thoát băng, runout = đi hết bàn,
+  ball in hand = bi trong tay); đã sửa cùng ngày. Bảng đổi (cũ ⇒ mới):
+  `cú rút` ⇒ cú trô · `theo cơ` ⇒ đưa cơ · `thoát băng` ⇒ a băng · `ném bi ra chạy` ⇒ rải bi ra
+  dọn bàn · `đi hết bàn` ⇒ dọn bàn · `bi trong tay` ⇒ đặt bi · `bán cú` ⇒ ra phơi · `dâng bàn` ⇒
+  biếu bàn · `điểm` (diamond) ⇒ chấm · `phòng bi` ⇒ quán bi-a · `đánh/hôm liên đoàn` ⇒ đánh giải
+  · `ghi bi`/`đánh` (đối với thủ) ⇒ tấn công/công · `trận ở ghế`, `cách dùng ghế` ⇒ kỹ năng ngồi
+  chờ · `gieo xúc xắc` ⇒ chấp nhận rủi ro · `đi cặp với` ⇒ đi kèm với · `gom lời` ⇒ tổng hợp lời
+  của · `cộng vài ý` ⇒ cộng thêm vài ý · `mất giải` ⇒ thua · `các tay chuyên nghiệp` ⇒ các cơ thủ
+  · `One Pocket` trần ⇒ bộ môn One Pocket · `hôm nay… hôm nay… hôm nay` ⇒ hôm nay… hôm sau… hôm
+  sau nữa. Cắt: vế dẫn không mang tin ("dạy ở những nơi rất xa nhau nhưng"), mốc thời gian chen
+  giữa câu ("giữa thập niên 1990"), chú thích nguồn lẻ cùng một người trong một đoạn ⇒ gom MỘT chú
+  thích cuối đoạn. Chưa giải được chắc (đọc lại bản Huy lưu): `cú vung`/`lui` ở bài Cú đánh
+  (Huy gõ "ra ngọn", "gậy lại"), `bi đánh dấu`, `đánh bi tản mạn hàng giờ`.
+  - Máy canh: `THUAT_NGU` trong `kiem-bai.py` (nhãn `[thuật ngữ bi-a]`, ca C24). `chạy bi` KHÔNG
+    nạp máy vì Huy để nguyên ở câu One Pocket; `cú vung` chưa nạp vì chưa chắc từ thay.
+  - App đang có (đo 30/11/2026 trên `nguon/app.jsx`): `theo cơ` 22 · `cú rút` 20 · `phòng bi` 14
+    · `thoát băng` 5 · `bi trong tay` 5 · `đi hết bàn` 5 · `ném bi ra chạy` 3; bài
+    `oth_v_choke_easy` đang lên app còn 03 chỗ `theo cơ`. Chưa sửa.
+  - Bản giải mã chỗ Huy sửa (file trên đĩa chưa được Huy bấm lưu, đọc từ thư mục tự lưu của
+    ONLYOFFICE): `/Users/Huy/Claude/CueZen-soi-mui/cho-huy-sua-giai-ma.txt`.
 - Chi phí: phiên Opus đọc 01-03 phần đầu lời thoại + 01 lời thoại đầy đủ (podcast dài nhất
   ~60.000 ký tự), trả bằng hạn mức gói Claude của ví routine. Đo lượt đầu 30/11/2026 00:50 (nhật ký `routine-claude-headless`): **363 nghìn token quy đổi**, phiên ~15 phút, bài `oth_v_choke_easy` qua cổng ngay vòng đầu; so với routine cơ thủ 8,4 triệu mỗi lượt thì rẻ hơn ~23 lần.
