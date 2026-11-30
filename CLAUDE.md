@@ -219,9 +219,15 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
     lỏng đi); ca C22 báo khoá lệch. Không nạp được file gốc thì mọi bài bị chặn (ca C23).
   - Gốc của mùi cũ: luật 1 của SKILL từng DẠY phiên viết "Điều này cho thấy, theo nhận xét của
     người tổng hợp" để tách ý nối khỏi lời người dạy. Đã sửa luật 1 cùng ngày.
-  - 08 bài `oth_*` chấm 30/11/2026: `oth_v_choke_easy` (13 chỗ) đã sửa sạch, `oth_routine` sạch;
-    06 bài podcast còn 03-04 chỗ mỗi bài (`oth_practice` 4 · `oth_stroke` 4 · `oth_decide` 4 ·
-    `oth_learn` 4 · `oth_pressure` 3 · `oth_tour` 3), chưa sửa. Bài Cơ thủ, Tâm lý… chưa chấm.
+  - **Đã khử mùi cả 162 bài** (30/11/2026, commit `85b213b`, bộ đệm `nhipco-v72`): 06 trợ lý Opus
+    viết lại theo khuôn `_tam/khumui/BRIEF-khu-mui.md` (Huy duyệt qua bài thử `psy_breath`), máy soát
+    `_tam/khumui/soi-ban-sua.py` (giữ dữ kiện: key, số mục body, mọi con số, trỏ chéo; đếm mùi), máy
+    ghép `_tam/khumui/ghep.py` thay đúng chuỗi tại chỗ và tự đổi trỏ chéo theo 121 tiêu đề mới. Đo sau
+    ghép trên app: gạch dài 0 (trước 1.063) · `chứ không` 0 (156) · `thay vì` 3 (115) · `Đây là` 1 (127).
+    Thư mục `_tam/` ngoài git. Gạch dài thì `kiem()` của cổng đã chặn bài mới; chữ in hoa để nhấn,
+    câu mở `Đây là`, `thay vì` thì cổng `--mui` CHƯA bắt (dòng CHỜ trong `SO-VIEC-CHO-NGOAI-GIO.md`).
+  - ⚠ Đổi tiêu đề bài thì phải đổi theo cả cụm `(Xem "tên GẠCH" trong "tên BÀI")`: đổi chữ tên
+    mục `h` của bài đích làm `do-kien-thuc.py` báo hỏng (vấp 05 cụm lúc khử mùi, đã vá tay).
 - ⛔ **Thuật ngữ bi-a Việt — Huy sửa tay 30/11/2026** trên bản Word 06 bài `oth_*` (57 chỗ sửa;
   Huy chỉ sửa 01-02 chỗ làm mẫu cho mỗi lỗi, chỗ lặp còn lại phải tự sửa theo). Gốc lỗi: luật 3
   của SKILL routine từng DẠY bản dịch sát (draw = rút, kick = thoát băng, runout = đi hết bàn,
@@ -239,9 +245,10 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
   (Huy gõ "ra ngọn", "gậy lại"), `bi đánh dấu`, `đánh bi tản mạn hàng giờ`.
   - Máy canh: `THUAT_NGU` trong `kiem-bai.py` (nhãn `[thuật ngữ bi-a]`, ca C24). `chạy bi` KHÔNG
     nạp máy vì Huy để nguyên ở câu One Pocket; `cú vung` chưa nạp vì chưa chắc từ thay.
-  - App đang có (đo 30/11/2026 trên `nguon/app.jsx`): `theo cơ` 22 · `cú rút` 20 · `phòng bi` 14
-    · `thoát băng` 5 · `bi trong tay` 5 · `đi hết bàn` 5 · `ném bi ra chạy` 3; bài
-    `oth_v_choke_easy` đang lên app còn 03 chỗ `theo cơ`. Chưa sửa.
+  - App đang có: 07 cụm `theo cơ` · `cú rút` · `phòng bi` · `thoát băng` · `bi trong tay` · `đi hết
+    bàn` · `ném bi ra chạy` đều về 0 (đo 30/11/2026 sau commit `85b213b`; trước đó 22 · 20 · 14 · 5 ·
+    5 · 5 · 3). Thêm theo cùng lượt: `vào bộ` ⇒ vào tư thế · `đưa cơ mấy nhịp` (nhấp thử) ⇒ nhấp cơ,
+    để `đưa cơ` chỉ còn nghĩa theo hết cú · `race to N` ⇒ chạm N. Chưa có từ thay: `cú theo`.
   - Bản giải mã chỗ Huy sửa (file trên đĩa chưa được Huy bấm lưu, đọc từ thư mục tự lưu của
     ONLYOFFICE): `/Users/Huy/Claude/CueZen-soi-mui/cho-huy-sua-giai-ma.txt`.
 - Chi phí: phiên Opus đọc 01-03 phần đầu lời thoại + 01 lời thoại đầy đủ (podcast dài nhất
