@@ -102,7 +102,46 @@ LOAI_TRU_HO = {'AN_DU_TU_BIA': 'là nửa của từ ghép'}
 MUI_RIENG = [
     (r'\bngười tổng hợp\b', 'người viết tự xưng giữa bài; ý nối của người viết thì nói thẳng ý, '
                             'còn lời ai thì ghi tên người đó'),
+    # Mẫu của máy đo khử mùi bài Hơi thở (30/11/2026, _tam/khumui/soi-ban-sua.py), 44 chỗ mùi mà cổng cũ cho qua.
+    (r'(?:^|[.!?:]\s+|\n)đây (?:chính )?là\b', 'câu mở "Đây là/Đây chính là": mở thẳng bằng dữ kiện'),
+    (r'chứ không\b', 'khuôn đối lập "chứ không": nói thẳng điều đúng'),
+    (r'thay vì\b', '"thay vì" làm màu: viết "không… mà…" thẳng hoặc bỏ vế sau'),
+    (r'\bvd\b\.?:?', 'viết tắt "vd": viết "ví dụ"'),
 ]
+# Chữ in hoa để nhấn (DUY NHẤT, THỞ RA) và emoji ngoài nhãn nút app: regex không có cờ hoa/thường nên làm bằng mã.
+VIET_TAT = {'BXH', 'WPA', 'UK', 'US', 'USA', 'EU', 'APA', 'BCA', 'VNPA', 'CSI', 'WNT', 'WPC', 'HLV',
+            'TV', 'OK', 'ID', 'VN', 'II', 'III', 'IV', 'VI', 'VII', 'VIII', 'IX', 'XI', 'XII',
+            'DUPR', 'ESPN', 'DNA', 'TPHCM', 'TP', 'HCM', 'MC', 'FPS', 'BPM', 'LED', 'PGA', 'NBA',
+            'NFL', 'MMA', 'UFC', 'GPS', 'PDF', 'SEA', 'IQ', 'ADHD', 'GP', 'CLB', 'AI', 'CEO',
+            'MVP', 'RPM', 'HP', 'PR', 'VS', 'CTE', 'BCAPL', 'APL', 'ACS', 'UPA', 'ESP', 'NYC',
+            'PBIA', 'BHE', 'EPBF', 'FHE', 'WPBA', 'TAOM', 'SPM', 'CPBA', 'SBA', 'SCMP', 'GMA', 'TPA',
+            'DAZN', 'KAMUI', 'COVID'}
+HOA = re.compile(r'\b(\w{2,})\b')
+NUT_APP = ('⟳', '🎯', '🔔', '🫁', '🗺', '🧘', '🎱', '📓', '📈', '📚')
+EMOJI = re.compile(r'[\U0001F300-\U0001FAFF☀-➿⭐⬆↔-⇿]')
+
+
+def mui_hoa_emoji(chu):
+    """Chữ in hoa để nhấn và emoji lạ trong bài (khoá trong ngoặc: tên riêng/viết tắt có sẵn được qua)."""
+    loi = []
+    for m in HOA.finditer(re.sub(r'\(Xem[^()]*\)', '', chu)):  # ruột trỏ chéo là tiêu đề bài khác
+        w = m.group(1)
+        if not w.isupper() or any(c.isdigit() for c in w) or w in VIET_TAT or (w.isascii() and len(w) <= 2):
+            continue
+        loi.append('[CueZen] chữ in hoa để nhấn "%s" — viết thường; muốn nhấn thì đổi cách đặt câu' % w)
+    # "&": bỏ ruột trỏ chéo (Xem …), bỏ tên đặt trong nháy (tiêu đề bài khác có "&"), cho qua tên riêng
+    # hai vế viết hoa ("The Boom & Freezer Show", "Tâm & Thân"); còn lại viết "và".
+    t = re.sub(r'\(Xem[^()]*\)', '', chu)
+    t = re.sub(r'"[^"\n]{1,90}"|“[^”\n]{1,90}”', '', t)
+    for m in re.finditer(r'(\S+)\s*&\s*(\S+)', t):
+        a, b = m.group(1), m.group(2)
+        if not (a[:1].isupper() and b[:1].isupper()):
+            loi.append('[CueZen] ký hiệu "&" trong «…%s…» — viết "và" (tên riêng hai vế viết hoa thì được)'
+                       % ' '.join(m.group(0).split()))
+    for m in EMOJI.finditer(chu):
+        if m.group(0) not in NUT_APP:
+            loi.append('[CueZen] emoji "%s" ngoài nhãn nút app — bỏ' % m.group(0))
+    return loi
 # Thuật ngữ bi-a dịch sát chữ Anh mà Huy sửa tay trên bản 06 bài Kiến thức, 30/11/2026
 # (Huy chỉ sửa 01-02 chỗ làm mẫu cho mỗi lỗi; bảng đủ ở NhipCo/CLAUDE.md mục thuật ngữ).
 THUAT_NGU = [
@@ -204,6 +243,7 @@ def mui_ai(chu):
             if BO_KHUON in g:
                 continue
             loi.append('[%s] %s' % (nhan, g.strip()))
+    loi += mui_hoa_emoji(chu)
     dong_mau = [(nhan, d) for nhan, ten in BANG_MUI for d in mau_ap(km, ten)]
     dong_mau += [('CueZen', d) for d in MUI_RIENG]
     dong_mau += [('thuật ngữ bi-a', d) for d in THUAT_NGU]

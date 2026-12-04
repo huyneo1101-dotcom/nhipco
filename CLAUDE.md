@@ -176,7 +176,7 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
 | 2. Viết | phiên `claude -p --model opus --effort high`, KHOÁ CÔNG CỤ: chỉ đọc, chỉ ghi `video-kien-thuc/bai/**`, chỉ chạy `kiem-bai.py` | `~/.claude/scheduled-tasks/bai-video-bi-a/SKILL.md` |
 | 3. Chèn | máy: kiểm lại, chèn, tăng `CACHE`, `dung.py`, `kiem-cuezen.py`, commit theo đường dẫn, đẩy `main`, chờ Pages, gửi Zalo | `video-kien-thuc/chen-bai.py` |
 | Cổng | bài phải `DAT` mới vào app, gồm cả soát mùi A.I | `video-kien-thuc/kiem-bai.py` |
-| Bộ ca | 28 ca · 27 bản hỏng, nạp `khoe.py` | `video-kien-thuc/test-bai-video.py --tu-kiem` |
+| Bộ ca | 31 ca · 29 bản hỏng, nạp `khoe.py` | `video-kien-thuc/test-bai-video.py --tu-kiem` |
 
 - **Nguồn kênh**: 106 kênh nhóm `bia` của `TomTatYouTube/kenh.json` (danh sách lokidj360 đăng
   ký). `video-kien-thuc/kenh.json` khai 43 kênh `day` (dạy hoặc podcast, cộng điểm) và 29 kênh
@@ -204,8 +204,8 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
   ra lỗi "No such file: node" giả.
 - ⛔ **Bài CueZen PHẢI khử mùi A.I** (Huy chốt 30/11/2026: *"Khi viết bài cho app Cuezen phải khử mùi A.I"*). Áp cho MỌI bài Kiến thức, kể cả routine cơ thủ. Cổng máy dựng 30/11/2026, nằm trong
   `kiem-bai.py` (hàm `mui_ai`); soát riêng một bài bất kỳ (JSON bài, object `{title,intro,body}`
-  hoặc `.md`): `python3 video-kien-thuc/kiem-bai.py --mui <file>`. Bật lại routine cơ thủ thì
-  gắn đúng lệnh này vào bước tự kiểm của nó.
+  hoặc `.md`): `python3 video-kien-thuc/kiem-bai.py --mui <file>`. Routine cơ thủ đã gắn lệnh này
+  vào bước 3 (mục 0) của `nghien-cuu-co-thu/SKILL.md` từ 04/12/2026.
   - Mẫu lấy thẳng từ bảng của `QuanSu/khu-mui-ai.py` (bản gốc duy nhất), KHÔNG dùng điểm và
     ngưỡng 10 của file ấy: ngưỡng đo theo bài quân sự, bài CueZen chấm 117-121 mà phần lớn là
     chặn oan. Ở đây mỗi chỗ dính là một dòng LOI, không ngưỡng.
@@ -224,8 +224,11 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
     `_tam/khumui/soi-ban-sua.py` (giữ dữ kiện: key, số mục body, mọi con số, trỏ chéo; đếm mùi), máy
     ghép `_tam/khumui/ghep.py` thay đúng chuỗi tại chỗ và tự đổi trỏ chéo theo 121 tiêu đề mới. Đo sau
     ghép trên app: gạch dài 0 (trước 1.063) · `chứ không` 0 (156) · `thay vì` 3 (115) · `Đây là` 1 (127).
-    Thư mục `_tam/` ngoài git. Gạch dài thì `kiem()` của cổng đã chặn bài mới; chữ in hoa để nhấn,
-    câu mở `Đây là`, `thay vì` thì cổng `--mui` CHƯA bắt (dòng CHỜ trong `SO-VIEC-CHO-NGOAI-GIO.md`).
+    Thư mục `_tam/` ngoài git. Từ 04/12/2026 cổng `--mui` bắt cả chữ in hoa để nhấn, câu mở `Đây là/Đây chính là`,
+    `chứ không`, `thay vì`, `vd:`, `&` (trừ tên riêng hai vế viết hoa và ruột trỏ chéo), emoji ngoài nhãn nút app
+    (mẫu chép từ `_tam/khumui/soi-ban-sua.py`, đặt ở `MUI_RIENG` + `mui_hoa_emoji` của `kiem-bai.py`, ca C25-C27).
+    Bản gốc bài Hơi thở trượt 20 chỗ. Đo trên 169 bài đang có trong app: 02 bài còn dính thật (`oth_practice` tiêu đề có
+    `thay vì`, `psy_pro_stefankasper` có `chứ không`), không chặn oan bài nào; mấy bài này chỉ rớt khi soát lại bằng `--mui`.
   - ⚠ Đổi tiêu đề bài thì phải đổi theo cả cụm `(Xem "tên GẠCH" trong "tên BÀI")`: đổi chữ tên
     mục `h` của bài đích làm `do-kien-thuc.py` báo hỏng (vấp 05 cụm lúc khử mùi, đã vá tay).
 - ⛔ **Thuật ngữ bi-a Việt — Huy sửa tay 30/11/2026** trên bản Word 06 bài `oth_*` (57 chỗ sửa;

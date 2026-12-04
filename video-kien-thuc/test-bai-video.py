@@ -171,6 +171,34 @@ def _(m):
         assert any('mùi A.I [thuật ngữ bi-a]' in x for x in loi), cau
 
 
+@ca('C25 mùi bài Hơi thở: câu mở "Đây là/Đây chính là", "chứ không", "thay vì", "vd:" phải CHẶN')
+def _(m):
+    kb, _q, _c = M(m)
+    for cau in ['Đây là cách tập ngắn nhất.', 'Hơi thở kéo bạn lên. Đây chính là chuỗi nút Reset.',
+                'Cứ tập kỹ thuật chứ không dựa vào lời tự nhủ.', 'Neo thành thói quen, thay vì thứ chỉ nhớ lúc căng.',
+                'Gắn vào routine (vd: đứng sau bàn rồi thở ra).']:
+        loi = kb.kiem(them_cau(bai_tot(), cau), LO, KEYS, TITLES)
+        assert any('mùi A.I [CueZen]' in x for x in loi), cau
+
+
+@ca('C26 mùi bài Hơi thở: chữ in hoa để nhấn, "&" ngoài tên riêng, emoji ngoài nhãn nút app phải CHẶN')
+def _(m):
+    kb, _q, _c = M(m)
+    for cau in ['Hơi thở là cần gạt DUY NHẤT bạn điều khiển được.', 'Nhịp thở giữa các cú & giữa ván.',
+                'Thở thật chậm 😀 trước cú đánh.', 'Nhớ THỞ RA trước khi cúi xuống.']:
+        loi = kb.kiem(them_cau(bai_tot(), cau), LO, KEYS, TITLES)
+        assert any('mùi A.I [CueZen]' in x for x in loi), cau
+
+
+@ca('C27 đối chứng mùi bài Hơi thở: viết tắt có sẵn, nhãn nút app, tên riêng có "&", trỏ chéo có "&", "đây là" giữa câu phải QUA')
+def _(m):
+    kb, _q, _c = M(m)
+    b = them_cau(bai_tot(), 'Theo WPA và DUPR, nút ⟳ đặt lại nhịp thở. Tab Tâm & Thân có mục này. '
+                            'Podcast The Boom & Freezer Show nói về nó. Bạn nhớ rằng đây là bước đầu. '
+                            'Ví dụ: đứng sau bàn rồi thở ra. (Xem "Áp lực & khoảnh khắc căng" và "Ổn định của QUYẾT ĐỊNH".)')
+    assert kb.kiem(b, LO, KEYS, TITLES) == [], kb.kiem(b, LO, KEYS, TITLES)
+
+
 @ca('A04 giọng dạy bi-a (bi cái, rồi, thì, cú ấy, hãy thử, các trò 9 bi, mà không phấn) phải QUA (đối chứng)')
 def _(m):
     kb, _q, _c = M(m)
@@ -349,6 +377,8 @@ HONG = [
     ('kiem-bai.py', "        return ['không nạp được cổng mùi", "        return [] or ['", 'C23'),
     ('kiem-bai.py', "    loi += ['mùi A.I ' + x for x in mui_ai(chu_de_soi(b))]", "    pass", 'C18'),
     ('kiem-bai.py', "    dong_mau += [('thuật ngữ bi-a', d) for d in THUAT_NGU]\n", "", 'C24'),
+    ('kiem-bai.py', "    (r'thay vì\\b',", "    (r'xqzxqz',", 'C25'),
+    ('kiem-bai.py', "    loi += mui_hoa_emoji(chu)\n", "", 'C26'),
     ('quet.py', "    if la_tran(v.get('tieu_de')) and tu == 0:", "    if False:", 'C08'),
     ('quet.py', "MAU_BO_HAN = re.compile(r'training session')", "MAU_BO_HAN = re.compile(r'xqzxqz')", 'C09'),
     ('quet.py', "    if g < GIAY_MIN:", "    if False:", 'C10'),
