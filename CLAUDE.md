@@ -28,7 +28,7 @@ App tĩnh một-file: toàn bộ UI + logic + CSS trong `index.html` (~5.611 dò
 
 ## Quy tắc làm việc với file này
 - **KHÔNG đọc cả `index.html` (~5.000 dòng)** — dùng grep định vị rồi Read cửa sổ nhỏ (xem skill `bigfile-nav`).
-- Sửa nội dung đáng kể → **bump `CACHE` trong `sw.js`** (hiện: `nhipco-v68`).
+- Sửa nội dung đáng kể → **bump `CACHE` trong `sw.js`** (hiện: `nhipco-v78`).
 - Lỗi cú pháp bị bắt ngay lúc `dung.py` chạy, không còn ra trắng màn hình trên máy người dùng. Vẫn kiểm Console sau khi sửa.
 - ⛔ **CẤM viết cỡ chữ bằng `px`** — dùng `rem` (`font-size:0.8125rem` thay `13px`, `style={{fontSize:'0.8125rem'}}` thay `fontSize:13`). Từ 14/08/2026 người dùng chọn được cỡ chữ ở Cài đặt, cơ chế là đổi `font-size` của thẻ `<html>` (14/16/18/20px) nên **chỉ cỡ chữ viết bằng rem mới đổi theo**. Một chỗ viết px vẫn hiện đúng ở cỡ Vừa, không lỗi nào phát ra — mãi tới khi người dùng chọn cỡ khác mới lộ ra là chỗ đó đứng im. Quy đổi: chia cho 16.
   - **Ngoại lệ đúng**: `fontSize=` trong `<svg>` (đơn vị là toạ độ viewBox, không phải cỡ chữ trang) · `font-size:34vw` của đồng hồ bấm giờ toàn màn hình · `html{font-size:16px}` ở đầu `khung.html` (chính là cỡ nền) · chữ mẫu "A" trong nút chọn cỡ chữ (phải bày 4 cỡ cạnh nhau).
@@ -56,7 +56,7 @@ Truy cập qua helper `store` (dòng ~798): `store.get(k,def)` / `store.set(k,v)
 
 ## Bản đồ component chính
 - `App` — dòng ~1461. 5 tab (`TAB_DEFS` ~1333, render qua `tabView` ~1351):
-  - `pre` 🧘 **Tâm & Thân** → `PreMatch` (Metronome, Breathe, Routine, Cue).
+  - `pre` 🧘 **Tâm và Thân** → `PreMatch` (Metronome, Breathe, Routine, Cue).
   - `table` 🎱 **Thi đấu** → `AtTable` (LiveTally, DieuBiAdvisor, PositionsView).
   - `log` 📓 **Nhật ký** → `MatchLog` (MatchForm, SummaryView).
   - `train` 📈 **Rèn luyện** → `Training` (DRILLS, PROBLEMS, STRETCHES).
@@ -229,6 +229,16 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
     (mẫu chép từ `_tam/khumui/soi-ban-sua.py`, đặt ở `MUI_RIENG` + `mui_hoa_emoji` của `kiem-bai.py`, ca C25-C27).
     Bản gốc bài Hơi thở trượt 20 chỗ. Đo trên 169 bài đang có trong app: 02 bài còn dính thật (`oth_practice` tiêu đề có
     `thay vì`, `psy_pro_stefankasper` có `chứ không`), không chặn oan bài nào; mấy bài này chỉ rớt khi soát lại bằng `--mui`.
+  - **Đã khử mùi chữ NGOÀI phần Kiến thức** (04/12/2026, bộ đệm `nhipco-v78`): câu nhắc, quy trình, lỗi, bài tập,
+    tình huống, khẩu hiệu, chữ giao diện, nhãn mục, cộng 06 bài còn dính cổng. 289 chỗ sửa do 03 trợ lý Opus viết
+    theo `_tam/khumui2/BRIEF.md`, máy ghép `_tam/khumui2/ghep.py`, máy đo `_tam/khumui2/do.py` (bỏ chú thích mã).
+    Tên tab đổi `Tâm & Thân` ⇒ `Tâm và Thân`; tên lỗi `Cú rút (draw) kém` ⇒ `Cú trô (draw) kém`, `Safety hớ` ⇒ `Phòng thủ hớ`.
+    Còn lại có chủ đích: emoji làm nhãn nút, chữ Anh `stun`, `Combo`, `Ghost` chưa có tên Việt chốt.
+  - ⛔ **Chuỗi chữ là DỮ LIỆU ở 03 chỗ**: tên lỗi lưu trong `nc.matches` (mảng `mistakes` + khoá `mistakeCounts`),
+    nguyên văn câu nhắc là khoá phiếu bỏ câu `nc.cuevotes`/`nc.warvotes`. Đổi chữ ở đó thì thêm cặp cũ ⇒ mới vào
+    `DOI_TEN_CU` (ngay trên `store`); `store.get` tự đổi lúc đọc. Thiếu cặp thì lịch sử lỗi cũ tách thành tên lạ và
+    câu đã bỏ hiện lại, không lỗi nào phát ra. Tên bài tập, nhóm lỗi, nhãn nhóm con, tag câu nhắc KHÔNG lưu (lịch sử
+    tập lưu theo `key`). Đổi tên bài tập thì đổi theo cụm `(Xem bài tập "tên" …)` trong bài Kiến thức.
   - ⚠ Đổi tiêu đề bài thì phải đổi theo cả cụm `(Xem "tên GẠCH" trong "tên BÀI")`: đổi chữ tên
     mục `h` của bài đích làm `do-kien-thuc.py` báo hỏng (vấp 05 cụm lúc khử mùi, đã vá tay).
 - ⛔ **Thuật ngữ bi-a Việt — Huy sửa tay 30/11/2026** trên bản Word 06 bài `oth_*` (57 chỗ sửa;

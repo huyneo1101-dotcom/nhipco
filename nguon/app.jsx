@@ -44,7 +44,7 @@ async function cloudPullOnMount(){ setStatus('syncing'); const row=await cloudRo
 async function cloudFreshLogin(){ setStatus('syncing'); const row=await cloudRow();
   const remoteHas=row && row.data && Object.keys(row.data).length;
   if(remoteHas && cloudHasLocal() && row.updated_at!==localStorage.getItem('nc._syncAt')){
-    if(window.confirm('Tài khoản này đã có dữ liệu trên mây.\n\nOK = TẢI VỀ (ghi đè máy này).\nCancel = ĐẨY dữ liệu máy này lên mây.')){ cloudApply(row.data); localStorage.setItem('nc._syncAt',row.updated_at); location.reload(); }
+    if(window.confirm('Tài khoản này đã có dữ liệu trên mây.\n\nOK = tải về (ghi đè máy này).\nCancel = đẩy dữ liệu máy này lên mây.')){ cloudApply(row.data); localStorage.setItem('nc._syncAt',row.updated_at); location.reload(); }
     else { await cloudPush(); }
   } else if(remoteHas){ cloudApply(row.data); localStorage.setItem('nc._syncAt',row.updated_at); location.reload(); }
   else { await cloudPush(); } }
@@ -60,9 +60,16 @@ function cloudInit(){ if(!sbc) return;
   sbc.auth.onAuthStateChange((ev,session)=>{ cloudUser=session?session.user:null; if(!cloudUser) setStatus('off'); cloudNotify(); }); }
 
 /* ---------- store ---------- */
+const DOI_TEN_CU={"Đẩy cơ thẳng và giữ cơ sau khi bắn — đừng giật tay.": "Đẩy cơ thẳng và giữ cơ sau khi bắn, đừng giật tay.", "Lặp đúng routine mỗi cú — ổn định hơn là xuất thần.": "Mỗi cú lặp đúng quy trình (routine). Ổn định quý hơn xuất thần.", "Cú cuối: mắt dán vào bi mục tiêu, không nhìn theo cơ.": "Cú cuối: mắt dán vào bi mục tiêu, không nhìn theo đầu cơ.", "Nghĩ trước 2–3 bi, đừng chỉ nhìn bi trước mặt.": "Nghĩ trước 2-3 bi, đừng chỉ nhìn bi trước mặt.", "Một cú safety hay đáng giá bằng một cú ăn đẹp.": "Một cú phòng thủ (safety) hay đáng giá bằng một cú ăn đẹp.", "Đưa cơ đều như con lắc — không nhanh dần, không giật.": "Đưa cơ đều như con lắc, không nhanh dần, không giật.", "Phân vân về lực? Chọn nhẹ hơn — dễ kiểm soát vị trí hơn.": "Phân vân về lực? Chọn nhẹ hơn, dễ kiểm soát vị trí hơn.", "Cả trận chỉ là chuỗi từng-cú-một. Thắng cú này trước đã.": "Cả trận chỉ là chuỗi từng cú một. Thắng cú này trước đã.", "Sợ trượt làm tay cứng. Đánh để ăn, không phải để khỏi hỏng.": "Sợ trượt làm tay cứng. Đánh để ăn, đừng đánh để khỏi hỏng.", "Chọn cú thắng nhiều ván nhất, không phải cú trông oách nhất.": "Chọn cú thắng nhiều ván nhất, đừng chọn cú trông đẹp mắt nhất.", "Ra bi cho góc dễ của cú SAU, đừng chỉ lo cú trước mặt.": "Ra bi cho góc dễ của cú sau, đừng chỉ lo cú trước mặt.", "Vị trí \"tạm đẹp\" chắc ăn hơn vị trí \"hoàn hảo\" mà liều.": "Vị trí “tạm đẹp” chắc ăn hơn vị trí “hoàn hảo” mà liều.", "Quyết định xong hết rồi mới cúi — cúi xuống là chỉ việc bắn.": "Quyết định xong hết rồi mới cúi. Cúi xuống là chỉ việc bắn.", "Phá kiểm soát được hơn phá thật mạnh cầu may.": "Phá có kiểm soát đáng hơn phá thật mạnh cầu may.", "Đủ lực tới vị trí là được — thừa lực là mất bi cái.": "Đủ lực tới vị trí là được, thừa lực là mất bi cái.", "100% công lực = không cú nào hời hợt, không phải gồng 100% sức.": "100% công lực nghĩa là không cú nào hời hợt, không phải gồng 100% sức.", "Lỗ – vùng bi cái – lực – đầu cơ – nhịp. Ngoài 5 thứ đó: bỏ.": "Lỗ, vùng bi cái, lực, đầu cơ, nhịp. Ngoài 5 thứ đó thì bỏ.", "Điều bi về VÙNG đánh được là đủ — đừng ép về một chấm nhỏ.": "Điều bi về vùng đánh được là đủ, đừng ép về một chấm nhỏ.", "Đứng bi → cu lê nhẹ → trô ngắn. Xoáy mạnh, nhiều băng là lựa chọn cuối.": "Ưu tiên đứng bi, rồi cu lê nhẹ, rồi trô ngắn. Xoáy mạnh, nhiều băng là lựa chọn cuối.", "Cái làm bạn mệt không phải cú khó — là đứng phân vân quá lâu.": "Bạn mệt vì đứng phân vân quá lâu, ít khi vì cú khó.", "Chưa thấy đường chạy tới bi cuối thì CHƯA cúi xuống.": "Chưa thấy đường chạy tới bi cuối thì chưa cúi xuống.", "Lập xong thứ tự cả bàn + đường bi cái, rồi mới chạm bi.": "Lập xong thứ tự cả bàn và đường bi cái, rồi mới chạm bi.", "Ra zone": "Ra vùng", "Điều bi cái về VÙNG đánh được bi kế — không cần đúng một điểm.": "Điều bi cái về vùng đánh được bi kế, không cần đúng một điểm.", "Kỹ thuật & tư thế": "Kỹ thuật và tư thế", "Ngắm & nhắm": "Ngắm và nhắm", "Cú rút (draw) kém": "Cú trô (draw) kém", "Lực & vị trí bi cái": "Lực và vị trí bi cái", "Tư duy & chọn cú": "Tư duy và chọn cú", "Đánh thấp dưới tâm, cơ ngang, đưa cơ trọn — \"xuyên qua\" bi cái.": "Đánh thấp dưới tâm, cơ ngang, đưa cơ trọn, “xuyên qua” bi cái.", "Vào bàn là để THẮNG — không phải để hy vọng.": "Vào bàn là để thắng, không phải để hy vọng.", "Không có cú may rủi — chỉ có chuẩn bị gặp cơ hội.": "Không có cú may rủi, chỉ có chuẩn bị gặp cơ hội.", "Đầu lạnh, tim nóng — đó là cách thắng.": "Đầu lạnh, tim nóng: đó là cách thắng.", "Người giỏi không đợi cảm hứng — họ dựa vào thói quen.": "Người giỏi không đợi cảm hứng, họ dựa vào thói quen.", "Tự tin không phải là không run — là run mà vẫn bắn chuẩn.": "Tự tin không phải là không run, mà là run vẫn bắn chuẩn.", "Đừng đánh nhanh hơn — hãy đánh chắc hơn.": "Đừng đánh nhanh hơn, hãy đánh chắc hơn.", "Làm chủ bi cái là làm chủ ván cờ.": "Làm chủ bi cái là làm chủ ván đấu.", "Bình tĩnh không phải bẩm sinh — là chọn lựa từng cú.": "Bình tĩnh không phải bẩm sinh, mà là chọn lựa từng cú.", "Khó khăn là bộ lọc — nó loại người vội vàng.": "Khó khăn là bộ lọc, loại bỏ người vội vàng.", "Một safety đúng lúc đáng giá bằng ba cú ăn.": "Một cú phòng thủ đúng lúc đáng giá bằng ba cú ăn.", "Safety hớ": "Phòng thủ hớ"};
+// Chữ đã khử mùi 04/12/2026: tên lỗi trong lịch sử trận và phiếu bỏ câu nhắc lưu theo chữ cũ, đổi sang chữ mới lúc đọc.
+const doiTenCu=(x)=> (typeof x==='string' && DOI_TEN_CU[x]) || x;
+const chuyenDuLieuCu=(k,v)=>{ try{
+  if(k==='nc.matches' && Array.isArray(v)) return v.map(m=>{ if(!m||!Array.isArray(m.mistakes)) return m; const mc={}; Object.keys(m.mistakeCounts||{}).forEach(x=>{ mc[doiTenCu(x)]=m.mistakeCounts[x]; }); return {...m, mistakes:m.mistakes.map(doiTenCu), ...(m.mistakeCounts?{mistakeCounts:mc}:{})}; });
+  if((k==='nc.cuevotes'||k==='nc.warvotes') && v && typeof v==='object' && !Array.isArray(v)){ const o={}; Object.keys(v).forEach(x=>{ o[doiTenCu(x)]=v[x]; }); return o; }
+}catch(e){} return v; };
 const mem={};
 const store={
-  get(k,d){ try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return k in mem?mem[k]:d;} },
+  get(k,d){ try{const v=localStorage.getItem(k);return v==null?d:chuyenDuLieuCu(k,JSON.parse(v));}catch(e){return k in mem?mem[k]:d;} },
   set(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){mem[k]=v;} if(k.indexOf('nc.')===0 && k!=='nc._syncAt') schedulePush(); }
 };
 
@@ -96,10 +103,10 @@ try{ document.documentElement.style.fontSize=fsPx(store.get('nc.fontsize',FS_MAC
 
 const DEFAULT_ROUTINE=[
   {t:'Đọc bàn',        s:'Bi nào dễ? Có chùm bi cần phá không?'},
-  {t:'Chọn lỗ & bi kế',s:'Đánh bi này để mở đường cho bi sau'},
+  {t:'Chọn lỗ và bi kế',s:'Đánh bi này để mở đường cho bi sau'},
   {t:'Ngắm đường cơ',  s:'Tâm bi → điểm chạm → lỗ, một đường thẳng'},
-  {t:'Tì tay & nhắm',  s:'Vào thế vững, mắt ở điểm chạm'},
-  {t:'Đưa cơ thử',     s:'2–3 nhịp nhẹ, thả lỏng cổ tay'},
+  {t:'Tì tay và nhắm',  s:'Vào thế vững, mắt ở điểm chạm'},
+  {t:'Đưa cơ thử',     s:'2-3 nhịp nhẹ, thả lỏng cổ tay'},
   {t:'Bắn dứt khoát',  s:'Nhìn bi mục tiêu, đẩy thẳng, giữ cơ'},
 ];
 
@@ -107,18 +114,18 @@ const CUES=[
   {tag:'Tập trung', t:'Chỉ nghĩ về cú đánh này. Tỉ số để sau.'},
   {tag:'Bình tĩnh', t:'Thua 1 cú không thua cả ván. Thở ra, làm lại.'},
   {tag:'Nhịp độ',   t:'Đừng vội theo nhịp đối thủ. Đánh theo nhịp của bạn.'},
-  {tag:'Kỹ thuật',  t:'Đẩy cơ thẳng và giữ cơ sau khi bắn — đừng giật tay.'},
+  {tag:'Kỹ thuật',  t:'Đẩy cơ thẳng và giữ cơ sau khi bắn, đừng giật tay.'},
   {tag:'Chiến thuật',t:'Không có cú dễ? Đánh phòng thủ, giấu bi cái.'},
   {tag:'Tự tin',    t:'Bạn đã đánh cú này hàng trăm lần. Tin vào tay mình.'},
   {tag:'Quan sát',  t:'Đối thủ hay để bi ở đâu? Học đường ra bi của họ.'},
   {tag:'Vị trí',    t:'Bi cái đi đâu sau cú này? Đánh để bi cái nằm đẹp.'},
   {tag:'Kiểm soát', t:'Mạnh tay thường hỏng vị trí. Đủ lực là được.'},
   {tag:'Hiện tại',  t:'Bỏ qua cú trước. Bàn lúc này mới quan trọng.'},
-  {tag:'Thói quen', t:'Lặp đúng routine mỗi cú — ổn định hơn là xuất thần.'},
-  {tag:'Mắt',       t:'Cú cuối: mắt dán vào bi mục tiêu, không nhìn theo cơ.'},
+  {tag:'Thói quen', t:'Mỗi cú lặp đúng quy trình (routine). Ổn định quý hơn xuất thần.'},
+  {tag:'Mắt',       t:'Cú cuối: mắt dán vào bi mục tiêu, không nhìn theo đầu cơ.'},
   {tag:'Hơi thở',   t:'Trước cú khó, hít sâu một hơi rồi mới cúi xuống bàn.'},
   {tag:'Buông bỏ',  t:'Đánh hỏng thì quên ngay. Tiếc nuối làm hỏng cú tiếp theo.'},
-  {tag:'Kế hoạch',  t:'Nghĩ trước 2–3 bi, đừng chỉ nhìn bi trước mặt.'},
+  {tag:'Kế hoạch',  t:'Nghĩ trước 2-3 bi, đừng chỉ nhìn bi trước mặt.'},
   {tag:'An toàn',   t:'Khi đang dẫn điểm, chắc chắn quan trọng hơn liều lĩnh.'},
   {tag:'Tốc độ',    t:'Đi chậm lại. Người giỏi không bao giờ vội cúi xuống bàn.'},
   {tag:'Hình dung', t:'Thấy rõ bi cái dừng ở đâu trước khi bạn bắn.'},
@@ -130,24 +137,24 @@ const CUES=[
   {tag:'Kiên nhẫn', t:'Không phải cú nào cũng phải ăn. Chờ cơ hội của mình.'},
   {tag:'Thả lỏng',  t:'Tay run? Thở ra dài, hạ vai xuống, rồi mới đánh.'},
   {tag:'Tĩnh lặng', t:'Tắt tiếng ồn xung quanh. Chỉ còn bạn và đường cơ.'},
-  {tag:'Phòng thủ', t:'Một cú safety hay đáng giá bằng một cú ăn đẹp.'},
+  {tag:'Phòng thủ', t:'Một cú phòng thủ (safety) hay đáng giá bằng một cú ăn đẹp.'},
   {tag:'Tôn trọng', t:'Coi nhẹ cú dễ là lúc dễ trượt nhất. Cú nào cũng nghiêm túc.'},
-  {tag:'Nhịp tay',  t:'Đưa cơ đều như con lắc — không nhanh dần, không giật.'},
+  {tag:'Nhịp tay',  t:'Đưa cơ đều như con lắc, không nhanh dần, không giật.'},
   {tag:'Cam kết',   t:'Đã cúi xuống là bắn. Còn nghi ngờ thì đứng dậy, tính lại.'},
   {tag:'Đơn giản',  t:'Trong các cú cùng ăn được, chọn cú đơn giản nhất.'},
-  {tag:'Lực nhẹ',   t:'Phân vân về lực? Chọn nhẹ hơn — dễ kiểm soát vị trí hơn.'},
+  {tag:'Lực nhẹ',   t:'Phân vân về lực? Chọn nhẹ hơn, dễ kiểm soát vị trí hơn.'},
   {tag:'Trung tâm', t:'Không cần xoáy thì đánh tâm bi. Xoáy thừa là rủi ro thừa.'},
   {tag:'Chấp nhận', t:'Bàn xấu là một phần cuộc chơi. Chơi tốt ván bài mình được chia.'},
-  {tag:'Một cú',    t:'Cả trận chỉ là chuỗi từng-cú-một. Thắng cú này trước đã.'},
-  {tag:'Không sợ',  t:'Sợ trượt làm tay cứng. Đánh để ăn, không phải để khỏi hỏng.'},
+  {tag:'Một cú',    t:'Cả trận chỉ là chuỗi từng cú một. Thắng cú này trước đã.'},
+  {tag:'Không sợ',  t:'Sợ trượt làm tay cứng. Đánh để ăn, đừng đánh để khỏi hỏng.'},
   {tag:'Khôn ngoan',t:'Thấy cú liều hấp dẫn? Hỏi: an toàn có khôn hơn không?'},
   {tag:'Làm lại',   t:'Sau lỗi: hai hơi thở, đứng thẳng, coi như cú đầu tiên.'},
   {tag:'Kết thúc',  t:'Có cơ hội dọn bàn thì đừng nương tay. Kết liễu gọn.'},
-  {tag:'Xác suất',  t:'Chọn cú thắng nhiều ván nhất, không phải cú trông oách nhất.'},
+  {tag:'Xác suất',  t:'Chọn cú thắng nhiều ván nhất, đừng chọn cú trông đẹp mắt nhất.'},
   {tag:'Điểm chạm', t:'Cú cuối khoá mắt vào điểm chạm, đừng liếc về phía lỗ.'},
-  {tag:'Ra bi',     t:'Ra bi cho góc dễ của cú SAU, đừng chỉ lo cú trước mặt.'},
-  {tag:'Đủ dùng',   t:'Vị trí "tạm đẹp" chắc ăn hơn vị trí "hoàn hảo" mà liều.'},
-  {tag:'Trước khi cúi',t:'Quyết định xong hết rồi mới cúi — cúi xuống là chỉ việc bắn.'},
+  {tag:'Ra bi',     t:'Ra bi cho góc dễ của cú sau, đừng chỉ lo cú trước mặt.'},
+  {tag:'Đủ dùng',   t:'Vị trí “tạm đẹp” chắc ăn hơn vị trí “hoàn hảo” mà liều.'},
+  {tag:'Trước khi cúi',t:'Quyết định xong hết rồi mới cúi. Cúi xuống là chỉ việc bắn.'},
   {tag:'Không gồng',t:'Nắm cơ nhẹ như cầm quả trứng. Gồng tay là chệch hướng.'},
   {tag:'Theo hết cú',t:'Giữ đầu cơ đi theo bi thêm một nhịp sau khi chạm.'},
   {tag:'Chân đế',   t:'Trọng tâm vững trước, tay sau mới ổn định được.'},
@@ -156,35 +163,35 @@ const CUES=[
   {tag:'Đừng tham', t:'Không phải bi nào cũng ăn được. Bỏ đúng lúc là khôn.'},
   {tag:'Giải sớm',  t:'Nhìn cả cụm: đâu là bi khó nhất? Xử lý nó khi còn dễ.'},
   {tag:'Không đổi ý',t:'Đổi phương án giữa lúc cúi là nguồn gốc của cú trượt.'},
-  {tag:'Hít–thở–bắn',t:'Hít vào khi ngắm, thở nhẹ ra, rồi mới đưa cơ cú cuối.'},
+  {tag:'Hít, thở, bắn',t:'Hít vào khi ngắm, thở nhẹ ra, rồi mới đưa cơ cú cuối.'},
   {tag:'Kệ xung quanh',t:'Không ai đánh thay bạn. Chỉ còn bạn và bi cái.'},
   {tag:'Đường ngắn',t:'Bi cái đi càng ít càng ít sai. Ưu tiên ra bi ngắn.'},
-  {tag:'Đầu ván',   t:'Phá kiểm soát được hơn phá thật mạnh cầu may.'},
-  {tag:'Giữ lực',   t:'Đủ lực tới vị trí là được — thừa lực là mất bi cái.'},
+  {tag:'Đầu ván',   t:'Phá có kiểm soát đáng hơn phá thật mạnh cầu may.'},
+  {tag:'Giữ lực',   t:'Đủ lực tới vị trí là được, thừa lực là mất bi cái.'},
   {tag:'Lạnh lùng', t:'Dẫn điểm thì càng phải chắc tay, đừng lơi ra vì tự mãn.'},
   {tag:'Nghỉ mắt',  t:'Giữa các cú, rời mắt khỏi bàn vài giây cho đỡ mỏi.'},
-  {tag:'Công lực',  t:'100% công lực = không cú nào hời hợt, không phải gồng 100% sức.'},
-  {tag:'5 thứ',     t:'Lỗ – vùng bi cái – lực – đầu cơ – nhịp. Ngoài 5 thứ đó: bỏ.'},
+  {tag:'Công lực',  t:'100% công lực nghĩa là không cú nào hời hợt, không phải gồng 100% sức.'},
+  {tag:'5 thứ',     t:'Lỗ, vùng bi cái, lực, đầu cơ, nhịp. Ngoài 5 thứ đó thì bỏ.'},
   {tag:'Chuẩn tự đặt',t:'Đừng chờ sắp thua mới nghiêm túc. Cú dễ cũng xây bản lĩnh.'},
-  {tag:'Vùng, không điểm',t:'Điều bi về VÙNG đánh được là đủ — đừng ép về một chấm nhỏ.'},
-  {tag:'Đường rẻ',  t:'Đứng bi → cu lê nhẹ → trô ngắn. Xoáy mạnh, nhiều băng là lựa chọn cuối.'},
-  {tag:'Quyết nhanh',t:'Cái làm bạn mệt không phải cú khó — là đứng phân vân quá lâu.'},
-  {tag:'Lạnh & lì', t:'Ít nói. Ít phản ứng. Quyết rõ. Ra ngọn dứt khoát. Đánh xong buông.'},
-  {tag:'Bản đồ',    t:'Chưa thấy đường chạy tới bi cuối thì CHƯA cúi xuống.'},
-  {tag:'Đọc trước', t:'Lập xong thứ tự cả bàn + đường bi cái, rồi mới chạm bi.'},
+  {tag:'Vùng, không điểm',t:'Điều bi về vùng đánh được là đủ, đừng ép về một chấm nhỏ.'},
+  {tag:'Đường rẻ',  t:'Ưu tiên đứng bi, rồi cu lê nhẹ, rồi trô ngắn. Xoáy mạnh, nhiều băng là lựa chọn cuối.'},
+  {tag:'Quyết nhanh',t:'Bạn mệt vì đứng phân vân quá lâu, ít khi vì cú khó.'},
+  {tag:'Lạnh và lì', t:'Ít nói. Ít phản ứng. Quyết rõ. Ra ngọn dứt khoát. Đánh xong buông.'},
+  {tag:'Bản đồ',    t:'Chưa thấy đường chạy tới bi cuối thì chưa cúi xuống.'},
+  {tag:'Đọc trước', t:'Lập xong thứ tự cả bàn và đường bi cái, rồi mới chạm bi.'},
   {tag:'Nghĩ ngược',t:'Bắt đầu từ bi cuối: cần đứng đâu để ăn nó? Lần ngược về hiện tại.'},
-  {tag:'Ra zone',   t:'Điều bi cái về VÙNG đánh được bi kế — không cần đúng một điểm.'},
+  {tag:'Ra vùng',   t:'Điều bi cái về vùng đánh được bi kế, không cần đúng một điểm.'},
 ];
 
 const GAMES=['9-bi','10-bi'];
 // Lỗi gom sẵn theo nhóm; MISTAKES suy ra từ đây (một nguồn duy nhất)
 const MISTAKE_CATS=[
-  {t:'Kỹ thuật & tư thế', items:['Đẩy cơ lệch','Đưa cơ không thẳng','Giật tay khi bắn','Nhổm người sớm','Cầm cơ quá chặt','Thế đứng chưa vững','Mắt rời điểm chạm']},
-  {t:'Ngắm & nhắm',       items:['Ngắm sai điểm chạm','Sai góc cắt','Bù văng sai']},
-  {t:'Cú bắn còn kém',    items:['Cú thẳng dài hỏng','Cắt mỏng hỏng','Căn băng kém','Cú phá kém','Cú rút (draw) kém','Cú lê kém','Bắn lỗ xa kém','Cú combo/chùm kém']},
-  {t:'Lực & vị trí bi cái',items:['Lực quá mạnh','Lực quá nhẹ','Mất vị trí bi cái','Chết cái','Bi cái đi quá đường','Không tính đường ra bi']},
-  {t:'Tư duy & chọn cú',  items:['Bỏ lỡ cú dễ','Tính sai đường bi','Đọc bàn sai','Phá cụm sai thời điểm']},
-  {t:'Chiến thuật',       items:['Thiếu phòng thủ','Safety hớ','Phá bi kém','Không khoá bi']},
+  {t:'Kỹ thuật và tư thế', items:['Đẩy cơ lệch','Đưa cơ không thẳng','Giật tay khi bắn','Nhổm người sớm','Cầm cơ quá chặt','Thế đứng chưa vững','Mắt rời điểm chạm']},
+  {t:'Ngắm và nhắm',       items:['Ngắm sai điểm chạm','Sai góc cắt','Bù văng sai']},
+  {t:'Cú bắn còn kém',    items:['Cú thẳng dài hỏng','Cắt mỏng hỏng','Căn băng kém','Cú phá kém','Cú trô (draw) kém','Cú lê kém','Bắn lỗ xa kém','Cú combo/chùm kém']},
+  {t:'Lực và vị trí bi cái',items:['Lực quá mạnh','Lực quá nhẹ','Mất vị trí bi cái','Chết cái','Bi cái đi quá đường','Không tính đường ra bi']},
+  {t:'Tư duy và chọn cú',  items:['Bỏ lỡ cú dễ','Tính sai đường bi','Đọc bàn sai','Phá cụm sai thời điểm']},
+  {t:'Chiến thuật',       items:['Thiếu phòng thủ','Phòng thủ hớ','Phá bi kém','Không khoá bi']},
   {t:'Tâm lý',            items:['Nóng vội','Mất tập trung','Thiếu kiên nhẫn','Run tay khi căng','Mất bình tĩnh sau lỗi']},
 ];
 const MISTAKES=MISTAKE_CATS.reduce((a,c)=>a.concat(c.items),[]);
@@ -207,7 +214,7 @@ const MISTAKE_KW={
   'Cắt mỏng hỏng':['cat mong','cu cat mong','mong hong','cat le'],
   'Căn băng kém':['can bang','cu bang','bank','danh bang','bi bang'],
   'Cú phá kém':['cu de','cu phe','phe bi','dat bi','cu pha kem'],
-  'Cú rút (draw) kém':['rut bi','cu rut','draw','keo bi ve','danh thap'],
+  'Cú trô (draw) kém':['rut bi','cu rut','draw','keo bi ve','danh thap'],
   'Cú lê kém':['le bi','cu le','theo bi','follow','cu theo','danh cao'],
   'Bắn lỗ xa kém':['lo xa','cu xa','bi xa lo','vao lo xa','ban lo xa'],
   'Cú combo/chùm kém':['combo','chum bi','cu chum','an doi'],
@@ -222,7 +229,7 @@ const MISTAKE_KW={
   'Đọc bàn sai':['doc ban sai','khong doc ban','ke hoach ban sai','khong co ke hoach'],
   'Phá cụm sai thời điểm':['pha cum','cum bi','tach cum','xu ly cum'],
   'Thiếu phòng thủ':['phong thu','safety','thieu safety','khong phong thu','khong danh safe'],
-  'Safety hớ':['safety ho','phong thu ho','de mo','safe ho'],
+  'Phòng thủ hớ':['safety ho','phong thu ho','de mo','safe ho'],
   'Phá bi kém':['pha bi','pha phom','break','pha khong tot'],
   'Không khoá bi':['khoa bi','khong khoa','che bi doi thu'],
   'Nóng vội':['nong voi','voi vang','hap tap','danh nhanh','voi'],
@@ -237,11 +244,11 @@ const scanNote=(note)=>{ const n=normVN(note); if(!n) return []; const out=[]; O
 const entryMistakes=(arr,key)=>{ const s=new Set(arr[key]||[]); scanNote(arr.note).forEach(x=>s.add(x)); return [...s]; };
 // Tự phân loại lỗi TỰ THÊM vào đúng nhóm bằng từ khoá (không dấu) — điểm nhóm nào cao nhất thì chọn.
 const MIS_CAT_KW={
-  'Kỹ thuật & tư thế':['day co','dua co','giat tay','giat co','nhom nguoi','nhom dau','nhac dau','cam co','siet co','ghi co','bop co','the dung','tu the','dung khong vung','dung chua vung','dung sai','sai chan','the chan','chan','lung','cui','gong','cau tay','vung co','ti tay','tay tru','khuyu','giu co','dua co run','co lech','lech co','mat roi','nhin theo co','vao bo','bo au','tam bi','danh tam','ap phe','vay ap phe','vay phe','nhip','boi lo','danh phan','dung cu'],
-  'Ngắm & nhắm':['ngam','nham','diem cham','goc cat','sai goc','bu vang','bu xoay','throw','phan so','ghost','duong ngam','diem chet','nhin diem','tinh diem','can diem'],
+  'Kỹ thuật và tư thế':['day co','dua co','giat tay','giat co','nhom nguoi','nhom dau','nhac dau','cam co','siet co','ghi co','bop co','the dung','tu the','dung khong vung','dung chua vung','dung sai','sai chan','the chan','chan','lung','cui','gong','cau tay','vung co','ti tay','tay tru','khuyu','giu co','dua co run','co lech','lech co','mat roi','nhin theo co','vao bo','bo au','tam bi','danh tam','ap phe','vay ap phe','vay phe','nhip','boi lo','danh phan','dung cu'],
+  'Ngắm và nhắm':['ngam','nham','diem cham','goc cat','sai goc','bu vang','bu xoay','throw','phan so','ghost','duong ngam','diem chet','nhin diem','tinh diem','can diem'],
   'Cú bắn còn kém':['cat mong','chem mong','mong','cu cat','can bang','danh bang','cu bang','tren bang','bank','cu de','cu phe','de phe','rut bi','cu rut','draw','le bi','cu le','cu theo','follow','lo xa','ban lo','duong xa','combo','chum bi','thang dai','cu xoay','english'],
-  'Lực & vị trí bi cái':['qua manh','qua nhe','manh tay','nhe tay','thieu luc','du luc','vi tri bi','bi cai','chet cai','scratch','ra bi','duong ra','di qua duong','qua da','dieu bi','mat vi tri','lui lo','cai lui','di dau','le di dau'],
-  'Tư duy & chọn cú':['chon sai','chon lo','sai lo','duong bi','doc ban','ke hoach','thu tu bi','sai thu tu','cum bi','pha cum','tach cum','tinh sai','tinh duong','bo lo','cu de','khong nghi','khong tinh','doc sai','phuong an','du phong','tiep theo','bi tiep','nhin 2 bi','2 bi','gan nhau','bi gan','sao cho vao','khong biet ban','ke tiep','nhin truoc'],
+  'Lực và vị trí bi cái':['qua manh','qua nhe','manh tay','nhe tay','thieu luc','du luc','vi tri bi','bi cai','chet cai','scratch','ra bi','duong ra','di qua duong','qua da','dieu bi','mat vi tri','lui lo','cai lui','di dau','le di dau'],
+  'Tư duy và chọn cú':['chon sai','chon lo','sai lo','duong bi','doc ban','ke hoach','thu tu bi','sai thu tu','cum bi','pha cum','tach cum','tinh sai','tinh duong','bo lo','cu de','khong nghi','khong tinh','doc sai','phuong an','du phong','tiep theo','bi tiep','nhin 2 bi','2 bi','gan nhau','bi gan','sao cho vao','khong biet ban','ke tiep','nhin truoc'],
   'Chiến thuật':['safety','safe','phong thu','khoa bi','khong khoa','che bi','snooker','giau bi','pha bi','pha phom','break','de mo'],
   'Tâm lý':['nong voi','voi vang','hap tap','danh nhanh','danh au','choi au','met','mat tap trung','tap trung','lo dang','xao nhang','phan tam','kien nhan','sot ruot','run tay','tay run','run','cang thang','binh tinh','tilt','noi nong','buc minh','so thang','so thua','tu tin','hoi hop','lo lang','hoang','ap luc','chu quan','tieu cuc','nao nung','ap dao','trinh dien','cau toan'],
 };
@@ -275,53 +282,53 @@ const FIX_TIPS={
   'Đẩy cơ lệch':'Đưa cơ thẳng trục, khuỷu tay thả dọc; quay video kiểm tra đường cơ.',
   'Đưa cơ không thẳng':'Tập đưa cơ men theo đường kẻ/mép chai, không chạm mép; cổ tay lỏng.',
   'Giật tay khi bắn':'Đưa cơ theo nhịp máy (~55 BPM), thả trọn cú, không tăng tốc phút cuối.',
-  'Nhổm người sớm':'Giữ đầu & thân bất động tới khi bi cái chạm băng — "ở yên trong cú".',
+  'Nhổm người sớm':'Giữ đầu và thân bất động tới khi bi cái chạm băng: “ở yên trong cú”.',
   'Cầm cơ quá chặt':'Nắm cán lỏng; chỉ siết nhẹ đúng lúc cơ chạm bi.',
   'Thế đứng chưa vững':'Chân vững, trọng tâm thấp, cằm trên cơ, tì tay cái chắc.',
-  'Mắt rời điểm chạm':'Cú cuối mắt nhìn BI MỤC TIÊU, không nhìn theo bi cái.',
-  'Ngắm sai điểm chạm':'Xác định điểm chạm "ma" rồi ngắm tâm bi cái vào đó; đứng sau đường ngắm.',
-  'Sai góc cắt':'Ôn hệ ngắm (ghost ball / phân số); tập thang cú cắt tăng dần độ mỏng.',
-  'Bù văng sai':'Cắt mỏng + lực mạnh thì bù điểm chạm dày hơn chút để trừ throw.',
+  'Mắt rời điểm chạm':'Cú cuối mắt nhìn bi mục tiêu, không nhìn theo bi cái.',
+  'Ngắm sai điểm chạm':'Xác định điểm chạm “ma” rồi ngắm tâm bi cái vào đó; đứng sau đường ngắm.',
+  'Sai góc cắt':'Ôn hệ ngắm bi ma (ghost ball) hoặc phân số; tập thang cú cắt tăng dần độ mỏng.',
+  'Bù văng sai':'Cắt mỏng và lực mạnh thì bù điểm chạm dày hơn chút để trừ độ văng (throw).',
   'Cú thẳng dài hỏng':'Tập cú thẳng dài: nền tảng đưa cơ; giữ yên người sau cú.',
   'Cắt mỏng hỏng':'Ngắm mép ngoài bi mục tiêu, lực vừa đủ; tập thang cú cắt.',
-  'Căn băng kém':'Học hệ băng theo mốc kim cương; nhớ lực làm đổi góc phản.',
-  'Cú phá kém':'Ôn đề/phé: điểm đánh & lực tạo xoáy; bắt đầu lực vừa cho ổn định.',
-  'Cú rút (draw) kém':'Đánh thấp dưới tâm, cơ ngang, đưa cơ trọn — "xuyên qua" bi cái.',
+  'Căn băng kém':'Học hệ băng theo chấm trên băng; nhớ lực làm đổi góc phản.',
+  'Cú phá kém':'Ôn đề/phé: điểm đánh và lực tạo xoáy; bắt đầu lực vừa cho ổn định.',
+  'Cú trô (draw) kém':'Đánh thấp dưới tâm, cơ ngang, đưa cơ trọn, “xuyên qua” bi cái.',
   'Cú lê kém':'Đánh cao trên tâm, đưa cơ nhẹ theo; đừng thúc mạnh.',
   'Bắn lỗ xa kém':'Cú xa cần đường cơ chậm-mượt, giữ yên; tin vào ngắm.',
-  'Cú combo/chùm kém':'Ngắm bi trung gian trước; combo cần chuẩn gấp đôi — chọn lỗ dễ.',
+  'Cú combo/chùm kém':'Ngắm bi trung gian trước; combo cần chuẩn gấp đôi, nên chọn lỗ dễ.',
   'Lực quá mạnh':'Tập cảm giác lực (lag); hình dung điểm dừng trước khi bắn.',
-  'Lực quá nhẹ':'Đủ lực đưa bi cái tới đúng vị trí, không rón rén; tập lag.',
-  'Mất vị trí bi cái':'Tập cú dừng + theo/rút; luôn nghĩ trước 1 bi.',
-  'Chết cái':'Kiểm soát bằng cú dừng/rút; tránh đường bi cái đâm về lỗ.',
+  'Lực quá nhẹ':'Đủ lực đưa bi cái tới đúng vị trí, không rón rén; tập cảm giác lực.',
+  'Mất vị trí bi cái':'Tập cú dừng, cú lê, cú trô; luôn nghĩ trước 1 bi.',
+  'Chết cái':'Kiểm soát bằng cú dừng, cú trô; tránh đường bi cái đâm về lỗ.',
   'Bi cái đi quá đường':'Giảm lực, chọn đường ngắn; dùng băng để hãm bi cái.',
   'Không tính đường ra bi':'Trước mỗi cú, chỉ ra điểm bi cái sẽ dừng cho viên kế.',
-  'Bỏ lỡ cú dễ':'Đừng vội cú dễ — vẫn làm đủ routine; tập bánh xe nhiều góc.',
+  'Bỏ lỡ cú dễ':'Cú dễ cũng đừng vội, vẫn làm đủ quy trình (routine); tập bài bánh xe nhiều góc.',
   'Tính sai đường bi':'Đi bàn bằng mắt trước; xác nhận đường ra bi rồi mới cúi xuống.',
-  'Đọc bàn sai':'Lập kế hoạch 2–3 bi kế; chọn thứ tự mở cụm & giữ đường.',
-  'Phá cụm sai thời điểm':'Phá cụm khi có bi cái thuận & bi bảo hiểm; đừng phá lúc bí.',
-  'Thiếu phòng thủ':'Không ăn được thì safety — giấu bi cái sau bi khác.',
-  'Safety hớ':'Safety phải để đối thủ khó; tính cả đường bi cái sau khi khoá.',
+  'Đọc bàn sai':'Lập kế hoạch 2-3 bi kế; chọn thứ tự mở cụm và giữ đường.',
+  'Phá cụm sai thời điểm':'Phá cụm khi có bi cái thuận và bi bảo hiểm; đừng phá lúc bí.',
+  'Thiếu phòng thủ':'Không ăn được thì phòng thủ: giấu bi cái sau bi khác.',
+  'Phòng thủ hớ':'Cú phòng thủ phải để đối thủ khó; tính cả đường bi cái sau khi khoá.',
   'Phá bi kém':'Chạm dày bi đầu, lực có kiểm soát, giữ bi cái giữa bàn.',
   'Không khoá bi':'Khi dẫn, cân nhắc khoá bi số của đối thủ để ép lỗi.',
-  'Nóng vội':'Chậm lại, làm đủ routine; hít 1 nhịp trước khi cúi xuống.',
-  'Mất tập trung':'Về "điểm mỏ neo": nhìn cơ, 1 hơi thở, rồi mới vào cú.',
-  'Thiếu kiên nhẫn':'Chờ cú chắc; không có thì safety, đừng ép cú mạo hiểm.',
+  'Nóng vội':'Chậm lại, làm đủ quy trình (routine); hít 1 nhịp trước khi cúi xuống.',
+  'Mất tập trung':'Về “điểm mỏ neo”: nhìn cơ, 1 hơi thở, rồi mới vào cú.',
+  'Thiếu kiên nhẫn':'Chờ cú chắc; không có thì phòng thủ, đừng ép cú mạo hiểm.',
   'Run tay khi căng':'Thở 4-7-8 một nhịp; siết nhẹ rồi thả vai trước khi bắn.',
-  'Mất bình tĩnh sau lỗi':'Lỗi rồi thì bỏ qua; reset 2 hơi thở, cú kế là cú mới.',
+  'Mất bình tĩnh sau lỗi':'Lỗi rồi thì bỏ qua; thở 2 hơi làm lại, cú kế là cú mới.',
 };
 const FEELS=[{v:1,e:'😞'},{v:2,e:'😐'},{v:3,e:'🙂'},{v:4,e:'😄'},{v:5,e:'🔥'}];
 
 const BREATH=[
-  {key:'box', name:'Hộp 4-4-4-4', note:'Cân bằng, ổn định nhịp tim — hợp trước cú quan trọng.',
+  {key:'box', name:'Hộp 4-4-4-4', note:'Cân bằng, ổn định nhịp tim, hợp trước cú quan trọng.',
     phases:[['Hít vào',4,1.35],['Giữ',4,1.35],['Thở ra',4,1],['Giữ',4,1]]},
-  {key:'478', name:'Thư giãn 4-7-8', note:'Hạ nhịp tim sâu, thư giãn — hợp lúc ngồi chờ đối thủ.',
+  {key:'478', name:'Thư giãn 4-7-8', note:'Hạ nhịp tim sâu, thư giãn, hợp lúc ngồi chờ đối thủ.',
     phases:[['Hít vào',4,1.35],['Giữ',7,1.35],['Thở ra',8,1]]},
-  {key:'coherent', name:'Cân bằng 5-5', note:'Thở đều 5-5, đưa tim và não về cân bằng — hợp giữa các ván.',
+  {key:'coherent', name:'Cân bằng 5-5', note:'Thở đều 5-5, đưa tim và não về cân bằng, hợp giữa các ván.',
     phases:[['Hít vào',5,1.35],['Thở ra',5,1]]},
-  {key:'triangle', name:'Tam giác 4-4-6', note:'Thở ra dài hơn hít vào — làm dịu nhanh khi căng thẳng.',
+  {key:'triangle', name:'Tam giác 4-4-6', note:'Thở ra dài hơn hít vào, làm dịu nhanh khi căng thẳng.',
     phases:[['Hít vào',4,1.35],['Giữ',4,1.35],['Thở ra',6,1]]},
-  {key:'calm', name:'Xoa dịu 4-6', note:'Không nín thở, thở ra dài — dễ làm ngay tại bàn.',
+  {key:'calm', name:'Xoa dịu 4-6', note:'Không nín thở, thở ra dài, dễ làm ngay tại bàn.',
     phases:[['Hít vào',4,1.35],['Thở ra',6,1]]},
 ];
 
@@ -338,75 +345,75 @@ const DRILL_CATS={
 const W='#f3f1e8', R='#e0556b', Y='#f4c95d', G='#7f8a99'; // màu bi: cái / mục tiêu / phụ / chắn
 const DRILLS=[
   {key:'stop',cat:'fund',name:'Cú dừng (stun)',max:10,target:'≥8/10',
-    setup:'Bi cái cách bi mục tiêu ~1 viên gạch, đánh đúng tâm bi với lực vừa. Bi cái phải DỪNG ngay tại điểm chạm, không lăn theo hay rút về.',
+    setup:'Bi cái cách bi mục tiêu ~1 viên gạch, đánh đúng tâm bi với lực vừa. Bi cái phải dừng ngay tại điểm chạm, không lăn theo hay lùi về.',
     scoring:'Đếm số lần bi cái dừng trong phạm vi 1 thân bi, trên 10 cú',
     why:'Cú dừng chuẩn là gốc của mọi kiểm soát bi cái. Sai ở đây thì mọi cú ra bi đều lệch theo.',
     fixes:['Đẩy cơ lệch','Giật tay khi bắn','Mất vị trí bi cái','Chết cái'],
     dia:{balls:[{x:22,y:26,c:W},{x:60,y:26,c:R}],line:[24,26,58,26]}},
-  {key:'follow_draw',cat:'fund',name:'Theo & rút (follow/draw)',max:10,target:'≥7/10',
-    setup:'Cùng một cú thẳng ~1.5 viên gạch: luân phiên đánh CAO (bi cái đi theo) và đánh THẤP (bi cái rút về), đặt trước điểm dừng mong muốn cho bi cái.',
+  {key:'follow_draw',cat:'fund',name:'Lê và trô (follow/draw)',max:10,target:'≥7/10',
+    setup:'Cùng một cú thẳng ~1.5 viên gạch: luân phiên đánh cao (bi cái đi theo) và đánh thấp (bi cái lùi về), đặt trước điểm dừng mong muốn cho bi cái.',
     scoring:'Số cú bi cái dừng đúng vùng đã định, trên 10 cú',
-    why:'Theo và rút là hai công cụ ra bi chính. Làm chủ điểm đánh trên/dưới tâm + lực là làm chủ vị trí.',
+    why:'Lê và trô là hai công cụ ra bi chính. Làm chủ điểm đánh trên/dưới tâm và lực là làm chủ vị trí.',
     fixes:['Mất vị trí bi cái','Lực quá mạnh','Lực quá nhẹ','Chết cái'],
     dia:{balls:[{x:40,y:26,c:W},{x:66,y:26,c:R}],line:[43,26,63,26],arrows:[[69,26,86,26],[37,26,18,26]]}},
   {key:'speed',cat:'fund',name:'Cảm giác lực (lag)',max:10,target:'≥6/10',
     setup:'Đẩy bi cái từ vạch đầu chạm băng cuối rồi quay về, cố cho bi dừng càng gần vạch xuất phát càng tốt. 10 lần.',
     scoring:'Số lần bi cái về dừng trong 1 viên gạch quanh vạch, trên 10',
-    why:'Lực là nguyên nhân hỏng vị trí số một. Bài này hiệu chỉnh "đồng hồ lực" trong đầu bạn.',
+    why:'Lực là nguyên nhân hỏng vị trí số một. Bài này hiệu chỉnh “đồng hồ lực” trong đầu bạn.',
     fixes:['Lực quá mạnh','Lực quá nhẹ'],
     dia:{balls:[{x:16,y:26,c:W}],zone:[16,26,8],arrows:[[21,24,90,24]]}},
   {key:'tempo',cat:'men',name:'Nhịp đưa cơ (máy nhịp)',max:20,target:'≥16/20',
-    setup:'Mở tab Thi đấu → Nhịp ~55 BPM. Mỗi cú: kéo cơ về vào một nhịp, đẩy ra ở nhịp kế. 20 cú thẳng, cổ tay thả lỏng.',
+    setup:'Mở tab Rèn luyện, mục Nhịp, đặt ~55 BPM. Mỗi cú: kéo cơ về vào một nhịp, đẩy ra ở nhịp kế. 20 cú thẳng, cổ tay thả lỏng.',
     scoring:'Số cú đưa cơ mượt đúng nhịp, không giật/tăng tốc, trên 20',
     why:'Phần lớn cú trượt do giật hoặc tăng tốc ở cú cuối. Nhịp đều giúp đường cơ ổn định và lặp lại được.',
     fixes:['Giật tay khi bắn','Nóng vội'],
     dia:{balls:[{x:64,y:26,c:W}],stick:[14,26,55,26],arrows:[[34,40,60,40],[60,44,34,44]]}},
   {key:'longpot',cat:'pot',name:'Cú thẳng dài',max:10,target:'≥6/10',
-    setup:'Bi mục tiêu sát lỗ góc, bi cái ở đầu bàn đối diện — cú thẳng gần hết chiều dài bàn. 10 lần.',
+    setup:'Bi mục tiêu sát lỗ góc, bi cái ở đầu bàn đối diện: cú thẳng gần hết chiều dài bàn. 10 lần.',
     scoring:'Số bi vào lỗ, trên 10 cú',
     why:'Cú thẳng dài phơi bày mọi lỗi ngắm và đưa cơ. Vào đều là bằng chứng nền tảng đã vững.',
     fixes:['Đẩy cơ lệch','Bỏ lỡ cú dễ','Thế đứng chưa vững'],
     dia:{balls:[{x:13,y:39,c:W},{x:78,y:13,c:R}],line:[15,38,95,5]}},
   {key:'wagon',cat:'pot',name:'Bánh xe (wagon wheel)',max:6,target:'≥5/6',
-    setup:'Đặt 1 bi mục tiêu ở chấm giữa bàn. Lần lượt đặt bi cái ở 6 hướng quanh nó và pot vào lỗ phù hợp với từng góc.',
+    setup:'Đặt 1 bi mục tiêu ở chấm giữa bàn. Lần lượt đặt bi cái ở 6 hướng quanh nó và đánh vào lỗ hợp với từng góc.',
     scoring:'Số bi vào, trên 6 vị trí (đi 2 vòng thì trên 12)',
-    why:'Luyện vào lỗ từ MỌI góc cắt. Điểm yếu phổ biến là chỉ quen vài góc thuận tay.',
+    why:'Luyện vào lỗ từ mọi góc cắt. Điểm yếu phổ biến là chỉ quen vài góc thuận tay.',
     fixes:['Bỏ lỡ cú dễ','Đẩy cơ lệch'],
     dia:{balls:[{x:50,y:26,c:R},{x:30,y:13,c:W,r:2},{x:50,y:11,c:W,r:2},{x:70,y:13,c:W,r:2},{x:30,y:39,c:W,r:2},{x:50,y:41,c:W,r:2},{x:70,y:39,c:W,r:2}]}},
   {key:'cutladder',cat:'pot',name:'Thang cú cắt',max:5,target:'≥3/5',
-    setup:'Cùng bi mục tiêu, tăng dần độ mỏng cú cắt: 15°→30°→45°→60°→75°. Mỗi mức 3 cú, vào ≥2/3 thì lên mức.',
-    scoring:'Mức cắt cao nhất bạn vượt qua (1–5)',
+    setup:'Cùng bi mục tiêu, tăng dần độ mỏng cú cắt: 15°, 30°, 45°, 60°, 75°. Mỗi mức 3 cú, vào ≥2/3 thì lên mức.',
+    scoring:'Mức cắt cao nhất bạn vượt qua (1-5)',
     why:'Cú cắt mỏng là điểm yếu kinh điển. Tập theo bậc giúp mở rộng dần vùng góc tự tin.',
     fixes:['Bỏ lỡ cú dễ'],
     dia:{balls:[{x:24,y:38,c:W},{x:58,y:26,c:R}],line:[27,37,56,27],arrows:[[60,25,92,9]]}},
   {key:'lineup',cat:'pos',name:'Dàn hàng (line-up)',max:15,target:'≥7 liên tiếp',
-    setup:'Xếp 10–15 bi dọc theo một đường, chạy lần lượt và ưu tiên ra bi cho viên kế tiếp. Miss thì dừng đếm.',
-    scoring:'Số bi pot liên tiếp trước khi miss',
-    why:'Mô phỏng run-out thật: vừa vào lỗ vừa quản vị trí và thứ tự bi — kỹ năng quyết định ván cờ.',
+    setup:'Xếp 10-15 bi dọc theo một đường, đánh lần lượt và ưu tiên ra bi cho viên kế tiếp. Trượt thì dừng đếm.',
+    scoring:'Số bi vào liên tiếp trước khi trượt',
+    why:'Mô phỏng dọn bàn (run-out) thật: vừa vào lỗ vừa quản vị trí và thứ tự bi, kỹ năng quyết định ván.',
     fixes:['Mất vị trí bi cái'],
     dia:{balls:[{x:16,y:40,c:W},{x:30,y:34,c:R},{x:42,y:30,c:R},{x:54,y:26,c:R},{x:66,y:22,c:R},{x:78,y:18,c:R}],line:[30,34,78,18],arrows:[[19,39,29,35]]}},
   {key:'position3',cat:'pos',name:'Vị trí 3 bi',max:5,target:'≥3/5',
-    setup:'Đặt 3 bi. Pot lần lượt, mỗi cú bi cái phải dừng trong vùng đánh được bi kế. Lặp 5 vòng.',
+    setup:'Đặt 3 bi. Đánh lần lượt, mỗi cú bi cái phải dừng trong vùng đánh được bi kế. Lặp 5 vòng.',
     scoring:'Số vòng đạt vị trí cả 3 cú, trên 5',
-    why:'Tách kỹ năng ra bi ra khỏi áp lực run-out dài, sửa trực tiếp lỗi "mất vị trí".',
+    why:'Tách kỹ năng ra bi khỏi áp lực dọn bàn dài, sửa trực tiếp lỗi “mất vị trí”.',
     fixes:['Mất vị trí bi cái'],
     dia:{balls:[{x:18,y:26,c:W},{x:44,y:15,c:R},{x:63,y:35,c:R},{x:82,y:19,c:R}]}},
   {key:'cuecircle',cat:'pos',name:'Khoanh vùng bi cái',max:10,target:'≥6/10',
-    setup:'Hình dung một vòng tròn ~2 viên gạch trên bàn. Pot bi mục tiêu VÀ dừng bi cái trong vòng đó. 10 cú.',
+    setup:'Hình dung một vòng tròn ~2 viên gạch trên bàn. Cho bi mục tiêu vào lỗ và dừng bi cái trong vòng đó. 10 cú.',
     scoring:'Số cú vừa vào lỗ vừa dừng bi cái trong vùng, trên 10',
-    why:'Buộc bạn nghĩ "bi cái dừng ở đâu" thay vì chỉ "vào hay không" — bước nhảy về tư duy vị trí.',
+    why:'Buộc bạn nghĩ cả chỗ bi cái dừng, ngoài chuyện vào hay không. Tư duy vị trí bắt đầu từ đây.',
     fixes:['Mất vị trí bi cái','Lực quá mạnh'],
     dia:{balls:[{x:30,y:26,c:W},{x:72,y:26,c:R}],zone:[42,30,9]}},
   {key:'safety',cat:'saf',name:'Giấu bi cái (safety)',max:5,target:'≥3/5',
-    setup:'Tạo thế không có cú ăn. Đánh safety để đối thủ bị che (snooker) hoặc không còn cú dễ. 5 tình huống khác nhau.',
-    scoring:'Số safety khiến đối thủ bị che hoặc rất khó, trên 5',
+    setup:'Tạo thế không có cú ăn. Đánh phòng thủ để đối thủ bị che (snooker) hoặc không còn cú dễ. 5 tình huống khác nhau.',
+    scoring:'Số cú phòng thủ khiến đối thủ bị che hoặc rất khó, trên 5',
     why:'Phòng thủ tốt thắng nhiều ván hơn cú ăn đẹp, mà hầu hết người chơi nghiệp dư bỏ quên.',
     fixes:['Thiếu phòng thủ','Nóng vội'],
     dia:{balls:[{x:26,y:26,c:W},{x:50,y:26,c:G},{x:74,y:26,c:R}]}},
   {key:'bank',cat:'pot',name:'Cú băng (bank)',max:10,target:'≥4/10',
-    setup:'Bi mục tiêu giữa bàn, bank một băng vào lỗ. Đổi vị trí 10 lần, dùng một hệ điểm ngắm cố định để học cảm giác.',
+    setup:'Bi mục tiêu giữa bàn, đánh một băng vào lỗ. Đổi vị trí 10 lần, dùng một hệ điểm ngắm cố định để học cảm giác.',
     scoring:'Số bi vào, trên 10 cú',
-    why:'Bank cho bạn lựa chọn khi không có cú trực tiếp và cứu được nhiều thế bí.',
+    why:'Cú băng cho bạn lựa chọn khi không có cú trực tiếp và cứu được nhiều thế bí.',
     fixes:['Căn băng kém'],
     dia:{balls:[{x:28,y:40,c:W},{x:46,y:32,c:R}],line:[31,39,45,33],arrows:[[47,30,64,8],[64,8,89,45]]}},
   {key:'breakdrill',cat:'brk',name:'Phá bi có kiểm soát',max:10,target:'≥6/10',
@@ -416,9 +423,9 @@ const DRILLS=[
     fixes:['Phá bi kém'],
     dia:{balls:[{x:16,y:26,c:W},{x:60,y:26,c:R},{x:66,y:22,c:Y},{x:66,y:30,c:Y},{x:72,y:18,c:Y},{x:72,y:26,c:Y},{x:72,y:34,c:Y}],arrows:[[19,26,57,26]]}},
   {key:'routine20',cat:'men',name:'20 cú kỷ luật',max:20,target:'≥17/20',
-    setup:'20 cú bất kỳ. Mỗi cú PHẢI đủ routine + một hơi thở trước khi cúi. Tự trừ điểm nếu bắn khi chưa thật sẵn sàng.',
-    scoring:'Số cú giữ trọn kỷ luật routine, trên 20',
-    why:'Kỹ thuật chỉ ổn định khi routine ổn định. Đây là bài "tâm" nền tảng nhất, nối thẳng với tab Routine.',
+    setup:'20 cú bất kỳ. Mỗi cú phải đủ quy trình (routine) và một hơi thở trước khi cúi. Tự trừ điểm nếu bắn khi chưa thật sẵn sàng.',
+    scoring:'Số cú giữ trọn kỷ luật quy trình, trên 20',
+    why:'Kỹ thuật chỉ ổn định khi quy trình ổn định. Bài “tâm” nền tảng nhất, nối thẳng với mục Routine.',
     fixes:['Nóng vội','Giật tay khi bắn','Thế đứng chưa vững'],
     dia:{balls:[{x:38,y:26,c:W},{x:68,y:26,c:R}],line:[41,26,66,26],zone:[68,26,7]}},
   {key:'center',cat:'fund',name:'Trúng tâm bi',max:10,target:'≥8/10',
@@ -427,26 +434,26 @@ const DRILLS=[
     why:'Trúng tâm bi và đưa cơ thẳng là gốc của mọi cú. Lệch tâm sinh xoáy ngoài ý muốn, hỏng cả ngắm lẫn ra bi.',
     fixes:['Đưa cơ không thẳng','Đẩy cơ lệch','Mắt rời điểm chạm'],
     dia:{balls:[{x:14,y:26,c:W}],line:[16,26,92,26],arrows:[[92,23,18,23]]}},
-  {key:'draw_ladder',cat:'fund',name:'Thang rút bi',max:5,target:'≥3/5',
-    setup:'Cú thẳng ngắn, đánh thấp để rút bi cái về. Tăng dần khoảng rút: 1→2→3→4→5 viên gạch. Mỗi mức 3 cú, đạt thì lên mức.',
-    scoring:'Mức rút xa nhất kiểm soát được (1–5)',
-    why:'Rút bi là kỹ năng ra bi khó nhất. Tập theo bậc giúp lực rút và cổ tay ổn định, mở rộng dần.',
-    fixes:['Cú rút (draw) kém','Mất vị trí bi cái'],
+  {key:'draw_ladder',cat:'fund',name:'Thang cú trô',max:5,target:'≥3/5',
+    setup:'Cú thẳng ngắn, đánh thấp để kéo bi cái về. Tăng dần khoảng trô: 1, 2, 3, 4, 5 viên gạch. Mỗi mức 3 cú, đạt thì lên mức.',
+    scoring:'Mức trô xa nhất kiểm soát được (1-5)',
+    why:'Trô bi là kỹ năng ra bi khó nhất. Tập theo bậc giúp lực trô và cổ tay ổn định, mở rộng dần.',
+    fixes:['Cú trô (draw) kém','Mất vị trí bi cái'],
     dia:{balls:[{x:52,y:26,c:W},{x:74,y:26,c:R}],line:[55,26,71,26],arrows:[[49,26,20,26]]}},
   {key:'follow_lane',cat:'pos',name:'Lê bi giữ làn',max:10,target:'≥6/10',
-    setup:'Pot bi rồi để bi cái LÊ tới một vùng đã định ở nửa bàn kia, giữ đường bi cái trong một "làn" hẹp. 10 cú.',
+    setup:'Cho bi vào lỗ rồi để bi cái lê tới một vùng đã định ở nửa bàn kia, giữ đường bi cái trong một “làn” hẹp. 10 cú.',
     scoring:'Số cú bi cái dừng đúng làn, trên 10',
     why:'Cú lê (follow) là công cụ ra bi tiến. Kiểm soát làn giúp không bị quá đường bi cái.',
     fixes:['Cú lê kém','Bi cái đi quá đường'],
     dia:{balls:[{x:22,y:30,c:W},{x:46,y:26,c:R}],line:[25,30,45,27],arrows:[[48,25,84,16]],zone:[82,16,8]}},
   {key:'thincut',cat:'pot',name:'Cắt cực mỏng',max:10,target:'≥5/10',
-    setup:'Bi mục tiêu gần lỗ, đặt bi cái sao cho góc cắt ~70–80°. Ngắm mép ngoài bi, lực vừa đủ. 10 cú.',
+    setup:'Bi mục tiêu gần lỗ, đặt bi cái sao cho góc cắt ~70-80°. Ngắm mép ngoài bi, lực vừa đủ. 10 cú.',
     scoring:'Số bi vào, trên 10 cú',
     why:'Cú cắt mỏng cứu nhiều thế khó. Yếu cắt mỏng khiến bạn bỏ lỡ cơ hội và phải phòng thủ.',
     fixes:['Cắt mỏng hỏng','Sai góc cắt'],
     dia:{balls:[{x:24,y:36,c:W},{x:70,y:22,c:R}],line:[27,35,68,23],arrows:[[72,21,92,10]]}},
   {key:'longrail',cat:'pot',name:'Bắn lỗ xa dọc băng',max:10,target:'≥5/10',
-    setup:'Bi mục tiêu sát băng dài, bi cái ở đầu kia bàn — cú xa men băng. 10 cú, đường cơ chậm và mượt.',
+    setup:'Bi mục tiêu sát băng dài, bi cái ở đầu kia bàn: cú xa men băng. 10 cú, đường cơ chậm và mượt.',
     scoring:'Số bi vào, trên 10 cú',
     why:'Cú xa men băng phơi bày lỗi ngắm và tăng tốc cú cuối. Vào đều là bằng chứng nền tảng vững.',
     fixes:['Bắn lỗ xa kém','Cú thẳng dài hỏng'],
@@ -457,52 +464,52 @@ const DRILLS=[
     why:'Combo cần chính xác gấp đôi. Đọc được combo giúp giải thế bí và ăn nhanh.',
     fixes:['Cú combo/chùm kém','Sai góc cắt'],
     dia:{balls:[{x:22,y:26,c:W},{x:50,y:26,c:R},{x:64,y:26,c:R}],line:[24,26,48,26],arrows:[[66,26,92,26]]}},
-  {key:'banksys',cat:'pot',name:'Hệ băng kim cương',max:10,target:'≥4/10',
-    setup:'Dùng hệ mốc kim cương để bank 1 băng. Ghi lại điểm ngắm cho từng vị trí rồi lặp cho nhớ. 10 cú.',
+  {key:'banksys',cat:'pot',name:'Hệ chấm băng',max:10,target:'≥4/10',
+    setup:'Dùng hệ chấm trên băng để đánh 1 băng. Ghi lại điểm ngắm cho từng vị trí rồi lặp cho nhớ. 10 cú.',
     scoring:'Số bi vào, trên 10 cú',
-    why:'Có hệ thống bank ổn định hơn đánh theo cảm giác, cứu nhiều thế không có cú trực tiếp.',
+    why:'Đánh băng theo hệ thống ổn định hơn đánh theo cảm giác, cứu nhiều thế không có cú trực tiếp.',
     fixes:['Căn băng kém'],
     dia:{balls:[{x:30,y:38,c:W},{x:50,y:30,c:R}],line:[33,37,49,31],arrows:[[51,29,70,8],[70,8,90,40]]}},
   {key:'break9',cat:'brk',name:'Phá 9-bi chuẩn',max:10,target:'≥6/10',
-    setup:'Phá phom 9-bi từ vị trí quen. Mục tiêu: bi 1 chạm dày, có bi vào HOẶC bi cái về giữa bàn còn cú kế. 10 lần.',
+    setup:'Phá phom 9-bi từ vị trí quen. Mục tiêu: bi 1 chạm dày, có bi vào hoặc bi cái về giữa bàn còn cú kế. 10 lần.',
     scoring:'Số cú phá đạt (vào bi hoặc giữ được thế), trên 10',
-    why:'Phá tốt cho bạn lượt và thế. Chạm dày bi 1 + kiểm soát bi cái quan trọng hơn phá thật mạnh.',
+    why:'Phá tốt cho bạn lượt và thế. Chạm dày bi 1 và kiểm soát bi cái quan trọng hơn phá thật mạnh.',
     fixes:['Phá bi kém','Cú phá kém'],
     dia:{balls:[{x:14,y:26,c:W},{x:58,y:26,c:R},{x:64,y:22,c:Y},{x:64,y:30,c:Y},{x:70,y:18,c:Y},{x:70,y:26,c:Y},{x:70,y:34,c:Y}],arrows:[[17,26,55,26]]}},
   {key:'snooker_esc',cat:'saf',name:'Thoát snooker',max:8,target:'≥5/8',
     setup:'Đặt bi cái bị che sau một bi chắn. Dùng 1 băng để chạm được bi mục tiêu hợp lệ. 8 thế khác nhau.',
     scoring:'Số lần chạm hợp lệ (không phạm lỗi), trên 8',
-    why:'Bị snooker mà thoát sạch giúp tránh mất lượt và không tặng bi cầm tay cho đối thủ.',
-    fixes:['Safety hớ','Căn băng kém'],
+    why:'Bị snooker mà thoát sạch giúp tránh mất lượt và không để đối thủ được đặt bi.',
+    fixes:['Phòng thủ hớ','Căn băng kém'],
     dia:{balls:[{x:26,y:30,c:W},{x:40,y:30,c:G},{x:78,y:20,c:R}],arrows:[[26,33,50,46],[50,46,80,22]]}},
   {key:'pressure',cat:'men',name:'Cú áp lực (1 cú ăn cả)',max:10,target:'≥7/10',
-    setup:'Mỗi cú tự đặt "trượt là thua". Làm đủ routine, thở 1 nhịp, bắn dứt khoát. 10 cú vừa khó vừa quan trọng.',
+    setup:'Mỗi cú tự đặt luật “trượt là thua”. Làm đủ quy trình (routine), thở 1 nhịp, bắn dứt khoát. 10 cú vừa khó vừa quan trọng.',
     scoring:'Số cú vào dưới áp lực tự tạo, trên 10',
-    why:'Tập bắn khi tim đập nhanh — mô phỏng cú quyết định. Bình tĩnh dưới áp lực luyện được.',
+    why:'Tập bắn khi tim đập nhanh, như ở cú quyết định. Bình tĩnh dưới áp lực luyện được.',
     fixes:['Run tay khi căng','Mất bình tĩnh sau lỗi','Nóng vội'],
     dia:{balls:[{x:24,y:34,c:W},{x:66,y:20,c:R}],line:[27,33,64,21],zone:[66,20,7]}},
   {key:'discipline3',cat:'men',name:'Điểm kỷ luật (3 luật)',max:10,target:'≥8/10',
-    setup:'Đánh 10 cú (tập hoặc kèo nhẹ) theo 3 luật: (1) đứng sau bi cái quan sát đủ rồi mới vào bộ; (2) vào bộ mà còn đổi ý/chỉnh vặt → đứng dậy làm lại; (3) trượt xong không than, không tiếc, không giải thích.',
-    scoring:'Số cú giữ trọn cả 3 luật, trên 10 (bi vào mà hời hợt = không tính)',
-    why:'Vào lỗ bằng sự cẩu thả vẫn là lỗi kỷ luật — nó nuôi thói quen hời hợt. Bài này chấm THÁI ĐỘ, không chấm kết quả.',
+    setup:'Đánh 10 cú (tập hoặc kèo nhẹ) theo 3 luật: (1) đứng sau bi cái quan sát đủ rồi mới vào tư thế; (2) vào tư thế mà còn đổi ý/chỉnh vặt thì đứng dậy làm lại; (3) trượt xong không than, không tiếc, không giải thích.',
+    scoring:'Số cú giữ trọn cả 3 luật, trên 10 (bi vào mà hời hợt thì không tính)',
+    why:'Vào lỗ bằng sự cẩu thả vẫn là lỗi kỷ luật, vì cú ấy nuôi thói quen hời hợt. Bài này chấm thái độ, không chấm kết quả.',
     fixes:['Nóng vội','Mất tập trung','Mất bình tĩnh sau lỗi'],
     dia:{balls:[{x:32,y:26,c:W},{x:64,y:26,c:R}],line:[35,26,62,26],zone:[64,26,7]}},
   {key:'cheappath',cat:'pos',name:'Đường rẻ năng lượng',max:5,target:'≥3/5',
-    setup:'Xếp 3 bi. Dọn hết mà CHỈ dùng đứng bi, cu lê nhẹ hoặc trô ngắn — cấm áp phê, cấm đi nhiều băng, lực ≤70%. 5 vòng.',
-    scoring:'Số vòng dọn hết 3 bi chỉ bằng "đường rẻ", trên 5',
-    why:'Đường ít biến số (ít xoáy, ít băng, lực nhỏ) là đường ít sai số và ít tốn não. Tập cho ưu tiên này thành phản xạ.',
+    setup:'Xếp 3 bi. Dọn hết chỉ bằng đứng bi, cu lê nhẹ hoặc trô ngắn: cấm áp phê, cấm đi nhiều băng, lực ≤70%. 5 vòng.',
+    scoring:'Số vòng dọn hết 3 bi chỉ bằng “đường rẻ”, trên 5',
+    why:'Đường ít biến số (ít xoáy, ít băng, lực nhỏ) là đường ít sai số và ít tốn sức nghĩ. Tập cho ưu tiên này thành phản xạ.',
     fixes:['Mất vị trí bi cái','Không tính đường ra bi','Lực quá mạnh'],
     dia:{balls:[{x:20,y:32,c:W},{x:40,y:24,c:R},{x:58,y:34,c:R},{x:76,y:20,c:R}],arrows:[[23,31,37,25]]}},
   {key:'streak10',cat:'men',name:'Chuỗi 10 cú không trượt',max:10,target:'10 liên tiếp',
-    setup:'Một cú thẳng vừa tầm (~2 viên gạch), dựng lại y hệt mỗi lần. Vào 10 cú LIÊN TIẾP. Trượt một cú là xoá đếm, quay về 1. Không đổi cú cho dễ hơn giữa chừng.',
-    scoring:'Chuỗi dài nhất đạt được trong buổi (0–10)',
-    why:'Cú thứ 8, thứ 9 mới là bài kiểm tra thật: cú vẫn dễ y như cú đầu, nhưng tay bắt đầu rén vì sợ mất chuỗi. Đây là cách rẻ nhất để tự tạo áp lực thật mà không cần đối thủ — và để thấy rõ mình hỏng vì kỹ thuật hay vì cái đầu.',
+    setup:'Một cú thẳng vừa tầm (~2 viên gạch), dựng lại y hệt mỗi lần. Vào 10 cú liên tiếp. Trượt một cú là xoá đếm, quay về 1. Không đổi cú cho dễ hơn giữa chừng.',
+    scoring:'Chuỗi dài nhất đạt được trong buổi (0-10)',
+    why:'Cú thứ 8, thứ 9 mới là bài kiểm tra thật: cú vẫn dễ y như cú đầu, nhưng tay bắt đầu chùn vì sợ mất chuỗi. Không cần đối thủ, bài này vẫn tạo áp lực thật với giá rẻ nhất, và cho thấy rõ bạn hỏng vì kỹ thuật hay vì cái đầu.',
     fixes:['Run tay khi căng','Bỏ lỡ cú dễ','Nóng vội','Giật tay khi bắn'],
     dia:{balls:[{x:34,y:26,c:W},{x:64,y:26,c:R}],line:[37,26,62,26],zone:[64,26,7]}},
   {key:'mapfirst',cat:'pos',name:'Lập bản đồ trước khi bắn',max:10,target:'≥8/10',
-    setup:'Xếp 6–8 bi ngẫu nhiên. Trước khi chạm bi nào, PHẢI đọc xong thứ tự chạy cả bàn + hình dung đường bi cái tới từng viên — nói to bản đồ rồi mới bắn. 10 ván. (Hoặc dùng tab 🗺️ Run-out → Luyện để tự chấm thời gian lập map.)',
-    scoring:'Số ván bạn lập ĐỦ bản đồ trước khi chạm bi (dù có chạy hết hay không), trên 10',
-    why:'Điểm yếu phổ biến: bắn khi bản đồ chưa đủ trong đầu. Bài này ép "map trước — bắn sau" thành phản xạ, và rèn tốc độ đọc bàn.',
+    setup:'Xếp 6-8 bi ngẫu nhiên. Trước khi chạm bi nào, phải đọc xong thứ tự cả bàn và hình dung đường bi cái tới từng viên, nói to bản đồ rồi mới bắn. 10 ván. (Hoặc dùng mục 🗺️ Run-out, phần Luyện, để tự chấm thời gian lập bản đồ.)',
+    scoring:'Số ván bạn lập đủ bản đồ trước khi chạm bi (dù có dọn hết bàn hay không), trên 10',
+    why:'Điểm yếu phổ biến: bắn khi bản đồ chưa đủ trong đầu. Bài này biến “bản đồ trước, bắn sau” thành phản xạ, và rèn tốc độ đọc bàn.',
     fixes:['Không tính đường ra bi','Mất vị trí bi cái','Nóng vội','Đọc bàn sai'],
     dia:{balls:[{x:24,y:22,c:W},{x:38,y:34,c:R},{x:52,y:20,c:R},{x:64,y:38,c:R},{x:74,y:26,c:R},{x:46,y:44,c:R}]}},
 ];
@@ -518,7 +525,7 @@ function weaknessDay(weak, idx, usedMis){
     if(usedMis.has(mis)) continue;
     const ds=DRILLS.filter(d=>d.fixes.includes(mis)&&d.key!=='stop');
     if(!ds.length) continue;
-    if(seen===idx){ usedMis.add(mis); return {theme:'Sửa: '+mis, icon:'🔧', keys:ds.slice(0,2).map(d=>d.key), sub:'Điểm yếu hay mắc — luyện tập trung'}; }
+    if(seen===idx){ usedMis.add(mis); return {theme:'Sửa: '+mis, icon:'🔧', keys:ds.slice(0,2).map(d=>d.key), sub:'Điểm yếu hay mắc, luyện tập trung'}; }
     seen++;
   }
   return null;
@@ -528,13 +535,13 @@ function buildWeekPlan(weak){
   const used=new Set();
   const w0=weaknessDay(weak,0,used), w1=weaknessDay(weak,1,used), w2=weaknessDay(weak,2,used);
   const days=[
-    {theme:'Nền tảng',            icon:'🎯', keys:['stop','center'],        sub:'Chuẩn tâm bi & đưa cơ thẳng'},
+    {theme:'Nền tảng',            icon:'🎯', keys:['stop','center'],        sub:'Chuẩn tâm bi và đưa cơ thẳng'},
     w0 || {theme:'Bi đơn (vào lỗ)',icon:'🎱', keys:['longpot','wagon'],      sub:'Vào lỗ từ mọi góc'},
     {theme:'Cú cắt',              icon:'✂️', keys:['cutladder','thincut'],   sub:'Mở rộng vùng góc cắt tự tin'},
-    w1 || {theme:'Vị trí & ra bi', icon:'📍', keys:['position3','cuecircle'], sub:'Bi cái dừng đúng vùng'},
-    {theme:'Ra bi nâng cao',      icon:'📌', keys:['lineup','follow_lane'],  sub:'Run-out & giữ làn bi cái'},
-    w2 || {theme:'Phòng thủ & phá',icon:'🛡️', keys:['safety','break9'],       sub:'Safety + phá kiểm soát'},
-    {theme:'Tổng duyệt & Ghost',  icon:'🏁', keys:['routine20','pressure'],  sub:'Kỷ luật routine + cú áp lực', ghost:true},
+    w1 || {theme:'Vị trí và ra bi', icon:'📍', keys:['position3','cuecircle'], sub:'Bi cái dừng đúng vùng'},
+    {theme:'Ra bi nâng cao',      icon:'📌', keys:['lineup','follow_lane'],  sub:'Dọn bàn và giữ làn bi cái'},
+    w2 || {theme:'Phòng thủ và phá',icon:'🛡️', keys:['safety','break9'],       sub:'Phòng thủ và phá có kiểm soát'},
+    {theme:'Tổng duyệt và Ghost',  icon:'🏁', keys:['routine20','pressure'],  sub:'Kỷ luật quy trình và cú áp lực', ghost:true},
   ];
   return {days};
 }
@@ -543,59 +550,59 @@ function buildWeekPlan(weak){
 const PROBLEMS=[
   {key:'cluster',name:'Bi cụm (chùm bi dính)',tag:'Phá cụm',
     sit:'Vài bi của bạn dính thành cụm, không bi nào ăn được trực tiếp.',
-    fix:'Phá cụm SỚM khi còn bi "bảo hiểm" dễ ăn ở chỗ khác. Đừng phá bằng cú mạnh mất kiểm soát — dùng một cú đang ăn để bi cái đi NGANG chạm nhẹ rìa cụm, tách 1–2 bi ra mà vẫn giữ được cú kế. Nếu chưa có lợi, đánh safety và chờ.',
+    fix:'Phá cụm sớm khi còn bi “bảo hiểm” dễ ăn ở chỗ khác. Đừng phá bằng cú mạnh mất kiểm soát: dùng một cú đang ăn để bi cái đi ngang chạm nhẹ rìa cụm, tách 1-2 bi ra mà vẫn giữ được cú kế. Nếu chưa có lợi, đánh phòng thủ và chờ.',
     dia:{balls:[{x:20,y:30,c:W},{x:60,y:24,c:R},{x:64,y:27,c:R},{x:62,y:30,c:R},{x:66,y:31,c:R},{x:40,y:38,c:R}],arrows:[[23,30,55,26]]}},
   {key:'frozen',name:'Bi mục tiêu sát băng',tag:'Sát băng',
-    sit:'Bi mục tiêu dính/sát mặt băng, dễ trượt vì băng "nuốt" bi.',
-    fix:'Ngắm sao cho bi cái chạm BI và BĂNG gần như cùng lúc. Thêm một chút xoáy ngoài (outside english) để bù throw. Lực vừa phải — quá mạnh bi sẽ nhảy khỏi băng. Nếu góc xấu, cân nhắc safety đẩy bi dọc băng.',
+    sit:'Bi mục tiêu dính/sát mặt băng, dễ trượt vì băng “nuốt” bi.',
+    fix:'Ngắm sao cho bi cái chạm bi và băng gần như cùng lúc. Thêm một chút xoáy ngoài (outside english) để bù độ văng. Lực vừa phải, quá mạnh bi sẽ nhảy khỏi băng. Nếu góc xấu, cân nhắc phòng thủ đẩy bi dọc băng.',
     dia:{balls:[{x:24,y:30,c:W},{x:70,y:8,c:R}],line:[27,29,68,9]}},
-  {key:'snooker',name:'Bị che (snooker)',tag:'Kick/giải',
-    sit:'Một bi chắn mất đường thẳng tới bi mục tiêu — không đánh thẳng được.',
-    fix:'Tính cú KICK: dùng hệ gương (góc tới = góc phản) đánh bi cái chạm 1 băng rồi ra bi mục tiêu — dùng tab Góc phản xạ để ướm đường. Nếu khó ăn, ưu tiên cú giải an toàn: chạm đúng bi mục tiêu (tránh phạm lỗi) và để lại thế khó cho đối thủ.',
+  {key:'snooker',name:'Bị che (snooker)',tag:'A băng/giải',
+    sit:'Một bi chắn mất đường thẳng tới bi mục tiêu, không đánh thẳng được.',
+    fix:'Tính cú a băng (kick): dùng hệ gương (góc tới bằng góc phản) đánh bi cái chạm 1 băng rồi ra bi mục tiêu. Nếu khó ăn, ưu tiên cú giải an toàn: chạm đúng bi mục tiêu (tránh phạm lỗi) và để lại thế khó cho đối thủ.',
     dia:{balls:[{x:22,y:34,c:W},{x:50,y:30,c:G},{x:78,y:22,c:R}],arrows:[[24,33,52,10],[52,10,76,22]]}},
   {key:'thincut',name:'Cú cắt quá mỏng',tag:'Cắt mỏng',
-    sit:'Góc cắt rất mỏng (gần 75–80°), xác suất vào thấp và dễ mất bi cái.',
-    fix:'Hỏi: có đường BANK hay COMBO chắc hơn không? Nếu vẫn cắt: ngắm điểm chạm thật rõ, lực vừa, KHÔNG cố ra bi xa (mỏng + mạnh = mất kiểm soát). Thường cú safety hoặc bank lại là lựa chọn khôn hơn cú cắt mỏng liều.',
+    sit:'Góc cắt rất mỏng (gần 75-80°), xác suất vào thấp và dễ mất bi cái.',
+    fix:'Hỏi trước: có đường băng hay combo chắc hơn không? Nếu vẫn cắt thì ngắm điểm chạm thật rõ, lực vừa, không cố ra bi xa (mỏng mà mạnh là mất kiểm soát). Cú phòng thủ hoặc đánh băng thường khôn hơn cú cắt mỏng liều.',
     dia:{balls:[{x:30,y:40,c:W},{x:64,y:26,c:R}],line:[33,39,62,27],arrows:[[66,25,92,18]]}},
   {key:'eightblocked',name:'Bi 8 bị che',tag:'Cuối ván',
     sit:'Còn mỗi bi 8 nhưng đường vào lỗ bị một bi đối thủ chặn.',
-    fix:'Ba lựa chọn theo thứ tự an toàn: (1) đổi lỗ khác đang trống; (2) combo/bank nếu đường rõ; (3) nếu cả hai đều rủi ro, đánh safety giấu bi cái — thua lượt còn hơn để hớ cho đối thủ ăn nốt. Đừng liều cú 50/50 khi đang dẫn.',
+    fix:'Ba lựa chọn theo thứ tự an toàn: (1) đổi lỗ khác đang trống; (2) combo hoặc đánh băng nếu đường rõ; (3) nếu cả hai đều rủi ro, đánh phòng thủ giấu bi cái: mất lượt còn hơn để hớ cho đối thủ ăn nốt. Đừng liều cú 50/50 khi đang dẫn.',
     dia:{balls:[{x:26,y:26,c:W},{x:58,y:26,c:G},{x:72,y:26,c:R}],line:[29,26,55,26]}},
   {key:'noposition',name:'Đường ra bi bị chặn',tag:'Ra bi 2 băng',
     sit:'Ăn được bi trước mặt nhưng bi cái sẽ kẹt, không có cú kế.',
-    fix:'Đừng chỉ nghĩ "vào lỗ". Tìm đường ra bi 2 băng: cho bi cái chạm băng rồi quay về vùng trống có cú kế. Chọn lực và xoáy để điều bi cái — nếu không có đường ra tốt, cân nhắc đổi thứ tự bi hoặc đánh chắc + để bi cái an toàn.',
+    fix:'Đừng chỉ nghĩ “vào lỗ”. Tìm đường ra bi 2 băng: cho bi cái chạm băng rồi quay về vùng trống có cú kế. Chọn lực và xoáy để điều bi cái; nếu không có đường ra tốt, cân nhắc đổi thứ tự bi hoặc đánh chắc và để bi cái an toàn.',
     dia:{balls:[{x:40,y:30,c:W},{x:62,y:20,c:R},{x:24,y:40,c:Y}],arrows:[[42,30,88,44],[88,44,40,46]]}},
-  {key:'doublekiss',name:'Nguy cơ "hôn" bi (double kiss)',tag:'Tránh chạm lại',
-    sit:'Cắt mỏng bi sát băng — bi cái dễ chạm LẠI bi mục tiêu lần hai, làm hỏng cú.',
-    fix:'Đưa bi cái RỜI khỏi đường bi mục tiêu ngay sau chạm: thêm chút xoáy phù hợp hoặc đổi góc để bi cái né ra. Nếu không tránh được, chọn cú khác — double kiss vừa trượt vừa để lại thế xấu.',
+  {key:'doublekiss',name:'Nguy cơ “hôn” bi (double kiss)',tag:'Tránh chạm lại',
+    sit:'Cắt mỏng bi sát băng, bi cái dễ chạm lại bi mục tiêu lần hai, làm hỏng cú.',
+    fix:'Đưa bi cái rời khỏi đường bi mục tiêu ngay sau chạm: thêm chút xoáy phù hợp hoặc đổi góc để bi cái né ra. Nếu không tránh được, chọn cú khác: chạm lại (double kiss) vừa trượt vừa để lại thế xấu.',
     dia:{balls:[{x:26,y:12,c:W},{x:60,y:9,c:R}],line:[29,12,58,10],arrows:[[60,9,84,20]]}},
   {key:'scratchrisk',name:'Dễ chết cái vào lỗ',tag:'Tránh chết cái',
     sit:'Cú thẳng vào lỗ góc, bi cái có xu hướng lăn theo vào luôn lỗ đó.',
-    fix:'Dùng cú DỪNG hoặc RÚT nhẹ để bi cái không theo. Hoặc lệch một chút cho bi cái đi ngang. Đừng đánh tâm bi lực mạnh — bi cái sẽ theo chân bi mục tiêu xuống lỗ.',
+    fix:'Dùng cú dừng hoặc trô nhẹ để bi cái không theo. Hoặc lệch một chút cho bi cái đi ngang. Đừng đánh tâm bi lực mạnh, bi cái sẽ theo chân bi mục tiêu xuống lỗ.',
     dia:{balls:[{x:24,y:26,c:W},{x:70,y:16,c:R}],line:[27,25,69,17]}},
   {key:'twoway',name:'Cú hai đường (ăn hoặc an toàn)',tag:'Cú 2 mục đích',
     sit:'Cú khó ~50/50, nếu trượt sẽ tặng thế đẹp cho đối thủ.',
-    fix:'Chọn đường sao cho: nếu vào thì tốt, nếu trượt thì bi cái vẫn về chỗ an toàn. Điều chỉnh lực để "trượt cũng an toàn" — đây là cú khôn nhất khi thế 50/50.',
+    fix:'Chọn đường sao cho: nếu vào thì tốt, nếu trượt thì bi cái vẫn về chỗ an toàn. Điều chỉnh lực để “trượt cũng an toàn”. Gặp thế 50/50, đó là cú khôn nhất.',
     dia:{balls:[{x:22,y:34,c:W},{x:58,y:22,c:R}],line:[25,33,56,23],arrows:[[60,21,88,10],[60,23,86,40]]}},
   {key:'railcue',name:'Bi cái dính băng',tag:'Cái sát băng',
-    sit:'Bi cái sát/dính mặt băng — không đánh thấp hay xoáy mạnh được.',
-    fix:'Chỉ đánh được nửa trên hoặc tâm bi. Đưa cơ SONG SONG mặt băng, tránh chọc xuống làm nhảy bi. Giảm kỳ vọng ra bi, ưu tiên cú chắc và giữ thế.',
+    sit:'Bi cái sát/dính mặt băng, không đánh thấp hay xoáy mạnh được.',
+    fix:'Chỉ đánh được nửa trên hoặc tâm bi. Đưa cơ song song mặt băng, tránh chọc xuống làm nhảy bi. Giảm kỳ vọng ra bi, ưu tiên cú chắc và giữ thế.',
     dia:{balls:[{x:20,y:9,c:W},{x:60,y:24,c:R}],line:[23,10,58,23]}},
   {key:'lastpos',name:'Ra bi cho bi kết (8/9)',tag:'Ra bi kết',
     sit:'Còn bi áp chót; ăn xong phải để bi cái vào đúng chỗ đánh bi 8/9.',
-    fix:'Lên kế hoạch NGƯỢC: bi kết cần bi cái ở đâu → chọn đường ra bi cho cú áp chót theo đó. Ưu tiên vùng ra bi RỘNG thay vì điểm hẹp. Ăn chắc + ra bi khá hơn là cố hoàn hảo rồi hỏng.',
+    fix:'Lên kế hoạch ngược: bi kết cần bi cái ở đâu, rồi chọn đường ra bi cho cú áp chót theo đó. Ưu tiên vùng ra bi rộng, bỏ điểm hẹp. Ăn chắc, ra bi khá còn hơn cố hoàn hảo rồi hỏng.',
     dia:{balls:[{x:30,y:36,c:W},{x:52,y:26,c:R},{x:80,y:16,c:Y}],line:[33,35,51,27],arrows:[[53,25,78,17]]}},
-  {key:'clustersafe',name:'Phá cụm mà vẫn an toàn',tag:'Phá + safe',
+  {key:'clustersafe',name:'Phá cụm mà vẫn an toàn',tag:'Phá và thủ',
     sit:'Cần tách cụm bi nhưng nếu tách hớ, đối thủ ăn hết.',
-    fix:'Đánh một cú đang ăn sao cho bi cái chạm NHẸ rìa cụm (tách 1 bi) rồi về chỗ khó cho đối thủ. Không có cú ăn đi kèm thì safety đẩy nhẹ vào cụm và giấu bi cái, chờ thế tốt hơn.',
+    fix:'Đánh một cú đang ăn sao cho bi cái chạm nhẹ rìa cụm (tách 1 bi) rồi về chỗ khó cho đối thủ. Không có cú ăn đi kèm thì phòng thủ: đẩy nhẹ vào cụm và giấu bi cái, chờ thế tốt hơn.',
     dia:{balls:[{x:22,y:30,c:W},{x:58,y:24,c:R},{x:61,y:27,c:R},{x:59,y:30,c:R},{x:40,y:40,c:Y}],arrows:[[25,30,55,26]]}},
-  {key:'longsafe',name:'Safety đường dài',tag:'Safety dài',
+  {key:'longsafe',name:'Phòng thủ đường dài',tag:'Thủ đường dài',
     sit:'Không có cú ăn; cần khóa bi cái xa để đối thủ khó.',
-    fix:'Đẩy bi mục tiêu về một đầu bàn và bi cái về đầu KIA — càng xa nhau càng khó. Kiểm soát lực để cả hai bi dừng đúng ý. Ẩn được bi cái sau bi khác (snooker) là điểm cộng lớn.',
+    fix:'Đẩy bi mục tiêu về một đầu bàn và bi cái về đầu kia: càng xa nhau càng khó. Kiểm soát lực để cả hai bi dừng đúng ý. Ẩn được bi cái sau bi khác (snooker) là điểm cộng lớn.',
     dia:{balls:[{x:18,y:26,c:W},{x:80,y:26,c:R}],arrows:[[21,26,40,26],[80,26,90,30]]}},
-  {key:'combovsbank',name:'Chọn combo hay bank?',tag:'Ra quyết định',
-    sit:'Bi khó ăn trực tiếp; vừa có đường combo vừa có đường bank.',
-    fix:'Chọn đường ÍT biến số hơn: combo cần 2 điểm chạm chuẩn, bank cần đọc góc + lực. Combo gần & thẳng hàng thì ưu tiên combo; khoảng bank quen thì bank. Không rõ đường nào chắc thì safety.',
+  {key:'combovsbank',name:'Chọn combo hay đánh băng?',tag:'Ra quyết định',
+    sit:'Bi khó ăn trực tiếp; vừa có đường combo vừa có đường băng.',
+    fix:'Chọn đường ít biến số hơn: combo cần 2 điểm chạm chuẩn, đánh băng cần đọc góc và lực. Combo gần và thẳng hàng thì ưu tiên combo; góc băng quen tay thì đánh băng. Không rõ đường nào chắc thì phòng thủ.',
     dia:{balls:[{x:24,y:34,c:W},{x:48,y:30,c:R},{x:60,y:30,c:R}],arrows:[[50,29,80,12]]}},
 ];
 // Sơ đồ bài tập/thế khó vẽ cho bàn cũ (tâm y≈27); bàn mới 2:1 có tâm y=30 → dịch xuống 3 để căn giữa.
@@ -623,7 +630,7 @@ const uid=(p)=> p+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString
 
 /* ---- Tab (gộp gọn còn 5; cho phép đổi vị trí) ---- */
 const TAB_DEFS=[
-  {id:'pre',   lab:'Tâm & Thân'},
+  {id:'pre',   lab:'Tâm và Thân'},
   {id:'table', lab:'Thi đấu'},
   {id:'log',   lab:'Nhật ký'},
   {id:'train', lab:'Rèn luyện'},
@@ -687,64 +694,64 @@ function orderedOpts(group){
   const map={}; SEG_DEFS[group].items.forEach(i=>{ map[i[0]]=i; });
   return segKeys(group).map(k=>map[k]);
 }
-/* MindTab đã gộp: Nhịp thở + Nhắc nhở chuyển sang tab Thi đấu (AtTable), Nhạc về Tâm & Thân (PreMatch). */
+/* MindTab đã gộp: Nhịp thở + Nhắc nhở chuyển sang tab Thi đấu (AtTable), Nhạc về Tâm và Thân (PreMatch). */
 
-/* ---- Tâm & Thân: mindset + khởi động + nhạc ---- */
+/* ---- Tâm và Thân: mindset + khởi động + nhạc ---- */
 const STRETCHES=[
   {n:'Xoay cổ tay',        h:'Đan hai tay, xoay cổ tay theo cả hai chiều.', s:25},
-  {n:'Duỗi–gập cổ tay',    h:'Duỗi thẳng tay, kéo nhẹ bàn tay lên rồi xuống.', s:25},
+  {n:'Duỗi, gập cổ tay',    h:'Duỗi thẳng tay, kéo nhẹ bàn tay lên rồi xuống.', s:25},
   {n:'Xoay vai',           h:'Xoay hai vai ra sau, rồi ra trước, biên độ rộng.', s:25},
   {n:'Kéo giãn vai sau',   h:'Đưa một tay ngang ngực, tay kia ép nhẹ; đổi bên.', s:25},
-  {n:'Nghiêng & xoay cổ',  h:'Nghiêng đầu sang hai bên rồi xoay nhẹ, không giật.', s:20},
+  {n:'Nghiêng và xoay cổ',  h:'Nghiêng đầu sang hai bên rồi xoay nhẹ, không giật.', s:20},
   {n:'Vặn nhẹ thân/hông',  h:'Hai tay chống hông, xoay eo mở khớp hông.', s:20},
-  {n:'Bung & nắm ngón tay',h:'Nắm chặt rồi xòe mạnh các ngón 10 lần, làm nóng bàn tay.', s:20},
+  {n:'Bung và nắm ngón tay',h:'Nắm chặt rồi xòe mạnh các ngón 10 lần, làm nóng bàn tay.', s:20},
   {n:'Xoay cánh tay',      h:'Vẽ vòng tròn lớn bằng cả cánh tay, đổi hai chiều.', s:20},
-  {n:'Ép ngón & cổ tay',   h:'Duỗi thẳng tay, dùng tay kia kéo nhẹ các ngón về sau.', s:20},
+  {n:'Ép ngón và cổ tay',   h:'Duỗi thẳng tay, dùng tay kia kéo nhẹ các ngón về sau.', s:20},
   {n:'Nghiêng thân',       h:'Một tay giơ cao, nghiêng người sang bên; đổi bên.', s:20},
   {n:'Hít thở sâu',        h:'Ba hơi thở sâu, thả lỏng vai và hàm trước khi vào trận.', s:15},
 ];
 const WAR_QUOTES=[
-  'Vào bàn là để THẮNG — không phải để hy vọng.',
+  'Vào bàn là để thắng, không phải để hy vọng.',
   'Áp lực là đặc quyền: chỉ kẻ mạnh mới được đứng đây.',
   'Đối thủ cũng đang run. Việc của mày là bình tĩnh hơn.',
   'Mỗi cú là một trận nhỏ. Thắng từng cú là thắng cả ván.',
-  'Không có cú may rủi — chỉ có chuẩn bị gặp cơ hội.',
+  'Không có cú may rủi, chỉ có chuẩn bị gặp cơ hội.',
   'Đánh như thể mày đã thắng. Tự tin dẫn đường cơ.',
-  'Kẻ thắng không phải ít sai, mà là bình tĩnh sau cái sai.',
+  'Ai cũng đánh hỏng. Người thắng là người bình tĩnh lại sau cú hỏng.',
   'Tập trung vào cú trước mặt. Cúp vô địch tính sau.',
   'Bàn này là của mày. Cứ đòi lấy nó.',
   'Càng căng càng chậm lại. Bản lĩnh nằm ở hơi thở.',
-  'Đầu lạnh, tim nóng — đó là cách thắng.',
+  'Đầu lạnh, tim nóng: đó là cách thắng.',
   'Đã cầm cơ thì chơi tới cùng. Sợ thua thì đừng đánh.',
-  'Người giỏi không đợi cảm hứng — họ dựa vào thói quen.',
+  'Người giỏi không đợi cảm hứng, họ dựa vào thói quen.',
   'Lì đòn, giữ vững, kết liễu khi có cơ hội.',
   'Thắng bắt đầu từ cú phá. Vào bàn với khí thế.',
   'Không ai thắng bằng cách sợ thua. Đánh để thắng.',
   'Mỗi cú dễ là một điểm. Đừng coi thường cú nào.',
   'Bình tĩnh khi dẫn, lì đòn khi bị rượt.',
-  'Tự tin không phải là không run — là run mà vẫn bắn chuẩn.',
+  'Tay vẫn run mà cú bắn vẫn chuẩn, thế là tự tin.',
   'Đối thủ mạnh giúp mày giỏi lên. Cảm ơn rồi đánh bại họ.',
   'Tập trung vào quy trình, điểm số tự tới.',
   'Cú quan trọng nhất là cú tiếp theo.',
   'Thắng cái đầu trước, thắng cái bàn sau.',
   'Áp lực là khi mày quan tâm. Biến nó thành tập trung.',
-  'Đừng đánh nhanh hơn — hãy đánh chắc hơn.',
+  'Đừng đánh nhanh hơn, hãy đánh chắc hơn.',
   'Mỗi buổi tập là một viên gạch xây tường thành.',
   'Khi mệt mỏi, kỷ luật thay cho cảm hứng.',
   'Người vô địch là người đứng dậy thêm một lần.',
-  'Làm chủ bi cái là làm chủ ván cờ.',
+  'Làm chủ bi cái là làm chủ ván đấu.',
   'Không kiểm soát được đối thủ. Kiểm soát được cú của mày.',
   'Bàn không nói dối. Cứ đánh đúng, nó sẽ trả công.',
   'Thắng nhờ trăm cú nhàm chán, không nhờ một cú xuất thần.',
-  'Bình tĩnh không phải bẩm sinh — là chọn lựa từng cú.',
+  'Bình tĩnh do bạn chọn lại ở từng cú, không ai sinh ra đã có.',
   'Đừng chứng minh cho ai. Chỉ đánh cú của mình.',
   'Cú khó cũng chỉ là cú dễ mà mày chưa tập đủ.',
   'Giữ nhịp của mày, đối thủ sẽ phải chơi theo.',
   'Thua một ván, học một bài. Không ván nào phí.',
   'Tay lạnh, đầu tỉnh, mắt trên bi mục tiêu.',
   'Đừng sợ cơ hội. Mày sinh ra để đứng ở đây.',
-  'Khó khăn là bộ lọc — nó loại người vội vàng.',
-  'Một safety đúng lúc đáng giá bằng ba cú ăn.',
+  'Khó khăn là bộ lọc, loại bỏ người vội vàng.',
+  'Một cú phòng thủ đúng lúc đáng giá bằng ba cú ăn.',
   'Đánh chắc khi dẫn, đánh gan khi bị dồn.',
   'Cơ trong tay, thế trong đầu, thắng trong tim.',
   'Mỗi lần cúi xuống bàn là một lời hứa với chính mình.',
@@ -800,7 +807,7 @@ function NotifBell(){
         <div className="notifpanel">
           <div className="notifhead">Nhắc nhở tuần này</div>
           {count===0
-            ? <div className="notifempty">✅ Đang đúng kế hoạch tuần này — cứ giữ nhịp vậy nhé!</div>
+            ? <div className="notifempty">✅ Đang đúng kế hoạch tuần này, cứ giữ nhịp nhé!</div>
             : items.map(it=><button key={it.key} className="notifitem" onClick={goTrain}>{it.text}</button>)}
         </div>
       </>}
@@ -968,7 +975,7 @@ function Metronome(){
         <button className="btn ghost" onClick={()=>setSound(s=>!s)}>{sound?'🔊 Tiếng':'🔇 Tắt tiếng'}</button>
       </div>
       <div className="muted" style={{fontSize:'0.8125rem',textAlign:'center',maxWidth:320,lineHeight:1.5}}>
-        Đưa cơ theo tiếng tách để nhịp tay đều và mượt. Chậm (50–60) cho cú chuẩn xác.
+        Đưa cơ theo tiếng tách để nhịp tay đều và mượt. Chậm (50-60) cho cú chuẩn xác.
       </div>
     </div>
   );
@@ -1016,7 +1023,7 @@ function Breathe(){
       </div>
       <div className="sub">
         {pat.note}<br/>
-        {on? <b style={{color:'var(--gold)'}}>{cycles} vòng hoàn thành</b> : 'Làm 3–4 vòng để tay vững trước cú khó.'}
+        {on? <b style={{color:'var(--gold)'}}>{cycles} vòng hoàn thành</b> : 'Làm 3-4 vòng để tay vững trước cú khó.'}
       </div>
       {on
         ? <button className="btn ghost wide" onClick={stop}>⏹ Dừng</button>
@@ -1171,7 +1178,7 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
           }
         }
         catch(e2){
-          if(/already|registered|exists/i.test(e2.message||'')) setAmsg('Email đã có tài khoản — nhập đúng mật khẩu để đăng nhập.');
+          if(/already|registered|exists/i.test(e2.message||'')) setAmsg('Email đã có tài khoản. Nhập đúng mật khẩu để đăng nhập.');
           else setAmsg('Lỗi: '+(e2.message||'không đăng ký được'));
         }
       } else setAmsg('Lỗi: '+(err.message||'không đăng nhập được'));
@@ -1196,7 +1203,7 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
         if(!data||typeof data!=='object') throw 0;
         const keys=Object.keys(data).filter(k=>k.indexOf('nc.')===0);
         if(!keys.length) throw 0;
-        if(!window.confirm('Nhập sẽ GHI ĐÈ dữ liệu hiện tại trên máy này. Tiếp tục?')) return;
+        if(!window.confirm('Nhập sẽ ghi đè dữ liệu hiện tại trên máy này. Tiếp tục?')) return;
         keys.forEach(k=>localStorage.setItem(k, typeof data[k]==='string'?data[k]:JSON.stringify(data[k])));
         if(cuser){ localStorage.removeItem('nc._syncAt'); cloudPush().finally(()=>location.reload()); }
         else location.reload();
@@ -1224,12 +1231,12 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
       {id:'demoT4',date:d(7),drill:'follow_draw',score:6,max:10},
     ];
     const merge=(key,demo)=>{ const cur=store.get(key,[])||[]; const ids=new Set(cur.map(x=>x.id)); const add=demo.filter(x=>!ids.has(x.id)); store.set(key,[...add,...cur]); };
-    if(!window.confirm('Nạp dữ liệu mẫu (5 trận, 2 thế bi, vài buổi tập) để xem thử? Sẽ THÊM vào dữ liệu hiện có; xoá lại được sau.')) return;
+    if(!window.confirm('Nạp dữ liệu mẫu (5 trận, 2 thế bi, vài buổi tập) để xem thử? Dữ liệu mẫu được thêm vào dữ liệu hiện có, xoá lại được sau.')) return;
     merge('nc.matches',M); merge('nc.positions',P); merge('nc.training',T);
     if(cuser){ localStorage.removeItem('nc._syncAt'); cloudPush().finally(()=>location.reload()); } else location.reload();
   };
   const clearAll=()=>{
-    if(!window.confirm('Xoá TOÀN BỘ dữ liệu (trận, thế bi, lỗi, tập luyện...) trên máy này? Cài đặt & giao diện được giữ lại. Không hoàn tác được.')) return;
+    if(!window.confirm('Xoá toàn bộ dữ liệu (trận, thế bi, lỗi, tập luyện...) trên máy này? Cài đặt và giao diện được giữ lại. Không hoàn tác được.')) return;
     DATA_KEYS.forEach(k=>localStorage.removeItem(k));
     if(cuser){ localStorage.removeItem('nc._syncAt'); cloudPush().finally(()=>location.reload()); } else location.reload();
   };
@@ -1266,7 +1273,7 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
                       </div>}
                 </>
               : <>
-                  <div className="muted small" style={{marginBottom:8}}>Đăng nhập để đồng bộ nhật ký & dữ liệu giữa máy tính và điện thoại.</div>
+                  <div className="muted small" style={{marginBottom:8}}>Đăng nhập để đồng bộ nhật ký và dữ liệu giữa máy tính với điện thoại.</div>
                   <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email" style={{marginBottom:6}}/>
                   <div style={{display:'flex',gap:6,alignItems:'stretch'}}>
                     <input type={showPass?'text':'password'} value={pass} onChange={e=>setPass(e.target.value)} placeholder="Mật khẩu (≥6 ký tự)" style={{flex:1,minWidth:0}}/>
@@ -1299,7 +1306,7 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
               </button>)}
           </div>
           <div className="muted" style={{fontSize:'0.75rem',marginTop:8,lineHeight:1.5}}>
-            Đổi cỡ chữ cho toàn app. Cỡ đang dùng: <b style={{color:'var(--soft)'}}>{FONT_SIZES.find(f=>f.key===fsize)?.name} ({fsPx(fsize)}px)</b> — đoạn này to nhỏ theo ngay để bạn thấy trước khi đóng.
+            Đổi cỡ chữ cho toàn app. Cỡ đang dùng: <b style={{color:'var(--soft)'}}>{FONT_SIZES.find(f=>f.key===fsize)?.name} ({fsPx(fsize)}px)</b>. Đoạn này to nhỏ theo ngay để bạn xem trước khi đóng.
           </div>
         </div>
         <div className="field">
@@ -1342,7 +1349,7 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
         </div>
         <div className="field">
           <label>🎲 Dữ liệu mẫu</label>
-          <div className="muted" style={{fontSize:'0.75rem',marginBottom:8,lineHeight:1.5}}>Nạp vài trận & thế bi mẫu để xem app hoạt động thế nào. Hoặc xoá sạch để bắt đầu lại.</div>
+          <div className="muted" style={{fontSize:'0.75rem',marginBottom:8,lineHeight:1.5}}>Nạp vài trận và thế bi mẫu để xem app hoạt động thế nào. Hoặc xoá sạch để bắt đầu lại.</div>
           <div style={{display:'flex',gap:10}}>
             <button className="btn ghost" style={{flex:1}} onClick={loadDemo}>🎲 Nạp mẫu</button>
             <button className="btn ghost" style={{flex:1,color:'var(--danger)'}} onClick={clearAll}>🗑 Xoá toàn bộ</button>
@@ -1350,7 +1357,7 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
         </div>
         <div className="muted" style={{fontSize:'0.75rem',lineHeight:1.6,marginTop:8}}>
           <b style={{color:'var(--soft)'}}>Mẹo dùng:</b><br/>
-          • <b>Nhịp thở</b>: chọn Hộp hoặc 4-7-8, làm 3–4 vòng khi hồi hộp.<br/>
+          • <b>Nhịp thở</b>: chọn Hộp hoặc 4-7-8, làm 3-4 vòng khi hồi hộp.<br/>
           • <b>Đếm nhịp</b>: bật tiếng tách, đưa cơ theo nhịp cho đều tay (Gõ nhịp để tự dò BPM).<br/>
           • <b>Routine</b>: chạm tích từng bước, sửa theo thói quen riêng.<br/>
           • <b>Nhật ký → Rèn luyện</b>: ghi lỗi sau mỗi trận, app gợi ý bài tập đúng điểm yếu.
@@ -1523,14 +1530,14 @@ function MatchLog(){
             <button onClick={()=>setAnalysis(null)} className="xbtn">✕</button>
           </div>
           {analysis.fresh.length>0 && <div className="small" style={{marginTop:6}}>🆕 <b>Lỗi mới:</b> {analysis.fresh.join(', ')}</div>}
-          {analysis.heavy.length>0 && <div className="small" style={{marginTop:6}}>⚠️ <b>Lặp nhiều — nên tập:</b> {analysis.heavy.join(', ')}</div>}
+          {analysis.heavy.length>0 && <div className="small" style={{marginTop:6}}>⚠️ <b>Lặp nhiều, nên tập:</b> {analysis.heavy.join(', ')}</div>}
           {analysis.detected&&analysis.detected.length>0 && <div className="small" style={{marginTop:6}}>🔎 <b>Tự nhận ra từ ghi chú:</b> {analysis.detected.join(', ')}</div>}
           <div className="muted small" style={{marginTop:6}}>Mở tab <b>Rèn luyện → Tổng hợp</b> để xem lỗi và bài tập gợi ý; dựng thế bi khó ở <b>Thi đấu → Điều bi</b>.</div>
         </div>}
 
       {view2==='log' && list.length===0 &&
         <Empty ico="📓" t="Chưa ghi trận nào"
-          s="Ghi lại kết quả, đối thủ và lỗi mắc phải sau mỗi trận — app tự tổng kết tỉ lệ thắng và lỗi bạn hay lặp."/>}
+          s="Ghi lại kết quả, đối thủ và lỗi mắc phải sau mỗi trận, app tự tổng kết tỉ lệ thắng và lỗi bạn hay lặp."/>}
 
       {view2==='log' && list.length>0 && <>
         <div className="statstrip">
@@ -1587,7 +1594,7 @@ function MatchLog(){
               {opps.length>=2 &&
                 <div className="card" style={{padding:'12px 14px',marginTop:8}}>
                   <div className="h" style={{marginBottom:8}}>🏆 Tỉ lệ thắng theo đối thủ</div>
-                  {rankTop.map(o=><Bar key={o.name} label={o.name} right={o.w+'–'+o.l+(o.d?(' ('+o.d+'h)'):'')+' · '+oppWr(o)+'%'} val={o.w} max={o.w+o.l}/>)}
+                  {rankTop.map(o=><Bar key={o.name} label={o.name} right={o.w+'-'+o.l+(o.d?(' ('+o.d+'h)'):'')+' · '+oppWr(o)+'%'} val={o.w} max={o.w+o.l}/>)}
                   {(domin||nemesis) &&
                     <div className="small" style={{marginTop:8,display:'flex',flexWrap:'wrap',gap:'4px 14px'}}>
                       {domin && <span>😤 Áp đảo: <b style={{color:'var(--ok)'}}>{domin.name}</b> ({oppWr(domin)}%)</span>}
@@ -1737,7 +1744,7 @@ function DieuBiAdvisor(){
               <circle cx={50+appTip.x*46} cy={50+appTip.y*46} r="9" fill="var(--accent)" stroke="#04231a" strokeWidth="1.5"/>
             </svg>
             <div style={{flex:1,minWidth:150}}>
-              <div><b>{tipLabel(appTip)}</b> <span className="muted small">— đầu cơ</span></div>
+              <div><b>{tipLabel(appTip)}</b> <span className="muted small">· đầu cơ</span></div>
               <div className="muted small" style={{marginTop:2}}>Lực <b>{o.speed<1.3?'nhẹ':o.speed<2.3?'vừa':'chắc'}</b> · {o.speed.toFixed(1)} m/s</div>
               <div style={{marginTop:6}}>
                 {o.onTarget?<span className="chip on">✓ tới đích ({(o.missBy*100).toFixed(1)}cm)</span>:<span className="chip">gần nhất {Math.round(o.missBy*100)}cm</span>}
@@ -1777,7 +1784,7 @@ function PositionsView(){
       <div key={p.id} className="card" style={{padding:12,opacity:p.done?0.72:1}}>
         <MiniTable dia={posDia(p)}/>
         {p.note&&<div className="muted preline" style={{fontSize:'0.8125rem',marginTop:8}}>“{p.note}”</div>}
-        <div className="muted small" style={{marginTop:6}}>Bạn đánh: <b style={{color:'var(--accent)'}}>{p.tip?tipLabel(p.tip):'—'}</b> · <span style={{color:'var(--gold)'}}>gợi ý: {tipLabel(sug)}</span></div>
+        <div className="muted small" style={{marginTop:6}}>Bạn đánh: <b style={{color:'var(--accent)'}}>{p.tip?tipLabel(p.tip):'chưa ghi'}</b> · <span style={{color:'var(--gold)'}}>gợi ý: {tipLabel(sug)}</span></div>
         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:8}}>
           <span className="muted small">{fmtDate(p.date)}</span>
           <div style={{display:'flex',gap:8}}>
@@ -1804,7 +1811,7 @@ function PositionsView(){
       </div>
       {todo.length>0 &&
         <div className="card" style={{padding:'12px 14px',marginTop:8}}>
-          <div className="drow" style={{marginBottom:8}}><b style={{fontSize:'0.875rem'}}>📊 Đầu cơ &amp; thế bi còn kém</b><span className="muted small">{todo.length} thế cần tập</span></div>
+          <div className="drow" style={{marginBottom:8}}><b style={{fontSize:'0.875rem'}}>📊 Đầu cơ và thế bi còn kém</b><span className="muted small">{todo.length} thế cần tập</span></div>
           {tipRows.map(([l,n])=>(
             <Bar key={l} label={'Đầu cơ: '+l} right={n+' thế'} val={n} max={tMax}/>))}
         </div>}
@@ -1852,13 +1859,13 @@ function SummaryView(){
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
       <div className="h">Tổng hợp từ Nhật ký</div>
-      <div className="tsub">Toàn cảnh cần luyện: kỹ thuật, tâm lý và thế bi — rút từ nhật ký của bạn.</div>
+      <div className="tsub">Toàn cảnh cần luyện: kỹ thuật, tâm lý và thế bi, rút từ nhật ký của bạn.</div>
       <div className="drow" style={{margin:'8px 0 2px'}}>
         <span className="muted small">🧾 Phân tích {matches.length} trận · lúc {stamp}</span>
         <button className="chip" onClick={reAnalyze}>🔄 Phân tích lại</button>
       </div>
       {empty
-        ? <Empty ico="📊" t="Chưa có dữ liệu" s="Ghi vài trận (kèm lỗi & ghi chú) và dựng thế bi ở mục Điều bi — mọi thứ tự tổng hợp về đây."/>
+        ? <Empty ico="📊" t="Chưa có dữ liệu" s="Ghi vài trận (kèm lỗi và ghi chú), dựng thế bi ở mục Điều bi, app tự tổng hợp về đây."/>
         : <>
           <div className="statstrip">
             <div className="stat"><b>{tech.reduce((s,r)=>s+r[1],0)}</b><small>lỗi kỹ thuật</small></div>
@@ -1867,7 +1874,7 @@ function SummaryView(){
           </div>
           {tech.length>0 && <>
             <div className="h2">🔧 Kỹ thuật cần tập</div>
-            <div className="tsub" style={{marginBottom:2}}>Lỗi kỹ thuật hay mắc — kèm cách sửa &amp; bài nên tập.</div>
+            <div className="tsub" style={{marginBottom:2}}>Lỗi kỹ thuật hay mắc, kèm cách sửa và bài nên tập.</div>
             <div className="list">{tech.slice(0,8).map(r=>drillRow(r,techMax))}</div>
           </>}
           {psy.length>0 && <>
@@ -1889,7 +1896,7 @@ function SummaryView(){
                   <div style={{width:96,flex:'none'}}><MiniTable dia={posDia(p)}/></div>
                   <div style={{flex:1,minWidth:0}}>
                     {p.note && <div className="preline" style={{fontSize:'0.8125rem',lineHeight:1.4}}>{p.note}</div>}
-                    <div className="muted small" style={{marginTop:3}}>bạn đánh: {p.tip?tipLabel(p.tip):'—'} · <span style={{color:'var(--gold)'}}>gợi ý: {tipLabel(sug)}</span></div>
+                    <div className="muted small" style={{marginTop:3}}>bạn đánh: {p.tip?tipLabel(p.tip):'chưa ghi'} · <span style={{color:'var(--gold)'}}>gợi ý: {tipLabel(sug)}</span></div>
                     <div className="muted small" style={{marginTop:2}}>{fmtDate(p.date)} · <span style={{color:'var(--accent)'}}>🎱 Điều bi ›</span></div>
                   </div>
                 </div>); })}
@@ -1999,7 +2006,7 @@ function PositionEditor({init,onSave,onDel,close}){
             <input type="range" min="0" max="100" value={Math.round(power*100)} onChange={e=>setPower(+e.target.value/100)} style={{width:'100%',accentColor:'var(--gold)'}}/></div>}
 
         <div className="field"><label>Ghi chú (điều bi sai chỗ nào, nên đánh thế nào)</label>
-          <textarea rows="3" value={note} onChange={e=>setNote(e.target.value)} placeholder="VD: định ra giữa bàn nhưng bi cái đi quá, kẹt sau bi 10..."/></div>
+          <textarea rows="3" value={note} onChange={e=>setNote(e.target.value)} placeholder="Ví dụ: định ra giữa bàn nhưng bi cái đi quá, kẹt sau bi 10..."/></div>
         <div className="rowbtns">
           {onDel && <button className="btn ghost" onClick={onDel} style={{color:'var(--danger)',flex:'0 0 auto'}}>🗑 Xoá</button>}
           <button className="btn" onClick={()=>onSave({...(init||{}),cue,obj,nxt,tip:effTip,power:effPower,note:note.trim()})}>Lưu</button>
@@ -2043,7 +2050,7 @@ function MatchForm({init,names,lastHc,onSave,onDel,close}){
                 <button key={n} type="button" className={'chip'+(m.opp===n?' on':'')} onClick={()=>pickOpp(n)}>{n}</button>)}
             </div>}</div>
         <div className="field"><label>Chấp / kèo</label>
-          <input value={m.handicap} onChange={e=>set('handicap',e.target.value)} placeholder="Tự ghi, VD: tôi chấp 2 bi"/>
+          <input value={m.handicap} onChange={e=>set('handicap',e.target.value)} placeholder="Tự ghi, ví dụ: tôi chấp 2 bi"/>
           {lhc && lhc!==m.handicap &&
             <div style={{marginTop:4}}>
               <button type="button" className="chip" onClick={()=>set('handicap',lhc)}>↩ Lần trước: {lhc}</button>
@@ -2052,20 +2059,20 @@ function MatchForm({init,names,lastHc,onSave,onDel,close}){
           <div className="presets" style={{justifyContent:'flex-start'}}>
             {GAMES.map(g=><button key={g} className={'chip'+(m.game===g?' on':'')} onClick={()=>set('game',g)}>{g}</button>)}
           </div></div>
-        <div className="field"><label>{!init.id&&two?'Trận 1 — kết quả':'Kết quả'}</label>
+        <div className="field"><label>{!init.id&&two?'Kết quả trận 1':'Kết quả'}</label>
           <div className="modeseg" style={{alignSelf:'flex-start'}}>
             {RES.map(([k,t])=><button key={k} className={m.result===k?'on':''} onClick={()=>set('result',k)}>{t}</button>)}
           </div></div>
         <div className="field"><label>{!init.id&&two?'Tỉ số trận 1 (tuỳ ý)':'Tỉ số (tuỳ ý)'}</label>
-          <input value={m.score} onChange={e=>set('score',e.target.value)} placeholder="VD: 5-3"/></div>
+          <input value={m.score} onChange={e=>set('score',e.target.value)} placeholder="Ví dụ: 5-3"/></div>
         {!init.id && (two
           ? <>
-              <div className="field"><label>Trận 2 — kết quả (cùng đối thủ)</label>
+              <div className="field"><label>Kết quả trận 2 (cùng đối thủ)</label>
                 <div className="modeseg" style={{alignSelf:'flex-start'}}>
                   {RES.map(([k,t])=><button key={k} className={m.result2===k?'on':''} onClick={()=>set('result2',k)}>{t}</button>)}
                 </div></div>
               <div className="field"><label>Tỉ số trận 2 (tuỳ ý)</label>
-                <input value={m.score2} onChange={e=>set('score2',e.target.value)} placeholder="VD: 5-4"/></div>
+                <input value={m.score2} onChange={e=>set('score2',e.target.value)} placeholder="Ví dụ: 5-4"/></div>
               <button type="button" className="chip" style={{alignSelf:'flex-start',marginBottom:8}} onClick={()=>setTwo(false)}>✕ Bỏ trận 2</button>
             </>
           : <button type="button" className="chip" style={{alignSelf:'flex-start',marginBottom:8}} onClick={enableTwo}>＋ Ghi thêm trận 2 (cùng đối thủ)</button>)}
@@ -2073,7 +2080,7 @@ function MatchForm({init,names,lastHc,onSave,onDel,close}){
           <div className="presets" style={{justifyContent:'flex-start'}}>
             {FEELS.map(f=><button key={f.v} className={'chip'+(m.feel===f.v?' on':'')} style={{fontSize:'1.1875rem'}} onClick={()=>set('feel',f.v)}>{f.e}</button>)}
           </div></div>
-        <div className="field"><label>Lỗi mắc phải (chọn nhiều){!init.id&&two?' — chung cả 2 trận':''}</label>
+        <div className="field"><label>Lỗi mắc phải (chọn nhiều){!init.id&&two?', chung cả 2 trận':''}</label>
           <div className="presets" style={{justifyContent:'flex-start'}}>
             {[...MISTAKES,...customMis].map(x=>{ const on=(m.mistakes||[]).includes(x); const c=m.mistakeCounts&&m.mistakeCounts[x]; return <button key={x} className={'chip'+(on?' on':'')} onClick={()=>toggle(x)}>{x}{on&&c>1?' · '+c:''}</button>; })}
           </div>
@@ -2154,8 +2161,8 @@ function tipLabel(t){
   if(ay>=0.0625){
     const lvl = ay>=0.4375?4:ay>=0.3125?3:ay>=0.1875?2:1; // 1=sát tâm … 4=sát mép
     v = (t.y>0
-      ? ['','dưới tâm nhẹ (gần stun)','dưới tâm · stun-rút','trên đáy bi · rút (draw)','sát ĐÁY bi · rút tối đa (max draw)']
-      : ['','trên tâm nhẹ (gần stun)','trên tâm · stun-lê','cu lê · theo (follow)','sát ĐỈNH bi · lê tối đa (max follow)'])[lvl];
+      ? ['','dưới tâm nhẹ (gần stun)','dưới tâm · stun-trô','trên đáy bi · trô (draw)','sát đáy bi · trô tối đa (max draw)']
+      : ['','trên tâm nhẹ (gần stun)','trên tâm · stun-lê','cu lê · theo (follow)','sát đỉnh bi · lê tối đa (max follow)'])[lvl];
   }
   // NGANG: áp phê trái/phải + độ mạnh
   let h='';
@@ -2319,7 +2326,7 @@ function SessionBuilder({init,drills,weakKeys,onSave,onDel,close}){
       <div className="sheet" onClick={e=>e.stopPropagation()}>
         <h3>{init?'Sửa buổi tập':'Thiết kế buổi tập'}</h3>
         <div className="field"><label>Tên buổi tập</label>
-          <input value={name} onChange={e=>setName(e.target.value)} placeholder="VD: Sửa vị trí bi cái / Buổi sáng"/></div>
+          <input value={name} onChange={e=>setName(e.target.value)} placeholder="Ví dụ: Sửa vị trí bi cái / Buổi sáng"/></div>
         <div className="field"><label>Ngày tập</label>
           <input type="date" value={date} onChange={e=>setDate(e.target.value)}/></div>
         {(weakKeys&&weakKeys.length>0) &&
@@ -2381,7 +2388,7 @@ function DrillBuilder({init,onSave,close}){
           <button className="chip" onClick={addBall} disabled={balls.length>=15}>＋ Thêm bi</button>
         </div>
         <div className="field" style={{marginTop:8}}><label>Tên bài tập</label>
-          <input value={name} onChange={e=>setName(e.target.value)} placeholder="VD: Chạy 6 bi vị trí"/></div>
+          <input value={name} onChange={e=>setName(e.target.value)} placeholder="Ví dụ: Chạy 6 bi vị trí"/></div>
         <div className="field"><label>Nhóm</label>
           <div className="presets" style={{justifyContent:'flex-start'}}>
             {Object.entries(DRILL_CATS).map(([k,v])=><button key={k} type="button" className={'chip'+(cat===k?' on':'')} onClick={()=>setCat(k)}>{v.t}</button>)}
@@ -2389,12 +2396,12 @@ function DrillBuilder({init,onSave,close}){
         <div className="field"><label>Cách đặt / mô tả</label>
           <textarea rows="2" value={setup} onChange={e=>setSetup(e.target.value)} placeholder="Mô tả cách tập..."/></div>
         <div className="field"><label>Cách chấm điểm</label>
-          <input value={scoring} onChange={e=>setScoring(e.target.value)} placeholder="VD: Số bi pot liên tiếp"/></div>
+          <input value={scoring} onChange={e=>setScoring(e.target.value)} placeholder="Ví dụ: Số bi vào lỗ liên tiếp"/></div>
         <div style={{display:'flex',gap:10}}>
           <div className="field" style={{flex:1}}><label>Thang điểm tối đa</label>
             <input type="number" value={max} onChange={e=>setMax(Math.max(1,Math.min(50,+e.target.value||1)))}/></div>
           <div className="field" style={{flex:1}}><label>Mục tiêu</label>
-            <input value={target} onChange={e=>setTarget(e.target.value)} placeholder="VD: ≥7/10"/></div>
+            <input value={target} onChange={e=>setTarget(e.target.value)} placeholder="Ví dụ: ≥7/10"/></div>
         </div>
         <button className="btn wide" onClick={()=>{ if(!name.trim()) return;
           onSave({...(init||{}),key:init?init.key:uid('cd'),custom:true,cat,name:name.trim(),max:+max,target:target.trim()||('≥'+Math.round(max*0.7)+'/'+max),
@@ -2441,9 +2448,9 @@ function ProblemBuilder({init,onSave,close}){
           <button className="chip" onClick={addBall} disabled={balls.length>=15}>＋ Thêm bi</button>
         </div>
         <div className="field" style={{marginTop:8}}><label>Tên tình huống</label>
-          <input value={name} onChange={e=>setName(e.target.value)} placeholder="VD: Bi kẹt góc"/></div>
+          <input value={name} onChange={e=>setName(e.target.value)} placeholder="Ví dụ: Bi kẹt góc"/></div>
         <div className="field"><label>Nhãn ngắn</label>
-          <input value={tag} onChange={e=>setTag(e.target.value)} placeholder="VD: Góc bí"/></div>
+          <input value={tag} onChange={e=>setTag(e.target.value)} placeholder="Ví dụ: Góc bí"/></div>
         <div className="field"><label>Tình huống</label>
           <textarea rows="2" value={sit} onChange={e=>setSit(e.target.value)} placeholder="Mô tả thế bi khó..."/></div>
         <div className="field"><label>Cách xử lý</label>
@@ -2477,7 +2484,7 @@ function genRack(n){ // sinh lại tới khi cue có ĐƯỜNG THOÁNG tới bi 
   return best;
 }
 function rnForce(d){ return d<16?'nhẹ':(d<36?'vừa':'chắc'); }
-function rnFollow(tip){ if(!tip) return ''; return tip.y<-0.28?'lê tới (đánh cao)':(tip.y>0.28?'rút về (đánh thấp)':'dừng bi (stun)'); }
+function rnFollow(tip){ if(!tip) return ''; return tip.y<-0.28?'lê tới (đánh cao)':(tip.y>0.28?'trô về (đánh thấp)':'dừng bi (stun)'); }
 function runoutGuide(layout){
   const seq=layout.balls, steps=[], cue0={x:layout.cue.x,y:layout.cue.y};
   for(let i=0;i<seq.length;i++){
@@ -2618,7 +2625,7 @@ function RunoutCoach(){
         <div key={i} className={'card rnstep'+(i===shot?' on':'')} onClick={()=>!s.potFail&&setShot(i)}>
           <div className="rnnum">{s.n}</div>
           {s.potFail
-            ? <div style={{flex:1,minWidth:0,fontSize:'0.8125rem',lineHeight:1.4,color:'var(--danger)'}}><b>Kẹt ở bi {s.n}</b> — {s.reason}. Cần đánh safety / phá thế trước.</div>
+            ? <div style={{flex:1,minWidth:0,fontSize:'0.8125rem',lineHeight:1.4,color:'var(--danger)'}}><b>Kẹt ở bi {s.n}</b>: {s.reason}. Cần đánh thủ hoặc phá thế trước.</div>
             : <>
                 {s.isCombo ? <TipFace tip={{x:s.bx,y:-s.by}}/> : <TipFace tip={s.last?null:{x:s.bx,y:-s.by}}/>}
                 <div style={{flex:1,minWidth:0,fontSize:'0.8125rem',lineHeight:1.4}}>
@@ -2636,8 +2643,8 @@ function RunoutCoach(){
   const clr=steps.filter(s=>!s.potFail).length, stuck=steps.some(s=>s.potFail);
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
-      <div className="h">Hướng dẫn run-out</div>
-      <div className="tsub">Tự tạo thế 9/10-bi hoặc tự đặt bi → app tính <b>thứ tự dọn bàn</b>, mỗi viên vào <b>lỗ nào</b>, <b>đầu cơ · lực</b> và <b>đường bi cái</b> (né mọi bi, nối vị trí sang cú sau) — như mục Điều bi.</div>
+      <div className="h">Hướng dẫn dọn bàn</div>
+      <div className="tsub">Tự tạo thế 9/10-bi hoặc tự đặt bi → app tính <b>thứ tự dọn bàn</b>, mỗi viên vào <b>lỗ nào</b>, <b>đầu cơ · lực</b> và <b>đường bi cái</b> (né mọi bi, nối vị trí sang cú sau), giống mục Điều bi.</div>
       <div className="presets" style={{justifyContent:'flex-start'}}>
         <button className="chip" onClick={()=>newRack(9)}>🎲 9-bi</button>
         <button className="chip" onClick={()=>newRack(10)}>🎲 10-bi</button>
@@ -2670,7 +2677,7 @@ function RunoutCoach(){
               : <>
                   {mode==='quiz' &&
                     <div className="statstrip" style={{marginTop:6}}>
-                      <div className="stat"><b style={{color:'var(--gold)'}}>{(planMs/1000).toFixed(1)}s</b><small>lập map lần này</small></div>
+                      <div className="stat"><b style={{color:'var(--gold)'}}>{(planMs/1000).toFixed(1)}s</b><small>lập bản đồ lần này</small></div>
                       {log.length>0 && <div className="stat"><b>{(avgMs/1000).toFixed(1)}s</b><small>TB {log.length} lần</small></div>}
                       {log.length>0 && <div className="stat"><b>{okRate}%</b><small>khớp</small></div>}
                     </div>}
@@ -2679,7 +2686,7 @@ function RunoutCoach(){
                     <button className={'chip'+(shot===-1?' on':'')} onClick={()=>setShot(-1)}>🗺️ Tổng quan</button>
                     <button className="chip" onClick={()=>setShot(Math.max(0,shot-1))}>‹ Cú trước</button>
                     <button className="chip" onClick={()=>setShot(Math.min(steps.length-1,(shot<0?0:shot)+1))}>Cú sau ›</button>
-                    <button className="chip" title="Copy toạ độ để báo lỗi" onClick={(e)=>{const t=e.currentTarget,o=t.textContent;try{navigator.clipboard.writeText(dbgPos());t.textContent='✓ Đã copy';}catch(err){t.textContent='(lỗi copy)';}setTimeout(()=>{t.textContent=o;},1500);}}>📋 Copy vị trí</button>
+                    <button className="chip" title="Chép toạ độ để báo lỗi" onClick={(e)=>{const t=e.currentTarget,o=t.textContent;try{navigator.clipboard.writeText(dbgPos());t.textContent='✓ Đã chép';}catch(err){t.textContent='(lỗi chép)';}setTimeout(()=>{t.textContent=o;},1500);}}>📋 Chép vị trí</button>
                   </div>
                   {false && nZones>0 && computeAlt && <span/>}{/* bấm-mới-tính tạm ẩn (đang chỉnh độ tin cậy worker); vùng để bi ②③ vẫn hiện trên bàn */}
                   {shot>=0 && steps[shot] && !steps[shot].potFail && dispStep &&
@@ -2690,15 +2697,15 @@ function RunoutCoach(){
                         <div className="rncurhead"><span className="rnnum">{dispStep.n}</span><b>{dispStep.isCombo?('🎯 Bi '+dispStep.n+(dispStep.comboMode==='combo'?' combo bi ':' gãi bi ')+dispStep.comboBn+' → lỗ '+RN_PK[dispStep.pk]):('Bi '+dispStep.n+' → lỗ '+RN_PK[dispStep.pk])}</b></div>
                         {dispStep.isCombo
                           ? (dispStep.comboMode==='combo'
-                            ? <div style={{marginTop:3}}><b>Combo dọn chắn</b>: bi {dispStep.comboBn} đang cản — đánh bi {dispStep.n} đẩy bi {dispStep.comboBn} vào lỗ {RN_PK[dispStep.pk]} · đầu cơ <b>{tipLabel({x:dispStep.bx,y:-dispStep.by})}</b> · lực {dispStep.speed<2.3?'vừa':'chắc'}<br/><span className="muted">hợp lệ (chạm bi {dispStep.n} trước) · dọn xong bi {dispStep.n} thông → bắn tiếp</span></div>
+                            ? <div style={{marginTop:3}}><b>Combo dọn chắn</b>: bi {dispStep.comboBn} đang cản, đánh bi {dispStep.n} đẩy bi {dispStep.comboBn} vào lỗ {RN_PK[dispStep.pk]} · đầu cơ <b>{tipLabel({x:dispStep.bx,y:-dispStep.by})}</b> · lực {dispStep.speed<2.3?'vừa':'chắc'}<br/><span className="muted">hợp lệ (chạm bi {dispStep.n} trước) · dọn xong bi {dispStep.n} thông → bắn tiếp</span></div>
                             : <div style={{marginTop:3}}><b>Gãi bi (carom)</b>: bi {dispStep.n} gãi vào bi {dispStep.comboBn} rồi lăn vào lỗ {RN_PK[dispStep.pk]} · đầu cơ <b>{tipLabel({x:dispStep.bx,y:-dispStep.by})}</b> · lực {dispStep.speed<2.3?'vừa':'chắc'}<br/><span className="muted">bi {dispStep.n} kẹt (không lỗ trực tiếp) → gãi để ăn{dispStep.last?'':' + ra bi cho bi kế'}</span></div>)
                           : dispStep.last
-                          ? <div className="muted" style={{marginTop:3}}>Bi cuối — bắn vào là xong ván.</div>
-                          : <div style={{marginTop:3}}>đầu cơ <b>{tipLabel({x:dispStep.bx,y:-dispStep.by})}</b> · lực {dispStep.speed<1.3?'nhẹ':dispStep.speed<2.3?'vừa':'chắc'}{dispStep.rails>0?' · '+dispStep.rails+' băng':''}<br/><span className="muted">ra bi cho bi {dispStep.n+1}{dispStep.leaveAlts&&dispStep.leaveAlts.length?(' · '+(dispStep.leaveAlts.length+1)+' cách điều — vùng xanh ②'+(dispStep.leaveAlts.length>1?'③':'')+' là chỗ để bi khác'):''}</span></div>}
+                          ? <div className="muted" style={{marginTop:3}}>Bi cuối, bắn vào là xong ván.</div>
+                          : <div style={{marginTop:3}}>đầu cơ <b>{tipLabel({x:dispStep.bx,y:-dispStep.by})}</b> · lực {dispStep.speed<1.3?'nhẹ':dispStep.speed<2.3?'vừa':'chắc'}{dispStep.rails>0?' · '+dispStep.rails+' băng':''}<br/><span className="muted">ra bi cho bi {dispStep.n+1}{dispStep.leaveAlts&&dispStep.leaveAlts.length?(' · '+(dispStep.leaveAlts.length+1)+' cách điều, vùng xanh ②'+(dispStep.leaveAlts.length>1?'③':'')+' là chỗ để bi khác'):''}</span></div>}
                       </div>
                     </div>}
-                  <div className="muted small" style={{marginTop:6}}>{busy?'⏳ Đang tính lộ trình (né mọi bi)…':(stuck?('⚠ Lộ trình dừng ở cú '+(clr+1)+' — kẹt, cần safety'):('✓ Lộ trình sạch '+clr+' bi'))}</div>
-                  <div className="tsub" style={{marginTop:4}}>{mode==='quiz'?'Đối chiếu với bản đồ của bạn — chạm từng cú để xem trên bàn:':'Chạm từng cú để xem đường bi trên bàn:'}</div>
+                  <div className="muted small" style={{marginTop:6}}>{busy?'⏳ Đang tính lộ trình (né mọi bi)…':(stuck?('⚠ Lộ trình dừng ở cú '+(clr+1)+': kẹt, cần đánh thủ'):('✓ Lộ trình sạch '+clr+' bi'))}</div>
+                  <div className="tsub" style={{marginTop:4}}>{mode==='quiz'?'Đối chiếu với bản đồ của bạn. Chạm từng cú để xem trên bàn:':'Chạm từng cú để xem đường bi trên bàn:'}</div>
                   <StepList/>
                   {mode==='quiz' &&
                     <div className="presets" style={{justifyContent:'flex-start',marginTop:8}}>
@@ -2830,7 +2837,7 @@ function Training(){
       {tseg==='metro' && <Metronome/>}
       {tseg==='drills' && <>
       <div className="h">Bài tập</div>
-      <div className="tsub">Luyện có mục tiêu, chấm điểm và theo dõi tiến bộ — không chỉ "đánh cho vui".</div>
+      <div className="tsub">Luyện có mục tiêu, chấm điểm và theo dõi tiến bộ.</div>
 
       {scored.length>0 &&
         <div className="statstrip">
@@ -2891,7 +2898,7 @@ function Training(){
           {d.ghost &&
             <div className="planrow">
               <div className="pi">👻</div>
-              <div className="pt"><b>Đấu với Ghost</b><small>ván benchmark cuối tuần</small></div>
+              <div className="pt"><b>Đấu với Ghost</b><small>ván đo trình cuối tuần</small></div>
               <div style={{display:'flex',gap:6}}>
                 <button className="btn acc sm" onClick={()=>addGhost(true)}>Thắng</button>
                 <button className="btn ghost sm" onClick={()=>addGhost(false)}>Thua</button>
@@ -2918,7 +2925,7 @@ function Training(){
           </div>); })}
         <div className="planrow">
           <div className="pi">👻</div>
-          <div className="pt"><b>Đấu với Ghost</b><small>Kết thúc bằng 1 ván benchmark với chính mình</small></div>
+          <div className="pt"><b>Đấu với Ghost</b><small>Kết thúc bằng 1 ván đo trình với chính mình</small></div>
           <div style={{display:'flex',gap:6}}>
             <button className="btn acc sm" onClick={()=>addGhost(true)}>Thắng</button>
             <button className="btn ghost sm" onClick={()=>addGhost(false)}>Thua</button>
@@ -2928,7 +2935,7 @@ function Training(){
       <button className="btn ghost wide" style={{marginTop:8}} onClick={()=>setAddPlanOpen(true)}>＋ Thêm bài vào hôm nay</button>
 
       <div className="h2">📋 Buổi tập của tôi</div>
-      <div className="tsub" style={{marginTop:2}}>Tự lên lịch & thiết kế buổi tập riêng (cho hôm nay hoặc cho từng điểm yếu).</div>
+      <div className="tsub" style={{marginTop:2}}>Tự lên lịch và thiết kế buổi tập riêng (cho hôm nay hoặc cho từng điểm yếu).</div>
       <button className="btn acc wide" style={{marginTop:8}} onClick={()=>setBuilder({})}>＋ Thiết kế buổi tập</button>
       {plans.length>0 &&
         <div className="list">
@@ -2968,7 +2975,7 @@ function Training(){
                 <div className="drow2">
                   {rs[0] && <span className="okbadge">gần nhất {rs[0].score}/{d.max}</span>}
                   {vals.length>=2 && <Spark vals={vals}/>}
-                  <button className="btn acc sm" style={{marginLeft:'auto'}} onClick={()=>setScoring(d)}>Tập &amp; ghi điểm</button>
+                  <button className="btn acc sm" style={{marginLeft:'auto'}} onClick={()=>setScoring(d)}>Tập và ghi điểm</button>
                 </div>
               </>}
             </div>);
@@ -3044,9 +3051,9 @@ function AtTable(){
   );
 }
 const PHASE_META=[
-  {name:'Suy nghĩ', sub:'đọc bàn · chọn đầu cơ & lực', c:'var(--accent)'},
-  {name:'Nhìn điểm chạm & vào bộ', sub:'ngắm đường cơ · tì tay vững', c:'var(--gold)'},
-  {name:'Nhấp & bắn', sub:'đưa cơ thử · bắn dứt khoát', c:'var(--danger)'},
+  {name:'Suy nghĩ', sub:'đọc bàn · chọn đầu cơ và lực', c:'var(--accent)'},
+  {name:'Nhìn điểm chạm và vào tư thế', sub:'ngắm đường cơ · tì tay vững', c:'var(--gold)'},
+  {name:'Nhấp và bắn', sub:'nhấp cơ thử · bắn dứt khoát', c:'var(--danger)'},
 ];
 // Mặc định 30s; đọc số giây từng công đoạn từ nc.shotPhases (di sản: suy ra từ nc.shotTotal).
 function loadShotDurs(){
@@ -3131,9 +3138,9 @@ function ShotClockRun({durs,close}){
         <div className="scSub">{cur.sub}</div>
         <div className={'scNum'+(danger?' pulse':'')} style={{color:danger?'var(--danger)':'var(--text)'}}>{Math.ceil(remaining)}</div>
         <div className="scBar"><div style={{height:'100%',borderRadius:99,width:(remaining/total*100)+'%',background:cur.c,transition:'width .1s linear'}}/></div>
-        <div className="scHint">{paused?'⏸ Tạm dừng — chạm để tiếp tục':'chạm bất kỳ đâu để tạm dừng'}</div>
+        <div className="scHint">{paused?'⏸ Tạm dừng, chạm để tiếp tục':'chạm bất kỳ đâu để tạm dừng'}</div>
       </> : <>
-        <div className="scPhase" style={{color:'#fff'}}>HẾT GIỜ — BẮN!</div>
+        <div className="scPhase" style={{color:'#fff'}}>Hết giờ, bắn!</div>
         <div className="scNum" style={{color:'#fff'}}>0</div>
         <button className="btn wide" style={{maxWidth:240,marginTop:10}} onClick={(e)=>{e.stopPropagation();reset();}}>↻ Lặp lại</button>
       </>}
@@ -3182,7 +3189,7 @@ function AngleCalc(){
   const path=reflect(A,B,FELT,POCKETS);
   return (
     <div style={{display:'flex',flexDirection:'column',gap:12,padding:'2px 0'}}>
-      <div className="tsub" style={{textAlign:'center'}}>Kéo <b style={{color:'var(--text)'}}>bi cái</b> (trắng) hoặc <b style={{color:'var(--gold)'}}>mốc hướng</b> — app vẽ đường bi nảy qua các băng (góc tới = góc phản).</div>
+      <div className="tsub" style={{textAlign:'center'}}>Kéo <b style={{color:'var(--text)'}}>bi cái</b> (trắng) hoặc <b style={{color:'var(--gold)'}}>mốc hướng</b>, app vẽ đường bi nảy qua các băng (góc tới = góc phản).</div>
       <svg ref={svgRef} className="mtable" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid meet"
         style={{width:'100%',maxWidth:'none',touchAction:'none'}}
         onMouseDown={down} onMouseMove={move} onMouseUp={up} onMouseLeave={up}
@@ -3414,7 +3421,7 @@ const KNOWLEDGE=[
       {h:'Phân biệt bắn băng và a băng', p:'Bắn băng (bank) là đánh bi mục tiêu vào băng rồi bật vào lỗ. A băng (kick) là cho bi cái đi băng trước rồi mới chạm bi mục tiêu, thường để thoát khi bị che. Hai cú dùng chung nguyên lý phản xạ nhưng khác mục đích: bắn băng để ăn bi, a băng để sống sót và phản đòn.'},
       {h:'Ngừng đoán, bắt đầu quan sát', p:'Đổi câu hỏi trong đầu từ chắc bi đi hướng này sang cái bàn này phản ứng thế nào. Mỗi cú đi băng bạn đánh, kể cả cú trượt, là một mẩu dữ liệu nếu bạn chịu nhìn bi chạy tới lúc dừng và ghi nhớ. Người đoán đánh 1000 cú vẫn đoán; người quan sát sau 50 cú đã có cảm giác.'},
       {h:'Học đường tự nhiên trước, tính xoáy sau', p:'Đánh không xoáy, lực vừa thì góc vào gần bằng góc ra; đó là đường nền để mọi phép tính bám vào, dù chính đường nền ấy cũng không đúng tuyệt đối. (Xem "Băng: góc ra không bằng góc vào".) Chưa nắm đường tự nhiên mà thêm áp phê thì chỉ thêm rối: bạn không biết mình sai vì ngắm hay vì xoáy. Học đường không xoáy cho thuộc rồi mới dùng xoáy để tinh chỉnh.'},
-      {h:'Dùng các chấm trên thành bàn làm hệ quy chiếu', p:'Các chấm (diamond) trên thành bàn là hệ toạ độ có sẵn. Một hệ đếm cố định, dù đơn giản, giúp bạn lặp lại được cú đánh và biết mình sai bao nhiêu để chỉnh, khỏi mỗi lần lại nhắm mới từ đầu. (Xem bài tập "Hệ băng kim cương" ở tab Rèn luyện.)'},
+      {h:'Dùng các chấm trên thành bàn làm hệ quy chiếu', p:'Các chấm (diamond) trên thành bàn là hệ toạ độ có sẵn. Một hệ đếm cố định, dù đơn giản, giúp bạn lặp lại được cú đánh và biết mình sai bao nhiêu để chỉnh, khỏi mỗi lần lại nhắm mới từ đầu. (Xem bài tập "Hệ chấm băng" ở tab Rèn luyện.)'},
       {h:'Lực làm đổi góc', p:'Cùng một điểm chạm băng, lực mạnh cho góc ra ngắn hơn (bi bật ra gần vuông hơn) vì băng bị ép lún, lực nhẹ cho góc dài hơn. Vì vậy một cú tính đúng vẫn có thể trượt. Chốt một mức lực chuẩn cho các cú đi băng của bạn và giữ nguyên; đổi lực là đổi cả bài toán.'},
       {h:'Hình dung cả đường đi trước khi cúi', p:'Đừng chỉ ngắm điểm chạm băng đầu tiên. Vẽ trong đầu cả hành trình: bi rời cơ, chạm băng ở đâu, bật ra theo đường nào, chạm bi mục tiêu ở mặt nào. Chỉ thấy đoạn đầu thì phần còn lại là hy vọng. Người giỏi cú băng nhìn thấy cả hành trình của bi cái trước khi đánh.'},
       {h:'Một băng cho thuần rồi mới hai băng', p:'Đừng bắt đầu bằng những cú ba băng hoa mỹ. Một băng, lực chuẩn, không xoáy, tập tới khi đoán trúng đường đều đặn. Cú nhiều băng là nhiều cú một băng nối nhau: sai số ở băng đầu bị nhân lên ở băng sau, nên nền phải sạch trước.'},
@@ -3593,7 +3600,7 @@ const KNOWLEDGE=[
       {h:'Số nhịp vung thử phải cố định', p:'Vung thử để chỉnh cảm giác lực và xác nhận đường, đừng dùng để tự trấn an. Chọn một con số cố định (hai hoặc ba nhịp là phổ biến) và giữ nguyên ở mọi cú, kể cả cú quan trọng nhất. Số nhịp vung thử tăng lên ở cú căng là dấu hiệu chắc chắn của do dự, mà do dự đã vào cú thì cú đó hầu như luôn hỏng. (Xem "Buông tay và tin cú đánh".)'},
       {h:'Nhịp vung thử phải giống nhịp thật', p:'Sai lầm phổ biến: vung thử chậm rãi rồi cú thật lại nhanh gấp đôi. Như vậy các nhịp thử không cho biết gì về lực, thậm chí đánh lừa cảm giác. Hãy vung thử ở đúng tốc độ bạn định đánh, để cơ thể được tập trước chính cú sắp ra cơ.'},
       {h:'Nhịp là thứ đầu tiên mất khi căng', p:'Dưới áp lực, cú đánh thường nhanh lên và cụt lại: ít vung thử hơn, lùi cơ ngắn hơn, tăng tốc giật. Vì thế nhịp còn dùng được để tự kiểm tra trạng thái: thấy mình đánh nhanh hơn thường lệ là biết mình đang căng, trước cả khi kịp cảm thấy căng. Đứng dậy, thở, vào lại quy trình. (Xem "Áp lực và khoảnh khắc căng" và "Hơi thở và điều tiết hưng phấn".)'},
-      {h:'Dùng máy nhịp để cấy nhịp vào người', p:'Nhịp rèn được bằng cách lặp lại theo một mốc bên ngoài. Bật máy nhịp ở tab Tâm & Thân và đánh sao cho từng đoạn của cú rơi đúng phách, trong nhiều buổi liên tiếp. Sau vài tuần, nhịp thành mặc định của cơ thể và tự trở lại ngay cả lúc bạn đang căng. (Xem bài tập "Nhịp đưa cơ" ở tab Rèn luyện.)'},
+      {h:'Dùng máy nhịp để cấy nhịp vào người', p:'Nhịp rèn được bằng cách lặp lại theo một mốc bên ngoài. Bật máy nhịp ở tab Tâm và Thân và đánh sao cho từng đoạn của cú rơi đúng phách, trong nhiều buổi liên tiếp. Sau vài tuần, nhịp thành mặc định của cơ thể và tự trở lại ngay cả lúc bạn đang căng. (Xem bài tập "Nhịp đưa cơ" ở tab Rèn luyện.)'},
       {h:'Nhịp giữa các cú cũng phải đều', p:'Ngoài nhịp bên trong một cú, còn có tốc độ chung của lượt đánh: đi tới bàn, đọc thế, vào cú, đánh, rời bàn. Người ổn định giữ tốc độ này gần như không đổi cả trận, kể cả lúc đang thắng đậm hay đang bị dồn. Nhanh lên khi hưng phấn hay chậm lại khi sợ đều là dấu hiệu tay sắp trôi. (Xem "Đà và động lượng trận đấu".)'},
     ]},
   {key:'tec_tipcontact', tag:'Kỹ thuật', title:'Điểm chạm đầu cơ: một milimet ở đây bằng cả gang tay ở kia',
@@ -3728,7 +3735,7 @@ const KNOWLEDGE=[
       {h:'Vì sao đường nhiều băng khó gấp bội', p:'Mỗi lần chạm băng là một lần nhân sai số: sai lực, sai xoáy, sai góc vào đều bị khuếch đại. Sai một độ ở băng thứ nhất thành sai vài độ ở băng thứ ba. Nguyên tắc “một băng hơn hai băng” ở mục Chiến thuật dựa trên đúng phép nhân sai số này, sở thích không liên quan.'},
       {h:'Băng cũng khác nhau giữa các bàn', p:'Độ cứng cao su, độ căng vải bọc băng, nhiệt độ phòng và tuổi của bàn đều làm băng nảy khác nhau. Bàn cũ thường có băng chết, bi ra ngắn và mất lực nhiều. Đo độ nảy băng là một trong ba phép đo bắt buộc đầu buổi. Đừng bao giờ mang cách tính băng ở bàn này sang bàn khác khi chưa kiểm lại.'},
       {h:'Hệ tính theo chấm chỉ là khung tham chiếu', p:'Các hệ tính đường băng theo chấm trên băng rất có ích để có một con số khởi đầu, nhưng được xây trên một điều kiện chuẩn: một tốc độ nhất định, một loại xoáy nhất định, một cái bàn nhất định. Hãy dùng hệ tính làm khung rồi hiệu chỉnh bằng quan sát của chính bạn ở bàn đó. Ai áp hệ tính một cách mù quáng sẽ thấy sai rồi kết luận nhầm là hệ tính vô dụng.'},
-      {h:'Bài tập nền cho băng', p:'Bài đơn giản mà rất có giá trị: chọn một điểm vào băng cố định, đánh vào đó với ba mức lực và ghi lại ba điểm ra khác nhau. Rồi lặp lại với áp phê thuận, không áp phê, áp phê ngược. Chín kết quả đó là bản đồ băng cá nhân của bạn ở bàn đó. Sau vài buổi, bạn sẽ nhìn đường băng theo cách hoàn toàn khác. (Xem bài tập "Cú băng" và "Hệ băng kim cương" ở tab Rèn luyện.)'},
+      {h:'Bài tập nền cho băng', p:'Bài đơn giản mà rất có giá trị: chọn một điểm vào băng cố định, đánh vào đó với ba mức lực và ghi lại ba điểm ra khác nhau. Rồi lặp lại với áp phê thuận, không áp phê, áp phê ngược. Chín kết quả đó là bản đồ băng cá nhân của bạn ở bàn đó. Sau vài buổi, bạn sẽ nhìn đường băng theo cách hoàn toàn khác. (Xem bài tập "Cú băng" và "Hệ chấm băng" ở tab Rèn luyện.)'},
     ]},
   {key:'tec_equipment', tag:'Kỹ thuật', title:'Cơ, đầu cơ và lơ: phần bạn kiểm soát được trước khi vào bàn',
     intro:'Dụng cụ không làm bạn giỏi lên, nhưng dụng cụ tệ chắc chắn kéo bạn lại. Dùng nhất quán còn quan trọng hơn chất lượng: một cây cơ tầm trung dùng suốt hai năm cho kết quả tốt hơn nhiều so với đổi ba cây cao cấp trong cùng thời gian, vì tay bạn học lượng bù trừ theo cây cơ, giá tiền không liên quan.',
@@ -4199,7 +4206,7 @@ const KNOWLEDGE=[
     intro:'Trận đấu tâm lý bắt đầu trước khi bạn đánh cú đầu tiên. Vào trận lúc đang vội, đầu còn ngổn ngang, người chưa nóng là tự cho mình mấy ván đầu đánh như khởi động, đầy lỗi. Một chuỗi việc cố định trước trận giúp bạn bước vào bàn với đầu tĩnh, người sẵn sàng và ý định rõ ràng.',
     body:[
       {h:'Tới sớm, không vội', p:'Đến sớm để khỏi cuống. Vội vã (kẹt xe, tới sát giờ, lắp cơ vội) đẩy nhịp tim lên cao và bạn mang sự hấp tấp đó vào cú đầu. Cho mình thời gian ổn định chỗ ngồi, làm quen ánh sáng, mặt bàn, không khí quán. Phần chuẩn bị rẻ nhất mà hay bị bỏ là kiểm cây cơ, đầu cơ và lơ từ tối hôm trước. (Xem "Cơ, đầu cơ và lơ: phần bạn kiểm soát được trước khi vào bàn".)'},
-      {h:'Khởi động cơ thể trước khi vào trận', p:'Cơ bắp nguội thì cú đầu run và sai cảm giác. Làm nóng cổ tay và vai, đánh vài cú thẳng và vài cú lực để lấy cảm giác tay và tốc độ bàn hôm nay. Đừng để trận đấu thành lúc khởi động (xem tab Tâm & Thân, phần khởi động).'},
+      {h:'Khởi động cơ thể trước khi vào trận', p:'Cơ bắp nguội thì cú đầu run và sai cảm giác. Làm nóng cổ tay và vai, đánh vài cú thẳng và vài cú lực để lấy cảm giác tay và tốc độ bàn hôm nay. Đừng để trận đấu thành lúc khởi động (xem tab Tâm và Thân, phần khởi động).'},
       {h:'Khởi động cái đầu: bớt nhiễu, đặt ý định', p:'Vài phút trước giờ: gác chuyện ngoài (công việc, điện thoại), thở dài vài hơi cho bớt căng, và đặt ý định cho trận. Ý định nên là kiểu “làm đủ quy trình trước cú đánh (routine) ở mỗi cú”, “kiên nhẫn, chọn cú chắc”, “bình tĩnh sau lỗi”, đừng đặt “phải thắng”. Ý định về cách đánh cho bạn thứ để bám vào lúc căng.'},
       {h:'Diễn tập trong đầu', p:'Hình dung trước cảnh mình chơi bình tĩnh, xử lý tình huống khó gọn gàng, lấy lại trạng thái nhanh sau một cú hỏng. Xem trước phiên bản tốt của mình trong đầu thì cơ thể có sẵn kịch bản, và bớt lo về những thứ chưa biết. (Xem "Hình dung và diễn tập trong đầu".)'},
       {h:'Một chuỗi việc cố định', p:'Làm y hệt mỗi lần trước trận (cùng thứ tự khởi động, cùng vài hơi thở, cùng câu tự nhủ) tạo cảm giác quen thuộc, và cảm giác quen làm hệ thần kinh yên lại khi bối cảnh lạ. Chuỗi việc này là thứ bạn mang theo tới bất kỳ quán nào.'},
@@ -4250,7 +4257,7 @@ const KNOWLEDGE=[
     body:[
       {h:'Vì sao mình luôn khởi đầu chậm', p:'Ba thứ nguội cùng lúc: cơ bắp (chưa làm nóng, cú đầu run, chưa có cảm giác lực), hệ thần kinh (chưa chuyển sang trạng thái thi đấu), và cái đầu (còn vướng chuyện ngoài như công việc, đường đi tới, điện thoại). Bạn bước vào bàn nhưng chưa thật sự vào trận, nên vài ván đầu như đang khởi động.'},
       {h:'Cái giá của khởi đầu chậm', p:'Trong nhiều thể thức, ván đầu đáng giá y như ván cuối. Bị dẫn 0-2 vì chưa nóng là tự đào hố rồi phải leo lên. Ở trận ngắn (race to 4-5, ai thắng đủ 4-5 ván trước là thắng) gần như không có thời gian sửa: nóng máy tới ván 4 thì trận đã gần xong. Khởi đầu chậm thường quyết định cả trận.'},
-      {h:'Khởi động cơ thể trước khi vào trận', p:'Đừng để trận đấu thành lúc làm nóng. Trước giờ: làm nóng cổ tay và vai, đánh vài cú thẳng và vài cú lực để lấy cảm giác tay và cảm nhận tốc độ nỉ, độ nảy băng hôm nay. Vào trận với tay đã ấm thì cú đầu không còn là cú dò đường. (Xem tab Tâm & Thân → khởi động; và "Chuẩn bị tâm lý trước trận".)'},
+      {h:'Khởi động cơ thể trước khi vào trận', p:'Đừng để trận đấu thành lúc làm nóng. Trước giờ: làm nóng cổ tay và vai, đánh vài cú thẳng và vài cú lực để lấy cảm giác tay và cảm nhận tốc độ nỉ, độ nảy băng hôm nay. Vào trận với tay đã ấm thì cú đầu không còn là cú dò đường. (Xem tab Tâm và Thân → khởi động; và "Chuẩn bị tâm lý trước trận".)'},
       {h:'Khởi động cái đầu: vào trận từ trước khi trận bắt đầu', p:'Vài phút trước giờ đấu: gác chuyện ngoài, thở dài vài hơi cho bớt nhiễu, diễn tập trong đầu cảnh mình chơi bình tĩnh, và đặt ý định về cách đánh cho trận. Bước tới bàn với cái đầu đã ở trong trận, không mang theo dòng suy nghĩ dở dang từ bên ngoài.'},
       {h:'Ép mình nghiêm túc từ cú đầu tiên', p:'Nhiều người vô thức đợi tới lúc quan trọng mới tập trung, nên đầu trận đánh lơ là. Làm ngược lại: coi ván đầu là ván quyết định, làm đủ quy trình trước cú đánh (pre-shot routine) ngay từ cú một. Chỉ nghiêm túc khi bị dồn thì bạn sẽ mãi khởi đầu chậm. (Xem "Chơi 100% công lực".)'},
       {h:'Đơn giản hoá vài ván đầu', p:'Khi tay còn lạnh, chưa có cảm giác lực, chọn cú chắc, lực vừa, bỏ cú hoa mỹ và cú khả năng vào thấp. Ghi điểm bằng cú đơn giản để gây dựng tự tin và đánh thức cảm giác tay; thử cú khó lúc chưa nóng mà trượt thì tụt tinh thần ngay từ đầu.'},
@@ -4307,7 +4314,7 @@ const KNOWLEDGE=[
       {h:'Thở trước khi cúi, không đợi lúc đã vào tư thế', p:'Chỉnh trạng thái là việc làm lúc còn đứng sau bàn. Đã vào tư thế mà còn phải trấn tĩnh thì muộn rồi: đứng dậy, thở, làm lại từ đầu. Vào tư thế chỉ để ngắm và ra cơ.'},
       {h:'Đưa hơi thở vào quy trình trước cú đánh', p:'Gắn một hơi thở ra cố định vào quy trình trước cú đánh (pre-shot routine), ví dụ: đứng sau bàn, thở ra một hơi dài, rồi mới cúi. Lặp lại ở mọi cú để động tác này thành phản xạ, không đợi tới lúc rối mới nhớ ra. (Xem "Tập trung và ở hiện tại".)'},
       {h:'Thở đều giữa các cú và giữa các ván', p:'Giữa các cú và giữa các ván, vài hơi thở đều giữ cho tập trung và nhịp tim ổn định suốt trận. Người nín thở cả trận thường dồn căng thẳng tới ván cuối rồi vỡ đúng lúc đó. (Xem "Sức bền tâm lý cho trận dài".)'},
-      {h:'Tập thở ngoài giờ đánh', p:'Mỗi ngày dành vài phút thở 4-6 (hít 4, thở ra 6) hoặc thở hộp 4-4-4-4 (hít 4, giữ 4, thở ra 4, giữ 4). Cơ thể đã quen thì vào trận chỉ cần một hơi là về lại mức vừa đủ. (Dùng kèm tab Nhịp và tab Tâm & Thân.)'},
+      {h:'Tập thở ngoài giờ đánh', p:'Mỗi ngày dành vài phút thở 4-6 (hít 4, thở ra 6) hoặc thở hộp 4-4-4-4 (hít 4, giữ 4, thở ra 4, giữ 4). Cơ thể đã quen thì vào trận chỉ cần một hơi là về lại mức vừa đủ. (Dùng kèm tab Nhịp và tab Tâm và Thân.)'},
       {h:'Đừng biến hơi thở thành áp lực mới', p:'Thở để thả lỏng, không cần đúng kỹ thuật. Đếm nhịp làm bạn căng thêm thì bỏ đếm, chỉ cần một hơi thở ra dài và buông vai. Làm đơn giản mà đều tay có ích hơn làm cầu kỳ mà rối.'},
     ]},
   {key:'psy_selftalk', tag:'Tâm lý', title:'Lời tự nhủ và từ khoá neo (self-talk)',
@@ -4694,7 +4701,7 @@ const KNOWLEDGE=[
       {h:'Bước ngoặt đến khi kỳ vọng bị hạ xuống thấp nhất', p:'Giải vô địch thế giới 9 bi 2023 là giải anh loại đương kim vô địch Shane Van Boening 11-10 rồi vào tứ kết. Tâm thế lúc vào giải, do chính anh kể: "Tôi dự giải mà không đặt mục tiêu thứ hạng cao, vì phong độ lúc ấy của tôi không tốt, trong khi đây là giải vô địch thế giới, một sự kiện khổng lồ với rất nhiều đối thủ mạnh." Tâm thế ấy khác buông xuôi, vì cùng câu trả lời anh nói tiếp: "Có căng thẳng đôi chút, nhưng tôi vẫn cố chơi khôn." Kỳ vọng về kết quả hạ xuống, yêu cầu về cách chơi giữ nguyên.'},
       {h:'Trạng thái tốt nhất là "vừa đủ"', p:'Kể lại giải Premier League Pool 2026 mà anh vô địch, anh gọi thể thức đánh liên tục nhiều ngày là "cỗ máy vắt sức", rồi mô tả trạng thái thi đấu tối ưu bằng một hình ảnh rất đời: "Nó giống như một bữa ăn: ăn không quá no để sinh ra chây ì, nhưng cũng không bị đói. Một trạng thái \'vừa đủ\' để thấy rằng cả giải đấu và bản thân các cơ thủ vẫn còn dư địa để bùng nổ hơn nữa." Anh đo bằng câu hỏi còn dư địa hay không, cùng hướng với việc hạ kỳ vọng ở trên: đưa mức kích hoạt về giữa, không đẩy lên tối đa.'},
       {h:'Gọi tên đủ mọi bất lợi trước, rồi mới xử lý', p:'Trước giải thế giới 10 bi 2025 trên sân nhà, anh nói: "Thi đấu trên sân nhà có chút áp lực nhất định từ bản thân và người hâm mộ. Nhưng nếu vượt qua áp lực đó, tôi sẽ có động lực rất lớn." Sáu ngày sau anh lặp lại đúng khuôn ấy giữa giải, nên đây là cách nghĩ đã định hình, không phải câu nói xã giao. Cùng giải đó, trước trận gặp Joshua Filler, anh khai thẳng cả cái bụng đang trúng thực: "Tôi chỉ ăn được một tô cháo. Nên khi vào trận, gặp đối thủ đẳng cấp như Filler, tôi càng thêm áp lực." Rồi anh thua set một 1-4 và ngược dòng thắng 3-2. Trong toàn bộ tư liệu công khai không có một câu nào anh nói mình không thấy áp lực.'},
-      {h:'Cột mốc anh tự đặt là một trạng thái', p:'Sau mùa Premier League Pool 2025 chơi kém và bị chỉ trích nặng trên mạng, anh viết thư ngỏ trên trang cá nhân: "Tôi không viết ra những dòng này để thanh minh... Tôi chỉ muốn ghi lại một điều: Tôi biết rất rõ mình đang ở đâu", và "Tôi không hoàn hảo, tôi không thắng mãi, nhưng tôi không bỏ cuộc". Lời hứa anh tự đặt cho mình là chơi cho đến lúc lòng mình không còn sợ nữa. Một cột mốc kiểu ấy không sụp khi thua trận kế tiếp, nên chống được dư luận.'},
+      {h:'Cột mốc anh tự đặt là một trạng thái', p:'Sau mùa Premier League Pool 2025 chơi kém và bị chỉ trích nặng trên mạng, anh viết thư ngỏ trên trang cá nhân: "Tôi không viết ra những dòng này để thanh minh... Tôi chỉ muốn ghi lại một điều: Tôi biết rất rõ mình đang ở đâu", và "Tôi không hoàn hảo, không thắng mãi, nhưng tôi không bỏ cuộc". Lời hứa anh tự đặt cho mình là chơi cho đến lúc lòng mình không còn sợ nữa. Một cột mốc kiểu ấy không sụp khi thua trận kế tiếp, nên chống được dư luận.'},
       {h:'Tự tin là thứ phải giữ, nhưng vẫn cho phép mình sướng', p:'Tháng 02/2026 anh thắng Sánchez Ruiz 7-4 ở chung kết Premier League Pool, sau khi dẫn 6-2 rồi trượt bi số 9 cho đối thủ rút ngắn còn 4-6. Lời anh nói ngay sau đó: "Có những lúc khó khăn, nhưng tôi cứ tiếp tục tin vào bản thân và giữ tập trung cho tới cuối cùng." Hai động từ đều là động từ duy trì, không có động từ bùng nổ nào. Khi kể lại lúc cầm cúp thì anh không hạ giọng khiêm tốn: "Nói thật là cảm giác lúc ấy nó... \'sĩ\' thật sự mọi người ạ. Sướng lắm!" Người chỉ biết chịu đựng mà không biết hưởng thì khó trụ lâu ở nghề này.'},
       {h:'Nét nền: người không nghĩ xa, và một lời dặn ngoài chuyên môn', p:'Anh tự mô tả tính mình khi rời quê vào TP HCM với hai triệu đồng trong tay: "Bản tính tôi là không lo nghĩ quá xa, trong đầu chỉ xác định khi vào đó sẽ dùng hai bàn tay kiếm sống." Người thầy đầu tiên, ông Lưu Minh Phúc, để lại cho anh một lời dặn ngoài cú đánh: phải nghĩ trước khi nói bất cứ điều gì. Theo VnExpress, chính lời dặn đó tạo nên phong thái không vội của anh khi rơi vào thế bi khó hay bị dẫn sâu. Chỗ hỏng cần vá được xác định là tính bốc đồng, không phải kỹ thuật.'},
       {h:'Từng định bỏ hẳn, và động cơ hiện nay nằm ngoài bản thân', p:'Cuối 2022 anh đã tính dừng: "Tôi từng muốn từ bỏ sự nghiệp thi đấu quốc tế cuối năm 2022, sau khi đánh ba giải ở Mỹ mà không thành công. Khi đó, tôi tính tới việc sẽ ngừng thi đấu, tập trung kinh doanh trong nước." Sau chức vô địch 2026, thứ anh nói tới lại là người khác: "Tôi mong chiến thắng này truyền cảm hứng cho các cơ thủ trẻ Việt Nam dám mơ lớn hơn và làm việc chăm hơn." Mục tiêu ngoài bàn đấu của anh cũng theo chiều đó: mở câu lạc bộ riêng cho người trẻ tập, mà theo lời anh, "cũng là cách để tôi giữ lửa cho chính mình".'},
@@ -5134,7 +5141,7 @@ const KNOWLEDGE=[
       {h:'Bảy tám năm túng tiền là nơi bản lĩnh được rèn', p:'Anh đánh Euro Tour liền sáu bảy năm với giải nhất chỉ tầm 8.000 đô New Zealand: "Có vài lần tôi thực sự chật vật về tiền bạc, chỉ để tiếp tục chơi và tiếp tục chơi." Anh coi đó là chỗ mình thay đổi: "Nó khiến tôi hiểu ra mình phải đào sâu tới mức nào. Cảm giác phải trông cậy vào tiền là một cảm giác hoàn toàn khác, và nó thực sự căng thẳng, nhưng nó chắc chắn đã giúp tôi trong sự nghiệp bây giờ." Tính theo lời anh, khoảng 40% quãng đường nghề là giai đoạn túng thiếu: "Tôi chơi bi-a 19 năm rồi, và tôi nói ít nhất bảy tám năm trong đó thực sự khó khăn."'},
       {h:'Nước đi trái chiều: hạ mức cược xuống để chơi hay hơn', p:'Khi chuyển sang New Zealand, anh tính rất tỉnh: "Một trong những mục tiêu chính của tôi là có ít nhất một công việc bán thời gian, hay một nguồn thu ổn định, bởi tôi không muốn phụ thuộc vào tiền thưởng bi-a nữa. Và họ cho tôi sự tự do và cái đầu mà tôi cần để chơi thứ bi-a của mình." Hệ quả lên lối chơi anh tự chỉ ra: nhiều năm anh chơi thủ vì cần tiền, không vì chiến thuật, rồi "tôi đã thay đổi trong vài năm gần đây, bởi tôi không còn trông cậy vào tiền từ bi-a nữa", dám mạo hiểm trở lại, "và nó làm cho việc chơi bi-a trở nên tốt hơn với tôi".'},
       {h:'Vùng nhập tâm đã hết ý nghĩa, và cái giá đi kèm', p:'Hỏi anh có cảm nhận sớm được hôm nay là ngày của mình không, anh trả lời chệch hẳn câu hỏi: "Vì tôi đã chơi lâu như vậy rồi, tôi thấy chuyện đó không còn nằm ở cái cảm giác ấy nữa. Hồi trẻ, có những lúc, à, tôi cảm nhận được, tôi đang trong vùng nhập tâm. Còn bây giờ, vì tôi đã chơi quá nhiều trận gần như hoàn hảo, tôi cũng đòi hỏi ở bản thân rất nhiều. Nên nếu tôi trượt kiểu một bi trong cả trận, thì nó không khiến tôi thấy mình đã chơi thật sự hay." Phần đầu là sự trưởng thành: đánh theo quy trình, không đợi cảm hứng. Phần sau là cái giá anh không tự gọi tên: một tiêu chuẩn khắt khe tới mức cắt sạch phần thưởng tinh thần.'},
-      {h:'Mốc đẳng cấp thế giới đo bằng trạng thái, không đo bằng cúp', p:'Hỏi khi nào anh tin mình thuộc đẳng cấp thế giới: "Tôi có nhiều kết quả tốt, chỗ này chỗ kia vài giải hay. Nhưng để có thể không bận tâm chuyện mình đang gặp cơ thủ giỏi, để có thể thấy thoải mái khi đánh với nhóm hàng đầu, đó lại là chuyện khác." Kết quả thì anh đã có từ lâu; thứ anh đợi là ngày đối diện nhóm đầu không còn làm anh bận tâm. Cùng lẽ đó, chức vô địch US Open 10 bi 2019 với anh có giá trị ở danh sách người bị hạ, không ở tấm cúp: "Đó là một trong những giải mà tôi thắng liền năm sáu trận trước những cơ thủ đỉnh của đỉnh."'},
+      {h:'Mốc đẳng cấp thế giới đo bằng trạng thái, không đo bằng cúp', p:'Hỏi khi nào anh tin mình thuộc đẳng cấp thế giới: "Tôi có nhiều kết quả tốt, chỗ này chỗ kia vài giải hay. Nhưng để có thể không bận tâm chuyện mình đang gặp cơ thủ giỏi, để thấy thoải mái khi đánh với nhóm hàng đầu, đó lại là chuyện khác." Kết quả thì anh đã có từ lâu; thứ anh đợi là ngày đối diện nhóm đầu không còn làm anh bận tâm. Cùng lẽ đó, chức vô địch US Open 10 bi 2019 với anh có giá trị ở danh sách người bị hạ, không ở tấm cúp: "Đó là một trong những giải mà tôi thắng liền năm sáu trận trước những cơ thủ đỉnh của đỉnh."'},
       {h:'Định mức 40 giờ do mẹ đặt ra, và triết lý dồn hết vào một thứ', p:'Điều kiện để anh được bỏ đường học hành theo bi-a không do huấn luyện viên nào đặt: "Điều hay mà mẹ tôi nêu ra là, khi tôi quyết định đi chơi bi-a toàn thời gian, thì tôi phải tập kiểu 40 tiếng một tuần, như một người đi làm bình thường. Và đúng vậy, đó gần như chính xác là những gì tôi đã làm." Bi-a được đóng khung là nghề ngay từ đầu, không phải đam mê được nuông chiều. Động cơ giữ anh qua những năm đói thì anh nói ở dạng ngắn nhất năm 2024: "Tôi tin chắc rằng nếu anh dồn hết tập trung vào một thứ, về sau nó sẽ trả công cho anh."'},
     ]},
   {key:'psy_pro_aleksapecelj', tag:'Cơ thủ', title:'Aleksa Pecelj: ở yên trong hiện tại, gặm từng ván để lật ngược thế trận, hồ sơ từ 05 bài phỏng vấn', who:'Aleksa Pecelj',
@@ -5159,7 +5166,7 @@ const KNOWLEDGE=[
       {h:'“Thêm một lần á quân nữa”: tự đếm, không bình luận', p:'Câu Facebook tháng 03/2026 kết bằng: “thêm một lần á quân nữa cho tôi.” Báo chí ghi được bốn trận chung kết lớn anh thua sau tuổi 36: thế giới 9 bi 2017, Arizona 10 bi 2022, Puerto Rico Open 2023 (sau khi hạ Joshua Filler ở bán kết) và US Open One Pocket 2026. Cùng giai đoạn anh vô địch Music City Open và Texas Open 9 bi năm 2026, Texas Open toàn thắng cả tuần. Anh gọi tên mẫu hình rồi dừng, câu kế tiếp là “rất vui với màn thể hiện”. Tư liệu chưa có lời nào của anh về quy trình trước cú đánh hay về khán giả, nên hai mảng ấy để trống.'},
     ]},
   {key:'psy_pro_stefankasper', tag:'Cơ thủ', title:'Stefan Kasper: muốn thắng nhưng buông trước kết quả, và thắng ở chính môn mình ghét, hồ sơ từ 8 bản tin phỏng vấn', who:'Stefan Kasper',
-    intro:'Rút từ 08 bản tin có trích dẫn trực tiếp của liên đoàn EPBF (02/2025 tới 03/2026) về Stefan Kasper (Đức, hạng 56 Fargo Rate, rating 806, vàng 8 bi châu Âu 2025, vàng 14.1 châu Âu 2026, từng số 01 Euro Tour). Không tìm được phỏng vấn video hay podcast nào, nên mọi câu đều là lời báo chép lại tại giải. Nét cốt lõi: anh muốn thắng thật nhưng gắn ngay một vế tháo ngòi kiểu “tới thì tới”, và sự tự tin của anh dựa vào kỹ thuật chứ không dựa vào lời tự nhủ.',
+    intro:'Rút từ 08 bản tin có trích dẫn trực tiếp của liên đoàn EPBF (02/2025 tới 03/2026) về Stefan Kasper (Đức, hạng 56 Fargo Rate, rating 806, vàng 8 bi châu Âu 2025, vàng 14.1 châu Âu 2026, từng số 01 Euro Tour). Không tìm được phỏng vấn video hay podcast nào, nên mọi câu đều là lời báo chép lại tại giải. Nét cốt lõi: anh muốn thắng thật nhưng gắn ngay một vế tháo ngòi kiểu “tới thì tới”, và sự tự tin của anh dựa vào kỹ thuật hơn là lời tự nhủ.',
     body:[
       {h:'Đứng số 01 mà không thấy áp lực', p:'Tháng 07/2025, đang dẫn đầu bảng xếp hạng Euro Tour mà chưa thắng giải nào, anh nói: “Dù giải nào cũng vào sâu và đã lên tới vị trí số một, tôi không cảm thấy bất kỳ áp lực nào. Chắc chắn tôi muốn thắng một giải Euro Tour, nhưng tới thì tới.” (EPBF, 07/2025). Tám tháng sau, vừa giành vàng 14.1 châu Âu, anh tả đúng tư thế ấy: “Tôi cố giữ bình tĩnh và cố hết sức, nếu như thế là đủ thì tốt, còn nếu không thì cũng chẳng phải tận thế.” (EPBF, 03/2026). Hai vế luôn đi cùng nhau: muốn thắng thật, và cắt trước cái giá cảm xúc của việc thua.'},
       {h:'Ghét môn nào, thắng môn đó', p:'Hai tấm vàng cá nhân của anh tới ở hai nội dung anh công khai nói ghét. Sau chung kết 8 bi châu Âu 2025: “Tôi chưa từng nghĩ tới chuyện vô địch châu Âu ở môn 8 bi, vì tôi ghét 8 bi, giờ vẫn ghét!” (EPBF, 04/2025). Sau 14.1 năm 2026: “Tôi chưa bao giờ thích straight pool, giống 8 bi năm ngoái, và giờ tôi là nhà vô địch châu Âu, nên chẳng có gì để than!” Còn 10 bi, môn anh gọi là sở trường, cho ra hai lần thua chung kết 4-8. Suy luận: ở môn đã tuyên bố không trông đợi gì nhiều, anh vào chung kết với ít thứ để mất hơn; mẫu chỉ bốn trận nên đây mới là giả thuyết.'},
@@ -5167,7 +5174,7 @@ const KNOWLEDGE=[
       {h:'Thua thì gọi tên điểm gãy, rồi đi tiếp', p:'Sau chung kết Italian Open 02/2025 thua Filler 2-10, anh nói đúng ba ý: “Josh quá giỏi, vậy thôi. Lẽ ra tôi đã gỡ được thành 3-3, nhưng sau đó thì tôi không còn cơ hội nào. Nhưng không sao; đây là giải quốc tế hay nhất tôi từng đánh.” (EPBF, 02/2025). Chính Filler nói Kasper vật lộn với độ trơn mặt bàn, nhưng Kasper không nhắc tới lý do đó. Kể về trận thua Grabe ở Las Vegas, anh cũng nhận thẳng “tôi đánh rất tệ” rồi đặt trận ấy vào cả chuỗi giải đang đi lên.'},
       {h:'Đánh đồng đội nặng hơn đánh đơn', p:'Anh là người hiếm hoi nói thẳng: “Đồng đội khác hẳn thi đấu đơn, tôi nghĩ áp lực nhiều hơn.” (EPBF, 04/2025). Ở chung kết đồng đội châu Âu 2025, Đức thắng Áo nhưng chính trận của Kasper là trận thua. Lời anh sau đó: “Hôm nay không phải ngày của tôi. Có lẽ tôi chỉ đứng đó cho đẹp đội hình thôi! Hai cậu này hôm nay làm quá tuyệt.” Đùa tự hạ mình trước, rồi đẩy công trạng sang hai đồng đội trẻ, là cách anh tháo trận thua của mình ra khỏi cái tôi.'},
       {h:'Mệt thì nói là mệt, rồi gạt sang bên', p:'Một tuần sau khi giành vàng 8 bi châu Âu, đang đánh tiếp Euro Tour: “Ở 8 bi giải vô địch châu Âu đã thành công rồi, sao lại không phải ở Euro Tour? Mọi thứ đều có thể. Tôi kiệt sức hoàn toàn rồi, nhưng giờ là ngày cuối nên tôi sẽ cố dồn hết.” (EPBF, 04/2025). Sau chung kết 14.1 năm 2026, anh kể lệch múi giờ đã ảnh hưởng, hôm đó rất mệt, “nhưng đêm qua là đêm đầu tiên tôi ngủ được tử tế, nên không thành vấn đề.” Chiến thắng vừa có được anh dùng làm bằng chứng cho trận tới, và để nó khỏi thành gánh nặng phải giữ.'},
-      {h:'Vào nghề muộn, không đặt đích cố định', p:'Anh bỏ thi đấu gần 10 năm sau khi thôi chơi snooker, đánh giải pool nghiêm túc từ khoảng năm 2022, tức lúc đã ngoài 33 tuổi. Về mục tiêu: “Tôi không có một mục tiêu cố định nào, tôi chỉ muốn giỏi hết mức tôi có thể. Có điều từng có một mục tiêu là giành một danh hiệu châu Âu, và tôi đã làm được.” (EPBF, 07/2025). Suy luận: việc không có kỳ vọng nghề nghiệp đè nặng từ tuổi trẻ là một phần gốc rễ của sự thả lỏng ấy; đây là suy luận, lời Kasper không nói tới điều đó.'},
+      {h:'Vào nghề muộn, không đặt đích cố định', p:'Anh bỏ thi đấu gần 10 năm sau khi thôi chơi snooker, đánh giải pool nghiêm túc từ khoảng năm 2022, tức lúc đã ngoài 33 tuổi. Về mục tiêu: “Tôi chỉ muốn giỏi hết mức tôi có thể, không đặt một mục tiêu cố định nào. Có điều từng có một mục tiêu là giành một danh hiệu châu Âu, và tôi đã làm được.” (EPBF, 07/2025). Suy luận: việc không có kỳ vọng nghề nghiệp đè nặng từ tuổi trẻ là một phần gốc rễ của sự thả lỏng ấy; đây là suy luận, lời Kasper không nói tới điều đó.'},
     ]},
   {key:'psy_pro_chrismelling', tag:'Cơ thủ', title:'Chris Melling: lấy áp lực làm nhiên liệu, nhưng mang vết sẹo của những ván thua sát nút, hồ sơ từ 05 bài phỏng vấn', who:'Chris Melling',
     intro:'Rút từ 05 bài phỏng vấn và bản tin có trích dẫn trực tiếp (06/2011 tới 11/2026: WPA, Yorkshire Post, hãng cơ Kamui, Matchroom, bet365) về Chris Melling (Anh, hạng 57 Fargo Rate, rating 806, hai lần vô địch thế giới 8 bi kiểu Anh, vô địch China Open 2011, MVP Mosconi Cup 2012). Toàn bộ là lời chép trên báo, không có video. Nét cốt lõi: anh coi áp lực và đám đông là chỗ mình mạnh lên, nhưng thừa nhận tuổi nghề để lại những vết sẹo khiến anh dè dặt hơn, và điểm gãy lớn nhất của anh là một lần không chịu đứng dậy làm lại quy trình.',
@@ -5219,7 +5226,7 @@ const KNOWLEDGE=[
       {h:'Đau nhói, tê hoặc yếu thì đi khám', p:'Mỏi và căng là chuyện tập luyện, còn đau nhói ở khớp, tê lan xuống ngón tay hoặc yếu rõ khi cầm nắm thì cần bác sĩ. Đi sớm gần như luôn đỡ tốn hơn, cả về thời gian nghỉ lẫn khả năng quay lại mức cũ.'},
       {h:'Biến tám phút này thành thói quen cuối buổi', p:'Làm phần giãn ngay sau khi cất cơ, cùng chỗ và cùng thứ tự mỗi lần, thì nó thành việc tự động, khỏi phải quyết định làm hay không. Đây cũng là lúc tốt để ghi ba dòng vào sổ trước khi trí nhớ về buổi chơi phai đi. (Xem "Đo độ ổn định của chính mình".)'},
     ]},
-  {key:'oth_practice', tag:'Kiến thức khác', title:'Tập cho lên trình: luyện có cấu trúc thay vì rải bi ra dọn bàn',
+  {key:'oth_practice', tag:'Kiến thức khác', title:'Tập cho lên trình: luyện có cấu trúc, đừng chỉ rải bi ra dọn bàn',
     intro:'Bạn ra quán, bày một bộ bi, phá rồi cố dọn bàn, lặp lại hai ba tiếng. Tay quen hơn, nhưng vài tháng sau trình vẫn đứng nguyên chỗ cũ. Bài này tổng hợp lời của các huấn luyện viên và cơ thủ trong podcast Cue the Experts của kênh Bullseye Billiards: Bob Keller, Randy “Pops” Goettlicher, Mark Finkelstein, Rob Moreno, Garrett Williams, cộng thêm vài ý của Nic Barrow, Chisolm Woodson, Tony Piazza và Adam King. Họ nói gần như cùng một điều: buổi tập phải có việc cụ thể, có thước đo, và phải đi kèm với thi đấu thật.',
     body:[
       {h:'Rải bi ra dọn bàn: có tiến bộ nhưng không bền', p:'Bob Keller, người làm kênh Shortstop on Pool, nói 99% người chơi nghiệp dư tập theo một kiểu: bày bộ bi, rải ra, cố dọn bàn, lặp lại hàng giờ. Cách đó có tiến bộ nhưng không bền, nên ông chuyển sang tập theo chủ đề từng buổi: hôm nay bi thẳng, hôm sau cú cắt, hôm sau nữa cú trô. Ông còn đổi cả chỗ tập: ông sang một quán bi-a bên kia thành phố, nơi bạn bè không lui tới, vào tối thứ Sáu và thứ Bảy lúc gần như vắng người, và ở đó chỉ tập. Ông kể đó cũng là lúc ông bỏ nhậu, chuyển từ chơi cho vui sang coi trọng việc tiến bộ (Bob Keller, tập 9, phút 30). Vì thế bước đầu tiên là tách giờ tập khỏi giờ chơi với bạn, trước cả việc chọn bài tập.'},
@@ -5286,7 +5293,7 @@ const KNOWLEDGE=[
     intro:'Bạn đứng trước một cú khó và tự hỏi: công hay thủ? Nhiều người chọn công vì ngại bị coi là chơi hèn, rồi trượt và biếu bàn. Người dẫn chương trình Cue the Experts hỏi gần như mọi khách mời cùng một câu: phải vào bao nhiêu phần trăm mới nên công. Không ai đưa ra một ngưỡng chung. Bài này tổng hợp câu trả lời của Chisolm Woodson, Nic Barrow, Garrett Williams, Chris McDaniel, Mark Finkelstein và Tony Piazza; chúng gặp nhau ở chỗ: con số phải là tỷ lệ thật của chính bạn, câu hỏi đúng là cú này có dẫn tới thắng ván không, và đã chọn thì cam kết.',
     body:[
       {h:'Cú 55% hay cú phòng thủ 98%', p:'Chisolm Woodson, nhiều lần vô địch quốc gia BCA, nói nhiều người đang có ngay trước mặt một cú phòng thủ làm được khoảng 98%, vậy mà vẫn chọn cú tấn công chỉ vào khoảng 55%, vì ngại tự ái khi phải đánh phòng thủ (Chisolm Woodson, Cue the Experts tập 8, phút 26). Ông nhắc mục tiêu cuối cùng là thắng. Ông thích 8 bi chính vì ở đó chiến thuật nặng ký hơn hẳn các trò đánh theo thứ tự bi (phụ đề ghi “a ball”, nhiều khả năng là 8 bi). Vì thế, trước khi hỏi cú kia khó cỡ nào, hãy hỏi bạn đang so nó với phương án nào. (Xem "Đánh thủ".)'},
-      {h:'Biết điểm “x trên 10” của từng cú', p:'Nic Barrow, huấn luyện viên snooker người Anh, nói cơ thủ chuyên nghiệp nhìn một cú là nói được cú này 7 trên 10, cú kia 3 trên 10, vì họ đã lặp từng loại cú 50 tới 100 lần (Nic Barrow, Cue the Experts mùa 3 tập 9, phút 55 tới 58). Người chơi câu lạc bộ không tự biết điểm ấy ngay cả với một nửa số cú họ đang đánh, nên không tính được lợi và rủi ro, và chọn công hay thủ sai. Ông lấy ví dụ golf: người mới luôn đánh giá quá cao khả năng gạt bóng vào lỗ từ khoảng cách 8 bộ. Người dẫn chương trình minh hoạ bằng số của chính mình: cú bi cách hai chấm có thể khoảng 65%, cách ba chấm rưỡi khoảng 35%; ghi lại vị trí bi cái dừng cũng cho thấy biên sai số thường rộng hơn người chơi nghĩ. Mark Finkelstein có bài tập để ra đúng con số ấy cho cự ly. (Xem "Bài tiến lùi: tìm cự ly mình còn vào được" trong "Tập cho lên trình: luyện có cấu trúc thay vì rải bi ra dọn bàn".)'},
+      {h:'Biết điểm “x trên 10” của từng cú', p:'Nic Barrow, huấn luyện viên snooker người Anh, nói cơ thủ chuyên nghiệp nhìn một cú là nói được cú này 7 trên 10, cú kia 3 trên 10, vì họ đã lặp từng loại cú 50 tới 100 lần (Nic Barrow, Cue the Experts mùa 3 tập 9, phút 55 tới 58). Người chơi câu lạc bộ không tự biết điểm ấy ngay cả với một nửa số cú họ đang đánh, nên không tính được lợi và rủi ro, và chọn công hay thủ sai. Ông lấy ví dụ golf: người mới luôn đánh giá quá cao khả năng gạt bóng vào lỗ từ khoảng cách 8 bộ. Người dẫn chương trình minh hoạ bằng số của chính mình: cú bi cách hai chấm có thể khoảng 65%, cách ba chấm rưỡi khoảng 35%; ghi lại vị trí bi cái dừng cũng cho thấy biên sai số thường rộng hơn người chơi nghĩ. Mark Finkelstein có bài tập để ra đúng con số ấy cho cự ly. (Xem "Bài tiến lùi: tìm cự ly mình còn vào được" trong "Tập cho lên trình: luyện có cấu trúc, đừng chỉ rải bi ra dọn bàn".)'},
       {h:'Kiểm chứng câu “tôi hay vào cú này”', p:'Garrett Williams, huấn luyện viên PBIA ở Santa Fe, có một phản xạ khi học viên nói “cú đó tôi thường vào”: ông dừng ván, dọn bàn, dựng lại đúng cú ấy và cho đánh nhiều lần để xem có thật là thường vào không (Garrett Williams, Cue the Experts tập 6, phút 23). Mục đích là để họ thấy ký ức về vài lần vào rất mạnh, còn hàng nghìn lần trượt thì bị quên, rồi hai bên bàn xem cú đó có đáng đánh hay nên chọn tình huống khác. Ông nói người chơi không được bám vào những hình ảnh mình tự dựng về mình, kiểu “tôi vào được một nửa số cú bắn băng”; bám vào thực tế thì tự tin chắc hơn, vì bạn biết xác suất thật. (Xem "Tự hiệu chỉnh: đo sai số của chính bạn".)'},
       {h:'Câu hỏi đúng không phải là bao nhiêu phần trăm', p:'Người dẫn chương trình hỏi Chris McDaniel nên công khi vào khoảng 55% hay phải tới 75%. Ông không đưa ngưỡng mà đưa cách nghĩ: cú có thể vào và không có thế phòng thủ khoá được thì công; vào rồi có cơ hội thắng ván thì công; còn vào rồi cũng không dẫn tới thắng ván thì né, tức bỏ cú đó để đánh phòng thủ (Chris McDaniel, Cue the Experts tập 5, phút 40). Garrett, khi được một người dẫn chương trình đang dưới 500 Fargo hỏi cùng câu, cũng không đưa số (tập 6, phút 46). Ông dạy học viên làm cho lựa chọn bớt hệ trọng: giải địa phương hay đêm đánh giải là chỗ để phát triển, nên có hôm muốn luyện phòng thủ thì cứ thủ dù chưa tối ưu, có giai đoạn luyện tấn công thì cứ cam kết đánh cú khó. Thứ ông muốn tránh nhất là chọn phòng thủ vì sợ rồi tự bảo mình rằng đó là cú đúng.'},
       {h:'Phòng thủ là phần duy nhất nói được điều gì đó về đối thủ', p:'Garrett có một lập luận lạ: dọn bàn không nói gì về đối thủ, vì họ vẫn có thể là người giỏi nhất thế giới; chỉ một cú phòng thủ mà họ không thoát được mới tương đương một cú đấm, chỉ ra lỗ hổng trong lối chơi của họ (tập 6, phút 25). Với người chơi đánh giải trình thấp, phòng thủ có thể đơn giản là đẩy bi cái về đầu bàn xa; “an toàn” tính theo việc đối thủ của bạn hôm nay có thoát được không, không tính theo việc một cao thủ có thoát được không. Ông thấy nhiều người né phòng thủ dù nó là phần đối đầu trực tiếp nhất, và phòng thủ làm lộ khoảng cách giữa hình ảnh người chơi tự nghĩ về mình với cái đối thủ phô ra trên bàn.'},
@@ -5310,7 +5317,7 @@ const KNOWLEDGE=[
       {h:'Hạ thần tượng xuống ngang mình', p:'Bob Keller nói muốn chơi hay nhất thì phải “đẩy thần tượng khỏi bệ”: bạn dựng trong đầu một cái bệ cho Efren Reyes hay Joshua Filler nên với không tới. Ông tự nhắc họ cũng là người, đã có lúc chưa biết chơi và đã luyện mà giỏi lên. Thấy thần tượng đánh một cú đẹp, đừng chỉ khen rồi để họ thành người trên bìa tạp chí; về nhà xếp lại đúng cú đó và tập tới khi làm được. Bản thân ông từng ngồi xem Danny Medina thắng giải, và khoảng 12 năm sau mới thắng được Medina trong một giải 10 bi (Bob Keller, Cue the Experts tập 9, phút 27 tới 28). Duddy kể ở giải WPBA đầu tiên, thắng Liz Ford xong thì cô gặp Vivian Villarreal, người cô ngưỡng mộ, cô như con nai đứng trước đèn xe và thua; nhiều năm sau cô vẫn thua Vivian ở một trận quyết định, nhưng tự hào vì lúc đó cô thấy nền tảng của mình đã không thua Vivian, điều trước kia chưa từng hiện ra trong đầu cô khi nhìn các ngôi sao (mùa 2 tập 5, phút 75).'},
       {h:'Đừng làm cá lớn trong ao nhỏ', p:'Keller gọi đây là lời khuyên lớn nhất ông muốn gửi cho mình năm 30 tuổi. Ông chỉ đánh các giải quanh Denver; chơi mãi với cùng những người đó mỗi tuần thì bạn học được cách thắng riêng từng người ấy, sang giải khác gặp người lạ thì không có sẵn cách thắng nên phải tự xoay (tập 9, phút 35 tới 36). Woodson kể trở ngại lớn nhất của ông là khi thành người giỏi nhất ở thị trấn Vail, không ai thách thức, không cần chơi hay hơn vẫn thắng giải nhỏ, và ông dừng tiến bộ. Ông xuống Denver càng nhiều càng tốt, ngủ nhờ ghế nhà bạn, đánh các giải 10 đô mỗi tối, rồi dọn hẳn xuống đó; ở Denver giải nào cũng có người hơn ông (tập 8, phút 12 tới 14). Piazza chốt lời khuyên cuối của ông theo cùng hướng: ra quán bi-a địa phương đánh với nhiều người khác nhau, nhất là người giỏi hơn, chú ý họ làm gì, ghi chú, rồi sau trận về dựng lại những cú đã thấy để học đường điều bi đó và đem vào trận sau (tập 7, phút 55).'},
       {h:'Học tiếp sau khi tưởng đã biết hết', p:'Rob Moreno kể Buddy Hall dặn ông từ sớm: giữ mình, tránh ma tuý và rượu, tập trung vào lối chơi của mình, để ý mọi chi tiết thì sẽ rất giỏi. Ông thêm một câu ai đó từng nói với ông: thứ đưa bạn lên tầm tiếp theo là những gì học được sau khi đã tưởng mình biết hết, và vì thế ông vẫn đi nhiều khoá học (Rob Moreno, Cue the Experts mùa 3 tập 5, phút 10). Keller tự nhắc bằng câu “bạn không biết điều mình không biết”, và mô tả đường cong: người mới tiến rất nhanh, càng giỏi thì càng tốn nhiều công cho một bước tiến nhỏ hơn (tập 9, phút 59). Cách giữ cho việc học không trôi đi, các khách mời đều nói tới giấy bút: McDaniel tự học bằng nhật ký, đọc sách, lập bảng tính nội dung đã học và đặt mục tiêu (tập 5, phút 7); Moreno ghi sau mỗi giải mình làm tốt gì, lúc đó thấy khoẻ hay mệt, có đói không; Garrett đọc đủ loại sách bi-a vì cách người khác tả cùng một vấn đề từ góc khác đôi khi làm cú đánh sáng ra (tập 6, phút 22).'},
-      {h:'Bốn việc làm được ngay', p:'1) Lấy số tiền bạn định chi cho món đồ bi-a sắp mua, chia đôi, nửa dành cho vài buổi học với một huấn luyện viên có chương trình rõ ràng.\n2) Học xong một buổi thì chặn sẵn lịch 10 giờ tập cho đúng nội dung buổi đó trước buổi học kế, và chấp nhận vài tuần đầu có thể đánh tệ hơn.\n3) Nghe một lời khuyên mới ở quán hay trên mạng, hỏi “vì sao nó giúp” ít nhất ba lần, rồi dựng thế bi để thử như Woodson trước khi tin.\n4) Mỗi tháng đi một giải ở chỗ bạn chưa từng đánh, gặp người chưa biết, và ghi lại một cú của người giỏi hơn để về dựng lại. (Xem "Tập cho lên trình: luyện có cấu trúc thay vì rải bi ra dọn bàn".)'},
+      {h:'Bốn việc làm được ngay', p:'1) Lấy số tiền bạn định chi cho món đồ bi-a sắp mua, chia đôi, nửa dành cho vài buổi học với một huấn luyện viên có chương trình rõ ràng.\n2) Học xong một buổi thì chặn sẵn lịch 10 giờ tập cho đúng nội dung buổi đó trước buổi học kế, và chấp nhận vài tuần đầu có thể đánh tệ hơn.\n3) Nghe một lời khuyên mới ở quán hay trên mạng, hỏi “vì sao nó giúp” ít nhất ba lần, rồi dựng thế bi để thử như Woodson trước khi tin.\n4) Mỗi tháng đi một giải ở chỗ bạn chưa từng đánh, gặp người chưa biết, và ghi lại một cú của người giỏi hơn để về dựng lại. (Xem "Tập cho lên trình: luyện có cấu trúc, đừng chỉ rải bi ra dọn bàn".)'},
       {h:'Nguồn', p:'Podcast Cue the Experts, kênh YouTube Bullseye Billiards, người dẫn Jeremiah Gage và Digital Dave. Mốc phút lấy theo phụ đề gốc tiếng Anh; dữ liệu tải về không ghi ngày đăng.\nTập 8, Chisolm Woodson: Strategy Beats Talent, https://www.youtube.com/watch?v=GjwDAxtPEH8\nTập 10, Adam King: Breaking Through Your Pool Ceiling, https://www.youtube.com/watch?v=Ds3Hjx9YJGc\nTập 11, Randy “Pops” Goettlicher: 60 Years of Pool Secrets Revealed, https://www.youtube.com/watch?v=WI93vD_r-04\nTập 5, Chris McDaniel: The Power of the Chair Game and Other Mental Tricks, https://www.youtube.com/watch?v=J5-1bkIXewA\nMùa 3 tập 1, Mark Finkelstein: A Three-Cent Stroke Is a Three-Cent Game, https://www.youtube.com/watch?v=_7j12ahqIxI\nMùa 2 tập 5, Emily Duddy: Why She Trusts Her Routine Over Talent, https://www.youtube.com/watch?v=-G1U1355ahA\nTập 6, Garrett Williams: How to Practice Smarter and Finally Play Your Best, https://www.youtube.com/watch?v=ruKEE54x-A8\nTập 7, Tony Piazza: Beating the World’s Best and Building a Thriving Pool Business, https://www.youtube.com/watch?v=veDVD8KIgig\nTập 9, Bob Keller: The Practice Secret That Changes Everything, https://www.youtube.com/watch?v=305MPKbw7VU\nMùa 3 tập 5, Rob Moreno: The Marine Who Taught Okinawa to Play Pool, https://www.youtube.com/watch?v=Iyozie-X68E\nMùa 3 tập 9, Nic Barrow: How to Cue Like a Snooker Pro on a Pool Table, https://www.youtube.com/watch?v=sj8051IgRjw'},
     ]},
   {key:'oth_tour', tag:'Kiến thức khác', title:'Đi giải: chuẩn bị cho một ngày đứng bàn mười mấy tiếng',
@@ -5547,9 +5554,9 @@ function KnowCard({a,defaultOpen,onArchive,archived,onFav,fav,onPin,pinned,navKe
 }
 // Kiến thức phân theo mục (nhóm theo tag)
 const KNOW_CATS=[
-  {tag:'Chiến thuật', label:'🎯 Tư duy & chiến thuật'},
-  {tag:'Kỹ thuật', label:'🎯 Kỹ thuật & điều bi'},
-  {tag:'Thể trạng', label:'🔋 Thể trạng & sức bền'},
+  {tag:'Chiến thuật', label:'🎯 Tư duy và chiến thuật'},
+  {tag:'Kỹ thuật', label:'🎯 Kỹ thuật và điều bi'},
+  {tag:'Thể trạng', label:'🔋 Thể trạng và sức bền'},
   {tag:'Dinh dưỡng', label:'🥗 Dinh dưỡng'},
   {tag:'Thể lực', label:'💪 Thể lực'},
   {tag:'Tâm lý', label:'🧠 Tâm lý'},
@@ -5559,40 +5566,40 @@ const KNOW_CATS=[
 // Kiến thức Chiến thuật chia nhỏ theo dòng chảy một ván (bài lạ rơi vào "Khác").
 const TAC_SUBCATS=[
   {label:'💡 Triết lý nền', keys:['tac_makeeasy','percent','energy']},
-  {label:'🚀 Phá bi & mở ván', keys:['tac_break']},
-  {label:'🗺️ Đọc bàn & chạy hình', keys:['tac_readtable','tac_readfast','tac_position_simple','tac_tangent','tac_natural','tac_speed','tac_planb']},
-  {label:'⚖️ Chọn cú & phòng thủ', keys:['tac_riskreward','tac_safety','tac_hardballs','tac_kickbank']},
-  {label:'🎛️ Quyền chủ động & nhịp trận', keys:['tac_initiative','tac_keepinit','tac_regain','tac_tempo']},
-  {label:'🔍 Đối thủ & quản trận', keys:['tac_coldenemy','tac_racemgmt','tac_scouting']},
+  {label:'🚀 Phá bi và mở ván', keys:['tac_break']},
+  {label:'🗺️ Đọc bàn và chạy hình', keys:['tac_readtable','tac_readfast','tac_position_simple','tac_tangent','tac_natural','tac_speed','tac_planb']},
+  {label:'⚖️ Chọn cú và phòng thủ', keys:['tac_riskreward','tac_safety','tac_hardballs','tac_kickbank']},
+  {label:'🎛️ Quyền chủ động và nhịp trận', keys:['tac_initiative','tac_keepinit','tac_regain','tac_tempo']},
+  {label:'🔍 Đối thủ và quản trận', keys:['tac_coldenemy','tac_racemgmt','tac_scouting']},
 ];
 const TAC_INSUB=new Set(TAC_SUBCATS.flatMap(s=>s.keys));
 // Kiến thức Kỹ thuật chia nhỏ theo chuỗi nhân quả của một cú đánh (bài lạ rơi vào "Khác").
 const TECH_SUBCATS=[
-  {label:'🗺️ Bản đồ & nền tảng cơ thể', keys:['tec_intro','tec_stroke','tec_stance','tec_bridge','tec_grip','tec_followthrough','tec_timing']},
-  {label:'🎯 Điểm chạm & xoáy', keys:['tec_tipcontact','tec_miscue','tec_slideroll']},
-  {label:'⚠️ Ba thủ phạm ăn mất đường ngắm', keys:['tec_squirt','tec_swerve','tec_squerve','tec_throw','tec_cling','tec_aimcomp']},
-  {label:'🎱 Bàn, băng & dụng cụ', keys:['tec_cloth','tec_rail','tec_equipment']},
-  {label:'🔬 Ngắm, quy trình & tự hiệu chỉnh', keys:['tec_aiming','tec_preshot','tec_calibrate','tec_diagnose','tec_practice']},
+  {label:'🗺️ Bản đồ và nền tảng cơ thể', keys:['tec_intro','tec_stroke','tec_stance','tec_bridge','tec_grip','tec_followthrough','tec_timing']},
+  {label:'🎯 Điểm chạm và xoáy', keys:['tec_tipcontact','tec_miscue','tec_slideroll']},
+  {label:'⚠️ Ba thứ làm lệch đường ngắm', keys:['tec_squirt','tec_swerve','tec_squerve','tec_throw','tec_cling','tec_aimcomp']},
+  {label:'🎱 Bàn, băng và dụng cụ', keys:['tec_cloth','tec_rail','tec_equipment']},
+  {label:'🔬 Ngắm, quy trình và tự hiệu chỉnh', keys:['tec_aiming','tec_preshot','tec_calibrate','tec_diagnose','tec_practice']},
 ];
 const TECH_INSUB=new Set(TECH_SUBCATS.flatMap(s=>s.keys));
 // Kiến thức Tâm lý chia nhỏ thành các nhóm con (mọi bài tag 'Tâm lý' đều phải nằm trong 1 nhóm; bài lạ rơi vào "Khác").
 const PSY_SUBCATS=[
-  {label:'🧭 Nền tảng & quy trình', keys:['psy_intro','psy_focus','psy_trust','psy_breath','psy_selftalk','psy_visual','psy_confidence','psy_flow','serious']},
-  {label:'🎯 Trước trận & khởi động', keys:['psy_prematch','psy_slowstart']},
-  {label:'🔥 Áp lực & khoảnh khắc quyết định', keys:['psy_pressure','psy_expect','psy_coldchance','psy_closeout','psy_stakes','psy_yips','psy_crowd']},
-  {label:'💢 Cảm xúc, lỗi & phục hồi', keys:['psy_after','psy_variance','behind','psy_resilience']},
-  {label:'♟️ Đối thủ & thế trận', keys:['psy_momentum','psy_shark','psy_pokerface','psy_handicap','psy_chair','psy_chairlong']},
-  {label:'🎚️ Độ ổn định & phong độ đều', keys:['psy_consistency','psy_floor','psy_sameness','psy_decconsist','psy_varmeasure','psy_offtable','psy_awaytable','psy_tinker','psy_onegame','psy_layoff']},
-  {label:'📈 Đường dài & rèn luyện', keys:['psy_stamina','psy_discipline','psy_goals','psy_burnout','psy_slump']},
+  {label:'🧭 Nền tảng và quy trình', keys:['psy_intro','psy_focus','psy_trust','psy_breath','psy_selftalk','psy_visual','psy_confidence','psy_flow','serious']},
+  {label:'🎯 Trước trận và khởi động', keys:['psy_prematch','psy_slowstart']},
+  {label:'🔥 Áp lực và khoảnh khắc quyết định', keys:['psy_pressure','psy_expect','psy_coldchance','psy_closeout','psy_stakes','psy_yips','psy_crowd']},
+  {label:'💢 Cảm xúc, lỗi và phục hồi', keys:['psy_after','psy_variance','behind','psy_resilience']},
+  {label:'♟️ Đối thủ và thế trận', keys:['psy_momentum','psy_shark','psy_pokerface','psy_handicap','psy_chair','psy_chairlong']},
+  {label:'🎚️ Độ ổn định và phong độ đều', keys:['psy_consistency','psy_floor','psy_sameness','psy_decconsist','psy_varmeasure','psy_offtable','psy_awaytable','psy_tinker','psy_onegame','psy_layoff']},
+  {label:'📈 Đường dài và rèn luyện', keys:['psy_stamina','psy_discipline','psy_goals','psy_burnout','psy_slump']},
 ];
 const PSY_INSUB=new Set(PSY_SUBCATS.flatMap(s=>s.keys));
 // Kiến thức Thể chất chia nhỏ theo dòng chảy một ngày chơi (bài lạ rơi vào "Khác").
 // Nhóm theo CHỦ ĐỀ, không theo tag — tag ('Thể trạng'/'Dinh dưỡng'/'Thể lực') chỉ còn để lọc mục.
 const PHYS_SUBCATS=[
-  {label:'🔋 Sức bền & quản lý năng lượng', keys:['phy_intro','tired','allday','phy_sleep','phy_warmup','phy_recovery']},
-  {label:'👁️ Mắt, tay & bệnh nghề nghiệp', keys:['phy_eyes','phy_tremor','phy_backpain','phy_substances']},
-  {label:'🥗 Ăn uống & nước', keys:['nutrition','phy_caffeine','phy_hydration','phy_awayfood']},
-  {label:'💪 Thể lực & phòng chấn thương', keys:['fitness','phy_program','phy_stretch']},
+  {label:'🔋 Sức bền và quản lý năng lượng', keys:['phy_intro','tired','allday','phy_sleep','phy_warmup','phy_recovery']},
+  {label:'👁️ Mắt, tay và bệnh nghề nghiệp', keys:['phy_eyes','phy_tremor','phy_backpain','phy_substances']},
+  {label:'🥗 Ăn uống và nước', keys:['nutrition','phy_caffeine','phy_hydration','phy_awayfood']},
+  {label:'💪 Thể lực và phòng chấn thương', keys:['fitness','phy_program','phy_stretch']},
 ];
 const PHYS_INSUB=new Set(PHYS_SUBCATS.flatMap(s=>s.keys));
 function KnowledgeView(){
@@ -5639,7 +5646,7 @@ function KnowledgeView(){
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
       <div className="h">Kiến thức bi-a</div>
       <div className="tsub">Chạm để mở/đóng. ⭐ yêu thích · 📌 ghim lên đầu · 🗄 lưu trữ cho gọn.</div>
-      <div className="tsub">Bôi đen một đoạn trong bài để lưu thành câu Nhắc nhở — đoạn lấy từ bài cơ thủ được ghi kèm tên người nói.</div>
+      <div className="tsub">Bôi đen một đoạn trong bài để lưu thành câu Nhắc nhở. Đoạn lấy từ bài cơ thủ được ghi kèm tên người nói.</div>
       {favList.length>0 &&
         <div className="presets" style={{justifyContent:'flex-start',margin:'2px 0 6px'}}>
           <button className={'chip'+(!favMode?' on':'')} onClick={()=>setFavMode(false)}>Duyệt theo mục</button>
@@ -5653,9 +5660,9 @@ function KnowledgeView(){
             <div className="catbar wrap" style={{marginTop:2,marginBottom:4}}>
               <button className={'chip'+(sec==='psy'?' on':'')} onClick={()=>setSec('psy')}>🧠 Tâm lý</button>
               <button className={'chip'+(sec==='coThu'?' on':'')} onClick={()=>setSec('coThu')}>🎙️ Cơ thủ</button>
-              <button className={'chip'+(sec==='tactic'?' on':'')} onClick={()=>setSec('tactic')}>🎯 Tư duy & chiến thuật</button>
-              <button className={'chip'+(sec==='tech'?' on':'')} onClick={()=>setSec('tech')}>🎯 Kỹ thuật & điều bi</button>
-              <button className={'chip'+(sec==='phys'?' on':'')} onClick={()=>setSec('phys')}>💪 Thể chất & dinh dưỡng</button>
+              <button className={'chip'+(sec==='tactic'?' on':'')} onClick={()=>setSec('tactic')}>🎯 Tư duy và chiến thuật</button>
+              <button className={'chip'+(sec==='tech'?' on':'')} onClick={()=>setSec('tech')}>🎯 Kỹ thuật và điều bi</button>
+              <button className={'chip'+(sec==='phys'?' on':'')} onClick={()=>setSec('phys')}>💪 Thể chất và dinh dưỡng</button>
               <button className={'chip'+(sec==='other'?' on':'')} onClick={()=>setSec('other')}>📺 Kiến thức khác</button>
             </div>
             {pinList.length>0 &&
@@ -5712,7 +5719,7 @@ function KnowledgeView(){
                   <div className="h2">🎙️ Học từ cơ thủ đỉnh cao</div>
                   {coThuList.length
                     ? <div className="list">{coThuList.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}</div>
-                    : <div className="tsub" style={{marginTop:2}}>Chưa có bài nào — routine hằng ngày sẽ tự thêm dần.</div>}
+                    : <div className="tsub" style={{marginTop:2}}>Chưa có bài nào. Mỗi ngày app sẽ tự thêm dần.</div>}
                 </div>
               : sec==='other'
               ? <div>
@@ -5803,7 +5810,7 @@ function KnowReview(){
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
       <div className="h">🎴 Ôn luyện kiến thức</div>
-      <div className="tsub">Nhớ lại trong đầu rồi lật thẻ kiểm tra. "Chưa nhớ" sẽ được ưu tiên ôn lại nhiều hơn.</div>
+      <div className="tsub">Nhớ lại trong đầu rồi lật thẻ kiểm tra. Thẻ bấm “Chưa nhớ” sẽ được ôn lại nhiều hơn.</div>
       <div className="catbar" style={{marginTop:8}}>
         {cats.map(([k,l])=><button key={k} className={'chip'+(cat===k?' on':'')} onClick={()=>setCat(k)}>{l}</button>)}
       </div>
@@ -5823,7 +5830,7 @@ function KnowReview(){
             <div className="muted small" style={{fontWeight:800}}>{card.cat} · {card.article}</div>
             <div style={{fontWeight:800,fontSize:'1.125rem',color:'var(--soft)',margin:'10px 0 6px',lineHeight:1.35}}>{card.front}</div>
             {!flip
-              ? <div className="muted" style={{marginTop:'auto',fontSize:'0.8125rem',fontStyle:'italic'}}>Nhớ lại trong đầu… rồi chạm để xem đáp án 👇</div>
+              ? <div className="muted" style={{marginTop:'auto',fontSize:'0.8125rem',fontStyle:'italic'}}>Nhớ lại trong đầu, rồi chạm để xem đáp án.</div>
               : <div className="preline" style={{fontSize:'0.84375rem',lineHeight:1.6,marginTop:4}}>{renderKnowText(card.back)}</div>}
           </div>
           {flip
@@ -5858,8 +5865,8 @@ function PreMatch(){
       <MindsetQuotes/>
 
       <div>
-        <div className="h"><IcoTab n="giancơ" size={17}/>Khởi động &amp; giãn cơ</div>
-        <div className="tsub" style={{marginTop:2}}>Làm nóng cổ tay – vai – cổ ~2 phút để tay mượt và tránh chấn thương.</div>
+        <div className="h"><IcoTab n="giancơ" size={17}/>Khởi động và giãn cơ</div>
+        <div className="tsub" style={{marginTop:2}}>Làm nóng cổ tay, vai, cổ khoảng 2 phút để tay mượt và tránh chấn thương.</div>
         {!g ? <>
           <div style={{marginTop:8,display:'flex',flexWrap:'wrap',gap:6}}>
             {STRETCHES.map((s,i)=>(
@@ -5896,7 +5903,7 @@ function GuidedStretch({onDone}){
   if(done) return (
     <div className="card" style={{padding:18,textAlign:'center',marginTop:8}}>
       <div style={{fontSize:'2.375rem'}}>✅</div>
-      <div style={{fontWeight:800,fontSize:'1rem',margin:'6px 0'}}>Xong khởi động — sẵn sàng vào bàn!</div>
+      <div style={{fontWeight:800,fontSize:'1rem',margin:'6px 0'}}>Xong khởi động, sẵn sàng vào bàn!</div>
       <button className="btn ghost wide" onClick={onDone}>Đóng</button>
     </div>
   );
@@ -5932,7 +5939,7 @@ function MindsetQuotes(){
       ) : (
         <div className="card mqhero mqempty" onClick={()=>setAddOpen(true)}>
           <div className="mqlabel"><IcoTab n="kiem" size={15}/>Tâm thế thi đấu</div>
-          <div className="mqtext" style={{fontSize:'clamp(0.9375rem,3.9vw,1.125rem)',fontWeight:700,color:'var(--soft)',lineHeight:1.4}}>Thêm khẩu quyết chiến đấu của bạn — để nó đập vào mắt mỗi lần mở app.</div>
+          <div className="mqtext" style={{fontSize:'clamp(0.9375rem,3.9vw,1.125rem)',fontWeight:700,color:'var(--soft)',lineHeight:1.4}}>Thêm khẩu quyết chiến đấu của bạn để thấy ngay mỗi lần mở app.</div>
         </div>
       )}
       {addOpen ? (
@@ -5950,7 +5957,7 @@ function MindsetQuotes(){
   );
 }
 function platformIco(u){ if(/spotify/i.test(u)) return '🟢'; if(/youtu/i.test(u)) return '▶️'; return '🔗'; }
-function platformName(u){ if(/spotify/i.test(u)) return 'Spotify'; if(/youtu/i.test(u)) return 'YouTube'; return 'Link nhạc'; }
+function platformName(u){ if(/spotify/i.test(u)) return 'Spotify'; if(/youtu/i.test(u)) return 'YouTube'; return 'Đường dẫn nhạc'; }
 function MusicLinks({kkey}){
   const KK=kkey||'nc.music';
   const [list,save]=usePersist(KK,[]);
@@ -5960,11 +5967,11 @@ function MusicLinks({kkey}){
   const del=(id)=>save(list.filter(x=>x.id!==id));
   return (
     <div style={{marginTop:8}}>
-      <div className="editrow"><input value={label} onChange={e=>setLabel(e.target.value)} placeholder="Tên (vd: Máu chiến)" style={{flex:'0 0 36%'}}/>
-        <input value={url} onChange={e=>setUrl(e.target.value)} placeholder="Dán đường dẫn Spotify / YouTube"/></div>
+      <div className="editrow"><input value={label} onChange={e=>setLabel(e.target.value)} placeholder="Tên (ví dụ: Máu chiến)" style={{flex:'0 0 36%'}}/>
+        <input value={url} onChange={e=>setUrl(e.target.value)} placeholder="Dán đường dẫn Spotify hoặc YouTube"/></div>
       <button className="btn ghost wide" onClick={add} style={{marginBottom:10}}>＋ Thêm đường dẫn</button>
       {list.length===0
-        ? <div className="muted small">Chưa có link. Dán link playlist của bạn ở trên để mở nhanh.</div>
+        ? <div className="muted small">Chưa có đường dẫn. Dán đường dẫn danh sách nhạc của bạn ở trên để mở nhanh.</div>
         : <div className="list">
             {list.map(m=>(
               <div key={m.id} className="musicRow">
@@ -5989,13 +5996,13 @@ function MyTips(){
   return (
     <div>
       <div className="editrow"><input value={txt} onChange={e=>setTxt(e.target.value)}
-        placeholder="VD: Giữ cơ sau khi bắn · mắt ở bi mục tiêu" onKeyDown={e=>{ if(e.key==='Enter') submit(); }}/></div>
+        placeholder="Ví dụ: Giữ cơ sau khi đánh · mắt ở bi mục tiêu" onKeyDown={e=>{ if(e.key==='Enter') submit(); }}/></div>
       <div style={{display:'flex',gap:8,marginBottom:10}}>
         <button className="btn ghost" style={{flex:1}} onClick={submit}>{editId?'💾 Lưu sửa':'＋ Thêm ghi nhớ'}</button>
         {editId && <button className="chip" onClick={()=>{setEditId(null);setTxt('');}}>Huỷ</button>}
       </div>
       {list.length===0
-        ? <div className="muted small">Ghi lại những điều muốn tự nhắc về cách chơi đúng — hiện ngay đây mỗi buổi tập.</div>
+        ? <div className="muted small">Ghi lại những điều muốn tự nhắc về cách chơi đúng, hiện ngay đây mỗi buổi tập.</div>
         : <div className="list">
             {list.map(t=>(
               <div key={t.id} className="card" style={{padding:'11px 13px',display:'flex',gap:10,alignItems:'flex-start'}}>
@@ -6022,10 +6029,10 @@ function GhostSection({ghost,setGhost}){
   const recsOf=(id)=>ghost.filter(g=>(g.type||'def')===id);
   const addType=()=>{ const n=nmeta.trim(); if(!n) return; saveTypes([...types,{id:uid('gt'),name:n}]); setNmeta(''); setAdding(false); };
   const rename=(id)=>{ const n=nmeta.trim(); if(!n) return; saveTypes(types.map(t=>t.id===id?{...t,name:n}:t)); setRenameId(null); setNmeta(''); };
-  const delType=(id)=>{ if(!window.confirm('Xoá bài Ghost này và toàn bộ kết quả của nó?')) return; saveTypes(types.filter(t=>t.id!==id)); saveG(ghost.filter(g=>(g.type||'def')!==id)); };
+  const delType=(id)=>{ if(!window.confirm('Xoá bài Ghost này cùng toàn bộ kết quả?')) return; saveTypes(types.filter(t=>t.id!==id)); saveG(ghost.filter(g=>(g.type||'def')!==id)); };
   return (
     <div>
-      <div className="tsub" style={{marginTop:0}}>"Ghost" = đối thủ ảo: phá rồi dọn sạch một lượt, trượt là thua. Tự tạo các bài Ghost (9-bi, 10-bi…) và ghi kết quả.</div>
+      <div className="tsub" style={{marginTop:0}}>Ghost (đánh với đối thủ ảo): phá rồi dọn sạch một lượt, trượt là thua. Tự tạo các bài Ghost (9-bi, 10-bi…) và ghi kết quả.</div>
       {types.map(t=>{ const rs=recsOf(t.id), r20=rs.slice(0,20), w=r20.filter(x=>x.won).length, rate=r20.length?Math.round(w/r20.length*100):null;
         return (
         <div key={t.id} className="card" style={{padding:'12px 14px',marginTop:8}}>
@@ -6059,7 +6066,7 @@ function GhostSection({ghost,setGhost}){
         </div>); })}
       {adding
         ? <div className="editrow" style={{marginTop:10}}>
-            <input value={nmeta} onChange={e=>setNmeta(e.target.value)} placeholder="VD: Ghost 10-bi · Ghost phá-dọn"/>
+            <input value={nmeta} onChange={e=>setNmeta(e.target.value)} placeholder="Ví dụ: Ghost 10-bi · Ghost phá-dọn"/>
             <button className="chip" onClick={addType}>Thêm</button>
             <button className="chip" onClick={()=>{setAdding(false);setNmeta('');}}>✕</button>
           </div>
@@ -6090,7 +6097,7 @@ function ResetOverlay({close}){
         <div><div className="ph">{done?'Sẵn sàng':ph[0]}</div></div>
       </div>
       {done
-        ? <button className="btn acc" style={{maxWidth:260}} onClick={close}>Tôi ổn rồi — vào bàn</button>
+        ? <button className="btn acc" style={{maxWidth:260}} onClick={close}>Tôi ổn rồi, vào bàn</button>
         : <div className="scHint">Theo nhịp thở · còn {breathsLeft} hơi</div>}
     </div>
   );
@@ -6098,8 +6105,8 @@ function ResetOverlay({close}){
 
 /* ===== Neo mắt — thu nhỏ tiêu điểm (reset chú ý nhanh nhất) ===== */
 const ANCHOR_LINES={
-  xa:'Thở hắt ra một hơi thật dài — buông vai xuống.',
-  neo:'Cả thế giới thu lại còn MỘT điểm. Giữ mắt trên nó, đừng để trôi.',
+  xa:'Thở hắt ra một hơi thật dài, buông vai xuống.',
+  neo:'Cả thế giới thu lại còn một điểm. Giữ mắt trên điểm đó, đừng để trôi.',
   done:'Điểm chạm. Vào bàn.'
 };
 // [nhãn, số giây, scale đích, thời gian chuyển]
@@ -6109,11 +6116,11 @@ function FocusAnchor(){
   if(run) return <AnchorRun close={()=>setRun(false)}/>;
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
-      <div className="h">Neo mắt — thu nhỏ tiêu điểm</div>
-      <div className="tsub">Khi thấy mình tuột tập trung, hoặc bị đám đông và ánh mắt làm phân tâm: một hơi thở ra thật dài rồi <b>neo mắt vào MỘT điểm</b> cho tới khi xung quanh mờ đi. ~10 giây để kéo chú ý trở lại.</div>
+      <div className="h">Neo mắt: thu nhỏ tiêu điểm</div>
+      <div className="tsub">Khi thấy mình tuột tập trung, hoặc bị đám đông và ánh mắt làm phân tâm, thở ra một hơi thật dài rồi <b>neo mắt vào một điểm</b> cho tới khi xung quanh mờ đi. Khoảng 10 giây là kéo được chú ý trở lại.</div>
       <div className="card" style={{alignItems:'center',textAlign:'center',gap:12,padding:'22px 16px'}}>
         <div style={{fontSize:'2.625rem',lineHeight:1}}>🎯</div>
-        <div className="preline" style={{color:'var(--soft)',fontSize:'0.875rem',maxWidth:300,lineHeight:1.55}}>Xả một hơi → thế giới thu về một điểm → mang sự tập trung đó vào cú đánh. Vào bàn, chọn ngay một điểm thật (chấm trên bi / điểm chạm) và giữ mắt trên nó.</div>
+        <div className="preline" style={{color:'var(--soft)',fontSize:'0.875rem',maxWidth:300,lineHeight:1.55}}>Xả một hơi, để thế giới thu về một điểm, rồi mang sự tập trung đó vào cú đánh. Vào bàn, chọn ngay một điểm thật (một chấm trên bi hoặc điểm chạm) và giữ mắt trên điểm đó.</div>
         <button className="btn acc wide" style={{maxWidth:260}} onClick={()=>setRun(true)}>▶ Bắt đầu · 10 giây</button>
       </div>
     </div>
@@ -6143,7 +6150,7 @@ function AnchorRun({close}){
         <div><div className="ph"></div></div>
       </div>
       {done
-        ? <button className="btn acc" style={{maxWidth:260}} onClick={close}>Tôi tập trung rồi — vào bàn</button>
+        ? <button className="btn acc" style={{maxWidth:260}} onClick={close}>Tôi tập trung rồi, vào bàn</button>
         : <div className="scHint">{key==='xa'?'Xả căng…':'Neo mắt · giữ yên'}</div>}
     </div>
   );
