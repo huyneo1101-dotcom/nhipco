@@ -7094,6 +7094,1397 @@ const PRO_DRILLS = [{
     }, ...rackBalls(4, 70, 30, RACK10)],
     line: [26.2, 30, 67.7, 30]
   }
+}, /* 30 bài thêm 11/12/2026 — nguồn và phần do app đặt ghi trong trường src */
+{
+  key: 'pro_a_linerot',
+  cat: 'pro',
+  name: 'Hàng 9 bi theo thứ tự (Line-of-Balls)',
+  max: 9,
+  target: '≥6/9',
+  setup: 'Xếp 9 bi trên đường giữa dọc bàn, cách nhau khoảng một bi. Bi 1 cách băng cuối khoảng một bi, bi 9 xa băng nhất. Đặt bi cái tự do. Ăn lần lượt từ bi 1 tới bi 9, vào lỗ nào cũng được, nhưng bi cái và bi mục tiêu không được chạm bất kỳ bi nào còn lại trong hàng.',
+  scoring: 'Số bi ăn được liên tiếp đúng thứ tự trước khi trượt, chạm hàng hoặc phải đánh băng, trên 9',
+  why: 'Khó hơn bài Dàn hàng ở hai chỗ: phải đi đúng thứ tự số, và hàng bi nằm sát nhau nên bi cái chỉ được đứng phía trên đường từ bi tới lỗ. Đứng lệch là phải đánh băng hoặc đụng hàng. Bài buộc bạn để lại góc nhỏ cho bi kế, trô thẳng ra băng khi bi quá thẳng, lê theo góc tự nhiên sang phía bên kia hàng khi đứng cao.',
+  who: 'Bob Jewett và Dr. Dave Alciatore đưa vào đĩa II bộ Video Encyclopedia of Pool Practice, phần điều bi.',
+  src: 'Billiards Digest, số tháng 9/2012, bài Line-of-Balls Drill (phần VI loạt bài Video Encyclopedia of Pool Practice) của Dr. Dave; video NV C.8 trên drdavepoolinfo.com. Mục tiêu 6/9 do app đặt, nguồn chỉ bảo ghi điểm để theo dõi tiến bộ.',
+  fixes: ['Mất vị trí bi cái', 'Không tính đường ra bi', 'Bi cái đi quá đường'],
+  dia: {
+    balls: [{
+      x: 86.5,
+      y: 23.6,
+      c: W
+    }, {
+      x: 86.5,
+      y: 30,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 82.2,
+      y: 30,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 77.9,
+      y: 30,
+      num: 3,
+      solid: POOL[3]
+    }, {
+      x: 73.6,
+      y: 30,
+      num: 4,
+      solid: POOL[4]
+    }, {
+      x: 69.3,
+      y: 30,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 65,
+      y: 30,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 60.7,
+      y: 30,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 56.4,
+      y: 30,
+      num: 8,
+      solid: POOL[8]
+    }, {
+      x: 52.1,
+      y: 30,
+      num: 9,
+      stripe: POOL[9]
+    }],
+    line: [87, 32, 89.2, 47.6],
+    arrows: [[86.3, 21.3, 83.5, 14.5]]
+  }
+}, {
+  key: 'pro_a_hangercenter',
+  cat: 'pro',
+  name: 'Bi miệng lỗ về giữa bàn (Hanger Table-Center)',
+  max: 6,
+  target: '≥4/6 đường',
+  setup: 'Đặt bi mục tiêu sát miệng lỗ giữa. Đánh dấu một vòng tròn cỡ bàn tay ở chính giữa bàn làm đích. Bi cái đặt tự do, mỗi lần một vị trí khác. Ăn bi miệng lỗ rồi đưa bi cái về nằm trong vòng đích. Mỗi lần phải dùng một đường đi khác: trô thẳng về, lê góc tự nhiên một băng, hai băng, ba băng có xoáy thuận. Chỉ đánh từ một nửa bàn, đường đối xứng ở nửa kia không tính.',
+  scoring: 'Mỗi đường đi khác nhau đưa bi cái dừng trong vòng được 1 điểm, mỗi đường được thử tối đa 3 lần. Tính 6 đường, trên 6',
+  why: 'Giữa bàn là chỗ có nhiều cú ăn tiếp nhất và ít rủi ro chết cái nhất. Bi miệng lỗ hay gặp trong trận, lỗ lại rộng nên bạn được ăn gian lỗ để tạo góc. Bài dạy bạn biết bi cái bật khỏi băng theo góc nào với từng độ dày, và chọn đường bi lăn tự nhiên vì khi đó chỉ còn phải lo lực.',
+  who: 'Bob Jewett và Dr. Dave Alciatore, đĩa II bộ Video Encyclopedia of Pool Practice. Bộ này còn một bản với bi miệng lỗ góc.',
+  src: 'Billiards Digest, số tháng 8/2012, bài Hanger Table-Center Drills (phần V cùng loạt) của Dr. Dave; video NV C.7 trên drdavepoolinfo.com. Cách tính điểm (1 điểm mỗi đường, 3 lần thử) theo nguồn; mốc 6 đường và mục tiêu 4/6 do app đặt.',
+  fixes: ['Mất vị trí bi cái', 'Lực quá mạnh', 'Lực quá nhẹ', 'Bi cái đi quá đường'],
+  dia: {
+    balls: [{
+      x: 49.7,
+      y: 12.6,
+      c: R
+    }, {
+      x: 49.7,
+      y: 21.8,
+      c: W
+    }, {
+      x: 54.6,
+      y: 20.2,
+      c: W
+    }, {
+      x: 57.6,
+      y: 16.4,
+      c: W
+    }],
+    zone: [50, 30, 4],
+    arrows: [[49.7, 24.2, 49.9, 27]]
+  }
+}, {
+  key: 'pro_a_9nocush',
+  cat: 'pro',
+  name: 'Dọn 5 bi không chạm băng (9-ball 103A)',
+  max: 25,
+  target: '≥15/25',
+  setup: 'Coi băng ngắn bên trái hình là đầu bàn. Bi 5 cách băng đầu nửa chấm, cách băng dọc trên một chấm. Bi 9 ngay sau bi 5, cách băng đầu một chấm. Bi 6 cách băng đầu nửa chấm, cách băng dọc dưới một chấm. Bi 7 nằm sát băng dọc dưới, ngang lỗ giữa. Bi 8 cách băng dọc trên chừng một phần ba chấm, lệch quá lỗ giữa một chút. Đặt bi cái tự do rồi ăn 5, 6, 7, 8, 9 đúng thứ tự. Luật thêm: bi cái không được chạm băng ở bất kỳ cú nào.',
+  scoring: 'Mỗi bi vào đúng thứ tự mà bi cái không chạm băng được 1 điểm, tối đa 5 điểm một lượt. Đánh 5 lượt, trên 25',
+  why: 'Cấm băng thì chỉ còn đứng bi, lê nhẹ và trô, nên bạn phải để góc vừa đủ ngay từ cú trước. Chỗ khó nhất là lực ở bi 6: để thiếu góc hay thừa góc vào bi 7 đều làm hỏng đường sang bi 8. Sau bi 8 phải về gần thẳng bi 9, vì cú cuối mà xéo là bi cái chạm băng.',
+  who: 'Bài số 103A trong giáo trình lớp 9 bi của San Francisco Billiard Academy, do Eric Harada, Bob Jewett và Joseph Mejia dạy. Bob Jewett và Dr. Dave đưa vào đĩa III bộ Video Encyclopedia of Pool Practice.',
+  src: 'Tài liệu Nine Ball Clinic của San Francisco Billiard Academy (bản trên drdavepoolinfo.com, tệp nineball.pdf, trang 12, ghi chú: Stun shots, no rails); Billiards Digest, số tháng 10/2012, bài 9-ball pattern drills của Dr. Dave; video NV C.9. Cách tính 1 điểm mỗi bi, 5 lượt theo nguồn; mục tiêu 15/25 do app đặt. Toạ độ đọc từ hình vẽ.',
+  fixes: ['Mất vị trí bi cái', 'Không tính đường ra bi', 'Bi cái đi quá đường', 'Lực quá mạnh'],
+  dia: {
+    balls: [{
+      x: 18.6,
+      y: 28.6,
+      c: W
+    }, {
+      x: 14.7,
+      y: 20.2,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 15.2,
+      y: 39.8,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 49.8,
+      y: 46.8,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 52.3,
+      y: 13.4,
+      num: 8,
+      solid: POOL[8]
+    }, {
+      x: 20.1,
+      y: 20.2,
+      num: 9,
+      stripe: POOL[9]
+    }],
+    line: [17.7, 26.6, 15.6, 22.2]
+  }
+}, {
+  key: 'pro_a_9threerail',
+  cat: 'pro',
+  name: 'Dọn 5 bi đi ba băng (9-ball 103D)',
+  max: 25,
+  target: '≥12/25',
+  setup: 'Coi băng ngắn bên trái hình là đầu bàn. Bi 6 và bi 8 cách băng đầu một chấm, bi 6 cách băng dọc trên một chấm, bi 8 cách băng dọc dưới một chấm. Bi 5 ngang lỗ giữa, cách băng dọc trên một chấm. Bi 9 và bi 7 nằm sát băng cuối, bi 9 thẳng hàng với bi 5, bi 7 thẳng hàng với bi 8. Đặt bi cái tự do rồi ăn 5, 6, 7, 8, 9 đúng thứ tự. Luật thêm: từ bi 6 sang bi 7 và từ bi 8 sang bi 9, bi cái phải đi ba băng qua giữa bàn.',
+  scoring: 'Mỗi bi vào đúng thứ tự được 1 điểm; bi 7 và bi 9 chỉ tính khi cú trước đã đi đủ ba băng. Tối đa 5 điểm một lượt, đánh 5 lượt, trên 25',
+  why: 'Đường ba băng xuyên giữa bàn gặp liên tục trong 9 bi. Bài tập luật 45 độ: bi cái lăn vào băng ngắn gần 45 độ sẽ ra hai băng rồi đi gần qua tâm bàn. Muốn lọt sau bi 8 để có đường thẳng vào bi 7 thì phải vào băng ngắn hơi nông hơn 45 độ, dùng xoáy thuận để giữ tốc độ và giữ đường đi ổn định. Nên đặt bi cái gần thẳng bi 5 để còn góc tự nhiên cho cú ba băng từ bi 6.',
+  who: 'Bài số 103D, bài khó nhất trong giáo trình lớp 9 bi của San Francisco Billiard Academy (Eric Harada, Bob Jewett, Joseph Mejia), có trong đĩa III bộ Video Encyclopedia of Pool Practice của Bob Jewett và Dr. Dave.',
+  src: 'Tài liệu Nine Ball Clinic của San Francisco Billiard Academy (tệp nineball.pdf trên drdavepoolinfo.com, trang 12, ghi chú: Three-rail position on the 7 and 9); Billiards Digest, số tháng 10/2012, bài 9-ball pattern drills của Dr. Dave; video NV C.9. Cách tính 1 điểm mỗi bi, 5 lượt theo nguồn; luật chỉ tính bi 7, bi 9 khi đủ ba băng và mục tiêu 12/25 do app đặt. Toạ độ đọc từ hình vẽ.',
+  fixes: ['Mất vị trí bi cái', 'Căn băng kém', 'Đọc bàn sai', 'Bi cái đi quá đường'],
+  dia: {
+    balls: [{
+      x: 44,
+      y: 22.6,
+      c: W
+    }, {
+      x: 50,
+      y: 20,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 20.2,
+      y: 20,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 87.8,
+      y: 39.7,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 20.2,
+      y: 39.7,
+      num: 8,
+      solid: POOL[8]
+    }, {
+      x: 87.8,
+      y: 20,
+      num: 9,
+      stripe: POOL[9]
+    }],
+    path: [{
+      x: 21.5,
+      y: 21.2
+    }, {
+      x: 10.2,
+      y: 31
+    }, {
+      x: 27,
+      y: 49.8
+    }, {
+      x: 45,
+      y: 10.2
+    }, {
+      x: 58,
+      y: 22
+    }]
+  }
+}, {
+  key: 'pro_a_lagangle',
+  cat: 'pro',
+  name: 'Một lực, ba góc (Lag Speed Angles)',
+  max: 15,
+  target: '≥10/15',
+  setup: 'Bước 1, tìm lực lag của bàn: đặt bi cái giữa bàn, cách băng cuối một chấm rưỡi, đánh thẳng lên băng đầu cho bi về chạm băng cuối rồi lăn ra đúng chỗ cũ. Bước 2: đặt bi mục tiêu cách lỗ góc hai chấm, cách băng dọc chừng một đốt ngón tay. Giữ nguyên lực lag, dò chỗ đặt bi cái sao cho ăn bi xong bi cái: (1) chạy ngang bàn một lần, chạm băng đối diện rồi bật ra nửa tới một chấm; (2) chạy ngang hai lần, quay về chạm băng gần rồi bật ra nửa tới một chấm; (3) đánh dứt khoát giữa bi cho bi cái chỉ rời băng nửa tới một chấm. Đánh dấu ba chỗ đặt đó rồi tập.',
+  scoring: 'Mỗi chỗ đặt đánh 5 cú. Cú đạt khi bi vào lỗ và bi cái dừng trong khoảng nửa tới một chấm cách băng như yêu cầu. Tổng 15 cú, trên 15',
+  why: 'Cơ thủ giỏi dọn bàn mà lực tay gần như không đổi. Bí quyết nằm ở góc họ để lại cho cú kế: góc mỏng để bi cái đi xa mà không cần đánh mạnh, góc thẳng để giữ bi cái gần mà không cần đẩy rón rén. Bài này cho bạn thấy với cùng một lực, chỉ đổi góc là bi cái đi một, hai lượt ngang bàn hay đứng gần băng. Đổi bàn lạ thì chỉ cần dò lại lực lag.',
+  who: 'Tom Ross, đồng tác giả bộ video Video Encyclopedia of Pool Shots cùng Dr. Dave, viết trong loạt bài dạy về kiểm soát lực.',
+  src: 'Tom Ross, bài Professional Speed Control (Tom Ross Pool, 2002), phần Shot A; bản lưu trên billiards.colostate.edu, tệp CueTimes PDFs/202 Professional Speed.pdf. Cách tìm lực lag lấy từ cùng bài. Thang 15 cú và mục tiêu 10/15 do app đặt; toạ độ đọc từ hình vẽ.',
+  fixes: ['Lực quá mạnh', 'Lực quá nhẹ', 'Không tính đường ra bi', 'Mất vị trí bi cái'],
+  dia: {
+    balls: [{
+      x: 30,
+      y: 47.6,
+      c: R
+    }, {
+      x: 43,
+      y: 42.6,
+      c: W
+    }, {
+      x: 39.6,
+      y: 37.4,
+      c: Y
+    }, {
+      x: 47.6,
+      y: 46.4,
+      c: Y
+    }],
+    line: [28.4, 48.4, 11.5, 49.3],
+    zone: [33.4, 15.2, 3],
+    arrows: [[42, 40.6, 36, 17.5]]
+  }
+}, {
+  key: 'pro_a_onetarget',
+  cat: 'pro',
+  name: 'Một đích, năm chỗ đặt (Same Spot, Five Angles)',
+  max: 15,
+  target: '≥10/15',
+  setup: 'Đặt bi mục tiêu cách lỗ góc gần một chấm, cách băng ngắn chừng một đốt ngón tay. Đánh dấu năm chỗ đặt bi cái sát nhau trên đường giữa dọc bàn, trong khoảng một chấm tính từ băng ngắn: chỗ gần băng nhất cho cú gần thẳng, chỗ xa băng nhất cho cú cắt mỏng. Dán một mẩu giấy làm đích X, cách băng dọc hơn một chấm, cách băng ngắn chừng một chấm rưỡi. Bắt đầu từ chỗ giữa, ăn bi rồi lăn bi cái dừng trên đích. Đạt đều thì sang hai chỗ hai bên, cuối cùng là chỗ sát băng và chỗ xa băng.',
+  scoring: 'Mỗi chỗ đặt đánh 3 cú. Cú đạt khi bi vào lỗ và bi cái dừng cách đích không quá một gang tay. Tổng 15 cú, trên 15',
+  why: 'Ba chỗ giữa chỉ cần chỉnh lực một chút. Hai chỗ đầu hàng mới là bài học: góc gần thẳng bắt bạn đẩy mạnh giữa bi cái chỉ để bi cái đi một quãng ngắn, góc mỏng bắt bạn chạm cực nhẹ. Cả hai đều dễ trượt, dễ lệch. Tập xong bạn biết tự tránh để lại những góc như vậy cho mình.',
+  who: 'Tom Ross, đồng tác giả bộ video Video Encyclopedia of Pool Shots cùng Dr. Dave.',
+  src: 'Tom Ross, bài Professional Speed Control (Tom Ross Pool, 2002), phần Shot B; bản lưu trên billiards.colostate.edu, tệp CueTimes PDFs/202 Professional Speed.pdf. Nguồn chỉ bảo lặp tới khi dừng đúng đích đều tay; thang 3 cú mỗi chỗ, ngưỡng một gang tay và mục tiêu 10/15 do app đặt. Toạ độ đọc từ hình vẽ.',
+  fixes: ['Lực quá mạnh', 'Lực quá nhẹ', 'Run tay khi căng', 'Mất vị trí bi cái'],
+  dia: {
+    balls: [{
+      x: 87.6,
+      y: 20.9,
+      c: R
+    }, {
+      x: 82,
+      y: 30.3,
+      c: W
+    }, {
+      x: 77.6,
+      y: 30.3,
+      c: Y
+    }, {
+      x: 86.4,
+      y: 30.3,
+      c: Y
+    }],
+    lines: [[86.2, 21.4, 89.4, 11.5]],
+    zone: [73.8, 22.8, 2.6],
+    arrows: [[80.4, 28.8, 75.6, 24.4]]
+  }
+}, {
+  key: 'pro_a_finesse',
+  cat: 'pro',
+  name: 'Bậc thang lực nhẹ (Finesse Speed Drill)',
+  max: 20,
+  target: '≥12 bi',
+  setup: 'Xếp khoảng 10 bi dọc vạch đầu bàn. Dùng cơ đánh thẳng từng bi như thể nó là bi cái, đẩy lên phía băng cuối. Bi đầu tiên đánh nhẹ nhất có thể, nhấp cơ thật ngắn. Mỗi bi sau chỉ được đi vượt bi trước một chút. Hết 10 bi mà chưa bi nào chạm băng cuối thì lấy các bi đầu về vạch để đánh tiếp. Bản khó hơn: đặt bi cái tự do, đánh vào từng bi mục tiêu cho nó đi xa dần một chút.',
+  scoring: 'Số bi đánh được, mỗi bi vượt bi trước, trước khi có bi chạm băng cuối. Bi không vượt bi trước thì dừng đếm',
+  why: 'Các bài lực thường tập cú vừa và mạnh. Cú chạm cực nhẹ mới là chỗ người chơi khá hay hỏng: chạm thử, đẩy an toàn, lăn bi cái vài phân. Bài này khó hơn bạn tưởng vì mỗi nấc chỉ hơn nấc trước vài phân, phải có cú đưa cơ ngắn mà vẫn tăng tốc đều. Bài còn cho biết bàn có nghiêng không.',
+  who: 'Bob Jewett, huấn luyện viên và cây bút lâu năm của Billiards Digest, đưa ra bài này; Dr. Dave giới thiệu và tự đạt 12 bi trong video.',
+  src: 'Dr. Dave, Billiards Digest số tháng 6/2020, bài Speed Control (mục 9, hình 5) và video NV J.38; trang Speed Control Drills trên drdavepoolinfo.com dẫn bài của Bob Jewett trên diễn đàn AZBilliards. Mốc 12 bi lấy theo kết quả Dr. Dave đạt trong video; mức tối đa 20 do app đặt.',
+  fixes: ['Lực quá mạnh', 'Lực quá nhẹ', 'Giật tay khi bắn', 'Đưa cơ không thẳng'],
+  dia: {
+    balls: [{
+      x: 37,
+      y: 12.4,
+      c: R
+    }, {
+      x: 42.5,
+      y: 16.8,
+      c: R
+    }, {
+      x: 48,
+      y: 21.2,
+      c: R
+    }, {
+      x: 30,
+      y: 25.6,
+      c: R
+    }, {
+      x: 30,
+      y: 30,
+      c: R
+    }, {
+      x: 30,
+      y: 34.4,
+      c: R
+    }, {
+      x: 30,
+      y: 38.8,
+      c: R
+    }, {
+      x: 30,
+      y: 43.2,
+      c: R
+    }, {
+      x: 30,
+      y: 47.6,
+      c: R
+    }],
+    line: [30, 10, 30, 50],
+    arrows: [[32.3, 25.6, 52, 25.6]]
+  }
+}, {
+  key: 'pro_a_cardtarget',
+  cat: 'pro',
+  name: 'Đích bốc thăm bằng bộ bài (Card-Grid Target Practice)',
+  max: 10,
+  target: '≥5/10',
+  setup: 'Chia mặt bàn thành lưới một phần ba chấm. Theo chiều ngang: lá Át sát băng dọc, lá 4, 7, 10 ở chấm thứ nhất, hai, ba, lá K sát băng dọc bên kia. Theo chiều dọc: tính từ lỗ giữa, lá 4, 7, 10 ở chấm thứ nhất, hai, ba, lá K sát băng ngắn; lá đỏ về bên phải, lá đen về bên trái. Rút hai lá để đặt bi mục tiêu, rút hai lá nữa để đặt đích (một mẩu giấy cỡ bàn tay). Đặt bi cái tự do, ăn bi vào lỗ nào cũng được và đưa bi cái thẳng tới đích bằng đứng bi, lê hoặc trô, không chạm băng. Mỗi thế xong thì rút thế mới.',
+  scoring: 'Đánh 10 thế bốc thăm, mỗi thế tối đa 2 lần thử. Thế đạt khi bi vào lỗ và bi cái dừng trên đích mà không chạm băng. Trên 10',
+  why: 'Tự đặt bi thì ai cũng hay chọn thế quen tay. Bốc thăm bắt bạn gặp cả những góc mình né. Bài luyện ba đường chuẩn của bi cái: đường tiếp tuyến khi đứng bi, góc tự nhiên chừng 30 độ khi bi cái lăn, góc gấp ba độ cắt khi trô. Biết chọn chỗ đặt bi cái theo ba đường này thì vào trận bạn biết ngay phải đứng đâu để ra bi.',
+  who: 'Bob Jewett và Dr. Dave Alciatore, đĩa II bộ Video Encyclopedia of Pool Practice. Lối tập bắn đích (Target Pool) được Kim Davenport phổ biến đầu tiên.',
+  src: 'Billiards Digest, số tháng 7/2012, bài Target Practice Card Trick (phần IV cùng loạt) của Dr. Dave (cách rải lưới bằng bộ bài, ví dụ lá 7 đỏ 4 cho bi, lá 5 đen 9 cho đích); video NV C.6 trên drdavepoolinfo.com. Thang 10 thế, 2 lần thử và mục tiêu 5/10 do app đặt.',
+  fixes: ['Mất vị trí bi cái', 'Không tính đường ra bi', 'Lực quá mạnh', 'Lực quá nhẹ'],
+  dia: {
+    balls: [{
+      x: 60,
+      y: 30,
+      c: R
+    }, {
+      x: 67.5,
+      y: 32.6,
+      c: W
+    }],
+    line: [58, 29.2, 11.6, 10.6],
+    zone: [23.3, 23.3, 3],
+    arrows: [[57.2, 29.4, 26.4, 23.8]]
+  }
+}, {
+  key: 'pro_a_8keyball',
+  cat: 'pro',
+  name: 'Chọn bi chìa khoá cho bi 8 (8-ball 8-3B)',
+  max: 25,
+  target: '≥15/25',
+  setup: 'Bi 8 sát băng dọc trên, cách lỗ góc phải chừng một chấm. Bi 11 cách băng ngắn bên phải chừng một phần tư chấm, cách băng dọc trên một chấm. Bi 12 cũng cách băng ngắn bên phải chừng một phần tư chấm, cách băng dọc dưới một chấm. Bi 13 sát băng dọc dưới, cách lỗ góc trái một chấm. Bi chắn: bi 4, bi 5 sát nhau trên đường giữa, cách băng ngắn trái hai chấm; bi 1, 2, 3 chụm lại trên đường giữa, cách băng ngắn phải hai chấm. Đặt bi cái tự do, ăn hết ba bi sọc rồi bi 8, bi chắn không được ăn và không nên chạm.',
+  scoring: 'Mỗi bi sọc vào được 1 điểm, bi 8 vào được 2 điểm, tối đa 5 điểm một lượt. Đánh 5 lượt, trên 25',
+  why: 'Bi 11 và bi 12 nằm gần bi 8 nhất, người mới hay giữ chúng làm bi chìa khoá (key ball, bi ăn ngay trước bi 8). Đi từ bi 11 xuống thì rất khó có góc đẹp vào bi 8. Lối đúng là dọn bi 11, bi 12 trước, lê ở bi 12 để có thế ở bi 13, rồi trô kèm xoáy ngoài (outside english) ở bi 13 để vào đúng đường của bi 8 mà tránh xa đám bi chắn. Bài dạy đọc bàn: bi gần bi 8 chưa chắc là bi chìa khoá tốt.',
+  who: 'Bài số 8-3B trong giáo trình lớp 8 bi của San Francisco Billiard Academy, do Eric Harada, Bob Jewett và Joseph Mejia dạy; có trong đĩa III bộ Video Encyclopedia of Pool Practice của Bob Jewett và Dr. Dave.',
+  src: 'Billiards Digest, số tháng 11/2012, bài 8-ball pattern drills của Dr. Dave (hình 2 và lời giải); tài liệu Eight Ball Clinic của San Francisco Billiard Academy, tệp eightball.pdf trên drdavepoolinfo.com, trang 11 và luật chấm trang 8; video NV C.10. Cách chấm theo nguồn; mục tiêu 15/25 do app đặt. Toạ độ đọc từ hình vẽ.',
+  fixes: ['Đọc bàn sai', 'Không tính đường ra bi', 'Mất vị trí bi cái', 'Cú trô (draw) kém'],
+  dia: {
+    balls: [{
+      x: 85.3,
+      y: 26.7,
+      c: W
+    }, {
+      x: 79.2,
+      y: 12.2,
+      num: 8,
+      solid: POOL[8]
+    }, {
+      x: 87.5,
+      y: 20.1,
+      num: 11,
+      stripe: POOL[11]
+    }, {
+      x: 87.2,
+      y: 39.9,
+      num: 12,
+      stripe: POOL[12]
+    }, {
+      x: 20.1,
+      y: 47.8,
+      num: 13,
+      stripe: POOL[13]
+    }, {
+      x: 27.9,
+      y: 30.2,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 32.2,
+      y: 30.2,
+      num: 4,
+      solid: POOL[4]
+    }, {
+      x: 67.4,
+      y: 30.2,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 71.7,
+      y: 30.2,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 74.9,
+      y: 33,
+      num: 3,
+      solid: POOL[3]
+    }],
+    lines: [[87.8, 18, 89.4, 11.5], [81.4, 12.2, 88.4, 12.2]],
+    arrows: [[44, 37, 62, 21.8]]
+  }
+}, {
+  key: 'pro_a_crossline',
+  cat: 'pro',
+  name: 'Hàng đích cố định (Cross-Line Drill)',
+  max: 8,
+  target: '≥6/8',
+  setup: 'Xếp 8 bi đích thành một hàng ngang bàn, cách băng ngắn bên phải bốn chấm, bi 1 sát băng dọc dưới, bi 8 sát băng dọc trên. Bi cái cố định trong hàng đó, cách băng dọc trên một chấm. Bi mục tiêu cố định cách băng ngắn bên phải một chấm, trên đường giữa dọc bàn, ăn vào lỗ góc dưới bên phải. Mỗi cú ăn bi mục tiêu rồi điều bi cái đi một hoặc hai băng chạm nhẹ vào bi đích đã gọi, lần lượt từ bi 1 tới bi 8. Sau mỗi cú đặt lại bi cái và bi mục tiêu đúng chỗ cũ.',
+  scoring: 'Mỗi bi đích được thử tối đa 3 lần, chạm được thì 1 điểm. Trên 8',
+  why: 'Khó hơn bài Bánh xe ở chỗ bi cái và bi mục tiêu đứng yên, bạn không được đổi góc cắt cho dễ. Muốn tới từng bi đích chỉ còn cách đổi điểm đánh trên bi cái: lê, trô, xoáy ngang theo vị trí kim đồng hồ, và đổi lực. Bài dạy dùng ba đường chuẩn (tiếp tuyến khi đứng bi, góc tự nhiên chừng 30 độ khi lê, góc gấp ba độ cắt khi trô) và so độ chắc của đường một băng với đường hai băng.',
+  who: 'Dr. Dave Alciatore (Đại học Colorado State, Billiard University) soạn và đăng trên trang hướng dẫn của mình.',
+  src: 'Dr. Dave, tờ CB Control Cross-Line Drill (tệp CB_control_cross-line_drill.pdf trên drdavepoolinfo.com, mục Drills and Exercises), kèm 5 lời dặn: dùng đường 90 độ, 30 độ và gấp ba; tận dụng góc tự nhiên; thử cả đường một băng, hai băng; được dùng cú kéo bi chậm lại cho bi 1; xoáy theo kim đồng hồ cho bi 1 tới bi 4. Cách chấm 3 lần thử, 1 điểm mỗi bi và mục tiêu 6/8 do app đặt. Toạ độ đọc từ hình vẽ.',
+  fixes: ['Mất vị trí bi cái', 'Căn băng kém', 'Bi cái đi quá đường', 'Cú trô (draw) kém'],
+  dia: {
+    balls: [{
+      x: 69.8,
+      y: 20.7,
+      c: W
+    }, {
+      x: 79.9,
+      y: 30.3,
+      num: 9,
+      stripe: POOL[9]
+    }, {
+      x: 69.8,
+      y: 47.8,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 69.8,
+      y: 43.5,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 69.8,
+      y: 39.2,
+      num: 3,
+      solid: POOL[3]
+    }, {
+      x: 69.8,
+      y: 34.9,
+      num: 4,
+      solid: POOL[4]
+    }, {
+      x: 69.8,
+      y: 30.1,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 69.8,
+      y: 25.3,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 69.8,
+      y: 16.4,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 69.8,
+      y: 12.1,
+      num: 8,
+      solid: POOL[8]
+    }],
+    lines: [[71.3, 22.1, 78.4, 28.8], [80.9, 32.2, 88.8, 47.6]],
+    arrows: [[78.2, 31.5, 72.2, 45.8], [78.6, 29.2, 72.3, 26]]
+  }
+}, {
+  key: 'pro_b_railcut',
+  cat: 'pro',
+  name: 'Cắt bi sát băng 15 bi (BU Rail Cut Shot)',
+  max: 15,
+  target: '≥11/15',
+  setup: 'Đặt 15 bi sát băng quanh bàn. Băng dài trên: bi ở chấm 1, 2, 6, 7 tính từ góc trái. Băng dài dưới: đối xứng như vậy. Mỗi băng ngắn: 3 bi ở 3 chấm. Một bi ở giữa bàn. Bắt đầu bằng đặt bi cái tự do, ăn bi theo thứ tự nào cũng được, mỗi bi vào lỗ nào cũng được.',
+  scoring: 'Số bi vào liên tục trước khi trượt, chết cái hoặc làm động bi còn lại. Không được đánh combo. Đánh 2 lượt, lấy lượt cao hơn. Trên 15',
+  why: 'Bi nằm sát băng buộc phải cắt chính xác: chạm băng trước là bi bật ra. Muốn dọn hết 15 bi còn phải đặt bi cái ở góc vừa đủ để cắt và đi tiếp, nên bài luyện cùng lúc độ chuẩn cú cắt và cách chọn thứ tự.',
+  who: 'Bài S2 trong Exam II của Billiard University, do Dr. Dave Alciatore soạn cùng các giảng viên sáng lập (Bob Jewett, Randy Russell). Bản Thạc sĩ và Tiến sĩ dùng chung bố trí này.',
+  src: 'Billiard University, tài liệu BU_Exam-II_Skills-Doctorate.pdf, bài S2 (billiarduniversity.org/testing/exams). Mục tiêu 11/15 do app đặt.',
+  fixes: ['Sai góc cắt', 'Căn băng kém', 'Không tính đường ra bi', 'Mất vị trí bi cái'],
+  dia: {
+    balls: [{
+      x: 20,
+      y: 12.1,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 30,
+      y: 12.1,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 70,
+      y: 12.1,
+      num: 3,
+      solid: POOL[3]
+    }, {
+      x: 80,
+      y: 12.1,
+      num: 4,
+      solid: POOL[4]
+    }, {
+      x: 87.9,
+      y: 20,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 87.9,
+      y: 30,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 87.9,
+      y: 40,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 80,
+      y: 47.9,
+      num: 8,
+      solid: POOL[8]
+    }, {
+      x: 70,
+      y: 47.9,
+      num: 9,
+      stripe: POOL[9]
+    }, {
+      x: 30,
+      y: 47.9,
+      num: 10,
+      stripe: POOL[10]
+    }, {
+      x: 20,
+      y: 47.9,
+      num: 11,
+      stripe: POOL[11]
+    }, {
+      x: 12.1,
+      y: 40,
+      num: 12,
+      stripe: POOL[12]
+    }, {
+      x: 12.1,
+      y: 30,
+      num: 13,
+      stripe: POOL[13]
+    }, {
+      x: 12.1,
+      y: 20,
+      num: 14,
+      stripe: POOL[14]
+    }, {
+      x: 50,
+      y: 30,
+      num: 15,
+      stripe: POOL[15]
+    }]
+  }
+}, {
+  key: 'pro_b_kick7',
+  cat: 'pro',
+  name: 'A băng 7 cú một, hai, ba băng (BU Kick Shot Drill)',
+  max: 7,
+  target: '≥4/7',
+  setup: 'Xếp 4 bi trên đường giữa bàn (dọc theo chiều dài), ở chấm 2, 3, 4 và 6 tính từ băng ngắn trái. Bi cái đặt cố định ở chấm 1 tính từ băng ngắn trái, cách băng dài trên 1 chấm. Cú 1 đến 4: từ đúng chỗ bi cái ấy, đánh vào băng dài dưới trước rồi trúng lần lượt từng bi. Cú 5 và 6: đặt bi cái tự do, đánh 2 băng trước rồi trúng bi 1, rồi bi 3. Cú 7: đặt bi cái tự do, đánh 3 băng trước rồi trúng bi 2.',
+  scoring: 'Mỗi cú 1 điểm nếu bi cái trúng đúng bi, không chết cái và sau va chạm có bi chạm băng (cú hợp lệ). Trên 7',
+  why: 'Bị khoá (snooker) phải a băng (kick) là chuyện mỗi trận đều gặp. Bài bắt tính điểm chạm băng từ một chỗ đứng cố định tới 4 bi ở 4 khoảng cách khác nhau, rồi lên 2 băng và 3 băng. Chỉ đánh trúng thôi chưa đủ, phải hợp lệ, nên tập luôn lực vừa đủ để có bi chạm băng.',
+  who: 'Bài S6 trong Exam II (bản Tiến sĩ) của Billiard University, do Dr. Dave Alciatore soạn cùng các giảng viên sáng lập. Khó hơn bài Cú băng cơ bản ở chỗ đánh băng trước để trúng bi, lên tới 3 băng.',
+  src: 'Billiard University, tài liệu BU_Exam-II_Skills-Doctorate.pdf, bài S6 (billiarduniversity.org/testing/exams). Mục tiêu 4/7 do app đặt.',
+  fixes: ['Căn băng kém', 'Đọc bàn sai', 'Lực quá nhẹ', 'Thiếu phòng thủ'],
+  dia: {
+    balls: [{
+      x: 20,
+      y: 20,
+      c: W
+    }, {
+      x: 30,
+      y: 30,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 40,
+      y: 30,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 50,
+      y: 30,
+      num: 3,
+      solid: POOL[3]
+    }, {
+      x: 70,
+      y: 30,
+      num: 4,
+      solid: POOL[4]
+    }],
+    lines: [[20.5, 22, 26, 49.5]],
+    arrows: [[26, 49.5, 29.4, 32.4]]
+  }
+}, {
+  key: 'pro_b_bank7',
+  cat: 'pro',
+  name: 'Băng chéo góc 7 vị trí (BU Bank Shot Drill)',
+  max: 7,
+  target: '≥4/7',
+  setup: 'Bi mục tiêu cố định cách băng dài dưới gần 1 chấm, ở chấm 6 tính từ băng ngắn trái. Bi cái đặt lần lượt ở 7 vị trí trên đường giữa bàn, từ chấm 6 lùi dần về chấm 3, mỗi vị trí cách nhau nửa chấm. Ở mỗi vị trí, đánh bi mục tiêu vào băng dài dưới rồi về lỗ góc chéo phía trên bên phải.',
+  scoring: 'Mỗi vị trí 1 cú, vào lỗ hợp lệ không chết cái được 1 điểm. Trên 7',
+  why: 'Bi mục tiêu đứng yên nhưng bi cái lùi dần nên góc cắt vào bi tăng dần. Cắt càng mỏng thì bi càng mất lực, góc bật khỏi băng càng ngắn lại. Bài bắt tự hiệu chỉnh điểm chạm băng theo từng góc cắt, đúng chỗ người chơi phong trào hay ngắm theo một công thức cố định.',
+  who: 'Bài S7 trong Exam II (bản Tiến sĩ) của Billiard University, do Dr. Dave Alciatore soạn cùng các giảng viên sáng lập. Khó hơn bài Cú băng cơ bản ở chỗ cùng một cú băng phải đánh từ 7 góc cắt khác nhau.',
+  src: 'Billiard University, tài liệu BU_Exam-II_Skills-Doctorate.pdf, bài S7 (billiarduniversity.org/testing/exams). Mục tiêu 4/7 do app đặt.',
+  fixes: ['Căn băng kém', 'Sai góc cắt', 'Lực quá mạnh'],
+  dia: {
+    balls: [{
+      x: 70,
+      y: 30,
+      c: W
+    }, {
+      x: 65,
+      y: 30,
+      c: W
+    }, {
+      x: 60,
+      y: 30,
+      c: W
+    }, {
+      x: 55,
+      y: 30,
+      c: W
+    }, {
+      x: 50,
+      y: 30,
+      c: W
+    }, {
+      x: 45,
+      y: 30,
+      c: W
+    }, {
+      x: 40,
+      y: 30,
+      c: W
+    }, {
+      x: 70,
+      y: 41.4,
+      num: 1,
+      solid: POOL[1]
+    }],
+    lines: [[71, 43.4, 75.3, 49.5]],
+    arrows: [[75.3, 49.5, 88.5, 12]]
+  }
+}, {
+  key: 'pro_b_elevated',
+  cat: 'pro',
+  name: 'Dựng cơ 7 cú (BU Elevated Cue Drill)',
+  max: 7,
+  target: '≥4/7',
+  setup: 'Cả 7 bi mục tiêu đều đánh vào lỗ góc dưới bên phải. Bi 1, 2, 4 nằm quanh đường giữa bàn, bi cái dán sát băng dài trên. Bi 3 và bi 5, 7: bi cái dán sát vào một bi chắn, bi chắn nằm trên đường bắn, buộc phải dựng cơ đánh xuống. Bi 6: bi cái sát băng ngắn trái, đánh dài gần hết bàn. Bi mục tiêu luôn nằm khoảng giữa bi cái và lỗ.',
+  scoring: 'Mỗi cú 1 lần, vào lỗ không chết cái được 1 điểm. Chạm bi chắn trước thì hỏng. Trên 7',
+  why: 'Khi cơ phải dựng cao, đầu cơ chém xuống bi cái nên bi cái dễ đi cong và dễ nảy. Lệch tâm trái phải một chút là bi cái lệch hướng rõ. Bài buộc giữ tay sau gọn, đưa cơ ngắn và thẳng, nhắm đúng tâm ngang. Các cú dán băng cũng tập luôn cách đánh khi bi cái kẹt sát băng.',
+  who: 'Bài S8 trong Exam II (bản Tiến sĩ) của Billiard University, do Dr. Dave Alciatore soạn cùng các giảng viên sáng lập.',
+  src: 'Billiard University, tài liệu BU_Exam-II_Skills-Doctorate.pdf, bài S8 (billiarduniversity.org/testing/exams). Toạ độ trên hình chép gần đúng từ hình gốc. Mục tiêu 4/7 do app đặt.',
+  fixes: ['Đưa cơ không thẳng', 'Đẩy cơ lệch', 'Thế đứng chưa vững', 'Chết cái'],
+  dia: {
+    balls: [{
+      x: 79.6,
+      y: 12.1,
+      c: W
+    }, {
+      x: 84.3,
+      y: 30.8,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 69.6,
+      y: 12.1,
+      c: W
+    }, {
+      x: 78.7,
+      y: 30.8,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 60,
+      y: 12.1,
+      c: G
+    }, {
+      x: 62.5,
+      y: 15.5,
+      c: W
+    }, {
+      x: 74.5,
+      y: 33.5,
+      num: 3,
+      solid: POOL[3]
+    }, {
+      x: 39.9,
+      y: 12.1,
+      c: W
+    }, {
+      x: 63.7,
+      y: 30.3,
+      num: 4,
+      solid: POOL[4]
+    }, {
+      x: 39.9,
+      y: 21.4,
+      c: G
+    }, {
+      x: 43.55,
+      y: 23.52,
+      c: W
+    }, {
+      x: 63.4,
+      y: 35.3,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 12.1,
+      y: 30.9,
+      c: W
+    }, {
+      x: 48.1,
+      y: 39.8,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 29.8,
+      y: 40.5,
+      c: G
+    }, {
+      x: 34,
+      y: 41.1,
+      c: W
+    }, {
+      x: 59.9,
+      y: 45.1,
+      num: 7,
+      solid: POOL[7]
+    }],
+    lines: [[84.3, 30.8, 90, 50], [63.7, 30.3, 90, 50], [48.1, 39.8, 90, 50]]
+  }
+}, {
+  key: 'pro_b_jumpmasse',
+  cat: 'pro',
+  name: 'Nhảy hoặc đánh cong qua bi chắn (BU Jump or Massé Drill)',
+  max: 7,
+  target: '≥3/7',
+  setup: 'Bi cái đặt cách băng ngắn trái 1 chấm, cách băng dài trên 1 chấm. Bi chắn nằm ngay trên đường từ bi cái tới lỗ góc dưới bên phải (góc chéo xa nhất), khe giữa hai bi rộng bằng 2 bi. Nhảy bi cái qua bi chắn hoặc đánh xoáy cong (massé) vòng qua nó, cho bi cái đi thẳng vào lỗ góc xa ấy.',
+  scoring: '7 lần thử. Mỗi lần bi cái vào lỗ góc mà không chạm bi chắn được 1 điểm. Trên 7',
+  why: 'Khe 2 bi là khoảng cách hẹp: nhảy phải bốc nhanh, đánh cong phải bẻ gắt ngay từ đầu. Lỗ đích ở xa tận góc chéo nên lệch một chút ở đầu là trượt lỗ. Khi tập nên thử cả hai kiểu, lúc thi chọn kiểu mình chắc tay hơn.',
+  who: 'Bài S9 trong Exam II (bản Tiến sĩ) của Billiard University, do Dr. Dave Alciatore soạn cùng các giảng viên sáng lập. Bản Thạc sĩ có 5 lần thử và dùng thêm bi mục tiêu.',
+  src: 'Billiard University, tài liệu BU_Exam-II_Skills-Doctorate.pdf và BU_Exam-II_Skills-Masters.pdf, bài S9 (billiarduniversity.org/testing/exams). Mục tiêu 3/7 do app đặt. Nên tập bằng cơ nhảy và hỏi quán trước khi nhảy bi để tránh rách nỉ.',
+  fixes: ['Đưa cơ không thẳng', 'Giật tay khi bắn', 'Bi cái đi quá đường'],
+  dia: {
+    balls: [{
+      x: 20,
+      y: 21.5,
+      c: W
+    }, {
+      x: 25.2,
+      y: 23.6,
+      c: G
+    }],
+    arrows: [[22.3, 22.4, 88, 49]]
+  }
+}, {
+  key: 'pro_b_saws',
+  cat: 'pro',
+  name: 'Bù lệch khi đánh xoáy ngang 9 ô (SAWS BHE/FHE Calibration)',
+  max: 18,
+  target: '≥12/18',
+  setup: 'Không dùng bi mục tiêu: bắn thẳng bi cái vào lỗ góc. Đặt 3 vị trí bi cái trên cùng một hướng nhìn về lỗ góc dưới bên phải: gần (khoảng 30 cm), vừa (khoảng 90 cm), xa (khoảng 1,8 m). Đặt 2 bi canh ở hai bên miệng lỗ, khe hở còn lại vừa đủ cho bi cái lọt qua. Mỗi cú dùng xoáy ngang phải tối đa, không lên không xuống. Đánh đủ 3 khoảng cách nhân 3 lực: nhẹ, vừa, mạnh. Xong 9 cú thì làm lại với xoáy trái.',
+  scoring: 'Mỗi cú bi cái lọt khe vào lỗ sạch, không chạm bi canh, được 1 điểm. 9 cú xoáy phải cộng 9 cú xoáy trái, trên 18',
+  why: 'Đánh xoáy ngang thì bi cái không đi theo đường ngắm: bị đẩy lệch sang phía ngược với xoáy (squirt) rồi cong ngược lại một phần (swerve). Lệch bao nhiêu phụ thuộc lực, khoảng cách, độ dựng cơ và cả cây cơ đang dùng. Bài bắt tìm ra cách xoay tay sau (BHE) hoặc dịch tay trước (FHE) đúng mức cho từng ô, rồi ghi lại thành bảng số của riêng mình.',
+  who: 'Dr. Dave Alciatore, Hiệu trưởng Billiard University, giảng viên PBIA cấp cao, đưa ra trong hệ ngắm khi đánh xoáy SAWS (System for Aiming With Sidespin).',
+  src: 'Billiards Digest, số tháng 10/2019, bài SAWS phần 5: BHE/FHE Calibration (Dr. Dave Alciatore), có Diagram 3 và bảng 3 khoảng cách nhân 3 lực. Nguồn là bài hiệu chỉnh, không chấm điểm: thang 18 điểm và mục tiêu 12 do app đặt.',
+  fixes: ['Đẩy cơ lệch', 'Sai góc cắt', 'Đưa cơ không thẳng'],
+  dia: {
+    balls: [{
+      x: 39.8,
+      y: 23.4,
+      c: W
+    }, {
+      x: 68.5,
+      y: 25.9,
+      c: W
+    }, {
+      x: 80.3,
+      y: 40.3,
+      c: W
+    }, {
+      x: 87.8,
+      y: 44.4,
+      c: G
+    }, {
+      x: 83.6,
+      y: 47.9,
+      c: G
+    }],
+    lines: [[39.8, 23.4, 89, 49.5]]
+  }
+}, {
+  key: 'pro_b_pocket10',
+  cat: 'pro',
+  name: 'Ngắm 10 cú cố định từ 2 chỗ đứng (BU Ball Pocketing Drill)',
+  max: 10,
+  target: '≥8/10',
+  setup: 'Hai vị trí bi cái ở chấm 2 tính từ băng ngắn trái, cách băng dài trên và dưới 1 chấm. Bốn chỗ đặt bi mục tiêu: chấm 3 cách băng trên 1 chấm, chấm 3 cách băng dưới 1 chấm, chấm giữa bàn, chấm 6 trên đường giữa. Từ bi cái trên đánh 5 cú: bi gần vào lỗ giữa trên, bi gần vào góc trên phải, bi xa vào góc dưới phải, bi giữa vào lỗ giữa dưới, bi giữa vào góc dưới phải. Từ bi cái dưới đánh 5 cú đối xứng. Đặt lại bi sau mỗi cú.',
+  scoring: 'Mỗi cú 1 lần, đánh đủ 10 cú dù trượt hay vào. Vào lỗ không chết cái được 1 điểm. Trên 10',
+  why: 'Mười cú gom đủ các loại góc hay gặp: cắt vào lỗ giữa, cắt dài vào lỗ góc, cú gần thẳng và cú cắt góc lớn, cả bên phải lẫn bên trái. Mỗi cú chỉ một lần như lúc thi đấu, nên điểm số phản ánh đúng độ ngắm thật, không được ngắm thử rồi sửa.',
+  who: 'Bài F6 trong Exam I của Billiard University, do Dr. Dave Alciatore soạn cùng các giảng viên sáng lập. Khác bài Thang cú cắt ở chỗ bố trí cố định, không lên xuống theo kết quả.',
+  src: 'Billiard University, tài liệu BU_Exam-I_Fundamentals.pdf, bài F6 (billiarduniversity.org/testing/exams). Mục tiêu 8/10 do app đặt.',
+  fixes: ['Sai góc cắt', 'Bỏ lỡ cú dễ', 'Mắt rời điểm chạm'],
+  dia: {
+    balls: [{
+      x: 29.9,
+      y: 20,
+      c: W
+    }, {
+      x: 29.9,
+      y: 40,
+      c: W
+    }, {
+      x: 39.9,
+      y: 20,
+      c: R
+    }, {
+      x: 39.9,
+      y: 40,
+      c: R
+    }, {
+      x: 49.9,
+      y: 30,
+      c: R
+    }, {
+      x: 69.7,
+      y: 30,
+      c: R
+    }],
+    lines: [[32, 20, 37.8, 20], [32, 40, 37.8, 40]],
+    arrows: [[41.5, 18.5, 49, 11], [41.9, 19.6, 88, 11], [51.5, 31.5, 88, 48.5], [50, 32.1, 50, 48]]
+  }
+}, {
+  key: 'pro_b_frozencombo',
+  cat: 'pro',
+  name: 'Combo bi dính đánh ném lệch (Frozen Combinations)',
+  max: 10,
+  target: '≥7/10',
+  setup: 'Dựng 5 cặp bi dính sát nhau ở 5 chỗ khác nhau quanh một lỗ góc. Mỗi cặp đặt sao cho đường nối tâm hai bi chĩa vào băng cạnh miệng lỗ, lệch khỏi lỗ một chút: cặp đầu lệch ít, cặp cuối lệch nhiều hơn. Bi cái đánh vào bi thứ nhất, cần đưa bi thứ hai (bi đích) vào lỗ. Khi đã quen, thêm cụm 3 bi dính (bên phải hình) để tập đọc bi thứ ba.',
+  scoring: 'Mỗi cặp đánh 2 lần, đặt lại đúng chỗ sau mỗi lần. Bi đích vào lỗ được 1 điểm. Trên 10',
+  why: 'Hai bi dính nhau thì điểm chạm không đổi được, nên mẹo cắt bi thứ nhất như combo thường không dùng được. Muốn bi đích đi về phía lỗ, phải đánh bi thứ nhất lệch về phía ngược lại, để ma sát giữa hai bi ném bi đích sang. Đánh càng lệch khỏi đường nối tâm thì ném càng nhiều, tới khoảng 30 độ là hết tăng. Đánh càng nhẹ càng ném nhiều, đánh mạnh thì bi đích đi gần đúng đường nối tâm. Cụm 3 bi thì nhìn bi thứ ba: nó chạm bi thứ hai đúng chỗ bi cái cần chạm thì cú mới vào.',
+  who: 'Tom Ross, huấn luyện viên Mỹ đã dạy hơn 4.500 học viên, viết chuyên mục hơn 30 năm cho Billiards Digest và Cue Times. Ông nói cú này hay gặp trong 14-1 nhưng nhiều người chơi 8 bi, 9 bi giỏi vẫn không biết cách đánh.',
+  src: 'Tom Ross, bài Frozen Combinations, oZone Billiards tháng 3/2008, lưu trong bộ bài viết của Tom Ross trên trang Dr. Dave (drdavepoolinfo.com, mục instructional-articles/trcd). Nguồn chỉ dặn dựng vài cặp bi dính gần lỗ và đánh tới khi quen: số cặp, số lần và thang 10 điểm do app đặt.',
+  fixes: ['Cú combo/chùm kém', 'Đọc bàn sai', 'Lực quá mạnh'],
+  dia: {
+    balls: [{
+      x: 46,
+      y: 25.5,
+      c: W
+    }, {
+      x: 34,
+      y: 25.5,
+      c: Y
+    }, {
+      x: 30.7,
+      y: 22.9,
+      c: R
+    }, {
+      x: 60,
+      y: 40,
+      c: W
+    }, {
+      x: 68.6,
+      y: 33.3,
+      c: Y
+    }, {
+      x: 69.8,
+      y: 29.2,
+      c: Y
+    }, {
+      x: 73.05,
+      y: 26.45,
+      c: R
+    }],
+    lines: [[43.9, 25.5, 36.1, 25.5], [61.6, 38.7, 66.9, 34.5]],
+    arrows: [[29, 21.2, 11.8, 11.6], [74.8, 24.95, 88.3, 11.8]]
+  }
+}, {
+  key: 'pro_b_mirror',
+  cat: 'pro',
+  name: 'Soi đường cơ trước gương (Mirror Practice)',
+  max: 10,
+  target: '≥8/10',
+  setup: 'Không cần bàn, chỉ cần cây cơ và một tấm gương đủ lớn. Đứng vào thế ngay trước gương, kiểm lần lượt: hai mắt nằm ngang, tay cầm cơ, cổ tay, khuỷu tay, vai và cây cơ cùng một đường; bàn tay cầm cơ buông thẳng xuống, không bẻ vào trong hay ra ngoài. Đẩy cơ về phía gương với một nhịp đều, chậm tới vừa, không dừng ở đầu hay cuối. Sau đó quay ngang với gương để xem tay sau: khi đầu cơ cách bi cái tưởng tượng khoảng 5 cm, cẳng tay phải vuông góc với sàn.',
+  scoring: '10 lượt, mỗi lượt 10 nhịp đưa cơ liền nhau. Lượt đạt khi nhìn trong gương đầu cơ đi thẳng về phía gương, không lệch trái phải và tay sau không nhấp lên xuống suốt 10 nhịp. Trên 10',
+  why: 'Tập trên bàn thì có bi trước mặt, người căng lên và không tự nhìn thấy mình. Lỗi nhỏ làm cơ đi lệch cứ lặp đi lặp lại và ăn vào tay mà không biết. Gương cho thấy lỗi ngay lúc đang đẩy cơ nên sửa được tại chỗ. Tập xa bàn còn bỏ được thói nâng đuôi cơ do phải đánh qua thành băng.',
+  who: 'Tom Rossman (Dr. Cue) chủ trương tập trước gương; Tom Ross, huấn luyện viên viết chuyên mục cho Billiards Digest và Cue Times, thuật lại sau lớp Masters Clinic cùng Tom Rossman ở Cue Sport College (Peoria, Mỹ).',
+  src: 'Tom Ross, bài Mirror Practice, Cue Times 2003, lưu trong bộ bài viết của Tom Ross trên trang Dr. Dave (drdavepoolinfo.com, mục instructional-articles/trcd). Thang 10 lượt và tiêu chí lượt đạt do app đặt.',
+  fixes: ['Đưa cơ không thẳng', 'Đẩy cơ lệch', 'Thế đứng chưa vững', 'Giật tay khi bắn'],
+  dia: {
+    balls: [{
+      x: 60,
+      y: 30,
+      c: W
+    }],
+    line: [20, 30, 57.6, 30]
+  }
+}, {
+  key: 'pro_b_railfirst',
+  cat: 'pro',
+  name: 'Cắt bi dính băng: xoáy thuận, chạm băng trước (Frozen Rail Cut Shot)',
+  max: 12,
+  target: '≥9/12',
+  setup: 'Bi mục tiêu dính sát băng dài, cách lỗ góc khoảng 2 chấm. Bi cái đặt lần lượt ở 3 chỗ, góc cắt tăng dần: chéo vừa, chéo gắt, rồi gần song song với băng. Đánh xoáy ngang thuận chiều (running english, phía bi sẽ lăn dọc băng), cho bi cái chạm băng ngay trước bi mục tiêu một chút để bi đi dọc băng vào lỗ góc.',
+  scoring: 'Mỗi vị trí bi cái đánh 4 lần, vào lỗ không chết cái được 1 điểm. Trên 12',
+  why: 'Cú cắt bi dính băng nhìn khó nhưng dễ hơn hẳn nếu đánh xoáy thuận và chạm băng trước: xoáy ăn vào băng trước khi chạm bi nên bi cái đi gần đường tiếp tuyến. Nếu chạm bi trước, xoáy ăn sau va chạm và bi cái lao về phía trước nhiều hơn. Cách này dùng được cả ở góc rất gắt. Sợ chết cái thì thêm chút xoáy dưới. Muốn đánh trúng phải biết bù lệch khi đánh xoáy ngang.',
+  who: 'Dr. Dave Alciatore (Hiệu trưởng Billiard University) cùng cơ thủ chuyên nghiệp Demetrius Jelatis (Minnesota Pool Boot Camp) đưa vào loạt 10 cú quyết định ván đấu; cú này hay gặp trong 8 bi.',
+  src: 'Billiards Digest, số tháng 6/2022, bài 10 Useful Game Winning Shots phần 2, cú số 6 (Dr. Dave Alciatore), kèm video NV J.104. Nguồn là cú mẫu, không phải bài chấm điểm: 3 vị trí, số lần đánh, thang 12 điểm và mục tiêu do app đặt.',
+  fixes: ['Căn băng kém', 'Cắt mỏng hỏng', 'Đẩy cơ lệch', 'Chết cái'],
+  dia: {
+    balls: [{
+      x: 55,
+      y: 32,
+      c: W
+    }, {
+      x: 30,
+      y: 47.9,
+      c: R
+    }],
+    lines: [[53.4, 33.3, 32.6, 49.6]],
+    arrows: [[27.8, 48.2, 12.5, 49]]
+  }
+}, {
+  key: 'pro_c_ghost10',
+  cat: 'pro',
+  name: 'Đánh với bóng ma 10 bi (10-Ball Ghost)',
+  max: 100,
+  target: '≥46/100 (hạng B)',
+  setup: 'Xếp 10 bi tam giác, bi 1 ở đỉnh, bi 10 ở giữa hàng ba. Phá từ chỗ nào sau vạch đầu bàn cũng được. Bi vào lỗ khi phá đều được tính. Sau cú phá, đặt bi cái tự do rồi ăn bi theo đúng thứ tự số. Trượt một cú là hết rack. Chết cái thì bi vừa vào lỗ được đặt lại lên bàn. Chơi 10 rack.',
+  scoring: 'Mỗi bi vào lỗ hợp lệ 1 điểm, kể cả bi vào khi phá. Chết cái bị trừ 2 điểm. Tổng 10 rack, tối đa 100',
+  why: 'Bàn 10 bi khó dọn hơn 9 bi vì thêm một bi và cú phá ít khi vào bi, nên điểm thấp hơn hẳn bản 9 bi cùng tên trong app. Bài đo khả năng tấn công liên tục, từ phá bi tới đi bi cái qua 10 bi đúng thứ tự. Mười rack dễ bị may rủi kéo lệch, nên muốn số tin cậy thì chơi 30 rack, bỏ 10 rack cao nhất và 10 rack thấp nhất rồi quy về 10 rack.',
+  who: 'Thang xếp hạng do Joe Tucker đặt ra, được một người chơi đưa lên trang của Dr. Dave (David Alciatore, giáo sư Đại học Colorado State). Dr. Dave xếp bản 10 bi vào nhóm bài đo trình nên dùng nhất.',
+  bandsUnit: 'tổng 10 rack',
+  bands: [['0-29', 'Chưa vào thang'], ['30-35', 'D+'], ['36-40', 'C'], ['41-45', 'C+'], ['46-50', 'B'], ['51-55', 'B+'], ['56-60', 'A'], ['61-65', 'A+'], ['66-70', 'A++'], ['71-100', 'Chuyên nghiệp']],
+  src: 'Dr. Dave (drdavepoolinfo.com), mục 10-ball Playing the Ghost Player Rating Drill (drdavepoolinfo.com/faq/rating/10-ball/). Nguồn không xếp mức dưới 30 điểm; dòng Chưa vào thang do app đặt. Mức phạt 2 điểm khi chết cái là phần Dr. Dave thêm vào.',
+  fixes: ['Phá bi kém', 'Không tính đường ra bi', 'Mất vị trí bi cái'],
+  dia: {
+    balls: [{
+      x: 24,
+      y: 30,
+      c: W
+    }, ...rackBalls(4, 70, 30, RACK10)],
+    line: [26.2, 30, 67.7, 30]
+  }
+}, {
+  key: 'pro_c_fargo',
+  cat: 'pro',
+  name: 'Trò Fargo của Mike Page (Fargo)',
+  max: 300,
+  target: '≥130/300 (hạng A)',
+  setup: 'Xếp 15 bi tam giác, thứ tự tuỳ ý, tự chọn sao cho có lợi cho mình. Phá sau vạch đầu bàn, phá tự do: chết cái hay bi văng không bị phạt, bi vào lỗ khi phá được đặt lại lên bàn. Sau cú phá, đặt bi cái tự do. Đặt một đồng xu ngửa trên băng, đó là pha tự do: ăn bi nào cũng được. Lúc nào muốn thì lật xu một lần, từ đó sang pha xoay vòng: phải chạm bi số nhỏ nhất trước. Gọi bi, gọi lỗ mọi cú. Trượt hoặc ăn hết 15 bi là hết lượt. Chơi 10 lượt.',
+  scoring: 'Pha tự do mỗi bi 1 điểm, pha xoay vòng mỗi bi 2 điểm. Phạm lỗi không bị trừ điểm nhưng hết lượt, bi vào ở cú phạm lỗi không tính. Tổng 10 lượt, tối đa 300',
+  why: 'Khó hơn Hopkins Q-Skills ở hai chỗ: phải gọi bi, và tự chọn lúc lật xu. Lật sớm thì điểm đôi nhiều nhưng dễ đứt vì bàn còn đông. Lật muộn thì an toàn nhưng ít điểm. Mỗi lượt là một bài toán cân rủi ro, đúng thứ người chơi giải phải làm khi quyết định dọn hay phòng thủ.',
+  who: 'Do Mike Page đặt ra. Mike Page cũng là người dựng hệ thống xếp hạng FargoRate đang dùng cho bi-a pool toàn thế giới.',
+  bandsUnit: 'tổng 10 lượt',
+  bands: [['0-59', 'D'], ['60-99', 'C'], ['100-129', 'B'], ['130-159', 'A'], ['160-220', 'AA'], ['221-300', 'Chuyên nghiệp']],
+  src: 'Tờ luật Fargo, Created by Mike Page, lưu ở billiards.colostate.edu/resource_files/fargo_sheet.pdf (trang của Dr. Dave). Thang gốc ghi D dưới 60, C 60-100, B 100-130, A 130-160, AA 160-220, Pro trên 220; các mốc 100, 130, 160 trùng ở hai hạng, app xếp mốc trùng vào hạng trên.',
+  fixes: ['Đọc bàn sai', 'Không tính đường ra bi', 'Nóng vội'],
+  dia: {
+    balls: [{
+      x: 24,
+      y: 30,
+      c: W
+    }, ...rackBalls(5, 70, 30, [1, 5, 8, 3, 15, 4, 10, 12, 2, 9, 11, 6, 13, 7, 14])],
+    line: [26.2, 30, 67.7, 30]
+  }
+}, {
+  key: 'pro_c_bu_safety',
+  cat: 'pro',
+  name: 'Bài thi phòng thủ 20 thế (BU Exam VI, Safety Challenge)',
+  max: 100,
+  target: '≥70/100',
+  setup: 'In bộ 20 hình thế bi của Billiard University rồi xếp lần lượt từng thế. Mỗi thế là một cú phòng thủ có tên riêng, ví dụ: dừng bi cái để giấu, đánh bi mục tiêu ba băng rồi giấu, lăn nhẹ áp sát bi chắn, tách đều hai bi sang hai băng đối diện, ăn mỏng rồi giấu, đánh bi đi thẳng dọc bàn rồi giấu bằng xoáy trong, a băng rồi dính bi (kick-and-stick), trô về sau bi chắn, chạm băng trước rồi ăn mỏng. Mỗi thế đánh 2 lần. Thuận tay trái hoặc thế khó với tới thì được lật hình sang bên kia.',
+  scoring: 'Một lần đạt khi bi cái bị giấu, không nhìn thấy bi mục tiêu. 40 lần đánh, điểm bằng 2,5 nhân số lần đạt (bằng 2,5 nhân hiệu 40 trừ số lần hỏng), tối đa 100',
+  why: 'Phòng thủ là mảng người chơi phong trào ít tập nhất. Bộ 20 thế phủ gần đủ kiểu giấu bi hay gặp trong 9 bi và 8 bi: dừng, lăn, trô, xoáy, ăn mỏng, a băng. Chấm đạt hay hỏng theo một câu hỏi duy nhất là có giấu được không, nên kết quả rõ, không cãi được.',
+  who: 'Bài thi số VI trong bộ bài thi trình độ của Billiard University (BU), tổ chức dạy và cấp bằng bi-a do Dr. Dave Alciatore và Randy Russell lập năm 2012.',
+  src: 'billiarduniversity.org, trang Exams: tài liệu BU_Exam-VI_Safety_Challenge.pdf (hình 20 thế) và BU_Exam-VI_Score_Sheet.pdf (cách tính điểm). Nguồn không có thang hạng; mục tiêu 70/100 do app đặt. Hình minh hoạ là thế số 1 (Stop and hide), vẽ lại gần đúng.',
+  fixes: ['Thiếu phòng thủ', 'Phòng thủ hớ', 'Lực quá mạnh'],
+  dia: {
+    balls: [{
+      x: 66,
+      y: 24,
+      num: 9,
+      stripe: POOL[9]
+    }, {
+      x: 70,
+      y: 19,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 75,
+      y: 28,
+      c: W
+    }],
+    lines: [[70, 19, 63.7, 10], [63.7, 10, 33.9, 50], [33.9, 50, 21, 34]],
+    arrows: [[75, 28, 72.4, 23.4]]
+  }
+}, {
+  key: 'pro_c_bu_hide',
+  cat: 'pro',
+  name: 'Giấu bi sau cụm chắn (BU Hide-Behind-Target Safety)',
+  max: 10,
+  target: '≥7/10',
+  setup: 'Xếp chặt 9 bi (số 2 tới 10) thành một cụm, đặt trong khung chữ nhật cỡ tờ giấy A4 khoét ruột, tâm khung cách băng ngắn chân bàn 2 chấm và cách băng dài 1 chấm. Bi 1 đặt cách băng ngắn đầu bàn 2 chấm, cách băng dài 1 chấm. Bi cái lần lượt đặt ở 5 vị trí quanh bi 1 như hình: ngay trên bi 1, chéo lên, ngang sang trái, và hai chỗ sát băng dưới. Từ mỗi vị trí đánh 2 lần, chạm bi 1 hợp lệ rồi đưa bi 1 hoặc bi cái về nấp sau cụm chắn.',
+  scoring: '1 điểm cho mỗi lần giấu được: từ bi cái không còn đường thẳng nào chạm tới bi 1. Bi 1 vào lỗ là hỏng. Được chạm cụm chắn, nhưng mọi bi của cụm phải còn nằm trong hoặc đè lên khung. 5 vị trí, mỗi vị trí 2 lần, tối đa 10',
+  why: 'Phòng thủ khó nhất là đưa hai bi đi xa nhau cả bàn mà vẫn dừng đúng sau vật chắn. Mỗi vị trí bi cái đòi một kiểu đánh khác: có lần phải đánh bi 1 đi, có lần phải đưa bi cái đi. Khung giấy bắt kiểm soát lực, đánh mạnh làm vỡ cụm là mất điểm.',
+  who: 'Bài S5 trong bài thi kỹ năng Exam II của Billiard University, bậc Thạc sĩ (Masters). Bậc Cử nhân (Bachelors) cùng bài nhưng chỉ 3 vị trí, tối đa 6 điểm.',
+  src: 'billiarduniversity.org, trang Exams: BU_Exam-II_Skills-Masters.pdf, mục S5 Hide-Behind-Target Safety Drill; mẫu khung giấy ở BU_Rectangular_Target.pdf. Mục tiêu 7/10 do app đặt.',
+  fixes: ['Thiếu phòng thủ', 'Phòng thủ hớ', 'Lực quá mạnh'],
+  dia: {
+    balls: [{
+      x: 65.8,
+      y: 16.36,
+      num: 3,
+      solid: POOL[3]
+    }, {
+      x: 70,
+      y: 16.36,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 74.2,
+      y: 16.36,
+      num: 8,
+      solid: POOL[8]
+    }, {
+      x: 63.7,
+      y: 20,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 67.9,
+      y: 20,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 72.1,
+      y: 20,
+      num: 9,
+      stripe: POOL[9]
+    }, {
+      x: 76.3,
+      y: 20,
+      num: 10,
+      stripe: POOL[10]
+    }, {
+      x: 65.8,
+      y: 23.64,
+      num: 4,
+      solid: POOL[4]
+    }, {
+      x: 70,
+      y: 23.64,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 30,
+      y: 40,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 30,
+      y: 30,
+      c: W
+    }, {
+      x: 20,
+      y: 30,
+      c: W
+    }, {
+      x: 20,
+      y: 40,
+      c: W
+    }, {
+      x: 20,
+      y: 45.5,
+      c: W
+    }, {
+      x: 30,
+      y: 45.5,
+      c: W
+    }],
+    lines: [[60, 13, 80, 13], [80, 13, 80, 27], [80, 27, 60, 27], [60, 27, 60, 13]]
+  }
+}, {
+  key: 'pro_c_bu_break',
+  cat: 'pro',
+  name: 'Chấm điểm cú phá 9 bi (BU Break Drill)',
+  max: 5,
+  target: '≥4/5',
+  setup: 'Xếp 9 bi hình thoi, bi 1 ở chấm chân bàn, bi 9 ở giữa. Đặt bi cái tự do sau vạch đầu bàn, phá. Vùng đích của bi cái là khoảng giữa bàn rộng 4 chấm, từ vạch đầu bàn tới ngang chấm chân bàn. Phá 3 lần, mỗi lần chấm theo 5 tiêu chí bên dưới.',
+  scoring: 'Mỗi cú phá được 1 điểm cho từng điều đạt: (a) không chết cái; (b) không chết cái và bi cái không chạm băng; (c) không chết cái và tâm bi cái nằm trong vùng đích suốt cú phá; (d) không chết cái và có ít nhất 1 bi vào lỗ; (e) không chết cái và có ít nhất 3 bi vào lỗ hoặc chạy qua vạch đầu bàn. Bỏ cú cao nhất và cú thấp nhất, lấy điểm cú ở giữa, tối đa 5',
+  why: 'Bài phá bi có sẵn trong app chỉ hỏi bi có vào không. Bài này chấm thêm chỗ bi cái dừng: phá mạnh mà bi cái văng ra băng hay bay về đầu bàn thì mất điểm dù có bi vào. Lấy cú ở giữa trong 3 cú nên một cú may không kéo điểm lên được.',
+  who: 'Bài S10 trong bài thi kỹ năng Exam II của Billiard University, giống nhau ở cả ba bậc Cử nhân, Thạc sĩ, Tiến sĩ.',
+  src: 'billiarduniversity.org, trang Exams: BU_Exam-II_Skills-Masters.pdf, mục S10 Break Drill. Mục tiêu 4/5 do app đặt.',
+  fixes: ['Phá bi kém', 'Lực quá mạnh', 'Thế đứng chưa vững'],
+  dia: {
+    balls: [{
+      x: 22,
+      y: 38,
+      c: W
+    }, {
+      x: 70,
+      y: 30,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 73.64,
+      y: 27.9,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 73.64,
+      y: 32.1,
+      num: 3,
+      solid: POOL[3]
+    }, {
+      x: 77.27,
+      y: 25.8,
+      num: 4,
+      solid: POOL[4]
+    }, {
+      x: 77.27,
+      y: 30,
+      num: 9,
+      stripe: POOL[9]
+    }, {
+      x: 77.27,
+      y: 34.2,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 80.91,
+      y: 27.9,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 80.91,
+      y: 32.1,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 84.55,
+      y: 30,
+      num: 8,
+      solid: POOL[8]
+    }],
+    lines: [[30, 10, 30, 50], [67.5, 10, 67.5, 50]],
+    line: [24, 37.5, 67.9, 30.5]
+  }
+}, {
+  key: 'pro_c_safetygame',
+  cat: 'pro',
+  name: 'Đấu toàn phòng thủ (Safety Challenge Game)',
+  max: 10,
+  target: 'chạm 10 điểm trước bạn tập',
+  setup: 'Hai người, xếp và phá 9 bi như thường. Phá có bi vào thì người phá chọn tự đánh trước hoặc nhường; phá không vào thì người kia chọn. Từ đó mọi cú đều là cú phòng thủ: vẫn phải chạm bi số nhỏ nhất trước như luật 9 bi, được phép cho bi vào lỗ nếu có lợi, nhưng mục đích là đưa bi mục tiêu và bi cái về chỗ làm khó người kia. Cấm nhảy bi, để buộc phải tập các kiểu a băng và đánh vòng. Đối thủ phạm lỗi thì mình được đặt bi cái tự do rồi đánh tiếp một cú phòng thủ. Tập một mình cũng được, đánh luân phiên cho cả hai bên.',
+  scoring: 'Mỗi lần đối thủ không chạm được bi hợp lệ sau cú phòng thủ của mình thì mình được 1 điểm. Đua tới 10 điểm',
+  why: 'Người chơi phong trào gần như không bao giờ tập phòng thủ vì tập một thế đi một thế lại rất chán. Biến thành trò đấu điểm thì vừa tập giấu bi vừa tập thoát, mà đối thủ thật sẽ phạt ngay mọi cú giấu hở. Được đặt bi sau lỗi giúp ghi điểm liên tiếp, nên một cú giấu hay kéo theo cả chuỗi điểm.',
+  who: 'Do Dr. Dave Alciatore và Bob Jewett (cùng viết chuyên mục hướng dẫn cho Billiards Digest) trình diễn trong bộ đĩa Video Encyclopedia of Pool Practice, đĩa V, video NV C.17.',
+  src: 'Billiards Digest, số tháng 4/2013, bài Safety and Carom Challenge Drills của Dr. Dave, phần 13 của loạt bài về bộ đĩa Video Encyclopedia of Pool Practice (bản lưu ở billiards.colostate.edu/bd_articles/2013/april13.pdf). Mốc đua 10 điểm do app đặt, nguồn chỉ nói cách tính điểm. Hình minh hoạ do app vẽ theo lời tả Diagram 1: bi cái dính sát bi 8, bi 2 ra giữa bàn sau bi 7.',
+  fixes: ['Thiếu phòng thủ', 'Phòng thủ hớ', 'Căn băng kém'],
+  dia: {
+    balls: [{
+      x: 73.8,
+      y: 40,
+      c: W
+    }, {
+      x: 78,
+      y: 40,
+      num: 8,
+      solid: POOL[8]
+    }, {
+      x: 52,
+      y: 27,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 47.5,
+      y: 28.5,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 30,
+      y: 16,
+      num: 3,
+      solid: POOL[3]
+    }, {
+      x: 22,
+      y: 42,
+      num: 4,
+      solid: POOL[4]
+    }, {
+      x: 84,
+      y: 16,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 62,
+      y: 46,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 40,
+      y: 44,
+      num: 9,
+      stripe: POOL[9]
+    }]
+  }
+}, {
+  key: 'pro_c_shortkick',
+  cat: 'pro',
+  name: 'A băng ngắn rồi dừng bi để phòng thủ (Short Kick Safety)',
+  max: 10,
+  target: '≥7/10',
+  setup: 'Đặt bi mục tiêu sát băng dài, cách băng chừng nửa chấm (vùng bi trượt, khoảng 15 cm). Đặt một bi chắn ở nửa bàn bên kia. Bi cái cách bi mục tiêu chừng một chấm, lệch về phía đầu bàn. Không đánh thẳng vào bi mục tiêu: cho bi cái chạm băng ngay sau lưng bi trước, bật ra trúng dày bi mục tiêu. Bi cái dừng tại chỗ, bi mục tiêu chạy dọc bàn sang đầu kia, nấp sau bi chắn. Tập trước không có bi chắn để quen điểm chạm và lực, rồi mới đặt bi chắn vào. Khi đã chắc thì lùi bi cái xa dần, rồi đổi góc.',
+  scoring: '10 cú. Đạt khi chạm bi mục tiêu hợp lệ, bi cái dừng trong khoảng một gang tay quanh điểm chạm, bi mục tiêu sang tới nửa bàn bên kia và bi cái không nhìn thấy bi mục tiêu. Tối đa 10',
+  why: 'Bi nằm sát băng gần như không thể đánh trượt, nên chạm băng trước là cách chạm bi chắc ăn. Bi cái bật ra từ băng ở góc từ 45 tới 90 độ thì trượt mà không lăn trong chừng 15 cm đầu, nên trúng dày là đứng bi gần như tự động, không cần học cú mới. Kỹ năng này dùng được cả khi có đường đánh thẳng mà đánh thẳng lại rủi ro, ví dụ dễ đẩy bi mục tiêu vào bi khác.',
+  who: 'Tom Ross, người viết chuyên mục hướng dẫn bi-a, đồng tác giả bộ đĩa Video Encyclopedia of Pool Shots cùng Dr. Dave. Ông kể ở trận chung kết giải WPBA U.S. Open, khi hai bên hoà 6-6 trong trận chạm 7, Karen Corr đã dùng đúng cú này với bi 1 để giấu bi trước Allison Fisher.',
+  src: 'Tom Ross, bài Kicking Safe II (bản quyền 2005) và Kicking Safe (tháng 2/2010), lưu ở billiards.colostate.edu, thư mục resource_files/trcd. Thang 10 cú và tiêu chí đạt do app đặt. Hình do app vẽ theo lời tả, nguồn có hình riêng.',
+  fixes: ['Thiếu phòng thủ', 'Căn băng kém', 'Lực quá mạnh'],
+  dia: {
+    balls: [{
+      x: 12,
+      y: 18,
+      c: W
+    }, {
+      x: 28,
+      y: 12.8,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 80,
+      y: 30,
+      num: 9,
+      stripe: POOL[9]
+    }],
+    lines: [[12, 18, 24, 10], [24, 10, 25.9, 11.3]],
+    arrows: [[30, 14.2, 72, 42]]
+  }
+}, {
+  key: 'pro_c_moneyballs',
+  cat: 'pro',
+  name: 'Bi ăn tiền 8 và 9 của Appleton (Money Balls)',
+  max: 10,
+  target: '10/10 liên tiếp',
+  setup: 'Đặt bi 8 và bi 9 trên đường giữa bàn theo chiều dọc, đối xứng nhau, mỗi bi cách băng ngắn gần nó chừng 2 chấm. Bi cái bắt đầu cách băng dài trên 1 chấm, cách băng ngắn bên phải 2 chấm. Vẽ hoặc hình dung một ô trước lỗ giữa băng trên. Cắt bi 8 vào lỗ góc dưới bên trái, lê nhẹ kèm chút xoáy phải, để bi cái về ô. Từ ô, cắt bi 9 vào lỗ góc dưới bên phải, lê nhẹ kèm chút xoáy trái, bi cái lại về ô. Đặt lại bi, đánh tiếp. Đủ 10 lượt sạch thì chuyển sang nửa bàn bên kia làm lại.',
+  scoring: 'Một lượt sạch là ăn cả 8 và 9, bi cái dừng trong ô sau mỗi cú, không chết cái. Hỏng một chỗ là đếm lại từ 0. Ghi chuỗi dài nhất, tối đa 10',
+  why: 'Bi 8, bi 9 là bi quyết định ván, lúc đánh chúng tay hay run nhất. Appleton gọi tiếng nói gây lo âu, mất tập trung trong đầu là con khỉ (the Chimp). Cách ông chế ngự là tập một cú tới mức làm được 10 lần liền: đã làm được 10 lần liền khi tập thì lúc căng cũng làm được. Ông dặn đánh mỗi cú như cú cuối của giải, và lo cả bi cái, vì nhiều người chỉ lo bi mục tiêu rồi chết cái ở lỗ giữa.',
+  who: 'Darren Appleton, cơ thủ chuyên nghiệp người Anh, viết trong chuyên mục hướng dẫn của Billiards Digest.',
+  src: 'Billiards Digest, số tháng 10/2019, bài Money Balls của Darren Appleton (billiardsdigest.com/showinstruction.php?id=192). Luật đếm lại từ 0 khi hỏng do app đặt, nguồn chỉ đặt mục tiêu 10 lần liền. Vị trí bi vẽ lại gần đúng theo hình của bài.',
+  fixes: ['Run tay khi căng', 'Mất vị trí bi cái', 'Bỏ lỡ cú dễ'],
+  dia: {
+    balls: [{
+      x: 68.7,
+      y: 21.4,
+      c: W
+    }, {
+      x: 30.6,
+      y: 30,
+      num: 8,
+      solid: POOL[8]
+    }, {
+      x: 68.7,
+      y: 30,
+      num: 9,
+      stripe: POOL[9]
+    }],
+    lines: [[68.7, 21.4, 33.6, 27.1], [31, 10, 31, 20], [31, 20, 69, 20], [69, 20, 69, 10], [50, 10, 50, 20]],
+    arrows: [[29, 31.6, 12.5, 47.5], [70.3, 31.6, 87.5, 47.5]]
+  }
+}, {
+  key: 'pro_c_shotclock',
+  cat: 'pro',
+  name: 'Dọn 9 bi dưới đồng hồ giải WNT (Shot Clock)',
+  max: 10,
+  target: '≥5/10 rack',
+  setup: 'Xếp 9 bi hình thoi, phá, rồi đặt bi cái tự do và dọn bàn theo thứ tự số, giống đánh với bóng ma. Khác ở chỗ mọi cú đều bấm giờ theo luật đồng hồ của World Nineball Tour: 30 giây cho mỗi cú, 60 giây cho cú đầu tiên sau cú phá. Mỗi rack được xin thêm giờ một lần, cộng 30 giây, phải xin trong 30 giây đầu. Nhờ bạn bấm giờ và hô khi còn 10 giây, 5 giây, hoặc dùng ứng dụng đồng hồ có tiếng báo. Hết giờ mà chưa đánh thì tính như trượt. Chơi 10 rack.',
+  scoring: '1 điểm cho mỗi rack dọn sạch trong giờ. Tối đa 10. Ghi thêm số rack dọn sạch khi không bấm giờ để so',
+  why: 'Đồng hồ ép phải đọc bàn và làm thói quen trước cú đánh (routine) gọn trong 30 giây, đúng nhịp ở các giải lớn. Người quen ngắm lâu hay vội khi nghe đếm ngược, đánh hỏng cú dễ. So hai con số có và không bấm giờ thì thấy ngay mình mất bao nhiêu vì áp lực thời gian. Lần xin thêm giờ duy nhất mỗi rack cũng phải tính dùng vào cú nào.',
+  who: 'Luật đồng hồ do Matchroom áp dụng ở các giải World Nineball Tour (WNT) khi giải có bật đồng hồ.',
+  src: 'Matchroom, tài liệu 2026 WNT Event Rules, mục 5 Shot-Clock, tải ở trang worldnineballtour.com. Cách biến luật thành bài tập, luật hết giờ tính như trượt, thang điểm và mục tiêu đều do app đặt.',
+  fixes: ['Nóng vội', 'Run tay khi căng', 'Mất bình tĩnh sau lỗi'],
+  dia: {
+    balls: [{
+      x: 22,
+      y: 30,
+      c: W
+    }, {
+      x: 70,
+      y: 30,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 73.64,
+      y: 27.9,
+      num: 2,
+      solid: POOL[2]
+    }, {
+      x: 73.64,
+      y: 32.1,
+      num: 3,
+      solid: POOL[3]
+    }, {
+      x: 77.27,
+      y: 25.8,
+      num: 4,
+      solid: POOL[4]
+    }, {
+      x: 77.27,
+      y: 30,
+      num: 9,
+      stripe: POOL[9]
+    }, {
+      x: 77.27,
+      y: 34.2,
+      num: 5,
+      solid: POOL[5]
+    }, {
+      x: 80.91,
+      y: 27.9,
+      num: 6,
+      solid: POOL[6]
+    }, {
+      x: 80.91,
+      y: 32.1,
+      num: 7,
+      solid: POOL[7]
+    }, {
+      x: 84.55,
+      y: 30,
+      num: 8,
+      solid: POOL[8]
+    }],
+    line: [24.2, 30, 67.8, 30]
+  }
+}, {
+  key: 'pro_c_angledsafe',
+  cat: 'pro',
+  name: 'Giấu bi theo góc tự nhiên, đẩy dần lên bàn (Angled Safety Drill)',
+  max: 10,
+  target: '≥7/10',
+  setup: 'Đặt bi 1 cách băng dài dưới 1 chấm và cách băng ngắn đầu bàn 1 chấm. Đặt bi 2 làm bi chắn, cách băng dài trên chừng 5 cm, ngang hàng với bi 1. Mỗi cú được đặt bi cái tự do, nhưng phải đặt trên đường nối hai lỗ giữa hoặc ở nửa bàn bên kia. Chọn chỗ đặt sao cho bi cái chạm bi 1 rồi đi theo góc tự nhiên (quy tắc 30 độ) sang băng trên, dừng sát bên bi 2, giữa bi 2 và băng. Làm chắc ở vị trí đầu rồi đẩy bi 1 dọc đường chéo về phía lỗ giữa, mỗi lần nửa chấm, bi 2 dịch theo. Càng lên gần lỗ giữa càng phải đổi đường: hai băng, hoặc lê nhẹ để đưa bi 1 đi xa.',
+  scoring: '5 vị trí, mỗi vị trí 2 lần. Đạt khi bi cái nấp sau bi 2, không nhìn thấy bi 1. Tối đa 10',
+  why: 'Với cú đi theo góc tự nhiên, thứ duy nhất phải lo là lực, nên biên sai lệch rộng và dễ thành thói quen. Khi bi 1 lên gần lỗ giữa, giấu chưa kín là để lại cho đối thủ cú ăn bi 1 vào lỗ giữa, nên bài buộc phải cân giữa giấu kín bi cái và đưa bi 1 đi xa. Đổi vị trí từng nấc giúp thấy lúc nào nên đổi đường đi của bi cái.',
+  who: 'Do Dr. Dave Alciatore và Bob Jewett đưa vào bộ đĩa Video Encyclopedia of Pool Practice, đĩa III (Patterns and Safety Play), video NV C.11.',
+  src: 'Billiards Digest, số tháng 12/2012, bài Safety Drills của Dr. Dave, phần 9 của loạt bài về bộ đĩa Video Encyclopedia of Pool Practice (bản lưu ở billiards.colostate.edu/bd_articles/2012/dec12.pdf), Diagram 1 tới 3. Số vị trí, số lần đánh và mục tiêu 7/10 do app đặt; nguồn chỉ dặn làm chắc nhiều lần rồi mới đẩy bi lên.',
+  fixes: ['Thiếu phòng thủ', 'Lực quá mạnh', 'Phòng thủ hớ'],
+  dia: {
+    balls: [{
+      x: 56,
+      y: 26,
+      c: W
+    }, {
+      x: 20,
+      y: 40,
+      num: 1,
+      solid: POOL[1]
+    }, {
+      x: 20,
+      y: 13.6,
+      num: 2,
+      solid: POOL[2]
+    }],
+    lines: [[56, 26, 23.9, 38.4], [23.9, 38.4, 25.5, 15]],
+    arrows: [[25.5, 15, 24.6, 13.4]]
+  }
 }];
 DRILLS.push(...PRO_DRILLS);
 function Ball({
