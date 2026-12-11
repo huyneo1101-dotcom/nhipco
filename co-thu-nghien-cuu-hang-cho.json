@@ -3,6 +3,7 @@
   "_thieu_1_nguoi_05_09_2026": "hang_cho hiện 49/50 (đo lại 05/09/2026 buổi tối, sau khi 3 người rời hàng chờ vào da_xong và bù bằng cách so bảng Fargo SỐNG với danh sách đã biết — API top-100 đổi thành phần theo rating thực tế, đuôi bảng có người mới lọt vào/rớt ra mỗi ngày, 5 tên mới tìm được: Albert Januarta, Jonas Souto, Mateusz Sniegocki, Jeffrey Prieto, Jerico Bonus). API dashboard.fargorate.com/api/TopListsForWeb?rankingType=World vẫn chỉ trả đúng 100 người bất kể tham số startRank/offset — không lấy được hạng 101+. Trang fargorate.com/top-ten-lists render bằng JS phía trình duyệt, phiên routine headless không có trình duyệt tương tác nên không tự mở được. Cần Huy hoặc phiên có trình duyệt (preview_start + get_page_text) đọc hạng 101+ để bù nốt 1 người, HOẶC đợi buổi sau bảng top-100 sống lại đổi thành phần thêm.",
   "_thieu_04_12_2026": "hang_cho còn 45/50 (đo 04/12/2026 sau khi Aleksa Pecelj, Roland Garcia Stefan Kasper rồi Chris Melling vào da_xong). Không bù được: bang_hang đã hết ở hạng 100 và API TopListsForWeb chỉ trả 100 người, mọi tên hạng 54-100 đã nằm trong hang_cho. Cần phiên có trình duyệt đọc hạng 101+ trên fargorate.com/top-ten-lists.",
   "_bu_11_12_2026": "hang_cho về lại 50/50 (đo 11/12/2026 sau khi Hayato Hijikata vào da_xong). Bù bằng 6 tên mới lọt top-100 sống của API TopListsForWeb mà chưa nằm trong da_xong/hang_cho/khong_du_tu_lieu: Mi Le, Jerson Cumayas, Antonio Lining, Anthony Meglino, Ronel Nalaunan, Arseniy Kovalerchik. Còn dự phòng chưa nạp: Ismail Kadir, Ruben Cuna, Jerico Banares (nghi trùng 'Jerico Bonus' trong hàng chờ, cần đối chiếu). Cách làm: đọc API bằng congcu/doc_trang.py rồi so tên.",
+  "_bu_11_12_2026_toi": "Sau khi Mieszko Fortunski vào da_xong, hang_cho vẫn 50/50 nhờ nạp Ismail Kadir (dự phòng từ lượt sáng cùng ngày, chưa đối chiếu hạng Fargo). Còn dự phòng: Ruben Cuna, Jerico Banares (nghi trùng 'Jerico Bonus').",
   "_nguon_danh_sach": "Top 100 World của FargoRate (fargorate.com/top-ten-lists), đọc bằng trình duyệt ngày 08/08/2026. Huy chốt: chỉ cơ thủ pool 9 bi, lấy 50 hạng đầu, xếp hàng chờ đúng thứ tự hạng. FargoRate xếp theo rating đối kháng, KHÔNG xét độ phủ truyền thông — cơ thủ hạng sau (nhất là Philippines, Trung Quốc, Đài Loan) có thể thiếu phỏng vấn công khai tiếng Anh, khi đó routine ghi vào khong_du_tu_lieu và bỏ qua.",
   "da_xong": [
     {
@@ -357,10 +358,17 @@
       "ngay": "2026-12-11",
       "hang_fargo": 58,
       "rating": 806
+    },
+    {
+      "ten": "Mieszko Fortunski",
+      "key": "psy_pro_mieszkofortunski",
+      "ngay": "2026-12-11",
+      "hang_fargo": 59,
+      "rating": 805,
+      "ghi_chu": "Tư liệu mỏng: 03 bản tin trích lời sau chung kết (AZBilliards 2021, EPBF 2023 và 2025), không có video/podcast/Shorts. Đường YouTube Shorts + phụ đề en-orig chưa dò được vì yt-dlp bị chặn trong phiên; đáng dò lại để bổ sung."
     }
   ],
   "hang_cho": [
-    "Mieszko Fortunski",
     "Mike Dechaine",
     "Lo Li Wen",
     "Jui-An Hsu",
@@ -409,7 +417,8 @@
     "Antonio Lining",
     "Anthony Meglino",
     "Ronel Nalaunan",
-    "Arseniy Kovalerchik"
+    "Arseniy Kovalerchik",
+    "Ismail Kadir"
   ],
   "khong_du_tu_lieu": [
     {
