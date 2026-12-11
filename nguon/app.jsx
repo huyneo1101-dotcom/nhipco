@@ -341,6 +341,7 @@ const DRILL_CATS={
   saf :{t:'Phòng thủ', c:'#9b7bf0'},
   brk :{t:'Phá bi',    c:'#e2724a'},
   men :{t:'Tâm lý',    c:'#1fb6cc'},
+  pro :{t:'Chuẩn pro',  c:'#c8a24a'},
 };
 const W='#f3f1e8', R='#e0556b', Y='#f4c95d', G='#7f8a99'; // màu bi: cái / mục tiêu / phụ / chắn
 const DRILLS=[
@@ -679,7 +680,7 @@ function Seg({val,set,opts}){
 /* Các nhóm mục con (segment) cho phép đổi thứ tự */
 const SEG_DEFS={
   table:{lab:'Thi đấu',   items:[['breathe','🫁 Nhịp thở'],['anchor','🎯 Neo mắt'],['cue','🔔 Nhắc nhở'],['live','🔴 Đang đấu'],['positions','🎱 Điều bi'],['routine','✓ Routine']]},
-  train:{lab:'Rèn luyện', items:[['summary','📊 Tổng hợp'],['drills','🎯 Bài tập'],['runout','🗺️ Run-out'],['clock','⏱ Đồng hồ'],['metro','🎵 Nhịp']]},
+  train:{lab:'Rèn luyện', items:[['summary','📊 Tổng hợp'],['drills','🎯 Bài tập'],['pro','🏆 Bài pro'],['runout','🗺️ Run-out'],['clock','⏱ Đồng hồ'],['metro','🎵 Nhịp']]},
   log:  {lab:'Nhật ký',   items:[['log','Lịch sử'],['opps','Đối thủ']]},
   know: {lab:'Kiến thức', items:[['read','📖 Đọc'],['review','🎴 Ôn luyện']]},
 };
@@ -2132,6 +2133,56 @@ function bandPath(cx,cy,r,b){
 // Màu bi pool 1–15 (1–8 đặc, 9–15 sọc)
 const POOL=[null,'#e8c020','#2456c8','#d8412f','#6b3fa0','#e07b1a','#1f8a4c','#7a2230','#1a1a1a',
   '#e8c020','#2456c8','#d8412f','#6b3fa0','#e07b1a','#1f8a4c','#7a2230'];
+
+/* ===== drillPro: BÀI TẬP CỦA CƠ THỦ CHUYÊN NGHIỆP (thêm 11/12/2026) =====
+   Toạ độ ở đây là toạ độ THẬT của hình (mặt nỉ x 10-90, y 10-50), KHÔNG qua shiftDiaY
+   vì khối này nạp sau dòng dời toạ độ của DRILLS. Luật lấy từ nguồn ghi ở trường src;
+   chỗ nguồn không nêu (thang điểm Chữ X, mục tiêu Tấn công đều, Bowling) là app tự đặt. */
+function rackBalls(rows,ax,ay,nums){
+  const out=[]; let i=0; const dx=2.1*Math.sqrt(3), dy=4.2;
+  for(let r=0;r<rows;r++) for(let k=0;k<=r;k++){ const n=nums[i++];
+    out.push({x:+(ax+r*dx).toFixed(2),y:+(ay+(k-r/2)*dy).toFixed(2),num:n,...(n<=8?{solid:POOL[n]}:{stripe:POOL[n]})}); }
+  return out;
+}
+const RACK15=[1,9,2,10,8,3,11,4,12,5,13,6,14,7,15], RACK10=[1,2,3,4,10,5,6,7,8,9];
+const PRO_DRILLS=[
+  {key:'pro_mightyx',cat:'pro',name:'Chữ X (Mighty X)',max:12,target:'≥10/12',
+    setup:'Đặt bi mục tiêu trên đường chéo bàn, ngang mốc chấm thứ hai tính từ lỗ góc; bi cái nằm ở góc đối diện sao cho cú bắn THẲNG tuyệt đối. Dựng thêm cú đối xứng sang lỗ góc còn lại, hai đường chéo thành hình chữ X. Đánh luân phiên ba kiểu: lê để bi cái theo vào lỗ ngay sau bi mục tiêu, đứng bi để bi cái dừng tại chỗ, trô để bi cái lùi thẳng về.',
+    scoring:'Số cú vừa vào lỗ vừa đúng kiểu đã gọi (lê, đứng, trô mỗi kiểu 4 cú), trên 12',
+    why:'Cú thẳng dài này người giỏi vào gần như chắc, nên bài không luyện ngắm mà phơi ra lỗi đưa cơ: bi cái lệch khỏi đường thẳng khi lê hoặc trô là đầu cơ đã chạm lệch tâm hoặc tay giật. Tập trô nhiều thì nỉ chỗ đặt bi cái dễ mòn, nên dán một miếng băng keo lên chỗ đó.',
+    who:'Nằm trong bộ bài tập của Johan Ruysink, đội trưởng tuyển Mỹ ở Mosconi Cup.',
+    src:'Billiards Digest, số tháng 3/2019 (bài về các bài tập của Johan Ruysink). Thang điểm 12 cú do app đặt.',
+    fixes:['Đẩy cơ lệch','Giật tay khi bắn','Chết cái'],
+    dia:{balls:[{x:83,y:13.5,c:W},{x:28,y:41,c:R},{x:83,y:46.5,c:W},{x:28,y:19,c:R}],
+      lines:[[80.5,14.8,30.5,39.7],[80.5,45.2,30.5,20.3]],arrows:[[26,42,14,48],[26,18,14,12]]}},
+  {key:'pro_hopkins',cat:'pro',name:'Thử thách Hopkins Q-Skills',max:200,target:'≥91/200 (hạng B)',
+    setup:'Xếp 15 bi tam giác ở chấm chân bàn, thứ tự tuỳ ý; bi cái ở chấm đầu bàn. Phá bi rồi đánh tiếp tới khi trượt thì hết rack. Một buổi gồm 1 rack khởi động và 10 rack tính điểm. 10 bi đầu ăn theo thứ tự nào cũng được; 5 bi cuối phải ăn đúng thứ tự số từ nhỏ đến lớn mới được điểm đôi.',
+    scoring:'10 bi đầu mỗi bi 1 điểm, 5 bi cuối mỗi bi 2 điểm (tối đa 20 điểm một rack). Trừ 1 điểm nếu chết cái khi phá, trừ 2 nếu bi cái văng khỏi bàn. Tổng 10 rack, trên 200',
+    why:'Một con số đo gộp cả phá bi, vào lỗ, điều bi và tính thứ tự. Bài có thang hạng chuẩn nên biết ngay mình đang đứng ở trình nào, buổi sau so được với buổi trước.',
+    who:'Mang tên Allen Hopkins, cơ thủ chuyên nghiệp người Mỹ; được dùng làm thang tự xếp hạng phổ biến. Hạng chính thức tính trên 50 rack, tối đa 1.000 điểm.',
+    bandsUnit:'tổng 10 rack',
+    bands:[['0-30','Chơi cho vui'],['31-60','Trung bình (D)'],['61-90','Khá (C)'],['91-120','Sắp lên chuyên (B)'],['121-160','Bán chuyên (A)'],['161-180','Chuyên nghiệp (AA)'],['181-200','Đấu giải đỉnh (AAA)']],
+    src:'Dr. Dave (drdavepoolinfo.com), bài giới thiệu của Joe Waldron và trang quy đổi hạng chữ.',
+    fixes:['Mất vị trí bi cái','Không tính đường ra bi','Bỏ lỡ cú dễ'],
+    dia:{balls:[{x:30,y:30,c:W},...rackBalls(5,70,30,RACK15)],line:[32.2,30,67.7,30]}},
+  {key:'pro_eo',cat:'pro',name:'Tấn công đều (Equal Offense)',max:200,target:'vượt điểm buổi trước',
+    setup:'Đánh một mình theo luật 14-1 (đánh liên tục). Mỗi lượt mở bằng cú phá mở 15 bi, sau đó đặt bi cái tự do trong vùng đầu bàn. Gọi bi, gọi lỗ, đánh tới khi trượt hoặc đủ 20 bi thì hết lượt. Còn 1 bi trên bàn thì xếp lại 14 bi như 14-1 và vừa ăn bi cuối vừa phá cụm mới. Chơi 10 lượt.',
+    scoring:'Mỗi bi vào đúng lời gọi 1 điểm, tối đa 20 điểm một lượt. Tổng 10 lượt, trên 200',
+    why:'Không có đối thủ, không có phòng thủ, chỉ có khả năng dọn bàn liên tục. Điểm số tách bạch phần tấn công nên thấy rõ mình hỏng ở chỗ phá cụm, tính đường hay ra bi.',
+    who:'Bài tự chấm kinh điển của giới chơi 14-1; Dr. Dave xếp vào bộ bài đo trình cùng Hopkins Q-Skills và Ghost.',
+    src:'Dr. Dave (drdavepoolinfo.com), mục Equal Offense. Mục tiêu "vượt điểm buổi trước" do app đặt vì nguồn không nêu thang hạng.',
+    fixes:['Không tính đường ra bi','Mất vị trí bi cái','Đọc bàn sai'],
+    dia:{balls:[{x:24,y:38,c:W},...rackBalls(5,70,30,RACK15)],arrows:[[26,37,66,31]]}},
+  {key:'pro_bowl',cat:'pro',name:'Bowling bi-a (Bowlliards)',max:300,target:'vượt điểm buổi trước',
+    setup:'Xếp 10 bi tam giác, bi đầu ở chấm chân bàn; bi cái sau vạch đầu bàn, phá bi. Sau cú phá được đặt bi cái tự do, đánh tới khi trượt là xong lượt 1. Còn bi thì đánh tiếp lượt 2. Mỗi khung tối đa 2 lượt, chơi 10 khung.',
+    scoring:'Tính như bowling, mỗi bi 1 điểm. Dọn sạch ngay lượt 1 là strike (10 cộng số bi của 2 lượt kế); dọn nốt ở lượt 2 là spare (10 cộng số bi của lượt kế). Trên 300',
+    why:'Mỗi khung là một bàn mới nên tập được phá bi và mở đầu dọn bàn liên tục, lại có điểm cộng dồn tạo áp lực như thi đấu. Chơi một mình hay đấu với bạn đều được.',
+    who:'Bài tập kinh điển, chơi được một mình; luật chi tiết (cách tính phạm lỗi, số lượt) mỗi nơi một kiểu, nên thống nhất trước khi đấu.',
+    src:'Wikipedia (Bowlliards). Mức tối đa 300 suy ra từ cách tính bowling, nguồn không ghi.',
+    fixes:['Không tính đường ra bi','Mất vị trí bi cái','Nóng vội'],
+    dia:{balls:[{x:24,y:30,c:W},...rackBalls(4,70,30,RACK10)],line:[26.2,30,67.7,30]}},
+];
+DRILLS.push(...PRO_DRILLS);
 function Ball({x,y,r,b}){
   r=r||2.1;
   if(b.cue) return <circle cx={x} cy={y} r={r} fill="#f4f1e6" stroke="rgba(0,0,0,.4)" strokeWidth=".5"/>;
@@ -2219,6 +2270,8 @@ function MiniTable({dia}){
         stroke="#caa05a" strokeWidth="2.6" strokeLinecap="round"/>}
       {dia.line && <line x1={dia.line[0]} y1={dia.line[1]} x2={dia.line[2]} y2={dia.line[3]}
         stroke="#ffffff" strokeOpacity=".5" strokeWidth=".7" strokeDasharray="2 2"/>}
+      {(dia.lines||[]).map((l,i)=><line key={'l'+i} x1={l[0]} y1={l[1]} x2={l[2]} y2={l[3]}
+        stroke="#ffffff" strokeOpacity=".5" strokeWidth=".7" strokeDasharray="2 2"/>)}
       {(dia.arrows||[]).map((a,i)=><line key={'a'+i} x1={a[0]} y1={a[1]} x2={a[2]} y2={a[3]}
         stroke="#ffd166" strokeWidth="1.1" strokeOpacity=".95" markerEnd="url(#ncAh)"/>)}
       {dia.zone && <circle cx={dia.zone[0]} cy={dia.zone[1]} r={dia.zone[2]} fill="none"
@@ -2281,6 +2334,10 @@ function DrillCard({d,recs,onScore,onDelete,onEdit}){
           <div className="kv"><b>Cách đặt:</b> {d.setup}</div>
           <div className="kv"><b>Chấm điểm:</b> {d.scoring}.</div>
           <div className="kv"><b>Vì sao tập:</b> {d.why}</div>
+          {d.who && <div className="kv"><b>Ai dùng:</b> {d.who}</div>}
+          {d.bands && <div className="kv"><b>Thang hạng ({d.bandsUnit}):</b>
+            <div className="probands">{d.bands.map(([r,t])=><div key={r}><span>{r}</span><b>{t}</b></div>)}</div></div>}
+          {d.src && <div className="kv muted small"><b>Nguồn:</b> {d.src}</div>}
           {d.fixes&&d.fixes.length>0 &&
             <div className="tags">{d.fixes.map(f=><span key={f} className="tag2">sửa: {f}</span>)}</div>}
           {recs.length>0 &&
@@ -2835,6 +2892,15 @@ function Training(){
       {tseg==='runout' && <RunoutCoach/>}
       {tseg==='clock' && <ShotClock/>}
       {tseg==='metro' && <Metronome/>}
+      {tseg==='pro' && <>
+      <div className="h">Bài tập của cơ thủ chuyên nghiệp</div>
+      <div className="tsub">Những bài dân chuyên và huấn luyện viên dùng để rèn đưa cơ và tự đo trình. Chạm để xem hình xếp bi, cách chấm và nguồn.</div>
+      <div className="list">
+        {PRO_DRILLS.filter(d=>!hiddenD.includes(d.key)).map(d=><DrillCard key={d.key} d={d} recs={recsFor(d.key)} onScore={setScoring} onDelete={()=>hideDrill(d.key)}/>)}
+      </div>
+      {PRO_DRILLS.every(d=>hiddenD.includes(d.key)) && <div className="muted small" style={{padding:'10px 2px'}}>Bạn đã ẩn hết bài ở mục này. <button className="chip" onClick={restoreDrills}>Hiện lại</button></div>}
+      <div style={{height:8}}/>
+      </>}
       {tseg==='drills' && <>
       <div className="h">Bài tập</div>
       <div className="tsub">Luyện có mục tiêu, chấm điểm và theo dõi tiến bộ.</div>
