@@ -21,7 +21,7 @@ const setStatus=(s)=>{ cloudStatus=s; cloudNotify(); };
 const getCloudUser=()=>cloudUser, getCloudStatus=()=>cloudStatus;
 const SYNC_KEYS=['nc.theme','nc.fontsize','nc.taborder','nc.segorder','nc.breath','nc.bpm','nc.metroSound','nc.shotTotal','nc.shotPhases','nc.routine',
   'nc.matches','nc.mistakes','nc.positions','nc.music','nc.musicMatch','nc.tips','nc.warvotes','nc.cuevotes','nc.customcues','nc.mindsetquotes',
-  'nc.plans','nc.customDrills','nc.customProblems','nc.hiddenDrills','nc.hiddenProblems','nc.weakHidden',
+  'nc.plans','nc.customDrills','nc.customProblems','nc.hiddenDrills','nc.archivedDrills','nc.hiddenProblems','nc.weakHidden',
   'nc.ghostTypes','nc.training','nc.ghost','nc.liveTally','nc.customMistakes','nc.knowrev','nc.weekplan','nc.knowarchive','nc.knowpin','nc.knowfav','nc.readtable'];
 // Nguồn duy nhất cho danh sách key. PREF = cài đặt/giao diện (giữ khi xoá dữ liệu);
 // DATA = dữ liệu người dùng (trận, thế bi, lỗi, tập luyện...) + vài key ngày-cục-bộ không đồng bộ.
@@ -342,6 +342,8 @@ const DRILL_CATS={
   brk :{t:'Phá bi',    c:'#e2724a'},
   men :{t:'Tâm lý',    c:'#1fb6cc'},
   pro :{t:'Chuẩn pro',  c:'#c8a24a'},
+  dau :{t:'Đầu cơ',     c:'#ef7fa6'},
+  xep :{t:'Xếp nhiều bi',c:'#9ccc3c'},
 };
 const W='#f3f1e8', R='#e0556b', Y='#f4c95d', G='#7f8a99'; // màu bi: cái / mục tiêu / phụ / chắn
 const DRILLS=[
@@ -524,7 +526,8 @@ function weaknessDay(weak, idx, usedMis){
   let seen=0;
   for(const [mis] of (weak||[])){
     if(usedMis.has(mis)) continue;
-    const ds=DRILLS.filter(d=>d.fixes.includes(mis)&&d.key!=='stop');
+    const off=[...store.get('nc.hiddenDrills',[]),...store.get('nc.archivedDrills',[])];
+    const ds=DRILLS.filter(d=>d.fixes.includes(mis)&&d.key!=='stop'&&!off.includes(d.key));
     if(!ds.length) continue;
     if(seen===idx){ usedMis.add(mis); return {theme:'Sửa: '+mis, icon:'🔧', keys:ds.slice(0,2).map(d=>d.key), sub:'Điểm yếu hay mắc, luyện tập trung'}; }
     seen++;
@@ -1835,7 +1838,7 @@ function SummaryView(){
   const extra=store.get('nc.mistakes',[]);
   const positions=store.get('nc.positions',[]);
   const customDrills=store.get('nc.customDrills',[]);
-  const hiddenD=store.get('nc.hiddenDrills',[]);
+  const hiddenD=[...store.get('nc.hiddenDrills',[]),...store.get('nc.archivedDrills',[])];
   const allDrills=[...customDrills,...DRILLS].filter(d=>!hiddenD.includes(d.key));
   const drillsFor=(m)=>allDrills.filter(d=>(d.fixes||[]).includes(m)).map(d=>d.name);
   const allMis=aggMistakes(matches, extra);
@@ -2478,6 +2481,321 @@ const PRO_DRILLS=[
       lines:[[56,26,23.9,38.4],[23.9,38.4,25.5,15]],arrows:[[25.5,15,24.6,13.4]]}}
 ];
 DRILLS.push(...PRO_DRILLS);
+/* ===== 50 bài tập ĐẦU CƠ + XẾP NHIỀU BI (thêm 14/12/2026, Huy giao) =====
+   Huy: "drills xếp nhiều bi theo các kiểu khác nhau để luyện đầu cơ và điểm chết".
+   "Điểm chết" hiểu là điểm đánh làm bi cái dừng chết tại chỗ va chạm (cú đứng bi); điểm này
+   hạ thấp dần khi khoảng cách tăng. Toạ độ là toạ độ THẬT (mặt nỉ x 10-90, y 10-50), không qua
+   shiftDiaY vì khối nạp sau dòng dời toạ độ. Thang điểm, mục tiêu do app đặt. */
+const NB=(n,x,y)=>({x,y,num:n,...(n<=8?{solid:POOL[n]}:{stripe:POOL[n]})});
+const XB=(pts)=>pts.map(([x,y],i)=>NB(i+1,x,y));
+const CB=(x,y,r)=>(r?{x,y,c:W,r}:{x,y,c:W});
+const MK=(x,y)=>({x,y,c:Y,r:1.3});   // viên phấn đánh dấu đích
+const DRILLS_XEP=[
+  /* ---------- Đầu cơ và điểm chết ---------- */
+  {key:'dc_deadpoint',cat:'dau',name:'Tìm điểm chết theo khoảng cách',max:5,target:'≥4/5',
+    setup:'Bi mục tiêu cách lỗ góc chừng nửa gạch, bi cái thẳng hàng phía sau ở 5 khoảng cách: 1, 2, 3, 4, 5 gạch. Ở mỗi khoảng cách, dò điểm đánh dưới tâm sao cho bi cái dừng chết đúng chỗ va chạm với lực vừa. Ghi lại điểm chết của từng mức, ví dụ 1 gạch là tâm, 4 gạch là thấp một đầu cơ.',
+    scoring:'Số khoảng cách có ít nhất 2/3 cú bi cái dừng trong một thân bi quanh chỗ va chạm, trên 5',
+    why:'Bi cái trượt trên nỉ thì xoáy trô hao dần, nên bi càng xa thì điểm chết càng thấp. Ai đánh tâm bi ở mọi cú đứng bi sẽ thấy cú gần thì bi cái lùi, cú xa thì bi cái lăn theo. Thuộc điểm chết từng tầm là có cú đứng bi chắc ở mọi khoảng cách.',
+    fixes:['Mất vị trí bi cái','Chết cái','Cú trô (draw) kém'],
+    dia:{balls:[CB(78,38,1.6),CB(72,32,1.6),CB(66,26,1.6),CB(60,20,1.6),CB(54,14,1.6),{x:84,y:44,c:R}],line:[56,16,82,42],arrows:[[86,46,89.5,49.5]]}},
+  {key:'dc_clock',cat:'dau',name:'Đồng hồ đầu cơ 9 điểm',max:9,target:'≥7/9',
+    setup:'Một cú thẳng 2 gạch vào lỗ góc. Lần lượt đánh 9 điểm trên bi cái: tâm, cao, thấp, trái, phải và bốn điểm chéo (cao trái, cao phải, thấp trái, thấp phải). Trước mỗi cú nói to bi cái sẽ đi về đâu sau va chạm, rồi mới bắn.',
+    scoring:'Số điểm đánh có bi cái đi đúng hướng đã nói trước, trên 9',
+    why:'Nhiều cú hỏng vị trí vì đầu cơ chạm lệch chỗ mình định. Bài này nối từng điểm đánh trên bi cái với đường đi thật của bi cái, để mắt và tay dùng chung một bản đồ.',
+    fixes:['Đẩy cơ lệch','Mất vị trí bi cái','Tính sai đường bi'],
+    dia:{balls:[CB(56,30),{x:76,y:20,c:R}],line:[58,29,74,21],arrows:[[78,19,89,11],[73,22,84,30],[72,22,62,28]]}},
+  {key:'dc_chalk',cat:'dau',name:'Vết phấn trên bi cái',max:10,target:'≥7/10',
+    setup:'Đánh phấn đầu cơ thật dày. Mỗi cú gọi một điểm đánh (ví dụ thấp nửa đầu cơ, phải một đầu cơ), bắn một cú thẳng ngắn, rồi nhặt bi cái lên xem vết phấn. Lau sạch bi rồi làm cú tiếp. Có bi tập chấm đỏ thì càng dễ đọc.',
+    scoring:'Số cú có vết phấn nằm trong nửa đầu cơ quanh điểm đã gọi, trên 10',
+    why:'Phần đông người chơi tưởng mình đánh thấp hơn thực tế gần một đầu cơ. Vết phấn trên bi là bằng chứng rõ ràng, sửa lỗi này nhanh hơn mọi lời nhắc.',
+    fixes:['Đẩy cơ lệch','Cú trô (draw) kém','Mắt rời điểm chạm'],
+    dia:{balls:[CB(40,30),{x:62,y:30,c:R}],line:[42,30,60,30],zone:[40,30,5]}},
+  {key:'dc_onebody',cat:'dau',name:'Trượt tới, trượt lùi một thân bi',max:10,target:'≥6/10',
+    setup:'Cú thẳng 2 gạch. 5 cú đánh nhỉnh hơn điểm chết một chút để bi cái lăn tiếp đúng một thân bi; 5 cú đánh dưới điểm chết một chút để bi cái lùi đúng một thân bi. Đặt hai viên phấn làm đích trước và sau chỗ va chạm.',
+    scoring:'Số cú bi cái dừng chạm hoặc sát viên phấn của kiểu đã gọi, trên 10',
+    why:'Phần lớn cú dọn bàn của cơ thủ giỏi chỉ đổi điểm đánh rất nhỏ quanh điểm chết. Kiểm soát được khoảng một thân bi là vào được vị trí ở chỗ hẹp, nhất là khi bàn còn đông bi.',
+    fixes:['Mất vị trí bi cái','Bi cái đi quá đường','Lực quá mạnh'],
+    dia:{balls:[CB(38,30),{x:62,y:30,c:R},MK(64.5,26),MK(55.5,26)],line:[40,30,60,30],arrows:[[64,30,84,30]]}},
+  {key:'dc_tangent',cat:'dau',name:'Đường tiếp tuyến 90 độ',max:6,target:'≥4/6',
+    setup:'Xếp 3 bi hình nan quạt quanh lỗ góc với góc cắt khoảng 20°, 45°, 65°; mỗi bi đánh 2 cú. Đánh đúng điểm chết để bi cái trượt ra theo hướng vuông góc với đường bi mục tiêu. Trước khi bắn đặt viên phấn ở chỗ đoán bi cái sẽ chạm băng.',
+    scoring:'Số cú bi cái chạm băng trong một thân bi quanh viên phấn, trên 6',
+    why:'Đánh đúng điểm chết thì bi cái luôn tách vuông góc với đường đi của bi mục tiêu. Nắm luật này là đọc được đường bi cái trước khi bắn, gốc của mọi tính toán vị trí.',
+    fixes:['Tính sai đường bi','Mất vị trí bi cái','Không tính đường ra bi'],
+    dia:{balls:[CB(56,36),{x:76,y:22,c:R},{x:70,y:14,c:R},{x:82,y:28,c:R}],line:[58,35,74,23],arrows:[[78,20,88,12],[75,24,86,37]]}},
+  {key:'dc_30deg',cat:'dau',name:'Luật 30 độ với cú lê',max:8,target:'≥5/8',
+    setup:'Đặt bi mục tiêu ở 4 chỗ cho cú cắt nửa bi (khoảng 30°) vào lỗ góc. Đánh lê tự nhiên, lực vừa. Trước khi bắn đoán đường bi cái lệch 30° so với hướng ngắm, đặt viên phấn ở chỗ bi cái sẽ chạm băng.',
+    scoring:'Số cú bi cái chạm băng trong một thân bi quanh viên phấn, 2 cú mỗi chỗ, trên 8',
+    why:'Cú cắt từ một phần tư tới ba phần tư bi mà đánh lê thì bi cái lệch khoảng 30° khỏi hướng ngắm. Thuộc luật này thì đoán được đường bi cái chỉ trong một giây.',
+    fixes:['Tính sai đường bi','Cú lê kém','Mất vị trí bi cái'],
+    dia:{balls:[CB(34,40),{x:62,y:24,c:R},MK(80,47.5)],line:[36,39,60,25],arrows:[[64,22,88,11],[62,26,78,45]]}},
+  {key:'dc_sidebounce',cat:'dau',name:'Áp phê đổi góc bật băng',max:10,target:'≥6/10',
+    setup:'Cú cắt nhỏ khoảng 20° vào lỗ góc, bi mục tiêu gần băng trên nên bi cái chạm băng ngay sau va chạm. 5 cú áp phê thuận cho bi cái bật ra giữa bàn, 5 cú áp phê nghịch cho bi cái đi sát băng. Đặt hai viên phấn làm đích.',
+    scoring:'Số cú bi cái về đúng vùng của kiểu áp phê đã gọi, trên 10',
+    why:'Áp phê đổi góc bật băng của bi cái, là đường vào vị trí khi lê hoặc trô bị bi khác chắn. Phải tập riêng mới biết mỗi đầu cơ ngang đổi góc bao nhiêu.',
+    fixes:['Bù văng sai','Căn băng kém','Mất vị trí bi cái'],
+    dia:{balls:[CB(56,24),{x:76,y:15,c:R},MK(66,36),MK(62,14)],line:[58,23,74,16],arrows:[[78,14,88,10.5],[76,13,66,34],[74,13,63,15]]}},
+  {key:'dc_railstop',cat:'dau',name:'Đứng bi sát băng',max:10,target:'≥6/10',
+    setup:'Bi mục tiêu dính băng dài, cách lỗ góc 2 gạch; bi cái cũng dính băng, cách bi mục tiêu 1 gạch. Đánh cho bi mục tiêu chạy dọc băng vào lỗ, bi cái dừng ngay chỗ va chạm. Cầu tay trên băng nên chỉ chạm được nửa trên bi cái: phải dùng cơ phẳng và lực chắc để bi cái chết.',
+    scoring:'Số cú vừa vào lỗ vừa dừng bi cái trong một thân bi, trên 10',
+    why:'Cú sát băng hay gặp trong ván thật mà lại khó trô. Biết làm bi cái chết bằng lực và đường cơ phẳng thì thoát được thế bi cái dễ lăn theo vào lỗ.',
+    fixes:['Chết cái','Bi cái đi quá đường','Đưa cơ không thẳng'],
+    dia:{balls:[CB(60,12.2),{x:70,y:12.2,c:R}],line:[62,12.2,68,12.2],arrows:[[72,12,88,10]]}},
+  {key:'dc_drawangle',cat:'dau',name:'Trô góc ra ba vùng',max:9,target:'≥5/9',
+    setup:'Cú cắt khoảng 30° vào lỗ góc. Đánh trô ba mức: ngắn (bi cái lùi chéo nửa gạch), vừa (1,5 gạch), dài (tới gần băng dưới). Mỗi mức 3 cú, đánh dấu ba vùng đích bằng viên phấn.',
+    scoring:'Số cú bi cái dừng đúng vùng của mức đã gọi, trên 9',
+    why:'Ở góc cắt, cú trô làm bi cái đi lệch ra sau đường tiếp tuyến, khác hẳn cú trô thẳng. Ba vùng đích cho bạn thước đo lực và độ thấp cùng lúc.',
+    fixes:['Cú trô (draw) kém','Mất vị trí bi cái','Lực quá mạnh'],
+    dia:{balls:[CB(50,32),{x:72,y:22,c:R},MK(64,32),MK(58,40),MK(52,47)],line:[52,31,70,23],arrows:[[74,21,88,11],[70,24,54,45]]}},
+  {key:'dc_followangle',cat:'dau',name:'Lê góc vào vòng',max:9,target:'≥5/9',
+    setup:'Cú cắt nhỏ khoảng 15° vào lỗ góc. Đánh lê ba mức để bi cái đi tiếp tới ba vòng đích đặt bằng viên phấn: gần (1 gạch), vừa (2 gạch), xa (chạm băng rồi về giữa bàn). Mỗi mức 3 cú.',
+    scoring:'Số cú bi cái dừng đúng vòng của mức đã gọi, trên 9',
+    why:'Lê ở góc cắt nhỏ là cú ra bi hay dùng nhất khi dọn bàn. Đo được bi cái đi bao xa ở từng mức lê giúp bạn khỏi phải đoán lực ở cú thật.',
+    fixes:['Cú lê kém','Bi cái đi quá đường','Lực quá mạnh'],
+    dia:{balls:[CB(40,30),{x:70,y:22,c:R},MK(76,28),MK(82,34),MK(70,42)],line:[42,29.5,68,22.5],arrows:[[72,21,88,11],[72,24,84,36]]}},
+  {key:'dc_slowdraw',cat:'dau',name:'Trô xa lực nhẹ',max:10,target:'≥5/10',
+    setup:'Cú thẳng, bi cái cách bi mục tiêu khoảng 4 gạch. Mục tiêu: bi cái lùi đúng 1 gạch. Đánh thật thấp, lực chỉ chừng 40%, đưa cơ dài và chậm. Bi cái lùi quá 2 gạch hoặc lăn tới là hỏng.',
+    scoring:'Số cú bi cái lùi trong khoảng nửa gạch tới 1,5 gạch, trên 10',
+    why:'Trô xa bằng lực mạnh thì dễ, trô xa mà bi cái về ít mới khó. Trong ván, phần lớn cú trô cần đúng kiểu này: bi cái về vừa đủ ở tầm xa.',
+    fixes:['Cú trô (draw) kém','Lực quá mạnh','Giật tay khi bắn'],
+    dia:{balls:[CB(54,14),{x:82,y:42,c:R}],line:[56,16,80,40],arrows:[[84,44,89.5,49.5],[79,39,72,32]]}},
+  {key:'dc_vertline',cat:'dau',name:'Thang dọc đầu cơ',max:10,target:'≥6/10',
+    setup:'Cú thẳng 2 gạch, giữ nguyên một lực. Trước tiên đánh 5 độ cao: cao nhất, cao vừa, tâm, thấp vừa, thấp nhất, ghi lại chỗ bi cái dừng. Sau đó nhờ bạn tập (hoặc tự bốc thăm) gọi một chỗ dừng bất kỳ, bạn chọn độ cao để bi cái dừng đúng chỗ đó. 10 lần gọi.',
+    scoring:'Số lần bi cái dừng trong một thân bi quanh chỗ được gọi, trên 10',
+    why:'Cùng một lực, chỉ đổi độ cao điểm đánh đã có 5 chỗ dừng khác nhau. Thuộc bảng này thì bạn chọn cú bằng đầu cơ và bớt phải chỉnh lực, vốn là thứ khó lặp lại nhất.',
+    fixes:['Mất vị trí bi cái','Lực quá mạnh','Lực quá nhẹ'],
+    dia:{balls:[CB(40,30),{x:62,y:30,c:R},MK(70,26),MK(80,26),MK(32,26),MK(22,26)],line:[42,30,60,30]}},
+  {key:'dc_lowlimit',cat:'dau',name:'Đánh thấp không trượt cơ',max:20,target:'≥18/20',
+    setup:'Bi mục tiêu cách bi cái 1 gạch, cú thẳng. 20 cú trô với điểm đánh thấp nhất mà bạn dám, đánh phấn trước mỗi cú. Cơ giữ phẳng, cầu tay hạ thấp, đưa cơ hết qua chỗ bi cái.',
+    scoring:'Số cú không trượt cơ và bi cái lùi thẳng về đúng đường cũ, trên 20',
+    why:'Sợ trượt cơ khiến tay tự nâng điểm đánh lên. Biết giới hạn thấp nhất an toàn của mình thì dám dùng hết khoảng trô khi cần.',
+    fixes:['Cú trô (draw) kém','Đưa cơ không thẳng','Cầm cơ quá chặt'],
+    dia:{balls:[CB(50,30),{x:62,y:30,c:R}],line:[52,30,60,30],arrows:[[47,30,26,30]]}},
+  {key:'dc_stuncut',cat:'dau',name:'Cắt nhỏ mà bi cái chết',max:10,target:'≥6/10',
+    setup:'5 vị trí cắt nhỏ 10-20° vào lỗ góc, mỗi vị trí 2 cú. Yêu cầu bi cái chỉ trượt ngang nửa gạch rồi dừng: đánh đúng điểm chết của khoảng cách đó, lực vừa đủ cho bi mục tiêu vào lỗ.',
+    scoring:'Số cú bi cái dừng trong nửa gạch cạnh chỗ va chạm, trên 10',
+    why:'Ván đông bi thường không chừa chỗ cho bi cái đi xa. Cú cắt nhỏ mà bi cái chết tại chỗ giữ bi cái trong vùng an toàn, tránh đụng các bi khác.',
+    fixes:['Mất vị trí bi cái','Bi cái đi quá đường','Chết cái'],
+    dia:{balls:[CB(46,30),{x:70,y:22,c:R},{x:62,y:14,c:G},{x:78,y:32,c:G}],line:[48,29.4,68,22.6],zone:[71,24,5],arrows:[[72,21,88,11]]}},
+
+  /* ---------- Xếp nhiều bi theo hình ---------- */
+  {key:'x_diag',cat:'xep',name:'Hàng chéo 7 bi',max:7,target:'≥5/7',
+    setup:'7 bi trên đường chéo bàn, mỗi bi cách nhau chừng 1 gạch. Đặt bi cái tự do. Ăn theo thứ tự nào cũng được nhưng bi cái không được đụng bi còn lại. Bi nằm trên một đường nên nhiều cú buộc phải đứng bi hoặc trô ngắn để bi cái không đâm vào hàng.',
+    scoring:'Số bi ăn liên tiếp trước khi trượt hoặc bi cái đụng bi khác, trên 7',
+    why:'Hàng chéo bắt chọn giữa đứng bi, lê, trô ở từng cú trong không gian chật. Luyện điểm đánh dọc đúng chỗ mà lực vẫn phải nhẹ.',
+    fixes:['Mất vị trí bi cái','Bi cái đi quá đường','Không tính đường ra bi'],
+    dia:{balls:[CB(30,44),...XB([[22,16],[30,20],[38,24],[46,28],[54,32],[62,36],[70,40]])]}},
+  {key:'x_railline',cat:'xep',name:'Dọc băng 6 bi',max:6,target:'≥4/6',
+    setup:'6 bi xếp dọc băng dài, cách băng nửa thân bi, rải đều từ đầu tới cuối bàn. Chỉ được ăn vào hai lỗ góc ở hai đầu băng đó. Bi cái đặt tự do.',
+    scoring:'Số bi ăn liên tiếp trước khi trượt, trên 6',
+    why:'Bi gần băng ép bi cái phải đi dọc băng hoặc bật băng ra. Bài tập dùng lực nhẹ, đứng bi và trô ngắn để bi cái không bám băng mất góc.',
+    fixes:['Bắn lỗ xa kém','Mất vị trí bi cái','Lực quá mạnh'],
+    dia:{balls:[CB(40,32),...XB([[22,14],[33,14],[44,14],[56,14],[67,14],[78,14]])]}},
+  {key:'x_lshape',cat:'xep',name:'Hình chữ L 8 bi',max:8,target:'≥5/8',
+    setup:'4 bi thành cột dọc gần đầu bàn, 4 bi thành hàng ngang dọc băng dưới, ghép lại thành chữ L. Ăn hết 8 bi, không được đụng bi khác. Phải chọn bi ở góc chữ L lúc nào để không bị kẹt.',
+    scoring:'Số bi ăn liên tiếp, trên 8',
+    why:'Hai hàng gặp nhau ở góc tạo ra chỗ kẹt. Bài luyện thứ tự ăn và điểm đánh cao thấp để bi cái chuyển từ cột sang hàng.',
+    fixes:['Không tính đường ra bi','Đọc bàn sai','Mất vị trí bi cái'],
+    dia:{balls:[CB(56,24),...XB([[30,16],[30,24],[30,32],[30,40],[40,42],[50,42],[60,42],[70,42]])]}},
+  {key:'x_circle',cat:'xep',name:'Vòng tròn 8 bi, bi cái ở tâm',max:8,target:'≥5/8',
+    setup:'8 bi xếp thành vòng tròn đường kính khoảng 2 gạch quanh chấm giữa bàn, bi cái đặt ngay tâm vòng. Ăn hết 8 bi; sau mỗi cú bi cái phải quay lại bên trong vòng.',
+    scoring:'Số bi ăn liên tiếp mà bi cái vẫn ở trong vòng, trên 8',
+    why:'Bi cái bị nhốt trong vòng nên mọi cú đều phải trô hoặc đứng bi có kiểm soát. Rất hợp để luyện điểm chết và trô ngắn.',
+    fixes:['Cú trô (draw) kém','Mất vị trí bi cái','Bi cái đi quá đường'],
+    dia:{balls:[CB(50,30),...XB([[61,30],[57.8,37.8],[50,41],[42.2,37.8],[39,30],[42.2,22.2],[50,19],[57.8,22.2]])]}},
+  {key:'x_pocketarc',cat:'xep',name:'Bán nguyệt quanh một lỗ',max:5,target:'≥4/5',
+    setup:'5 bi xếp vòng cung quanh một lỗ góc, cách lỗ khoảng 2 gạch. Mọi bi chỉ được ăn vào đúng lỗ đó. Bi cái đặt tự do ở giữa bàn.',
+    scoring:'Số bi ăn liên tiếp vào đúng lỗ đã chọn, trên 5',
+    why:'Bi nào cũng về một lỗ thì bi cái phải đi qua lại trong vùng nhỏ. Bài rèn đứng bi, lê ngắn và trô ngắn có kiểm soát lực.',
+    fixes:['Mất vị trí bi cái','Lực quá mạnh','Chết cái'],
+    dia:{balls:[CB(50,28),...XB([[26.6,47.3],[24.9,42.5],[21.9,38.5],[18,35.4],[13.4,33.5]])]}},
+  {key:'x_triangle',cat:'xep',name:'Tam giác hở 6 bi',max:6,target:'≥4/6',
+    setup:'6 bi xếp hình tam giác thưa ở chân bàn, giữa các bi chừa khoảng 1 gạch. Bi cái đặt tự do ở đầu bàn. Ăn hết 6 bi mà không đụng bi khác.',
+    scoring:'Số bi ăn liên tiếp, trên 6',
+    why:'Tam giác thưa giống thế bàn sau một cú phá nhẹ. Bài luyện chọn bi ngoài trước, bi trong sau và đứng bi để bi cái không lọt vào giữa đám bi.',
+    fixes:['Đọc bàn sai','Không tính đường ra bi','Mất vị trí bi cái'],
+    dia:{balls:[CB(24,30),...XB([[64,22],[64,30],[64,38],[72,26],[72,34],[80,30]])]}},
+  {key:'x_zigzag',cat:'xep',name:'Răng cưa 8 bi',max:8,target:'≥5/8',
+    setup:'8 bi xếp xen kẽ trên dưới theo chiều dài bàn thành hình răng cưa. Ăn lần lượt từ đầu bàn sang chân bàn, mỗi cú chuyển bi cái từ hàng trên xuống hàng dưới hoặc ngược lại.',
+    scoring:'Số bi ăn liên tiếp đúng thứ tự, trên 8',
+    why:'Mỗi cú đổi hướng nên phải đổi điểm đánh liên tục: cao, thấp, đứng bi. Bài này giúp quen đổi đầu cơ nhanh mà không mất nhịp.',
+    fixes:['Mất vị trí bi cái','Cú lê kém','Cú trô (draw) kém'],
+    dia:{balls:[CB(14,30),...XB([[20,22],[29,38],[38,22],[47,38],[56,22],[65,38],[74,22],[83,38]])]}},
+  {key:'x_cross',cat:'xep',name:'Dấu cộng 9 bi',max:9,target:'≥6/9',
+    setup:'9 bi xếp hình dấu cộng quanh chấm giữa bàn: 5 bi hàng ngang, 4 bi cột dọc. Bi cái đặt tự do. Ăn hết 9 bi, bi cái không được đụng bi khác.',
+    scoring:'Số bi ăn liên tiếp, trên 9',
+    why:'Dấu cộng chặn nhiều đường đi của bi cái quanh giữa bàn. Phải tính trước bi nào mở đường cho bi nào và dùng đứng bi rất nhiều.',
+    fixes:['Đọc bàn sai','Không tính đường ra bi','Bi cái đi quá đường'],
+    dia:{balls:[CB(24,44),...XB([[34,30],[42,30],[50,30],[58,30],[66,30],[50,14],[50,22],[50,38],[50,46]])]}},
+  {key:'x_sidebox',cat:'xep',name:'Cụm thưa quanh lỗ giữa',max:6,target:'≥4/6',
+    setup:'6 bi rải quanh lỗ giữa dưới, cách lỗ 1 tới 2 gạch. Ăn hết 6 bi vào lỗ nào cũng được, nhưng ít nhất 3 bi phải vào lỗ giữa.',
+    scoring:'Số bi ăn liên tiếp đủ điều kiện, trên 6',
+    why:'Lỗ giữa nhận bi ở góc hẹp hơn lỗ góc. Bài luyện để bi cái gần như thẳng với lỗ giữa bằng đứng bi và trô ngắn.',
+    fixes:['Sai góc cắt','Mất vị trí bi cái','Lực quá mạnh'],
+    dia:{balls:[CB(50,22),...XB([[38,46],[62,46],[42,38],[58,38],[50,34],[50,44]])]}},
+  {key:'x_frozenrail',cat:'xep',name:'Sáu bi dính băng',max:6,target:'≥3/6',
+    setup:'6 bi dính sát băng ở 6 chỗ khác nhau: hai băng ngắn và bốn chỗ trên hai băng dài. Bi cái đặt tự do. Bi dính băng chỉ vào được khi bi cái chạm bi và băng gần cùng lúc, nên vị trí phải thật chính xác.',
+    scoring:'Số bi ăn liên tiếp, trên 6',
+    why:'Bi dính băng là cú khó trong ván thật. Bài buộc bi cái về đúng góc thẳng với băng, rèn đứng bi và trô ngắn khi cầu tay trên băng.',
+    fixes:['Bắn lỗ xa kém','Mất vị trí bi cái','Căn băng kém'],
+    dia:{balls:[CB(50,30),...XB([[12.1,30],[30,12.1],[70,12.1],[87.9,30],[70,47.9],[30,47.9]])]}},
+  {key:'x_9fixed',cat:'xep',name:'9 bi thứ tự cố định',max:9,target:'≥6/9',
+    setup:'Xếp 9 bi theo đúng sơ đồ, đánh theo thứ tự số từ 1 tới 9 như ván 9 bi. Bi cái đặt tự do cho cú đầu. Xếp lại y hệt sau mỗi lần để so điểm giữa các buổi.',
+    scoring:'Số bi ăn đúng thứ tự trước khi trượt hoặc mất vị trí, trên 9',
+    why:'Thứ tự bắt buộc khiến mỗi cú vừa ăn vừa phải để bi cái vào đúng phía của bi kế. Cùng một thế lặp lại cho thấy rõ bạn tiến bộ đến đâu.',
+    fixes:['Mất vị trí bi cái','Không tính đường ra bi','Đọc bàn sai'],
+    dia:{balls:[CB(20,30),...XB([[30,20],[62,16],[78,38],[44,40],[20,44],[56,30],[84,18],[36,30],[70,46]])]}},
+  {key:'x_8open',cat:'xep',name:'Tám bi bàn mở',max:8,target:'≥6/8',
+    setup:'7 bi một phe rải thưa khắp bàn, bi 8 giữa bàn. Bi cái đặt tự do. Dọn 7 bi theo thứ tự tự chọn rồi ăn bi 8. Trước cú đầu phải nói ra thứ tự định ăn.',
+    scoring:'Số bi ăn liên tiếp tính cả bi 8, trên 8',
+    why:'Bàn mở là lúc dễ làm ẩu nhất. Bài này luyện lập kế hoạch cả bàn và giữ bi cái ở vùng giữa để luôn còn nhiều lựa chọn.',
+    fixes:['Không tính đường ra bi','Nóng vội','Đọc bàn sai'],
+    dia:{balls:[CB(26,30),...XB([[24,16],[40,14],[66,20],[82,28],[58,42],[34,42],[16,36]]),NB(8,50,26)]}},
+  {key:'x_cluster',cat:'xep',name:'Năm bi rời và một cụm ba',max:8,target:'≥5/8',
+    setup:'5 bi rời và một cụm 3 bi dính nhau gần chân bàn. Phải tách cụm bằng một cú đang ăn trước khi ăn quá bi thứ 3. Bi cái đặt tự do.',
+    scoring:'Số bi ăn liên tiếp, trên 8 (chưa tách cụm sau bi thứ 3 thì dừng đếm)',
+    why:'Tách cụm đúng lúc, bằng đúng cú, là thứ phân biệt người dọn được bàn với người chỉ ăn được bi dễ. Phải chọn đầu cơ để bi cái vừa tách cụm vừa còn cú tiếp.',
+    fixes:['Phá cụm sai thời điểm','Lực quá mạnh','Không tính đường ra bi'],
+    dia:{balls:[CB(36,30),...XB([[24,16],[30,42],[46,22],[80,14],[78,44],[60,30],[64.2,30],[62.1,33.6]])]}},
+  {key:'x_twocluster',cat:'xep',name:'Hai cụm và ba bi rời',max:9,target:'≥5/9',
+    setup:'Hai cụm 3 bi nằm hai nửa bàn, thêm 3 bi rời. Mỗi cụm phải được tách bằng một cú đang ăn bi rời gần đó. Bi cái đặt tự do.',
+    scoring:'Số bi ăn liên tiếp, trên 9',
+    why:'Hai cụm ở hai đầu bàn bắt phải tính hai cú tách cách nhau xa. Rèn chọn lực và đầu cơ cho cú tách mà bi cái không chạy lung tung.',
+    fixes:['Phá cụm sai thời điểm','Không tính đường ra bi','Mất vị trí bi cái'],
+    dia:{balls:[CB(50,30),...XB([[50,16],[46,44],[84,20],[28,24],[32.2,24],[30.1,27.6],[70,38],[74.2,38],[72.1,34.4]])]}},
+  {key:'x_vertonly',cat:'xep',name:'Cấm đầu cơ ngang',max:6,target:'≥4/6',
+    setup:'6 bi rải thưa, bi cái đặt tự do. Dọn hết chỉ bằng điểm đánh trên trục dọc: cao, tâm, thấp. Cấm áp phê. Lỡ đánh lệch trục thì tính như trượt.',
+    scoring:'Số bi ăn liên tiếp chỉ bằng trục dọc, trên 6',
+    why:'Áp phê thêm sai số cho cả ngắm lẫn đường bi cái. Phần lớn thế bàn đi được bằng trục dọc nếu tính đúng; bài này biến ưu tiên đó thành thói quen.',
+    fixes:['Bù văng sai','Mất vị trí bi cái','Không tính đường ra bi'],
+    dia:{balls:[CB(30,30),...XB([[22,18],[40,30],[30,44],[60,16],[74,32],[64,46]])]}},
+  {key:'x_stunonly',cat:'xep',name:'Chỉ được đứng bi',max:5,target:'≥3/5',
+    setup:'5 bi xếp thành bậc thang lệch nhau, bi cái đặt tự do. Mọi cú chỉ được đứng bi: bi cái dừng chết hoặc chỉ trượt theo đường tiếp tuyến. Muốn vào được bi kế thì phải chọn đúng góc cắt và đúng điểm chết.',
+    scoring:'Số bi ăn liên tiếp chỉ bằng đứng bi, trên 5',
+    why:'Đường tiếp tuyến là đường bi cái dễ đoán nhất. Khi chỉ được đứng bi, bạn buộc phải tính góc đến bi kế trước khi bắn.',
+    fixes:['Tính sai đường bi','Không tính đường ra bi','Mất vị trí bi cái'],
+    dia:{balls:[CB(14,46),...XB([[24,40],[38,32],[52,24],[66,32],[80,40]])]}},
+  {key:'x_drawonly',cat:'xep',name:'Chỉ được trô',max:6,target:'≥4/6',
+    setup:'6 bi rải thưa, bi cái đặt tự do. Mọi cú phải đánh dưới điểm chết cho bi cái lùi về. Đánh dấu chỗ bi cái dừng để biết lực trô có đều không.',
+    scoring:'Số bi ăn liên tiếp chỉ bằng trô, trên 6',
+    why:'Ép một kiểu đánh giúp thấy rõ chỗ yếu của cú trô ở các tầm khác nhau. Trô có kiểm soát là công cụ thoát mọi thế bi cái nằm trước bi mục tiêu.',
+    fixes:['Cú trô (draw) kém','Lực quá mạnh','Mất vị trí bi cái'],
+    dia:{balls:[CB(50,22),...XB([[78,16],[64,22],[80,40],[60,40],[42,30],[24,20]])]}},
+  {key:'x_followonly',cat:'xep',name:'Chỉ được lê',max:6,target:'≥4/6',
+    setup:'6 bi xếp thành đường cong đi dần về chân bàn, bi cái đặt tự do. Mọi cú phải đánh trên tâm cho bi cái lăn theo. Chọn lực để bi cái dừng đúng chỗ ăn bi kế.',
+    scoring:'Số bi ăn liên tiếp chỉ bằng lê, trên 6',
+    why:'Cú lê dễ đánh nhưng dễ đi quá đường. Bài này luyện kiểm soát quãng lăn của bi cái khi đánh trên tâm.',
+    fixes:['Cú lê kém','Bi cái đi quá đường','Lực quá mạnh'],
+    dia:{balls:[CB(14,24),...XB([[22,30],[36,18],[52,40],[68,20],[80,34],[84,46]])]}},
+  {key:'x_callzone',cat:'xep',name:'Gọi vùng bi cái',max:6,target:'≥4/6',
+    setup:'6 bi rải thưa. Trước mỗi cú đặt một viên phấn ở chỗ muốn bi cái dừng, rồi mới bắn. Bi cái dừng trong một gang tay quanh viên phấn mới tính.',
+    scoring:'Số cú vừa ăn vừa dừng bi cái trong một gang tay quanh viên phấn, trên 6',
+    why:'Phần lớn người chơi chỉ nghĩ bi cái về đâu đó quanh bi kế. Gọi chỗ dừng cụ thể ép bạn chọn điểm đánh và lực có chủ đích ở từng cú.',
+    fixes:['Mất vị trí bi cái','Không tính đường ra bi','Lực quá mạnh'],
+    dia:{balls:[CB(18,30),...XB([[26,22],[44,40],[58,18],[72,36],[34,32],[84,22]]),MK(40,26)]}},
+  {key:'x_mirror',cat:'xep',name:'Đối xứng hai nửa bàn',max:8,target:'≥6/8',
+    setup:'4 bi ở nửa trái, 4 bi xếp đối xứng y hệt ở nửa phải. Dọn nửa trái rồi dọn nửa phải theo đúng thứ tự và đúng điểm đánh đã dùng. Hai nửa phải giống nhau từng cú.',
+    scoring:'Số bi ăn liên tiếp qua cả hai nửa, trên 8',
+    why:'Làm lại y hệt một chuỗi cú mới chứng minh được bạn kiểm soát đầu cơ thật, khỏi lo ăn may. Nửa sau hỏng ở cú nào thì đó là cú bạn chưa chắc.',
+    fixes:['Đẩy cơ lệch','Mất vị trí bi cái','Mất tập trung'],
+    dia:{balls:[CB(50,30),...XB([[20,18],[34,26],[26,40],[42,44],[80,18],[66,26],[74,40],[58,44]])]}},
+  {key:'x_spokes',cat:'xep',name:'Nan hoa vào một lỗ góc',max:5,target:'≥4/5',
+    setup:'5 bi xếp hình nan quạt hướng về một lỗ góc, góc cắt mỗi bi khác nhau. Bi cái bắt đầu ở giữa bàn. Ăn hết vào đúng lỗ đó, cú sau đánh từ chỗ bi cái dừng ở cú trước.',
+    scoring:'Số bi ăn liên tiếp, trên 5',
+    why:'Cùng một lỗ nhưng góc cắt đổi liên tục, nên điểm chết và đường tiếp tuyến cũng đổi theo. Bài này rèn đọc đường bi cái ở nhiều góc trong một chuỗi.',
+    fixes:['Sai góc cắt','Tính sai đường bi','Mất vị trí bi cái'],
+    dia:{balls:[CB(50,30),...XB([[74,13],[70,19],[76,20],[80,27],[86,30]])]}},
+  {key:'x_endrow',cat:'xep',name:'Hàng ngang chân bàn',max:5,target:'≥3/5',
+    setup:'5 bi xếp một hàng ngang qua bề rộng bàn, cách băng chân 2 gạch. Ăn xen kẽ vào hai lỗ góc chân bàn: lỗ trái, lỗ phải, lỗ trái…',
+    scoring:'Số bi ăn liên tiếp đúng lỗ xen kẽ, trên 5',
+    why:'Đổi lỗ liên tục bắt bi cái chạy qua lại bề ngang bàn. Bài rèn trô ngắn và đứng bi để bi cái không lọt qua phía sau hàng bi.',
+    fixes:['Mất vị trí bi cái','Cú trô (draw) kém','Bi cái đi quá đường'],
+    dia:{balls:[CB(50,30),...XB([[74,14],[74,22],[74,30],[74,38],[74,46]])]}},
+  {key:'x_sideline',cat:'xep',name:'Hàng nối hai lỗ giữa',max:5,target:'≥3/5',
+    setup:'5 bi xếp thành cột dọc nối hai lỗ giữa. Ăn xen kẽ vào lỗ giữa trên và lỗ giữa dưới, bắt đầu từ bi ngoài cùng. Bi trong hàng chắn đường thẳng nên cú nào cũng là cú cắt.',
+    scoring:'Số bi ăn liên tiếp, trên 5',
+    why:'Lỗ giữa nhận bi ở góc hẹp, lại thêm hàng bi chắn. Bài đòi điểm đánh và lực rất chính xác để bi cái luôn đứng đúng phía cho cú cắt kế.',
+    fixes:['Sai góc cắt','Mất vị trí bi cái','Lực quá mạnh'],
+    dia:{balls:[CB(34,30),...XB([[50,14],[50,46],[50,22],[50,38],[50,30]])]}},
+  {key:'x_bowtie',cat:'xep',name:'Nơ bướm 9 bi',max:9,target:'≥6/9',
+    setup:'9 bi xếp hình nơ bướm: hai tam giác chạm đỉnh ở chấm giữa bàn. Bi cái đặt tự do. Ăn hết 9 bi mà không đụng bi khác; bi ở giữa nơ thường phải để cuối.',
+    scoring:'Số bi ăn liên tiếp, trên 9',
+    why:'Bi ở chỗ thắt nơ chắn đường giữa hai nửa bàn. Phải dùng điểm đánh cao thấp đổi qua lại để bi cái đi vòng qua chỗ thắt.',
+    fixes:['Đọc bàn sai','Không tính đường ra bi','Bi cái đi quá đường'],
+    dia:{balls:[CB(20,30),...XB([[36,20],[36,40],[43,25],[43,35],[50,30],[57,25],[57,35],[64,20],[64,40]])]}},
+  {key:'x_tworows',cat:'xep',name:'Hai hàng song song 10 bi',max:10,target:'≥6/10',
+    setup:'Hai hàng ngang song song, mỗi hàng 5 bi, cách nhau khoảng 2 gạch. Ăn xen kẽ: một bi hàng trên rồi một bi hàng dưới. Bi cái đặt tự do.',
+    scoring:'Số bi ăn liên tiếp đúng luật xen kẽ, trên 10',
+    why:'Chuyển hàng liên tục bắt bi cái cắt ngang khoảng trống giữa hai hàng. Bài luyện lực và điểm đánh để bi cái dừng giữa hai hàng, không chạm bi nào.',
+    fixes:['Mất vị trí bi cái','Bi cái đi quá đường','Lực quá mạnh'],
+    dia:{balls:[CB(14,30),...XB([[26,22],[38,22],[50,22],[62,22],[74,22],[26,38],[38,38],[50,38],[62,38],[74,38]])]}},
+  {key:'x_corner4',cat:'xep',name:'Bốn bi một góc, hai bi xa',max:6,target:'≥4/6',
+    setup:'4 bi dồn quanh một lỗ góc, 2 bi nằm xa ở đầu bàn kia. Ăn 4 bi gần lỗ trước rồi phải ra bi được sang đầu bàn kia cho 2 bi còn lại.',
+    scoring:'Số bi ăn liên tiếp, trên 6',
+    why:'Bốn bi gần lỗ cần lực rất nhẹ; cú cuối lại cần đưa bi cái đi xa. Đổi nhanh từ chạm khẽ sang lực mạnh là kỹ năng nhiều người thiếu.',
+    fixes:['Lực quá nhẹ','Lực quá mạnh','Mất vị trí bi cái'],
+    dia:{balls:[CB(60,30),...XB([[82,44],[76,46],[84,37],[77,39],[20,16],[30,40]])]}},
+  {key:'x_longshort',cat:'xep',name:'Xa gần xen kẽ',max:6,target:'≥4/6',
+    setup:'6 bi xếp sao cho cú xa và cú gần xen nhau: ăn một bi xong thì bi kế nằm ở đầu bàn kia, rồi bi sau lại gần. Bi cái đặt tự do, đi theo đúng thứ tự số.',
+    scoring:'Số bi ăn đúng thứ tự liên tiếp, trên 6',
+    why:'Đổi tầm liên tục làm lệch cảm giác lực. Bài này nối điểm chết theo khoảng cách vào một chuỗi dọn bàn thật.',
+    fixes:['Lực quá mạnh','Lực quá nhẹ','Mất vị trí bi cái'],
+    dia:{balls:[CB(40,30),...XB([[30,22],[80,40],[34,40],[78,16],[44,24],[70,34]])]}},
+  {key:'x_progressive',cat:'xep',name:'Thêm bi dần (3 lên 9)',max:9,target:'≥7',
+    setup:'Bắt đầu với 3 bi ở 3 chỗ đầu của sơ đồ. Dọn hết thì thêm 1 bi ở chỗ kế tiếp rồi xếp lại từ đầu; trượt thì bớt 1 bi. Đi tới 9 bi.',
+    scoring:'Số bi lớn nhất bạn dọn hết được trong buổi (3-9)',
+    why:'Độ khó tăng theo đúng trình của bạn, không quá dễ, không quá khó. Các huấn luyện viên hay dùng cách này để giữ người tập luôn ở ngưỡng phải cố.',
+    fixes:['Mất vị trí bi cái','Run tay khi căng','Không tính đường ra bi'],
+    dia:{balls:[CB(14,30),...XB([[24,20],[40,36],[58,22],[72,40],[84,18],[32,46],[46,14],[64,46],[86,32]])]}},
+  {key:'x_tipcards',cat:'xep',name:'Mỗi bi một đầu cơ',max:6,target:'≥4/6',
+    setup:'6 bi rải thưa, mỗi bi gán sẵn một điểm đánh: bi 1 lê, bi 2 trô, bi 3 đứng bi, bi 4 áp phê trái, bi 5 áp phê phải, bi 6 trô dài. Dọn theo thứ tự số, mỗi cú phải dùng đúng điểm đánh đã gán mà vẫn ra bi được.',
+    scoring:'Số bi ăn liên tiếp đúng điểm đánh đã gán, trên 6',
+    why:'Bị ép điểm đánh thì phải tính đường bi cái từ điểm đánh ngược ra, đúng cách cơ thủ giỏi đọc bàn. Đổi sơ đồ hoặc đổi thẻ gán mỗi buổi để khỏi thuộc lòng.',
+    fixes:['Tính sai đường bi','Đẩy cơ lệch','Mất vị trí bi cái'],
+    dia:{balls:[CB(16,30),...XB([[30,24],[46,38],[60,22],[74,40],[84,24],[20,42]])]}},
+  {key:'x_snake',cat:'xep',name:'Rắn bò quanh băng',max:9,target:'≥6/9',
+    setup:'9 bi xếp gần băng thành hình chữ U ôm quanh bàn. Ăn lần lượt từ đầu này sang đầu kia của chữ U, bi cái phải chạy theo vòng.',
+    scoring:'Số bi ăn liên tiếp đúng thứ tự, trên 9',
+    why:'Bi gần băng và chuỗi dài làm sai số cộng dồn. Bài luyện giữ bi cái cách băng một khoảng an toàn bằng đứng bi và lê nhẹ.',
+    fixes:['Mất vị trí bi cái','Lực quá mạnh','Mất tập trung'],
+    dia:{balls:[CB(50,30),...XB([[20,15],[40,14],[60,14],[80,15],[85,30],[80,45],[60,46],[40,46],[20,45]])]}},
+  {key:'x_stunchain',cat:'xep',name:'Chuỗi cú thẳng bằng điểm chết',max:5,target:'≥3/5',
+    setup:'Xếp 5 bi sao cho nếu bi cái chết đúng chỗ va chạm thì cú sau gần như thẳng. Cú đầu thẳng; mỗi cú sau chỉ được đứng bi. Lệch khỏi chỗ va chạm quá một thân bi là phải cắt, tính như mất vị trí.',
+    scoring:'Số cú liên tiếp bi cái chết đúng chỗ và cú kế vẫn thẳng, trên 5',
+    why:'Đứng bi chính xác là cách dọn bàn ít rủi ro nhất: không xoáy, không băng, bi cái gần như không đi. Bài cho bạn chuỗi để đo độ chắc của điểm chết.',
+    fixes:['Chết cái','Mất vị trí bi cái','Đẩy cơ lệch'],
+    dia:{balls:[CB(18,22),...XB([[26,16],[40,26],[30,38],[56,40],[70,24]])]}},
+  {key:'x_twopockets',cat:'xep',name:'Chỉ hai lỗ chân bàn',max:8,target:'≥5/8',
+    setup:'8 bi rải ở nửa bàn phía chân. Chỉ được ăn vào hai lỗ góc chân bàn. Bi cái đặt tự do.',
+    scoring:'Số bi ăn liên tiếp vào hai lỗ quy định, trên 8',
+    why:'Bớt lỗ thì phải đặt bi cái cực chính xác. Bài này giống thế cuối ván khi chỉ còn một lỗ thuận cho mỗi bi.',
+    fixes:['Mất vị trí bi cái','Không tính đường ra bi','Sai góc cắt'],
+    dia:{balls:[CB(30,30),...XB([[60,20],[70,30],[64,40],[80,24],[78,44],[84,34],[50,30],[44,18]])]}},
+  {key:'x_figure8',cat:'xep',name:'Số 8 nằm',max:8,target:'≥5/8',
+    setup:'8 bi xếp thành hai vòng nhỏ cạnh nhau như số 8 nằm ngang. Ăn bi theo đường số 8: vòng trái chiều kim đồng hồ, vòng phải ngược chiều.',
+    scoring:'Số bi ăn liên tiếp theo đúng đường, trên 8',
+    why:'Đường bi cái phải đổi chiều ở giữa hai vòng, buộc đổi từ lê sang trô và ngược lại. Bài rèn đổi đầu cơ có kế hoạch.',
+    fixes:['Mất vị trí bi cái','Cú lê kém','Cú trô (draw) kém'],
+    dia:{balls:[CB(50,30),...XB([[42,30],[32,20],[22,30],[32,40],[58,30],[68,20],[78,30],[68,40]])]}},
+  {key:'x_diamond4',cat:'xep',name:'Tách cụm bốn bằng cú ăn',max:10,target:'≥5/10',
+    setup:'Một cụm 4 bi hình thoi giữa chân bàn và 2 bi rời. Ăn bi rời đầu tiên sao cho bi cái chạm vào cụm vừa đủ để tách đều, rồi dọn tiếp. Xếp lại 10 lần.',
+    scoring:'Số lần tách được cụm mà vẫn còn cú ăn tiếp, trên 10',
+    why:'Cú tách cụm cần đúng điểm đánh và lực: mạnh quá thì bi cái chạy mất, nhẹ quá thì cụm chỉ nhúc nhích. Lặp 10 lần giúp bạn thấy điểm đánh nào cho kết quả đều nhất.',
+    fixes:['Phá cụm sai thời điểm','Lực quá mạnh','Lực quá nhẹ'],
+    dia:{balls:[CB(26,30),...XB([[44,20],[48,40],[62,26],[66.2,26],[64.1,29.64],[64.1,22.36]])],arrows:[[50,22,60,25]]}},
+  {key:'x_8blocked',cat:'xep',name:'Tám bi có bi chắn lỗ',max:8,target:'≥5/8',
+    setup:'7 bi một phe, trong đó 3 bi nằm sát ba lỗ khác nhau, chắn bớt đường vào lỗ; bi 8 giữa bàn. Phải tính bi chắn lỗ nào nên ăn trước để mở lỗ cho bi khác.',
+    scoring:'Số bi ăn liên tiếp tính cả bi 8, trên 8',
+    why:'Bi chắn lỗ thay đổi thứ tự ăn hợp lý nhất. Bài luyện đọc bàn và để bi cái đúng phía sau khi mở lỗ.',
+    fixes:['Đọc bàn sai','Không tính đường ra bi','Mất vị trí bi cái'],
+    dia:{balls:[CB(30,22),...XB([[14,14],[48,13],[86,46],[30,32],[60,36],[72,18],[40,44]]),NB(8,56,26)]}},
+  {key:'x_twoends',cat:'xep',name:'Bi nằm hai đầu bàn',max:6,target:'≥4/6',
+    setup:'3 bi ở đầu bàn, 3 bi ở chân bàn. Ăn xen kẽ một bi đầu này rồi một bi đầu kia, nên mỗi cú bi cái phải đi gần hết chiều dài bàn.',
+    scoring:'Số bi ăn liên tiếp đúng luật xen kẽ, trên 6',
+    why:'Ra bi đường dài phơi lỗi lực và lỗi đầu cơ ngang rõ nhất. Bài này rèn lê dài, trô dài và dùng băng để đưa bi cái đi xa mà vẫn dừng đúng.',
+    fixes:['Lực quá mạnh','Lực quá nhẹ','Bi cái đi quá đường'],
+    dia:{balls:[CB(50,30),...XB([[20,18],[80,16],[16,32],[84,30],[24,44],[76,44]])]}},
+];
+DRILLS.push(...DRILLS_XEP);
 function Ball({x,y,r,b}){
   r=r||2.1;
   if(b.cue) return <circle cx={x} cy={y} r={r} fill="#f4f1e6" stroke="rgba(0,0,0,.4)" strokeWidth=".5"/>;
@@ -2606,7 +2924,7 @@ function LineChart({vals,color='var(--accent)'}){
     </svg>
   );
 }
-function DrillCard({d,recs,onScore,onDelete,onEdit}){
+function DrillCard({d,recs,onScore,onDelete,onEdit,onArchive,archived}){
   const [open,setOpen]=useState(false);
   const last=recs[0];
   const best=recs.length? Math.max(...recs.map(r=>r.score)) : null;
@@ -2621,7 +2939,8 @@ function DrillCard({d,recs,onScore,onDelete,onEdit}){
           ? <><b>{last.score}/{d.max}</b><small>gần nhất</small></>
           : <span className="muted small">chưa tập</span>}</div>
         {onEdit && <button className="chip" onClick={(e)=>{e.stopPropagation();onEdit();}} style={{marginLeft:6,flex:'none'}}>✎</button>}
-        {onDelete && <button className="xbtn" onClick={(e)=>{e.stopPropagation();onDelete();}} style={{marginLeft:4}}>✕</button>}
+        {onArchive && <button className="archbtn" title={archived?'Bỏ lưu trữ':'Lưu trữ bài này'} aria-label={archived?'Bỏ lưu trữ':'Lưu trữ bài này'} onClick={(e)=>{e.stopPropagation();onArchive();}} style={{marginLeft:4}}>{archived?<IconUnarchive/>:<IconArchive/>}</button>}
+        {onDelete && <button className="xbtn" title="Xoá bài này" aria-label="Xoá bài này" onClick={(e)=>{e.stopPropagation();onDelete();}} style={{marginLeft:4}}>✕</button>}
       </div>
       {open &&
         <div className="drillB">
@@ -3103,6 +3422,8 @@ function Training(){
   const [builder,setBuilder]=useState(null);                       // null | {} | bản ghi
   const [customDrills,setCustomDrills]=useState(()=>store.get('nc.customDrills',[]));
   const [hiddenD,setHiddenD]=useState(()=>store.get('nc.hiddenDrills',[]));
+  const [archD,setArchD]=useState(()=>store.get('nc.archivedDrills',[]));
+  const [showArchD,setShowArchD]=useState(false);
   const [hiddenP,setHiddenP]=useState(()=>store.get('nc.hiddenProblems',[]));
   const [weakHide,setWeakHide]=useState(()=>store.get('nc.weakHidden',[]));
   const [planHide,setPlanHide]=useState(()=>{ const ph=store.get('nc.planHidden',null); return (ph&&ph.date===todayStr())?ph.keys:[]; });
@@ -3120,6 +3441,11 @@ function Training(){
   const upsertPlan=(p)=>{ savePlans(p.id? plans.map(x=>x.id===p.id?p:x) : [{...p,id:uid('pl')},...plans]); setBuilder(null); };
   const delPlan=(id)=>{ savePlans(plans.filter(x=>x.id!==id)); setBuilder(null); };
   const addCustomDrill=(d)=>{ const exists=customDrills.some(x=>x.key===d.key); const l=exists?customDrills.map(x=>x.key===d.key?d:x):[d,...customDrills]; setCustomDrills(l); store.set('nc.customDrills',l); setDrillBuilder(null); };
+  const delDrill=(d)=>{ const tu=customDrills.some(x=>x.key===d.key);
+    if(!window.confirm(tu?'Xoá hẳn bài tự tạo “'+d.name+'”? Bài tự tạo xoá rồi không lấy lại được.':'Xoá bài “'+d.name+'” khỏi thư viện? Bài dựng sẵn lấy lại được bằng nút Hiện lại bài đã xoá ở cuối thư viện.')) return;
+    hideDrill(d.key); if(archD.includes(d.key)){ const l=archD.filter(x=>x!==d.key); setArchD(l); store.set('nc.archivedDrills',l); } };
+  const toggleArchD=(k)=>{ const l=archD.includes(k)?archD.filter(x=>x!==k):[...archD,k]; setArchD(l); store.set('nc.archivedDrills',l); };
+  const unarchiveAllD=()=>{ setArchD([]); store.set('nc.archivedDrills',[]); };
   const hideDrill=(k)=>{ if(customDrills.some(x=>x.key===k)){ const l=customDrills.filter(x=>x.key!==k); setCustomDrills(l); store.set('nc.customDrills',l); } else { const l=[...new Set([...hiddenD,k])]; setHiddenD(l); store.set('nc.hiddenDrills',l); } };
   const restoreDrills=()=>{ setHiddenD([]); store.set('nc.hiddenDrills',[]); };
   const hideProblem=(k)=>{ if(customProblems.some(x=>x.key===k)){ const l=customProblems.filter(x=>x.key!==k); setCustomProblems(l); store.set('nc.customProblems',l); } else { const l=[...new Set([...hiddenP,k])]; setHiddenP(l); store.set('nc.hiddenProblems',l); } };
@@ -3127,8 +3453,10 @@ function Training(){
   const allProblems=[...customProblems,...PROBLEMS].filter(p=>!hiddenP.includes(p.key));
   const hideWeak=(m)=>{ const l=[...new Set([...weakHide,m])]; setWeakHide(l); store.set('nc.weakHidden',l); };
   const hidePlanItem=(k)=>{ const l=[...new Set([...planHide,k])]; setPlanHide(l); store.set('nc.planHidden',{date:todayStr(),keys:l}); };
-  const allDrills=[...customDrills,...DRILLS].filter(d=>!hiddenD.includes(d.key));
-  const drillOf=(k)=>allDrills.find(d=>d.key===k)||drillByKey(k);
+  const keptDrills=[...customDrills,...DRILLS].filter(d=>!hiddenD.includes(d.key));
+  const allDrills=keptDrills.filter(d=>!archD.includes(d.key));
+  const archivedDrills=keptDrills.filter(d=>archD.includes(d.key));
+  const drillOf=(k)=>keptDrills.find(d=>d.key===k)||drillByKey(k);
 
   const addScore=(r)=>{ const l=[{...r,id:uid('t'),date:todayStr()},...recs]; setRecs(l); store.set('nc.training',l); setScoring(null); };
   const addGhost=(won)=>{ const l=[{id:uid('g'),date:todayStr(),won},...ghost]; setGhost(l); store.set('nc.ghost',l); };
@@ -3191,8 +3519,9 @@ function Training(){
       <div className="h">Bài tập của cơ thủ chuyên nghiệp</div>
       <div className="tsub">Những bài dân chuyên và huấn luyện viên dùng để rèn đưa cơ và tự đo trình. Chạm để xem hình xếp bi, cách chấm và nguồn.</div>
       <div className="list">
-        {PRO_DRILLS.filter(d=>!hiddenD.includes(d.key)).map(d=><DrillCard key={d.key} d={d} recs={recsFor(d.key)} onScore={setScoring} onDelete={()=>hideDrill(d.key)}/>)}
+        {PRO_DRILLS.filter(d=>!hiddenD.includes(d.key)&&!archD.includes(d.key)).map(d=><DrillCard key={d.key} d={d} recs={recsFor(d.key)} onScore={setScoring} onArchive={()=>toggleArchD(d.key)} onDelete={()=>delDrill(d)}/>)}
       </div>
+      {PRO_DRILLS.some(d=>archD.includes(d.key)) && <div className="muted small" style={{padding:'6px 2px'}}>{PRO_DRILLS.filter(d=>archD.includes(d.key)).length} bài đang lưu trữ, xem ở cuối mục Bài tập.</div>}
       {PRO_DRILLS.every(d=>hiddenD.includes(d.key)) && <div className="muted small" style={{padding:'10px 2px'}}>Bạn đã ẩn hết bài ở mục này. <button className="chip" onClick={restoreDrills}>Hiện lại</button></div>}
       <div style={{height:8}}/>
       </>}
@@ -3354,8 +3683,17 @@ function Training(){
         <button className="btn acc sm" onClick={()=>setDrillBuilder({})}>＋ Tạo bài tập (tự vẽ bàn)</button>
       </div>
       <div className="list">
-        {lib.map(d=><DrillCard key={d.key} d={d} recs={recsFor(d.key)} onScore={setScoring} onDelete={()=>hideDrill(d.key)} onEdit={d.custom?()=>setDrillBuilder(d):undefined}/>)}
+        {lib.map(d=><DrillCard key={d.key} d={d} recs={recsFor(d.key)} onScore={setScoring} onArchive={()=>toggleArchD(d.key)} onDelete={()=>delDrill(d)} onEdit={d.custom?()=>setDrillBuilder(d):undefined}/>)}
       </div>
+      {lib.length===0 && <div className="muted small" style={{padding:'10px 2px'}}>Nhóm này không còn bài nào đang hiện.</div>}
+      {archivedDrills.length>0 && <>
+        <button className="btn ghost wide" style={{marginTop:10}} onClick={()=>setShowArchD(v=>!v)}>{showArchD?'Ẩn mục lưu trữ':'Bài đã lưu trữ ('+archivedDrills.length+')'}</button>
+        {showArchD && <>
+          <div className="list">{archivedDrills.map(d=><DrillCard key={d.key} d={d} recs={recsFor(d.key)} onScore={setScoring} archived={true} onArchive={()=>toggleArchD(d.key)} onDelete={()=>delDrill(d)}/>)}</div>
+          <button className="btn ghost wide" style={{marginTop:8}} onClick={unarchiveAllD}>Bỏ lưu trữ tất cả ({archivedDrills.length})</button>
+        </>}
+      </>}
+      {hiddenD.some(k=>DRILLS.some(d=>d.key===k)) && <button className="btn ghost wide" style={{marginTop:8}} onClick={()=>{ if(window.confirm('Hiện lại mọi bài dựng sẵn đã xoá?')) restoreDrills(); }}>Hiện lại bài đã xoá ({hiddenD.filter(k=>DRILLS.some(d=>d.key===k)).length})</button>}
 
       <div className="h2">🧩 Thế khó thường gặp</div>
       <div className="tsub" style={{marginTop:2}}>Tình huống thực tế + cách xử lý. Chạm để mở.</div>
