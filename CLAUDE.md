@@ -49,6 +49,7 @@ Truy cập qua helper `store` (dòng ~798): `store.get(k,def)` / `store.set(k,v)
 | `nc.routine` / `nc.breath` | Quy trình khởi động + thở | object |
 | `nc.customcues` `nc.customDrills` `nc.customMistakes` `nc.customProblems` | Nội dung người dùng tự thêm | mảng |
 | `nc.knowfav` `nc.knowpin` `nc.knowarchive` `nc.knowrev` | Trạng thái tab Kiến thức | mảng/object |
+| `nc.hiddenDrills` `nc.archivedDrills` | Bài tập đã xoá (bài dựng sẵn chỉ ẩn, nút "Hiện lại bài đã xoá" ở cuối thư viện) / bài tập đã lưu trữ (mục "Bài đã lưu trữ" ở cuối thư viện) | mảng key |
 
 (Khoá phụ bỏ qua: `nc.theme`, `nc.fontsize`, `nc.taborder`, `nc.segorder`, `nc.bpm`, `nc._syncAt`, …)
 
@@ -60,6 +61,7 @@ Truy cập qua helper `store` (dòng ~798): `store.get(k,def)` / `store.set(k,v)
   - `table` 🎱 **Thi đấu** → `AtTable` (LiveTally, DieuBiAdvisor, PositionsView).
   - `log` 📓 **Nhật ký** → `MatchLog` (MatchForm, SummaryView).
   - `train` 📈 **Rèn luyện** → `Training` (DRILLS, PROBLEMS, STRETCHES).
+    - Bài tập: `DRILLS` gốc (28 bài, toạ độ cũ, qua `shiftDiaY`) + `PRO_DRILLS` + `DRILLS_XEP` (50 bài thêm 14/12/2026: nhóm `dau` Đầu cơ và `xep` Xếp nhiều bi, toạ độ thật, helper `NB`/`XB`/`CB`/`MK`) đều được `push` vào `DRILLS` ngay sau khối `PRO_DRILLS`. Đếm bài phải đếm trên bản chạy, đếm phần tử trong mảng `DRILLS` gốc chỉ ra 28. "Điểm chết" trong các bài này nghĩa là điểm đánh làm bi cái dừng chết tại chỗ va chạm, hạ thấp dần theo khoảng cách.
   - `know` 📚 **Kiến thức** → `KnowTab`.
 - **Kiến thức**: mảng `KNOWLEDGE` (~3895) là nguồn thật duy nhất. `KnowledgeView` chia **6 mục** qua `secOf`, thứ tự hiển thị trong catbar (Tâm lý đứng đầu, Cơ thủ ngay cạnh — Huy chốt 08/08/2026): `psy` (tag `Tâm lý`, 43 bài, nhóm con `PSY_SUBCATS`, mặc định mở khi vào tab) · `coThu` (tag `Cơ thủ`, 48 bài, **phẳng không nhóm con** — hồ sơ tâm lý cơ thủ đỉnh cao, routine hằng ngày tự thêm) · `tactic` (tag `Chiến thuật`, 22 bài, nhóm con `TAC_SUBCATS`) · `tech` (tag `Kỹ thuật`, 24 bài, nhóm con `TECH_SUBCATS`) · `phys` (`Thể trạng`/`Dinh dưỡng`/`Thể lực`, 17 bài, nhóm con `PHYS_SUBCATS`) · `other` (tag `Kiến thức khác`, từ 04/11/2026, **phẳng không nhóm con**, nút đứng cuối catbar — bài tổng hợp từ phỏng vấn YouTube, hiện là podcast *Cue the Experts* của kênh Bullseye Billiards; ghi chú trích ý theo từng tập ở `_tam/bullseye/ghichu/`, brief giao trợ lý ở `_tam/bullseye-congcu/BRIEF-trich-y.md`). Tổng 154 bài (đo 05/10/2026 bằng `KNOWLEDGE.length` trên bản chạy, sau khi thêm `psy_expect`; `do-kien-thuc.py` đếm ra 147 vì bỏ sót 06 bài Cơ thủ viết dạng nhiều dòng `key: '…'`).
   - Thêm tag mới thì phải sửa **4 chỗ**: `KNOW_CATS` · `secOf` · nút trong `catbar` · bộ lọc nhánh `phys` (nếu không loại trừ, tag mới bị mục Thể chất nuốt — nhánh `phys` hiện loại trừ `Tâm lý`/`Cơ thủ`/`Chiến thuật`/`Kỹ thuật` qua `secOf`). Thêm tag mới còn phải khai vào `TAG_RIENG` của `do-kien-thuc.py`, nếu không phép đo tính tag đó vào mục Thể chất rồi kêu oan.
