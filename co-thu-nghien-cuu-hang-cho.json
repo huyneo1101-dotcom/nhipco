@@ -6,6 +6,7 @@
   "_bu_11_12_2026_toi": "Sau khi Mieszko Fortunski vào da_xong, hang_cho vẫn 50/50 nhờ nạp Ismail Kadir (dự phòng từ lượt sáng cùng ngày, chưa đối chiếu hạng Fargo). Còn dự phòng: Ruben Cuna, Jerico Banares (nghi trùng 'Jerico Bonus').",
   "_bu_11_12_2026_dem": "Sau khi Mike Dechaine vào da_xong, hang_cho vẫn 50/50 nhờ nạp Ruben Cuna (dự phòng từ lượt sáng cùng ngày, chưa đối chiếu hạng Fargo). Còn dự phòng: Jerico Banares (nghi trùng 'Jerico Bonus'). Ghi nhận: ngày 11/12/2026 có 03 bài vào da_xong (Hayato, Mieszko, Mike), trên mức 01 bài/ngày; chưa xác định nguyên nhân (đo: mốc ghi file 07:08 và 07:18 trước lượt này).",
   "_bu_17_12_2026": "hang_cho còn 49/50 (đo 17/12/2026 sau khi Lo Li Wen vào khong_du_tu_lieu và Jui-An Hsu vào da_xong). So API TopListsForWeb sống với da_xong/hang_cho/khong_du_tu_lieu thì chỉ có 01 tên mới: Jerico Banares (đã nạp). Không bù thêm được vì API chỉ trả 100 người. LƯU Ý: 'Jerico Bonus' (hàng chờ) không còn trong API sống, còn 'Jerico Banares' (id 610040) thì có; hai tên nhiều khả năng cùng một người, nên khi xử lý một trong hai thì xoá luôn cái kia khỏi hang_cho (đã đo: chưa đối chiếu được chắc).",
+  "_bu_17_12_2026_toi": "hang_cho còn 47/50 (đo 17/12/2026 tối sau khi Isral Afrinneza Nasution, tên đúng Irsal, vào khong_du_tu_lieu và Ruslan Chinakhov vào da_xong). Không bù được vì API TopListsForWeb chỉ trả 100 người và mọi tên trong top-100 đã nằm trong da_xong/hang_cho/khong_du_tu_lieu (lượt sáng cùng ngày đã so). Nhắc lại: 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người, khi xử lý một trong hai thì xoá luôn cái kia.",
   "_nguon_danh_sach": "Top 100 World của FargoRate (fargorate.com/top-ten-lists), đọc bằng trình duyệt ngày 08/08/2026. Huy chốt: chỉ cơ thủ pool 9 bi, lấy 50 hạng đầu, xếp hàng chờ đúng thứ tự hạng. FargoRate xếp theo rating đối kháng, KHÔNG xét độ phủ truyền thông — cơ thủ hạng sau (nhất là Philippines, Trung Quốc, Đài Loan) có thể thiếu phỏng vấn công khai tiếng Anh, khi đó routine ghi vào khong_du_tu_lieu và bỏ qua.",
   "da_xong": [
     {
@@ -384,11 +385,17 @@
       "hang_fargo": 63,
       "rating": 803,
       "ghi_chu": "Tên Hán 許睿安. Tư liệu 08 bài báo tiếng Trung phồn thể, mọi lời trích thuộc 03/2017 tới 05/2018 (quanh huy chương vàng Đại hội Thể thao Sinh viên Thế giới 2017). Trận chung kết thế giới 8 bi 09/2024 (thua Filler 8-10) chưa có lời trích nào; AZBilliards, China Times, The News Lens chặn đọc (403). Đáng dò lại phần 2024."
+    },
+    {
+      "ten": "Ruslan Chinakhov",
+      "key": "psy_pro_ruslanchinakhov",
+      "ngay": "2026-12-17",
+      "hang_fargo": 65,
+      "rating": 803,
+      "ghi_chu": "Tư liệu 05 bài phỏng vấn dạng viết (Sportbox.ru 04/2009, Rappler/AFP 01/2017, MSBS 04/2017, Sixpockets.de 08/2017, bill4you.ru 11/2026), không có video hay Shorts của chính anh. Bài MSBS dịch từ một video tiếng Anh của World Pool Series chưa tìm thấy bản gốc, nên các câu trích từ đó đã qua một lần dịch. Bài 2026 chỉ nói anh vừa trở lại thi đấu, không nói nghỉ bao lâu."
     }
   ],
   "hang_cho": [
-    "Isral Afrinneza Nasution",
-    "Ruslan Chinakhov",
     "AJ Manas",
     "Tobias Bongers",
     "Jeffrey De Luna",
@@ -438,6 +445,11 @@
     "Jerico Banares"
   ],
   "khong_du_tu_lieu": [
+    {
+      "ten": "Isral Afrinneza Nasution",
+      "ngay": "2026-12-17",
+      "ghi_chu": "Tên đúng là Irsal Afrinneza Nasution (Indonesia, Fargo hạng 64, rating 803). Chỉ 02 câu nói thật, cùng một buổi trả lời báo sau bán kết Indonesia International Open 04/07/2026 (thua Paolo Gallito 7-10), nhiều báo Indonesia đăng lại (iNews, Okezone, Sindonews qua RCTI+); nội dung xã giao, không nói về áp lực hay thói quen thi đấu. Một bản RCTI+ viết dài hơn, lệch chữ, nghi biên tập viên viết lại nên không dùng. AZBilliards 2010 chặn đọc (403). Á quân Carabao International Open 02/2026 và bán kết đôi nam thế giới Bali 10/2026 không có lời trích của anh. Không có Shorts hay video phỏng vấn tìm được. Đường chưa duyệt được: kênh YouTube Carabao Billiards Indonesia (nếu có phỏng vấn thì chỉ phụ đề tự động tiếng Indonesia, bị luật cấm). Đáng đo lại sau 06/2027."
+    },
     {
       "ten": "Lo Li Wen",
       "ngay": "2026-12-17",
