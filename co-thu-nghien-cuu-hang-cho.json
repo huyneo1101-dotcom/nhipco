@@ -8,6 +8,7 @@
   "_bu_17_12_2026": "hang_cho còn 49/50 (đo 17/12/2026 sau khi Lo Li Wen vào khong_du_tu_lieu và Jui-An Hsu vào da_xong). So API TopListsForWeb sống với da_xong/hang_cho/khong_du_tu_lieu thì chỉ có 01 tên mới: Jerico Banares (đã nạp). Không bù thêm được vì API chỉ trả 100 người. LƯU Ý: 'Jerico Bonus' (hàng chờ) không còn trong API sống, còn 'Jerico Banares' (id 610040) thì có; hai tên nhiều khả năng cùng một người, nên khi xử lý một trong hai thì xoá luôn cái kia khỏi hang_cho (đã đo: chưa đối chiếu được chắc).",
   "_bu_17_12_2026_toi": "hang_cho còn 47/50 (đo 17/12/2026 tối sau khi Isral Afrinneza Nasution, tên đúng Irsal, vào khong_du_tu_lieu và Ruslan Chinakhov vào da_xong). Không bù được vì API TopListsForWeb chỉ trả 100 người và mọi tên trong top-100 đã nằm trong da_xong/hang_cho/khong_du_tu_lieu (lượt sáng cùng ngày đã so). Nhắc lại: 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người, khi xử lý một trong hai thì xoá luôn cái kia.",
   "_bu_17_12_2026_dem": "hang_cho còn 46/50 (đo 17/12/2026 sau khi AJ Manas vào da_xong). Không bù được vì API TopListsForWeb chỉ trả 100 người và mọi tên trong top-100 đã nằm trong da_xong/hang_cho/khong_du_tu_lieu (so lượt trước cùng ngày, chưa so lại lượt này). 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người: khi xử lý một trong hai thì xoá luôn cái kia.",
+  "_bu_17_12_2026_khuya": "hang_cho còn 45/50 (đo 17/12/2026 sau khi Tobias Bongers vào da_xong). Chưa bù: API TopListsForWeb chỉ trả 100 người và mọi tên top-100 đã nằm trong da_xong/hang_cho/khong_du_tu_lieu (so ở lượt sáng cùng ngày, chưa so lại lượt này). 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người: khi xử lý một trong hai thì xoá luôn cái kia.",
   "_nguon_danh_sach": "Top 100 World của FargoRate (fargorate.com/top-ten-lists), đọc bằng trình duyệt ngày 08/08/2026. Huy chốt: chỉ cơ thủ pool 9 bi, lấy 50 hạng đầu, xếp hàng chờ đúng thứ tự hạng. FargoRate xếp theo rating đối kháng, KHÔNG xét độ phủ truyền thông — cơ thủ hạng sau (nhất là Philippines, Trung Quốc, Đài Loan) có thể thiếu phỏng vấn công khai tiếng Anh, khi đó routine ghi vào khong_du_tu_lieu và bỏ qua.",
   "da_xong": [
     {
@@ -402,10 +403,17 @@
       "hang_fargo": 66,
       "rating": 803,
       "ghi_chu": "Tư liệu 11 bài báo viết (10/2022 tới 04/2026), phần lớn trích tiếng Tagalog: GMA News, ABS-CBN, Spin.ph, Sporf, Daily Tribune, hai thông cáo Matchroom (nhiều khả năng đã biên tập nên không dựng kết luận trên đó). Không có video phỏng vấn có phụ đề người làm. Ba bài OneSports (tiêu đề nói về áp lực) chưa đọc được vì trang dựng bằng JavaScript; Manila Bulletin và Tempo chặn theo vùng. Mảng xử lý thua còn mỏng (chỉ một bài Facebook sau chung kết thua Ko Pin-Yi 12-13, 01/2026). Đáng dò lại bằng trình duyệt thật."
+    },
+    {
+      "ten": "Tobias Bongers",
+      "key": "psy_pro_tobiasbongers",
+      "ngay": "2026-12-17",
+      "hang_fargo": 67,
+      "rating": 802,
+      "ghi_chu": "Tư liệu mỏng: 04 nguồn viết (hai bản tin EPBF 03/2025 và 09/2025, báo vùng Fulda 03/2025 với lời thuật gián tiếp, trang khoá học billardmaster.de 2016), không có video hay Shorts. Mọi lời trích về tâm lý nằm trong chung kết châu Âu 14.1 và chung kết Dutch Open 2025. Chưa có lời anh về quy trình trước cú đánh hay sau trận thắng Belgian Open 2026. yt-dlp bị chặn trong phiên nên đường YouTube chưa dò được. Đáng dò lại."
     }
   ],
   "hang_cho": [
-    "Tobias Bongers",
     "Jeffrey De Luna",
     "Gerson Martinez",
     "Assis Tadique",
