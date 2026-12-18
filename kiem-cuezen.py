@@ -105,6 +105,22 @@ def soi(thu=THU_APP, dung_lai=True):
     return loi
 
 
+# `node` gọi trần chỉ chạy khi PATH có thư mục Homebrew; launchd và phiên lệnh Bash của Claude Code
+# không có (đo 18/12/2026: `khoa-app.py --phat-hanh` trượt ở bước này dù máy có node).
+NODE_DU_PHONG = ['/opt/homebrew/bin/node', '/usr/local/bin/node']
+
+
+def _node():
+    import shutil
+    p = shutil.which('node')
+    if p:
+        return p
+    for c in NODE_DU_PHONG:
+        if os.path.isfile(c) and os.access(c, os.X_OK):
+            return c
+    return 'node'   # để subprocess ném lỗi, nhánh gọi đã bắt và KÊU «không chạy được Node»
+
+
 def _soi_duong_bi(jsx):
     """`reflectPath2` phải nảy đúng luật phản xạ khi bi cái chạm băng.
 
@@ -132,7 +148,7 @@ def _soi_duong_bi(jsx):
         "console.log(JSON.stringify(r[r.length-1]));\n" % (p0x, budget, x0, x1)
     )
     try:
-        p = subprocess.run(['node', '-e', kich_ban], capture_output=True, text=True, timeout=10)
+        p = subprocess.run([_node(), '-e', kich_ban], capture_output=True, text=True, timeout=10)
     except (OSError, subprocess.SubprocessError) as e:
         return ['không chạy được Node để thử reflectPath2: %s' % e]
     if p.returncode != 0:
@@ -318,6 +334,10 @@ class app_hong(object):
             g = os.path.join(THU_APP, 'nguon', ten)
             if os.path.exists(g):
                 shutil.copy2(g, os.path.join(self.thu, 'nguon', ten))
+        # Phông tự lưu nằm trong vỏ CORE của sw.js từ 18/12/2026: thiếu thư mục này thì bản sao
+        # nào cũng bị kêu «file vỏ không có trên đĩa», ca ĐƯỜNG GẮN đỏ vì lý do sai và che lỗi thật.
+        if os.path.isdir(os.path.join(THU_APP, 'fonts')):
+            shutil.copytree(os.path.join(THU_APP, 'fonts'), os.path.join(self.thu, 'fonts'))
         for ten, sua in self.doi.items():
             duong = os.path.join(self.thu, ten)
             if sua is None:
@@ -447,6 +467,16 @@ def chay_ca():
         if not _ca(18, 'ĐƯỜNG GẮN: chạy thẳng trên bản hỏng thì thoát khác 0',
                    p.returncode != 0):
             do.append(18)
+
+    # ── môi trường: PATH thiếu Homebrew (launchd, phiên lệnh Claude Code) ────
+    cu = os.environ.get('PATH', '')
+    os.environ['PATH'] = '/usr/bin:/bin'
+    try:
+        nd = _node()
+    finally:
+        os.environ['PATH'] = cu
+    if not _ca(19, 'PATH thiếu Homebrew vẫn tìm ra node (%s)' % nd, os.path.isfile(nd)):
+        do.append(19)
     return do
 
 
@@ -500,6 +530,11 @@ def main():
 # ── Bảng bản hỏng đặt CUỐI file, sau mã (quy ước bắt buộc) ───────────────────
 
 BAN_HONG = (
+    ('gọi node trần như trước 18/12/2026 — PATH thiếu Homebrew là bước kiểm trượt',
+     "    p = shutil.which('node')\n    if p:\n        return p\n    for c in NODE_DU_PHONG:",
+     "    return 'node'\n    for c in NODE_DU_PHONG:",
+     (19,)),
+
     # ⚠ Neo BẮT BUỘC trải ≥02 dòng và viết bằng `\n` thoát: bảng này nằm CÙNG file với
     # mã nó nhắm tới, neo một dòng sẽ tự khớp thêm chính dòng khai ⇒ «2 chỗ khớp».
 

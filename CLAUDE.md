@@ -209,9 +209,13 @@ chèn ở CUỐI mảng `KNOWLEDGE` (neo `];` ngay trước `const IconArchive=`
   `da_xu_ly` ghi mọi video đã loại hoặc đã viết, `bai_da_xu_ly[ngày]` chặn chạy hai lần một
   ngày. Lô, lời thoại, bài nháp cũng ngoài git. Bài trượt chặng 3 (file nguồn bẩn quá 60 phút,
   đẩy lỗi) thì lượt sau tự chèn lại trước khi quét.
-- ⚠ **`launchd` không có `/opt/homebrew/bin` trong PATH** mà `dung.py`, `kiem-cuezen.py` gọi
-  `node` trần: `chen-bai.py` tự nối PATH. Chạy tay `kiem-cuezen.py` từ shell thiếu PATH đó cũng
-  ra lỗi "No such file: node" giả.
+- ⚠ **`launchd` và phiên lệnh Bash của Claude Code không có `/opt/homebrew/bin` trong PATH.** Từ
+  18/12/2026 `dung.py` (hàm `tim_node`) và `kiem-cuezen.py` (hàm `_node`) tự tìm node theo PATH rồi
+  tới `/opt/homebrew/bin/node`, `/usr/local/bin/node` (ca 19 của `kiem-cuezen.py`, ca 29-30 của
+  `dungapp/thu_dung.py`). `chen-bai.py` vẫn tự nối PATH, giữ cũng không hại.
+- ⚠ **Bản sao thử lỗi (`app_hong` trong `kiem-cuezen.py`) phải chép đủ mọi file vỏ `CORE` của `sw.js`**:
+  thêm file vào `CORE` mà quên chép thì mọi bản sao bị kêu «file vỏ không có trên đĩa», ca 18 đỏ vì lý do
+  sai và `--tu-kiem` trượt (vấp 18/12/2026 khi thêm `fonts/`).
 - ⛔ **Bài CueZen PHẢI khử mùi A.I** (Huy chốt 30/11/2026: *"Khi viết bài cho app Cuezen phải khử mùi A.I"*). Áp cho MỌI bài Kiến thức, kể cả routine cơ thủ. Cổng máy dựng 30/11/2026, nằm trong
   `kiem-bai.py` (hàm `mui_ai`); soát riêng một bài bất kỳ (JSON bài, object `{title,intro,body}`
   hoặc `.md`): `python3 video-kien-thuc/kiem-bai.py --mui <file>`. Routine cơ thủ đã gắn lệnh này
