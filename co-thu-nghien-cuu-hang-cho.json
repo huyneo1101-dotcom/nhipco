@@ -9,6 +9,7 @@
   "_bu_17_12_2026_toi": "hang_cho còn 47/50 (đo 17/12/2026 tối sau khi Isral Afrinneza Nasution, tên đúng Irsal, vào khong_du_tu_lieu và Ruslan Chinakhov vào da_xong). Không bù được vì API TopListsForWeb chỉ trả 100 người và mọi tên trong top-100 đã nằm trong da_xong/hang_cho/khong_du_tu_lieu (lượt sáng cùng ngày đã so). Nhắc lại: 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người, khi xử lý một trong hai thì xoá luôn cái kia.",
   "_bu_17_12_2026_dem": "hang_cho còn 46/50 (đo 17/12/2026 sau khi AJ Manas vào da_xong). Không bù được vì API TopListsForWeb chỉ trả 100 người và mọi tên trong top-100 đã nằm trong da_xong/hang_cho/khong_du_tu_lieu (so lượt trước cùng ngày, chưa so lại lượt này). 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người: khi xử lý một trong hai thì xoá luôn cái kia.",
   "_bu_17_12_2026_khuya": "hang_cho còn 45/50 (đo 17/12/2026 sau khi Tobias Bongers vào da_xong). Chưa bù: API TopListsForWeb chỉ trả 100 người và mọi tên top-100 đã nằm trong da_xong/hang_cho/khong_du_tu_lieu (so ở lượt sáng cùng ngày, chưa so lại lượt này). 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người: khi xử lý một trong hai thì xoá luôn cái kia.",
+  "_bu_18_12_2026": "hang_cho còn 44/50 (đo 18/12/2026 sau khi Jeffrey De Luna vào da_xong). Không bù được: đã so 100 tên của API TopListsForWeb sống với da_xong/hang_cho/khong_du_tu_lieu, không có tên mới nào. Mười tên trong hàng chờ đã rớt khỏi top-100 sống (Jesson Marabi, Michael Feliciano, Francisco Bustamante, Ralf Souquet, The Kien Do, Thorsten Hohmann, Harry Vergara, Siming Chen, Mohammad Soufi, Jerico Bonus) nhưng vẫn giữ trong hàng chờ vì chưa có quyết định bỏ họ (chưa đo họ còn thi đấu hay không). 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người: khi xử lý một trong hai thì xoá luôn cái kia.",
   "_nguon_danh_sach": "Top 100 World của FargoRate (fargorate.com/top-ten-lists), đọc bằng trình duyệt ngày 08/08/2026. Huy chốt: chỉ cơ thủ pool 9 bi, lấy 50 hạng đầu, xếp hàng chờ đúng thứ tự hạng. FargoRate xếp theo rating đối kháng, KHÔNG xét độ phủ truyền thông — cơ thủ hạng sau (nhất là Philippines, Trung Quốc, Đài Loan) có thể thiếu phỏng vấn công khai tiếng Anh, khi đó routine ghi vào khong_du_tu_lieu và bỏ qua.",
   "da_xong": [
     {
@@ -411,10 +412,17 @@
       "hang_fargo": 67,
       "rating": 802,
       "ghi_chu": "Tư liệu mỏng: 04 nguồn viết (hai bản tin EPBF 03/2025 và 09/2025, báo vùng Fulda 03/2025 với lời thuật gián tiếp, trang khoá học billardmaster.de 2016), không có video hay Shorts. Mọi lời trích về tâm lý nằm trong chung kết châu Âu 14.1 và chung kết Dutch Open 2025. Chưa có lời anh về quy trình trước cú đánh hay sau trận thắng Belgian Open 2026. yt-dlp bị chặn trong phiên nên đường YouTube chưa dò được. Đáng dò lại."
+    },
+    {
+      "ten": "Jeffrey De Luna",
+      "key": "psy_pro_jeffreydeluna",
+      "ngay": "2026-12-18",
+      "hang_fargo": 68,
+      "rating": 802,
+      "ghi_chu": "Biệt danh The Bull. Tư liệu 19 câu thật trong 07 nguồn viết (Matchroom 04/2019, Philstar 04/2014, PhilBoxing 2007, 2016 và 12/2024, GMA News 2020), không có video phỏng vấn dùng được. Nhiều câu là Taglish, phần báo không dịch thì người lập hồ sơ tự dịch và đã ghi rõ trong hồ sơ. Chi tiết anh thắng Kyle Amoroto 9-6 ở giải châu Á 2024 chỉ lấy từ đoạn trích kết quả tìm kiếm. AZBilliards, Manila Bulletin, Tempo, Abante 2021 chặn đọc (có thể có lời sau bán kết thua Filler 2019). yt-dlp bị khoá quyền nên đường YouTube mới quét qua WebSearch, chưa quét thật. Đáng dò lại."
     }
   ],
   "hang_cho": [
-    "Jeffrey De Luna",
     "Gerson Martinez",
     "Assis Tadique",
     "Jesus Atencio",
