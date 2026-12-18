@@ -468,7 +468,10 @@ def tu_kiem():
     return vong_ban_hong(__file__, os.path.abspath(__file__), BAN_HONG,
                          lenh=lambda duong: [sys.executable, duong, '--ca'],
                          do_rong=78,
-                         tieu_de='dựng bản kiem-cuezen.py đã gỡ dòng bảo vệ')
+                         tieu_de='dựng bản kiem-cuezen.py đã gỡ dòng bảo vệ',
+                         # 18/12/2026: 126 → ~50 giây. Mỗi bản hỏng chỉ ĐỌC (`dung.py --kiem`,
+                         # thư mục tạm riêng), không ghi file dùng chung nào.
+                         song_song=3)
 
 
 def main():
