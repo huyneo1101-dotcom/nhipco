@@ -28,7 +28,7 @@ App tĩnh một-file: toàn bộ UI + logic + CSS trong `index.html` (~5.611 dò
 
 ## Quy tắc làm việc với file này
 - **KHÔNG đọc cả `index.html` (~5.000 dòng)** — dùng grep định vị rồi Read cửa sổ nhỏ (xem skill `bigfile-nav`).
-- Sửa nội dung đáng kể → **bump `CACHE` trong `sw.js`** (hiện: `nhipco-v78`).
+- Sửa nội dung đáng kể → **bump `CACHE` trong `sw.js`** (hiện: `nhipco-v105`).
 - Lỗi cú pháp bị bắt ngay lúc `dung.py` chạy, không còn ra trắng màn hình trên máy người dùng. Vẫn kiểm Console sau khi sửa.
 - ⛔ **CẤM viết cỡ chữ bằng `px`** — dùng `rem` (`font-size:0.8125rem` thay `13px`, `style={{fontSize:'0.8125rem'}}` thay `fontSize:13`). Từ 14/08/2026 người dùng chọn được cỡ chữ ở Cài đặt, cơ chế là đổi `font-size` của thẻ `<html>` (14/16/18/20px) nên **chỉ cỡ chữ viết bằng rem mới đổi theo**. Một chỗ viết px vẫn hiện đúng ở cỡ Vừa, không lỗi nào phát ra — mãi tới khi người dùng chọn cỡ khác mới lộ ra là chỗ đó đứng im. Quy đổi: chia cho 16.
   - **Ngoại lệ đúng**: `fontSize=` trong `<svg>` (đơn vị là toạ độ viewBox, không phải cỡ chữ trang) · `font-size:34vw` của đồng hồ bấm giờ toàn màn hình · `html{font-size:16px}` ở đầu `khung.html` (chính là cỡ nền) · chữ mẫu "A" trong nút chọn cỡ chữ (phải bày 4 cỡ cạnh nhau).
@@ -81,6 +81,14 @@ Truy cập qua helper `store` (dòng ~798): `store.get(k,def)` / `store.set(k,v)
   - ⚠️ `data/knowledge.js` (178 KB) là **bản chết**, không được `index.html` hay `sw.js` nạp; đừng sửa nó, cũng đừng lấy làm chuẩn.
 - Đồng bộ đám mây: `cloudInit`/`cloudPush`/`cloudApply`/`cloudSnap` (~764–791); `Settings` (~1761) chứa auth + backup.
 - 9 theme qua `body.theme-*` (midnight/coffee/court/racing/neon/peach/sage/periwinkle/color) — xem skill `theme-pack`.
+
+## Hệ giao diện (dựng lại 18/12/2026, Huy giao: *"Làm lại cho chuyên nghiệp và đẹp hơn"*)
+- **Thế giới hình ảnh**: bàn bi-a dưới đèn chụp ban đêm. Nền nỉ xanh sâu, màu nhấn DUY NHẤT là vàng đồng `--gold`, vòng thở `.orb` là bi cái trắng ngà, thẻ khẩu quyết `.mqhero` có quầng đèn rọi từ mép trên + 03 hạt kim cương băng bàn ngắn ở đáy (mask SVG trong CSS). Ảnh so trước/sau: `~/Claude/CueZen-giao-dien/`.
+- **Phông tự lưu ở `fonts/`** (đã cắt còn Latin + tiếng Việt bằng `pyftsubset`): Be Vietnam Pro 400/600/700 cho giao diện, Lora nghiêng cho câu khẩu quyết, câu nhắc, câu Reset (`--font-quote`). `sw.js` nạp cả 04 file vào `CORE`. ⛔ Dự phòng serif đi qua `--chu-serif`, cấm Georgia (`dung.py` chặn: georgia.ttf trên Windows thiếu dấu tiếng Việt).
+- **Biến màu mỗi theme** ngoài bộ cũ: `--on-accent` (chữ trên nền `--accent`), `--seg-track`/`--seg-on` (rãnh và nút đang chọn của thanh mục con), `--shadow-pop` (bảng nổi). Bộ tối để `--shadow` gần như không bóng; chỉ 04 bộ sáng có bóng mềm. Thêm theme mới phải khai đủ các biến này, thiếu thì nút đang chọn mất nền mà không lỗi nào phát ra.
+- **Biểu tượng**: thành phần `Ico` (bảng `_IC`, nét 1,8 theo `currentColor`) dùng cho nút, chip, tiêu đề, màn trống; `IcoTab` cho thanh dưới; `Logo9` là bi số 9 ở đầu trang (cùng hình `icon.svg`). ⛔ **Cấm emoji làm nút, chip, tiêu đề `.h`/`.h2`, nhãn `<label>` Cài đặt, nhãn nhóm con `label:`** (HO-SO-THIET-KE.md PHẦN V mục ii). Biểu tượng mục con tra qua `SEG_ICO[khoá mục]`, nhãn trong `SEG_DEFS` để chữ trần. Biểu tượng ngày của kế hoạch tuần vẫn lưu emoji trong `nc.weekplan` (dữ liệu cũ), nên đổi lúc vẽ qua `dayIco()`, KHÔNG đổi dữ liệu. Còn để có chủ đích: ✕ ✎ ✓ ＋ (ký tự một màu, không phải emoji), mặt cảm xúc `FEELS` ở form ghi trận.
+- **Khuôn thành phần**: `.btn` có `min-height:46px`, `display:inline-flex` + `gap` (đặt `<Ico>` trước chữ là thẳng hàng), không bẻ dòng trừ `.btn.wide`; hàng nhiều nút phải `flexWrap:'wrap'` để cỡ chữ Rất lớn không tràn ngang (đã vấp ở hàng Thích · Bỏ câu · Câu khác). Thanh mục con `Seg` trải hết bề ngang, tối đa 03 nút một hàng. Chọn mục Kiến thức là lưới `.cattiles` 3×2, không còn dải chip. Thẻ bài tập để nhãn nhóm (`.catpill`) TRÊN tên bài, đứng bên trái thì tên bài vỡ 3-4 dòng.
+- **Nghiệm thu giao diện**: `HeThong/do-menu-390.py NhipCo` (0 chỗ tràn) + đo tràn ngang ở 04 cỡ chữ + `kiem-cuezen.py`.
 - 4 cỡ chữ qua `FONT_SIZES` + `applyFontSize()` (ngay dưới `applyTheme`), ghi vào `document.documentElement.style.fontSize`. **Không đặt class trên `body`** — `applyTheme()` gán đè nguyên `body.className` nên class cỡ chữ để ở đó sẽ bị xoá mỗi lần đổi theme. Cỡ chữ áp ngay lúc nạp mã (trước khi React vẽ) để không nháy một nhịp cỡ mặc định.
 
 ## Thư viện (đã pin version)

@@ -74,15 +74,15 @@ const store={
 };
 
 const THEMES=[
-  {key:'felt',     name:'Dạ xanh',  c:'#0d2b22', g:'#f4c95d'},
-  {key:'midnight', name:'Đêm xanh', c:'#0e1530', g:'#9db4ff'},
-  {key:'coffee',   name:'Cà phê',   c:'#231811', g:'#e6a44e'},
-  {key:'court',    name:'Sáng',     c:'#e3ede8', g:'#0f9d6b'},
-  {key:'racing',     name:'Đỏ đua',        c:'#161311', g:'#ff8a5b'},
-  {key:'neon',       name:'Lục dạ quang',  c:'#0c1408', g:'#b6ff5a'},
-  {key:'peach',      name:'Đào',           c:'#fff1ea', g:'#e2733e'},
-  {key:'sage',       name:'Cỏ xanh',       c:'#eef6ee', g:'#4f9d52'},
-  {key:'periwinkle', name:'Tử đinh hương', c:'#eef0fc', g:'#4f5fd6'},
+  {key:'felt',     name:'Dạ xanh',  c:'#0f231c', g:'#d9b45f'},
+  {key:'midnight', name:'Đêm xanh', c:'#0f1530', g:'#9fb3fa'},
+  {key:'coffee',   name:'Cà phê',   c:'#21170f', g:'#dda25a'},
+  {key:'court',    name:'Sáng',     c:'#e5ece8', g:'#0e8a5e'},
+  {key:'racing',     name:'Đỏ đua',        c:'#1b1714', g:'#f08a5e'},
+  {key:'neon',       name:'Lục dạ quang',  c:'#10190c', g:'#ade05f'},
+  {key:'peach',      name:'Đào',           c:'#f6e5dc', g:'#d0632f'},
+  {key:'sage',       name:'Cỏ xanh',       c:'#e3eee2', g:'#45904b'},
+  {key:'periwinkle', name:'Tử đinh hương', c:'#e4e7f7', g:'#4c5bd2'},
 ];
 function applyTheme(k){ document.body.className = k==='felt' ? '' : 'theme-'+k; store.set('nc.theme',k); }
 
@@ -317,7 +317,9 @@ const FIX_TIPS={
   'Run tay khi căng':'Thở 4-7-8 một nhịp; siết nhẹ rồi thả vai trước khi bắn.',
   'Mất bình tĩnh sau lỗi':'Lỗi rồi thì bỏ qua; thở 2 hơi làm lại, cú kế là cú mới.',
 };
-const FEELS=[{v:1,e:'😞'},{v:2,e:'😐'},{v:3,e:'🙂'},{v:4,e:'😄'},{v:5,e:'🔥'}];
+/* Thang phong độ 1-5. Trường `e` (emoji cũ) giữ lại cho dữ liệu đã xuất, giao diện vẽ bằng chữ `t` và thước 05 vạch (FeelMeter). */
+const FEELS=[{v:1,e:'😞',t:'Tệ'},{v:2,e:'😐',t:'Kém'},{v:3,e:'🙂',t:'Ổn'},{v:4,e:'😄',t:'Tốt'},{v:5,e:'🔥',t:'Rất tốt'}];
+function FeelMeter({v}){ return <span className="feelm" title={'Phong độ '+v+'/5'} aria-label={'Phong độ '+v+'/5'}>{[1,2,3,4,5].map(i=><i key={i} className={i<=v?'on':''}/>)}</span>; }
 
 const BREATH=[
   {key:'box', name:'Hộp 4-4-4-4', note:'Cân bằng, ổn định nhịp tim, hợp trước cú quan trọng.',
@@ -345,6 +347,16 @@ const DRILL_CATS={
   dau :{t:'Đầu cơ',     c:'#ef7fa6'},
   xep :{t:'Xếp nhiều bi',c:'#9ccc3c'},
 };
+/* Bộ lọc thư viện bài tập: 06 nhóm gộp từ 09 nhóm trên (luật menu ≤06 mục). Chỉ là bộ lọc hiển thị,
+   khoá `cat` của từng bài và dữ liệu tập luyện KHÔNG đổi. */
+const DRILL_GROUPS=[
+  {k:'g_fund', t:'Nền tảng',              ic:'target',   cats:['fund']},
+  {k:'g_pot',  t:'Bi đơn và vị trí',      ic:'ball',     cats:['pot','pos']},
+  {k:'g_saf',  t:'Phòng thủ và phá bi',   ic:'shield',   cats:['saf','brk']},
+  {k:'g_men',  t:'Tâm lý',                ic:'brain',    cats:['men']},
+  {k:'g_pro',  t:'Chuẩn pro',             ic:'trophy',   cats:['pro']},
+  {k:'g_xep',  t:'Đầu cơ và xếp bi',      ic:'route',    cats:['dau','xep']},
+];
 const W='#f3f1e8', R='#e0556b', Y='#f4c95d', G='#7f8a99'; // màu bi: cái / mục tiêu / phụ / chắn
 const DRILLS=[
   {key:'stop',cat:'fund',name:'Cú dừng (stun)',max:10,target:'≥8/10',
@@ -675,17 +687,21 @@ function tabView(id){
 }
 function Seg({val,set,opts}){
   return (
-    <div className="modeseg" style={{alignSelf:'center',margin:'4px 0 10px',maxWidth:'100%'}}>
-      {opts.map(([k,t])=><button key={k} className={val===k?'on':''} onClick={()=>set(k)}>{t}</button>)}
+    <div className="modeseg full" style={{alignSelf:'stretch',margin:'4px 0 12px'}}>
+      {opts.map(([k,t])=><button key={k} className={val===k?'on':''} onClick={()=>set(k)}>{SEG_ICO[k]&&<Ico n={SEG_ICO[k]} size={16}/>}{t}</button>)}
     </div>
   );
 }
+/* Biểu tượng nét cho từng mục con, tra theo khoá mục (nhãn mục không còn mang emoji). */
+const SEG_ICO={breathe:'breathe',anchor:'eye',cue:'quote',live:'live',positions:'ball',routine:'checklist',
+  summary:'chart',drills:'target',pro:'trophy',runout:'route',clock:'timer',metro:'metro',
+  log:'history',opps:'users',read:'book',review:'cards'};
 /* Các nhóm mục con (segment) cho phép đổi thứ tự */
 const SEG_DEFS={
-  table:{lab:'Thi đấu',   items:[['breathe','🫁 Nhịp thở'],['anchor','🎯 Neo mắt'],['cue','🔔 Nhắc nhở'],['live','🔴 Đang đấu'],['positions','🎱 Điều bi'],['routine','✓ Routine']]},
-  train:{lab:'Rèn luyện', items:[['summary','📊 Tổng hợp'],['drills','🎯 Bài tập'],['pro','🏆 Bài pro'],['runout','🗺️ Run-out'],['clock','⏱ Đồng hồ'],['metro','🎵 Nhịp']]},
+  table:{lab:'Thi đấu',   items:[['breathe','Nhịp thở'],['anchor','Neo mắt'],['cue','Nhắc nhở'],['live','Đang đấu'],['positions','Điều bi'],['routine','Routine']]},
+  train:{lab:'Rèn luyện', items:[['summary','Tổng hợp'],['drills','Bài tập'],['pro','Bài pro'],['runout','Run-out'],['clock','Đồng hồ'],['metro','Nhịp']]},
   log:  {lab:'Nhật ký',   items:[['log','Lịch sử'],['opps','Đối thủ']]},
-  know: {lab:'Kiến thức', items:[['read','📖 Đọc'],['review','🎴 Ôn luyện']]},
+  know: {lab:'Kiến thức', items:[['read','Đọc'],['review','Ôn luyện']]},
 };
 function segKeys(group){
   const def=SEG_DEFS[group].items.map(i=>i[0]);
@@ -790,8 +806,8 @@ function useWeekReminders(){
       return recs.some(r=>r.date===dt&&keys.includes(r.drill)) || (day.ghost&&ghost.some(g=>g.date===dt)); };
     const todayIdx=(new Date().getDay()+6)%7;
     const items=[];
-    for(let i=0;i<todayIdx;i++){ if(!dayDone(i)) items.push({key:'m'+i, text:'⚪ Bỏ lỡ buổi tập '+(WEEK_DOW[i]||'')+' tuần này'}); }
-    if(!dayDone(todayIdx)) items.push({key:'t', text:'🟠 Hôm nay chưa hoàn thành buổi tập'});
+    for(let i=0;i<todayIdx;i++){ if(!dayDone(i)) items.push({key:'m'+i, text:'Bỏ lỡ buổi tập '+(WEEK_DOW[i]||'')+' tuần này'}); }
+    if(!dayDone(todayIdx)) items.push({key:'t', text:'Hôm nay chưa hoàn thành buổi tập'});
     return items;
   },[tick]);
 }
@@ -803,7 +819,7 @@ function NotifBell(){
   return (
     <div className="notifwrap">
       <button className="iconbtn" onClick={()=>setOpen(o=>!o)} aria-label="Nhắc nhở">
-        🔔
+        <Ico n="bell" size={20}/>
         {count>0 && <span className="notifbadge">{count>9?'9+':count}</span>}
       </button>
       {open && <>
@@ -811,7 +827,7 @@ function NotifBell(){
         <div className="notifpanel">
           <div className="notifhead">Nhắc nhở tuần này</div>
           {count===0
-            ? <div className="notifempty">✅ Đang đúng kế hoạch tuần này, cứ giữ nhịp nhé!</div>
+            ? <div className="notifempty">Đang đúng kế hoạch tuần này, cứ giữ nhịp nhé!</div>
             : items.map(it=><button key={it.key} className="notifitem" onClick={goTrain}>{it.text}</button>)}
         </div>
       </>}
@@ -853,13 +869,13 @@ function App(){
     <div className="app">
       <div className="top">
         <div className="brand">
-          <div className="logo">◉</div>
-          <div><b>CueZen</b><small>Giữ tập trung khi đứng bàn</small></div>
+          <div className="logo"><Logo9 size={26}/></div>
+          <div style={{minWidth:0}}><b>CueZen</b></div>
         </div>
-        <div style={{display:'flex',gap:8,alignItems:'center'}}>
-          <button className="resetBtn" onClick={()=>setReset(true)}>⟳ Reset</button>
+        <div className="topacts">
+          <button className="resetBtn" onClick={()=>setReset(true)} aria-label="Reset, lấy lại bình tĩnh"><Ico n="reset" size={16}/>Reset</button>
           <NotifBell/>
-          <button className="iconbtn" onClick={()=>setSettings(true)} aria-label="Cài đặt">⚙️</button>
+          <button className="iconbtn" onClick={()=>setSettings(true)} aria-label="Cài đặt"><Ico n="sliders" size={20}/></button>
         </div>
       </div>
 
@@ -894,6 +910,100 @@ function TabBtn({id,cur,set,ico,lab}){
   return <button className={'tab'+(cur===id?' on':'')} onClick={()=>set(id)}>
     <span className="ico"><IcoTab n={id} size={22}/></span>{lab}
   </button>;
+}
+/* ---------- Bộ biểu tượng nét dùng chung (thay emoji ở nút, chip, tiêu đề, màn trống) ----------
+   Lưới 24×24, nét 1,8 theo màu chữ (currentColor) nên tự đổi theo bộ màu và trạng thái nút.
+   Tên lạ thì trả null, không vẽ gì: thiếu một hình còn hơn vẽ nhầm hình. */
+const _IC={
+  bell:<><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.6 8.5 2.6 8.5H3.4S6 15 6 8.5z"/><path d="M10.2 20.6a2 2 0 0 0 3.6 0"/></>,
+  sliders:<><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></>,
+  reset:<><path d="M3.6 12a8.4 8.4 0 1 0 2.6-6.1L3.6 8.4"/><path d="M3.6 3.6v4.8h4.8"/></>,
+  breathe:<><path d="M12.6 19.4a2.1 2.1 0 1 0 1.4-3.6H3"/><path d="M17.4 8.2a2.6 2.6 0 1 1 2 4.2H3"/><path d="M9.6 4.6a2 2 0 1 1 1.4 3.4H3"/></>,
+  eye:<><path d="M2.4 12S6 5.4 12 5.4 21.6 12 21.6 12 18 18.6 12 18.6 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="3"/></>,
+  quote:<><path d="M20.4 14.6a1.8 1.8 0 0 1-1.8 1.8H8l-4.4 3.8V5.4a1.8 1.8 0 0 1 1.8-1.8h13.2a1.8 1.8 0 0 1 1.8 1.8z"/><path d="M8.6 9.2h6.8M8.6 12.4h4.4"/></>,
+  live:<><circle cx="12" cy="12" r="2.4"/><path d="M16.3 7.7a6 6 0 0 1 0 8.6M7.7 16.3a6 6 0 0 1 0-8.6M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></>,
+  ball:<><circle cx="12" cy="12" r="8.6"/><circle cx="14.2" cy="9.6" r="2"/></>,
+  checklist:<><path d="M3.4 6.6l1.7 1.7 3-3.1M3.4 12.6l1.7 1.7 3-3.1M3.4 18.6l1.7 1.7 3-3.1"/><path d="M11.4 7h9.2M11.4 13h9.2M11.4 19h9.2"/></>,
+  chart:<><path d="M3.6 20h16.8"/><path d="M7 16.4v-5M12 16.4V5.8M17 16.4v-8"/></>,
+  target:<><circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></>,
+  trophy:<><path d="M8 4h8v5.2a4 4 0 0 1-8 0z"/><path d="M8 6H5.2a2.9 2.9 0 0 0 3 4M16 6h2.8a2.9 2.9 0 0 1-3 4"/><path d="M12 13.2v3.6M8.6 20.4h6.8M9.6 16.8h4.8"/></>,
+  route:<><circle cx="6" cy="18.6" r="2.2"/><circle cx="18" cy="5.4" r="2.2"/><path d="M8.2 18.6h8.3a3.4 3.4 0 0 0 0-6.8h-9a3.4 3.4 0 0 1 0-6.4h8.3"/></>,
+  timer:<><circle cx="12" cy="13.4" r="7.6"/><path d="M12 13.4V9.6M9.6 2.8h4.8M18.4 5.6l1.6 1.6"/></>,
+  metro:<><path d="M9.3 3.6h5.4l4.1 16.8H5.2z"/><path d="M12 15.6l4.8-8.8M7.6 15.6h8.8"/></>,
+  book:<><path d="M12 6.8C10.4 5.2 8.2 4.6 4.6 4.6v12.8c3.6 0 5.8.6 7.4 2.2 1.6-1.6 3.8-2.2 7.4-2.2V4.6c-3.6 0-5.8.6-7.4 2.2z"/><path d="M12 6.8v12.8"/></>,
+  cards:<><rect x="3.4" y="7.4" width="12.6" height="13.2" rx="2"/><path d="M8 7.4V5.4a2 2 0 0 1 2-2h8.6a2 2 0 0 1 2 2v9.8a2 2 0 0 1-2 2H16"/></>,
+  history:<><path d="M3.6 12a8.4 8.4 0 1 0 2.6-6.1L3.6 8.4"/><path d="M3.6 3.6v4.8h4.8"/><path d="M12 7.6V12l3 2"/></>,
+  users:<><circle cx="9" cy="8.2" r="3.4"/><path d="M2.8 19.8a6.2 6.2 0 0 1 12.4 0"/><path d="M15.8 4.9a3.4 3.4 0 0 1 0 6.6M17.8 14a6.2 6.2 0 0 1 3.4 5.8"/></>,
+  sparkle:<><path d="M11 3.4l1.8 5.2 5.2 1.8-5.2 1.8L11 17.4l-1.8-5.2L4 10.4l5.2-1.8z"/><path d="M18.4 15.2v5M15.9 17.7h5"/></>,
+  mic:<><rect x="9" y="3" width="6" height="11.4" rx="3"/><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0M12 17.6V21M9 21h6"/></>,
+  compass:<><circle cx="12" cy="12" r="8.8"/><path d="M15.4 8.6l-1.9 4.9-4.9 1.9 1.9-4.9z"/></>,
+  dumbbell:<><path d="M6.6 6.4v11.2M17.4 6.4v11.2M3.6 9v6M20.4 9v6M6.6 12h10.8"/></>,
+  video:<><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.4 9.4v5.2l4.2-2.6z"/></>,
+  star:<><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></>,
+  pin:<><path d="M9.2 3.6h5.6l-.9 5.6 3 3.2H7.1l3-3.2z"/><path d="M12 12.4v8"/></>,
+  plus:<><path d="M12 5.2v13.6M5.2 12h13.6"/></>,
+  trash:<><path d="M4.4 6.8h15.2M9.6 6.8V4.6h4.8v2.2M6.4 6.8l.9 12.6a1.6 1.6 0 0 0 1.6 1.4h6.2a1.6 1.6 0 0 0 1.6-1.4l.9-12.6"/><path d="M10.2 10.8v6M13.8 10.8v6"/></>,
+  play:<><path d="M7.6 4.8v14.4L19 12z" fill="currentColor" stroke="none"/></>,
+  stop:<><rect x="6.4" y="6.4" width="11.2" height="11.2" rx="2" fill="currentColor" stroke="none"/></>,
+  check:<><path d="M4.8 12.6l4.6 4.6 9.8-10.4"/></>,
+  cloud:<><path d="M7 18.4a4.4 4.4 0 0 1-.6-8.8 6 6 0 0 1 11.6 1.6 3.6 3.6 0 0 1-.4 7.2z"/></>,
+  palette:<><path d="M12 3.4a8.6 8.6 0 0 0 0 17.2c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7h2a4.1 4.1 0 0 0 4.1-4.1C20.6 6.6 16.8 3.4 12 3.4z"/><circle cx="7.6" cy="11.6" r="1.1"/><circle cx="10.4" cy="7.6" r="1.1"/><circle cx="15" cy="7.8" r="1.1"/></>,
+  text:<><path d="M4 7V5h11v2M9.5 5v14M7.5 19h4M14 12v-1.4h6.4V12M17.2 10.6V19M15.8 19h2.8"/></>,
+  swap:<><path d="M7 4.4v15.2M3.6 7.8 7 4.4l3.4 3.4M17 19.6V4.4M20.4 16.2 17 19.6l-3.4-3.4"/></>,
+  key:<><circle cx="8" cy="15.4" r="4"/><path d="M10.9 12.6 19.6 4M16.4 7.2l2.4 2.4M14.2 9.4l1.8 1.8"/></>,
+  download:<><path d="M12 4v11M7.4 10.6 12 15.2l4.6-4.6M4.6 19.6h14.8"/></>,
+  warn:<><path d="M10.4 4.4 2.8 17.6a1.8 1.8 0 0 0 1.6 2.7h15.2a1.8 1.8 0 0 0 1.6-2.7L13.6 4.4a1.8 1.8 0 0 0-3.2 0z"/><path d="M12 9.6v4M12 16.8h0"/></>,
+  wrench:<><path d="M14.6 6.2a4.2 4.2 0 0 0 5.2 5.2l-8.6 8.6a2.3 2.3 0 0 1-3.2-3.2l8.6-8.6a4.2 4.2 0 0 0-2-2z"/></>,
+  brain:<><path d="M9.4 4.4a2.8 2.8 0 0 0-2.8 2.8 3 3 0 0 0-2.2 4.8 3 3 0 0 0 1.4 5 2.8 2.8 0 0 0 5.2 1.4V6.6a2.2 2.2 0 0 0-1.6-2.2zM14.6 4.4a2.8 2.8 0 0 1 2.8 2.8 3 3 0 0 1 2.2 4.8 3 3 0 0 1-1.4 5 2.8 2.8 0 0 1-5.2 1.4V6.6a2.2 2.2 0 0 1 1.6-2.2z"/></>,
+  folder:<><path d="M3.6 7.2a1.8 1.8 0 0 1 1.8-1.8h4l2 2.2h7.2a1.8 1.8 0 0 1 1.8 1.8v8.2a1.8 1.8 0 0 1-1.8 1.8H5.4a1.8 1.8 0 0 1-1.8-1.8z"/></>,
+  flag:<><path d="M5.4 20.6V4.2M5.4 4.6h11.8l-2.4 4 2.4 4H5.4"/></>,
+  calendar:<><rect x="3.6" y="5" width="16.8" height="15.4" rx="2.2"/><path d="M3.6 9.8h16.8M8.2 3.2v3.6M15.8 3.2v3.6"/></>,
+  ghost:<><path d="M5.4 20.4V10.8a6.6 6.6 0 0 1 13.2 0v9.6l-2.2-1.6-2.2 1.6-2.2-1.6-2.2 1.6-2.2-1.6z"/><path d="M9.6 10.6h0M14.4 10.6h0"/></>,
+  puzzle:<><path d="M5 8.4h3.2a2 2 0 1 1 3.6 0H15v3.4a2 2 0 1 1 0 3.6V19H5z"/></>,
+  journal:<><path d="M6.4 3.6h11.2a1.4 1.4 0 0 1 1.4 1.4v14a1.4 1.4 0 0 1-1.4 1.4H6.4A1.4 1.4 0 0 1 5 19V5a1.4 1.4 0 0 1 1.4-1.4z"/><path d="M8.8 3.6v16.8M11.6 8.4h4.4M11.6 12h4.4"/></>,
+  pause:<><rect x="6.4" y="5.2" width="3.8" height="13.6" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.8" y="5.2" width="3.8" height="13.6" rx="1.2" fill="currentColor" stroke="none"/></>,
+  volume:<><path d="M4 9.6h3.4L12 5.4v13.2l-4.6-4.2H4z"/><path d="M15.6 9a4.2 4.2 0 0 1 0 6M18.4 6.4a8 8 0 0 1 0 11.2"/></>,
+  mute:<><path d="M4 9.6h3.4L12 5.4v13.2l-4.6-4.2H4z"/><path d="M16 9.6l4.6 4.8M20.6 9.6 16 14.4"/></>,
+  shuffle:<><path d="M3.6 7.2h3.2c4.6 0 5.8 9.6 10.4 9.6h3.2M3.6 16.8h3.2c1.6 0 2.8-1.2 3.6-2.6M14 9.8c.9-1.5 2-2.6 3.2-2.6h3.2"/><path d="M18 4.8l2.4 2.4L18 9.6M18 14.4l2.4 2.4-2.4 2.4"/></>,
+  heart:<><path d="M12 19.8s-7.6-4.4-7.6-10A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.6 2.6c0 5.6-7.6 10-7.6 10z"/></>,
+  thumbup:<><path d="M7.6 10.4v9.2H4.4v-9.2zM7.6 10.4l3.6-6.6a2 2 0 0 1 2.4 2.2l-.6 3.4h5a1.8 1.8 0 0 1 1.8 2.2l-1.4 6.4a1.8 1.8 0 0 1-1.8 1.6H7.6"/></>,
+  thumbdown:<><path d="M16.4 13.6V4.4h3.2v9.2zM16.4 13.6l-3.6 6.6a2 2 0 0 1-2.4-2.2l.6-3.4H6a1.8 1.8 0 0 1-1.8-2.2l1.4-6.4A1.8 1.8 0 0 1 7.4 4.4h9"/></>,
+  dice:<><rect x="4" y="4" width="16" height="16" rx="3.4"/><circle cx="8.6" cy="8.6" r=".9" fill="currentColor"/><circle cx="15.4" cy="15.4" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></>,
+  pencil:<><path d="M15.4 4.6l4 4L8.6 19.4l-4.8.8.8-4.8z"/><path d="M13.2 6.8l4 4"/></>,
+  camera:<><path d="M4.6 7.6h3l1.6-2.4h5.6l1.6 2.4h3a1.6 1.6 0 0 1 1.6 1.6v8.6a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 17.8V9.2a1.6 1.6 0 0 1 1.6-1.6z"/><circle cx="12" cy="13" r="3.4"/></>,
+  x:<><path d="M6.2 6.2l11.6 11.6M17.8 6.2 6.2 17.8"/></>,
+  eyeoff:<><path d="M3.6 3.6l16.8 16.8M10.2 5.6A9.4 9.4 0 0 1 12 5.4c6 0 9.6 6.6 9.6 6.6a16.6 16.6 0 0 1-2.8 3.6M6.4 7.2C3.9 8.9 2.4 12 2.4 12s3.6 6.6 9.6 6.6a9 9 0 0 0 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></>,
+  hand:<><path d="M8.6 12.4V5.6a1.6 1.6 0 0 1 3.2 0v5.6M11.8 10.4V4.4a1.6 1.6 0 0 1 3.2 0v6.4M15 10.8V6.4a1.6 1.6 0 0 1 3.2 0v7.4a6.6 6.6 0 0 1-6.6 6.6h-.8a6.4 6.4 0 0 1-5-2.4L3.6 14.4a1.6 1.6 0 0 1 2.4-2.1l2.6 2.5"/></>,
+  arrow:<><path d="M4.4 12h15.2M13.8 6.2 19.6 12l-5.8 5.8"/></>,
+  scissors:<><circle cx="6.4" cy="6.6" r="2.6"/><circle cx="6.4" cy="17.4" r="2.6"/><path d="M8.6 8.2 20 18M8.6 15.8 20 6"/></>,
+  mappin:<><path d="M12 21s-6.4-5.6-6.4-11a6.4 6.4 0 0 1 12.8 0c0 5.4-6.4 11-6.4 11z"/><circle cx="12" cy="10" r="2.4"/></>,
+  shield:<><path d="M12 3.4l7 2.8v5.4c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6.2z"/></>,
+  upload:<><path d="M12 15.2V4.2M7.4 8.8 12 4.2l4.6 4.6M4.6 19.6h14.8"/></>,
+  chev:<><path d="M9.4 5.6 15.8 12l-6.4 6.4"/></>,
+  minus:<><path d="M5.2 12h13.6"/></>,
+  expand:<><path d="M4.4 9.2V4.4h4.8M19.6 9.2V4.4h-4.8M4.4 14.8v4.8h4.8M19.6 14.8v4.8h-4.8"/></>,
+};
+/* Biểu tượng ngày trong kế hoạch tuần: dữ liệu cũ (nc.weekplan) vẫn lưu emoji, nên đổi lúc vẽ chứ không đổi dữ liệu. */
+const DAY_ICO={'🔧':'wrench','🎯':'target','🎱':'ball','✂️':'scissors','✂':'scissors','📍':'mappin','📌':'pin','🛡️':'shield','🛡':'shield','🏁':'flag'};
+const dayIco=(e)=>DAY_ICO[e]||'target';
+function Ico({n,size,style}){
+  const p=_IC[n]; if(!p) return null;
+  const s=size||18;
+  return <svg className="ico-svg" viewBox="0 0 24 24" width={s} height={s} aria-hidden="true" style={style} {..._sIco}>{p}</svg>;
+}
+/* Dấu nhận diện ở đầu trang: bi số 9 thu nhỏ, cùng hình với biểu tượng app (icon.svg). */
+function Logo9({size}){
+  const s=size||26;
+  return (
+    <svg viewBox="0 0 40 40" width={s} height={s} aria-hidden="true">
+      <defs><clipPath id="cz9"><circle cx="20" cy="20" r="17"/></clipPath></defs>
+      <circle cx="20" cy="20" r="17" fill="#f5f2e9"/>
+      <rect x="0" y="12.4" width="40" height="15.2" fill="#e3b54e" clipPath="url(#cz9)"/>
+      <circle cx="20" cy="20" r="7.4" fill="#f5f2e9"/>
+      <text x="20" y="20" dy="0.36em" textAnchor="middle" fontFamily="'Be Vietnam Pro',Arial,sans-serif" fontWeight="700" fontSize="9.6" fill="#123a2c">9</text>
+      <circle cx="20" cy="20" r="17" fill="none" stroke="rgba(0,0,0,.18)" strokeWidth="1"/>
+    </svg>
+  );
 }
 
 /* ---------- buzz ---------- */
@@ -965,18 +1075,18 @@ function Metronome(){
         <div className="pivot"/>
       </div>
       <div className="bpmbox">
-        <button onClick={()=>setBpm(b=>Math.max(30,b-1))}>－</button>
+        <button onClick={()=>setBpm(b=>Math.max(30,b-1))}><Ico n="minus" size={20}/></button>
         <div className="bpmnum"><b>{bpm}</b><small>BPM</small></div>
-        <button onClick={()=>setBpm(b=>Math.min(120,b+1))}>＋</button>
+        <button onClick={()=>setBpm(b=>Math.min(120,b+1))}><Ico n="plus" size={20}/></button>
       </div>
       <input type="range" min="30" max="120" value={bpm} onChange={e=>setBpm(+e.target.value)}/>
       <div className="presets" style={{justifyContent:'center'}}>
         {[50,55,60,72].map(p=><button key={p} className={'chip'+(bpm===p?' on':'')} onClick={()=>setBpm(p)}>{p}</button>)}
-        <button className="chip" onClick={tap}>👆 Gõ nhịp</button>
+        <button className="chip" onClick={tap}><Ico n="hand" size={16}/>Gõ nhịp</button>
       </div>
       <div className="clockbtns" style={{maxWidth:330}}>
-        <button className="btn acc" onClick={()=>setOn(o=>!o)}>{on?'⏸ Dừng':'▶ Bắt đầu'}</button>
-        <button className="btn ghost" onClick={()=>setSound(s=>!s)}>{sound?'🔊 Tiếng':'🔇 Tắt tiếng'}</button>
+        <button className="btn acc" onClick={()=>setOn(o=>!o)}>{on?<><Ico n="pause" size={16}/>Dừng</>:<><Ico n="play" size={16}/>Bắt đầu</>}</button>
+        <button className="btn ghost" onClick={()=>setSound(s=>!s)}>{sound?<><Ico n="volume" size={16}/>Tiếng</>:<><Ico n="mute" size={16}/>Tắt tiếng</>}</button>
       </div>
       <div className="muted" style={{fontSize:'0.8125rem',textAlign:'center',maxWidth:320,lineHeight:1.5}}>
         Đưa cơ theo tiếng tách để nhịp tay đều và mượt. Chậm (50-60) cho cú chuẩn xác.
@@ -1030,8 +1140,8 @@ function Breathe(){
         {on? <b style={{color:'var(--gold)'}}>{cycles} vòng hoàn thành</b> : 'Làm 3-4 vòng để tay vững trước cú khó.'}
       </div>
       {on
-        ? <button className="btn ghost wide" onClick={stop}>⏹ Dừng</button>
-        : <button className="btn acc wide" onClick={start}>▶ Bắt đầu thở</button>}
+        ? <button className="btn ghost wide" onClick={stop}><Ico n="stop" size={15}/>Dừng</button>
+        : <button className="btn acc wide" onClick={start}><Ico n="play" size={16}/>Bắt đầu thở</button>}
     </div>
   );
 }
@@ -1053,7 +1163,7 @@ function Routine(){
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
         <div className="h">Quy trình trước cú đánh</div>
-        <button className="chip" onClick={()=>setEdit(true)}>✎ Sửa</button>
+        <button className="chip" onClick={()=>setEdit(true)}><Ico n="pencil" size={16}/>Sửa</button>
       </div>
       <div className="steps">
         {steps.map((s,i)=>
@@ -1063,7 +1173,7 @@ function Routine(){
           </div>)}
       </div>
       <div className="rowbtns">
-        <button className="btn acc" onClick={reset}>{allDone?'🎯 Xong! Làm lại':'↺ Lượt mới'}</button>
+        <button className="btn acc" onClick={reset}>{allDone?<><Ico n="target" size={16}/>Xong! Làm lại</>:<><Ico n="reset" size={16}/>Lượt mới</>}</button>
       </div>
       {edit && <RoutineEdit steps={steps} save={(s)=>{setSteps(s);store.set('nc.routine',s);setEdit(false);}}
                 close={()=>setEdit(false)}/>}
@@ -1083,13 +1193,13 @@ function RoutineEdit({steps,save,close}){
           <div key={i} style={{marginBottom:12,paddingBottom:12,borderBottom:'1px solid var(--line)'}}>
             <div className="editrow">
               <input value={s.t} onChange={e=>upd(i,'t',e.target.value)} placeholder="Tên bước"/>
-              <button className="x" onClick={()=>del(i)}>✕</button>
+              <button className="x" onClick={()=>del(i)} aria-label="Xoá bước"><Ico n="x" size={18}/></button>
             </div>
             <div className="editrow"><input value={s.s||''} onChange={e=>upd(i,'s',e.target.value)} placeholder="Ghi chú (tuỳ chọn)"/></div>
           </div>)}
-        <button className="btn ghost wide" onClick={add} style={{marginBottom:10}}>＋ Thêm bước</button>
+        <button className="btn ghost wide" onClick={add} style={{marginBottom:10}}><Ico n="plus" size={16}/>Thêm bước</button>
         <div className="rowbtns">
-          <button className="btn ghost" onClick={()=>{save(DEFAULT_ROUTINE);}}>↺ Mặc định</button>
+          <button className="btn ghost" onClick={()=>{save(DEFAULT_ROUTINE);}}><Ico n="reset" size={16}/>Mặc định</button>
           <button className="btn" onClick={()=>save(list.filter(s=>s.t.trim()))}>Lưu</button>
         </div>
       </div>
@@ -1124,14 +1234,14 @@ function Cue(){
           <div className="tag">{cur.tag}</div>
           <div className="t">{cur.t}</div>
           {/* src: tên bài Kiến thức mà câu này được bôi đen lưu ra — để lần theo lại nguồn. */}
-          {cur.src && <div className="csrc">📚 {cur.src}</div>}
+          {cur.src && <div className="csrc">{cur.src}</div>}
         </div>
-        <div style={{display:'flex',gap:8,marginTop:10}}>
-          <button className="btn ghost" style={{flex:'0 0 auto',color:liked?'var(--gold)':'var(--text)'}} onClick={like}>{liked?'❤️':'🤍'} Thích</button>
-          <button className="btn ghost" style={{flex:'0 0 auto'}} onClick={dislike}>👎 Bỏ câu</button>
-          <button className="btn acc" style={{flex:1}} onClick={next}>🔀 Câu khác</button>
+        <div style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:10}}>
+          <button className="btn ghost" style={{flex:'0 0 auto',color:liked?'var(--gold)':'var(--text)'}} onClick={like}><Ico n="heart" size={16} style={liked?{fill:'currentColor'}:undefined}/>Thích</button>
+          <button className="btn ghost" style={{flex:'0 0 auto'}} onClick={dislike}><Ico n="thumbdown" size={16}/>Bỏ câu</button>
+          <button className="btn acc" style={{flex:'1 0 auto'}} onClick={next}><Ico n="shuffle" size={16}/>Câu khác</button>
         </div>
-        {isCustom && <button className="chip" style={{marginTop:8}} onClick={()=>delCustom(cur.t)}>🗑 Xoá câu của tôi</button>}
+        {isCustom && <button className="chip" style={{marginTop:8}} onClick={()=>delCustom(cur.t)}><Ico n="trash" size={16}/>Xoá câu của tôi</button>}
       </> : (
         <div className="card" style={{padding:18,textAlign:'center'}}>
           <div className="muted" style={{fontSize:'0.875rem',marginBottom:10}}>Bạn đã bỏ hết câu nhắc.</div>
@@ -1144,10 +1254,10 @@ function Cue(){
           <button className="btn acc" style={{flex:'0 0 auto'}} onClick={addCue}>Thêm</button>
         </div>
       ) : (
-        <button className="btn ghost wide" style={{marginTop:10}} onClick={()=>setAddOpen(true)}>＋ Tạo câu nhắc nhở</button>
+        <button className="btn ghost wide" style={{marginTop:10}} onClick={()=>setAddOpen(true)}><Ico n="plus" size={16}/>Tạo câu nhắc nhở</button>
       )}
       {hidden>0 && pool.length>0 && <button className="chip" style={{marginTop:8}} onClick={restore}>↺ Bỏ ẩn {hidden} câu</button>}
-      <div className="muted" style={{fontSize:'0.8125rem',marginTop:8}}>Chạm thẻ để đổi câu · 👎 Bỏ câu là tự ẩn khỏi danh sách.</div>
+      <div className="muted" style={{fontSize:'0.8125rem',marginTop:8}}>Chạm thẻ để đổi câu. Bấm Bỏ câu thì câu đó ẩn khỏi danh sách.</div>
     </div>
   );
 }
@@ -1188,7 +1298,7 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
       } else setAmsg('Lỗi: '+(err.message||'không đăng nhập được'));
     }
     setBusy(false); };
-  const statusTxt={off:'', syncing:'⟳ đang đồng bộ…', synced:'✓ đã đồng bộ', error:'⚠️ lỗi đồng bộ'}[cstatus]||'';
+  const statusTxt={off:'', syncing:'⟳ đang đồng bộ…', synced:'✓ đã đồng bộ', error:'lỗi đồng bộ'}[cstatus]||'';
   const moveTab=(i,dir)=>{ const j=i+dir; if(j<0||j>=order.length) return; const o=order.slice(); const x=o[i]; o[i]=o[j]; o[j]=x; setOrder(o); };
   const exportData=()=>{
     const data={}; KEYS.forEach(k=>{ const v=localStorage.getItem(k); if(v!=null) data[k]=v; });
@@ -1249,7 +1359,7 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
       <div className="sheet" onClick={e=>e.stopPropagation()}>
         <h3>Cài đặt</h3>
         <div className="field">
-          <label>☁️ Đồng bộ đám mây</label>
+          <label>Đồng bộ đám mây</label>
           {!SB_OK
             ? <div className="muted small">Không kết nối được máy chủ đồng bộ (cần Internet).</div>
             : cuser
@@ -1261,12 +1371,12 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
                   </div>
                   <div className="muted" style={{fontSize:'0.71875rem',marginTop:6,lineHeight:1.5}}>Dữ liệu tự lưu lên mây khi bạn thay đổi. Đăng nhập cùng email trên máy khác để dùng chung.</div>
                   {!chOpen
-                    ? <button className="btn ghost" style={{marginTop:8,fontSize:'0.8125rem'}} onClick={()=>{setChOpen(true);setNpMsg('');}}>🔑 Đổi mật khẩu</button>
+                    ? <button className="btn ghost" style={{marginTop:8,fontSize:'0.8125rem'}} onClick={()=>{setChOpen(true);setNpMsg('');}}><Ico n="key" size={16}/>Đổi mật khẩu</button>
                     : <div style={{marginTop:8,padding:10,border:'1px solid var(--line)',borderRadius:11,background:'var(--card2)'}}>
                         <div className="muted small" style={{marginBottom:8}}>Đặt mật khẩu mới cho <b style={{color:'var(--soft)'}}>{cuser.email}</b> (không cần mật khẩu cũ). Dùng mật khẩu mới này để đăng nhập trên điện thoại.</div>
                         <div style={{display:'flex',gap:6,alignItems:'stretch',marginBottom:6}}>
                           <input type={showPass?'text':'password'} value={npass} onChange={e=>setNpass(e.target.value)} placeholder="Mật khẩu mới (≥6 ký tự)" style={{flex:1,minWidth:0}}/>
-                          <button type="button" className="btn ghost" onClick={()=>setShowPass(s=>!s)} style={{padding:'0 12px',fontSize:'1rem'}} aria-label={showPass?'Ẩn mật khẩu':'Hiện mật khẩu'}>{showPass?'🙈':'👁'}</button>
+                          <button type="button" className="btn ghost" onClick={()=>setShowPass(s=>!s)} style={{padding:'0 12px',fontSize:'1rem'}} aria-label={showPass?'Ẩn mật khẩu':'Hiện mật khẩu'}><Ico n={showPass?'eyeoff':'eye'} size={18}/></button>
                         </div>
                         <input type={showPass?'text':'password'} value={npass2} onChange={e=>setNpass2(e.target.value)} placeholder="Nhập lại mật khẩu mới" style={{width:'100%'}}/>
                         <div style={{display:'flex',gap:8,marginTop:8}}>
@@ -1281,24 +1391,24 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
                   <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email" style={{marginBottom:6}}/>
                   <div style={{display:'flex',gap:6,alignItems:'stretch'}}>
                     <input type={showPass?'text':'password'} value={pass} onChange={e=>setPass(e.target.value)} placeholder="Mật khẩu (≥6 ký tự)" style={{flex:1,minWidth:0}}/>
-                    <button type="button" className="btn ghost" onClick={()=>setShowPass(s=>!s)} style={{padding:'0 12px',fontSize:'1rem'}} aria-label={showPass?'Ẩn mật khẩu':'Hiện mật khẩu'}>{showPass?'🙈':'👁'}</button>
+                    <button type="button" className="btn ghost" onClick={()=>setShowPass(s=>!s)} style={{padding:'0 12px',fontSize:'1rem'}} aria-label={showPass?'Ẩn mật khẩu':'Hiện mật khẩu'}><Ico n={showPass?'eyeoff':'eye'} size={18}/></button>
                   </div>
                   <button className="btn acc wide" style={{marginTop:8}} disabled={busy} onClick={doAuth}>{busy?'…':'Đăng nhập / Tạo tài khoản'}</button>
                   {amsg && <div className="muted small" style={{marginTop:6}}>{amsg}</div>}
                 </>}
         </div>
         <div className="field">
-          <label>🎨 Giao diện</label>
+          <label>Giao diện</label>
           <div className="swatches">
             {THEMES.map(t=>
               <div key={t.key} className={'sw'+(theme===t.key?' on':'')}
-                style={{background:`linear-gradient(145deg,${t.c},${t.g})`}}
+                style={{background:`linear-gradient(135deg,${t.c} 0 56%,${t.g} 56% 100%)`}}
                 title={t.name} onClick={()=>setTheme(t.key)}/>)}
           </div>
           <div className="muted" style={{fontSize:'0.75rem',marginTop:6}}>{THEMES.find(t=>t.key===theme)?.name}</div>
         </div>
         <div className="field">
-          <label>🔠 Cỡ chữ</label>
+          <label>Cỡ chữ</label>
           <div className="fsrow">
             {FONT_SIZES.map(f=>
               <button key={f.key} type="button" className={'fsbtn'+(fsize===f.key?' on':'')}
@@ -1313,21 +1423,24 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
             Đổi cỡ chữ cho toàn app. Cỡ đang dùng: <b style={{color:'var(--soft)'}}>{FONT_SIZES.find(f=>f.key===fsize)?.name} ({fsPx(fsize)}px)</b>. Đoạn này to nhỏ theo ngay để bạn xem trước khi đóng.
           </div>
         </div>
-        <div className="field">
-          <label>🔀 Thứ tự tab (thanh dưới)</label>
-          <div className="muted" style={{fontSize:'0.75rem',marginBottom:8}}>Dùng ↑ ↓ để đổi vị trí. Tab đầu danh sách sẽ mở khi vào app.</div>
+        {/* Hai mục sắp xếp (21 dòng) gập trong một ô: mở hết thì bảng Cài đặt dài 3,7 màn hình (đo 18/12/2026). */}
+        <details className="more sortbox">
+        <summary><Ico n="swap" size={18}/>Sắp xếp tab và mục con<Ico n="chev" size={16} style={{marginLeft:'auto'}}/></summary>
+        <div className="field" style={{marginTop:12}}>
+          <label>Thứ tự tab (thanh dưới)</label>
+          <div className="muted" style={{fontSize:'0.75rem',marginBottom:8}}>Dùng nút lên, xuống để đổi vị trí. Tab đầu danh sách sẽ mở khi vào app.</div>
           <div className="reorder">
             {order.map((id,i)=>{ const d=TAB_DEFS.find(t=>t.id===id); if(!d) return null; return (
               <div key={id} className="rrow">
-                <span className="rico">{d.ico}</span>
+                <span className="rico"><IcoTab n={d.id} size={18}/></span>
                 <span className="rlab">{d.lab}</span>
-                <button className="rbtn" disabled={i===0} onClick={()=>moveTab(i,-1)} aria-label="Lên">↑</button>
-                <button className="rbtn" disabled={i===order.length-1} onClick={()=>moveTab(i,1)} aria-label="Xuống">↓</button>
+                <button className="rbtn" disabled={i===0} onClick={()=>moveTab(i,-1)} aria-label="Lên"><Ico n="chev" size={18} style={{transform:'rotate(-90deg)'}}/></button>
+                <button className="rbtn" disabled={i===order.length-1} onClick={()=>moveTab(i,1)} aria-label="Xuống"><Ico n="chev" size={18} style={{transform:'rotate(90deg)'}}/></button>
               </div>); })}
           </div>
         </div>
         <div className="field">
-          <label>🔀 Thứ tự mục con (trong từng tab)</label>
+          <label>Thứ tự mục con (trong từng tab)</label>
           <div className="muted" style={{fontSize:'0.75rem',marginBottom:8}}>Đổi vị trí các mục bên trong mỗi tab. Mục đầu danh sách sẽ mở trước.</div>
           {Object.keys(SEG_DEFS).map(g=>{ const list=segOrderOf(g); const map={}; SEG_DEFS[g].items.forEach(it=>{ map[it[0]]=it[1]; }); return (
             <div key={g} style={{marginBottom:12}}>
@@ -1335,28 +1448,29 @@ function Settings({theme,setTheme,fsize,setFsize,order,setOrder,cuser,cstatus,cl
               <div className="reorder">
                 {list.map((k,i)=>(
                   <div key={k} className="rrow">
-                    <span className="rlab">{map[k]}</span>
-                    <button className="rbtn" disabled={i===0} onClick={()=>moveSeg(g,i,-1)} aria-label="Lên">↑</button>
-                    <button className="rbtn" disabled={i===list.length-1} onClick={()=>moveSeg(g,i,1)} aria-label="Xuống">↓</button>
+                    <span className="rico">{SEG_ICO[k]&&<Ico n={SEG_ICO[k]} size={17}/>}</span><span className="rlab">{map[k]}</span>
+                    <button className="rbtn" disabled={i===0} onClick={()=>moveSeg(g,i,-1)} aria-label="Lên"><Ico n="chev" size={18} style={{transform:'rotate(-90deg)'}}/></button>
+                    <button className="rbtn" disabled={i===list.length-1} onClick={()=>moveSeg(g,i,1)} aria-label="Xuống"><Ico n="chev" size={18} style={{transform:'rotate(90deg)'}}/></button>
                   </div>))}
               </div>
             </div>); })}
         </div>
+        </details>
         <div className="field">
-          <label>💾 Sao lưu dữ liệu</label>
+          <label>Sao lưu dữ liệu</label>
           <div className="muted" style={{fontSize:'0.75rem',marginBottom:8,lineHeight:1.5}}>Dữ liệu lưu trên máy này. Xuất file để giữ an toàn hoặc chuyển sang máy/điện thoại khác.</div>
           <div style={{display:'flex',gap:10}}>
-            <button className="btn ghost" style={{flex:1}} onClick={exportData}>⬇️ Xuất file</button>
-            <button className="btn ghost" style={{flex:1}} onClick={()=>fileRef.current&&fileRef.current.click()}>⬆️ Nhập file</button>
+            <button className="btn ghost" style={{flex:1}} onClick={exportData}><Ico n="download" size={16}/>Xuất file</button>
+            <button className="btn ghost" style={{flex:1}} onClick={()=>fileRef.current&&fileRef.current.click()}><Ico n="upload" size={16}/>Nhập file</button>
           </div>
           <input ref={fileRef} type="file" accept="application/json,.json" style={{display:'none'}} onChange={importData}/>
         </div>
         <div className="field">
-          <label>🎲 Dữ liệu mẫu</label>
+          <label>Dữ liệu mẫu</label>
           <div className="muted" style={{fontSize:'0.75rem',marginBottom:8,lineHeight:1.5}}>Nạp vài trận và thế bi mẫu để xem app hoạt động thế nào. Hoặc xoá sạch để bắt đầu lại.</div>
           <div style={{display:'flex',gap:10}}>
-            <button className="btn ghost" style={{flex:1}} onClick={loadDemo}>🎲 Nạp mẫu</button>
-            <button className="btn ghost" style={{flex:1,color:'var(--danger)'}} onClick={clearAll}>🗑 Xoá toàn bộ</button>
+            <button className="btn ghost" style={{flex:1}} onClick={loadDemo}><Ico n="dice" size={16}/>Nạp mẫu</button>
+            <button className="btn ghost" style={{flex:1,color:'var(--danger)'}} onClick={clearAll}><Ico n="trash" size={16}/>Xoá toàn bộ</button>
           </div>
         </div>
         <div className="muted" style={{fontSize:'0.75rem',lineHeight:1.6,marginTop:8}}>
@@ -1411,14 +1525,14 @@ function LiveTally({onEnd}){
   const ticked=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
-      <div className="h">🔴 Bảng lỗi trận đang đấu</div>
+      <div className="h">Bảng lỗi trận đang đấu</div>
       <div className="tsub">Mỗi lần mắc lỗi, chạm để +1. Cuối trận bấm “Hết trận” để sang Ghi trận (đã điền sẵn lỗi).</div>
       <div className="statstrip" style={{marginTop:8}}>
         <div className="stat"><b style={{color:'var(--warn)'}}>{total}</b><small>lượt lỗi</small></div>
         <div className="stat"><b style={{color:'var(--gold)'}}>{ticked.length}</b><small>loại lỗi</small></div>
-        <div className="stat" style={{justifyContent:'center',display:'flex',alignItems:'center'}}><button className="chip" onClick={clearAll}>🗑 Xoá bảng</button></div>
+        <div className="stat" style={{justifyContent:'center',display:'flex',alignItems:'center'}}><button className="chip" style={{whiteSpace:'nowrap',padding:'6px 10px'}} onClick={clearAll}><Ico n="trash" size={16}/>Xoá bảng</button></div>
       </div>
-      <button className="btn acc wide" style={{margin:'10px 0 4px'}} onClick={()=>onEnd(Object.keys(tally),{...tally})}>🏁 Hết trận → Ghi trận</button>
+      <button className="btn acc wide" style={{margin:'10px 0 4px'}} onClick={()=>onEnd(Object.keys(tally),{...tally})}><Ico n="flag" size={16}/>Hết trận → Ghi trận</button>
       {ticked.length>0 &&
         <div className="card" style={{padding:'12px 14px',marginTop:8}}>
           <div className="drow" style={{marginBottom:6}}><b style={{fontSize:'0.875rem'}}>Đã đánh dấu trận này</b><span className="muted small">chạm − / ＋ để chỉnh</span></div>
@@ -1426,9 +1540,9 @@ function LiveTally({onEnd}){
             <div key={x} className="drow" style={{padding:'6px 0',borderTop:'1px solid var(--line)'}}>
               <span style={{fontSize:'0.8125rem',fontWeight:700,flex:1,minWidth:0}}>{x}</span>
               <div style={{display:'flex',gap:6,alignItems:'center',flex:'none'}}>
-                <button className="chip" style={{minWidth:34,fontSize:'1rem',padding:'5px 0'}} onClick={()=>bump(x,-1)} aria-label={'Bớt '+x}>−</button>
+                <button className="chip" style={{minWidth:44,padding:'5px 0',justifyContent:'center'}} onClick={()=>bump(x,-1)} aria-label={'Bớt '+x}><Ico n="minus" size={20}/></button>
                 <b style={{minWidth:22,textAlign:'center',color:'var(--gold)'}}>{n}</b>
-                <button className="chip" style={{minWidth:34,fontSize:'1rem',padding:'5px 0'}} onClick={()=>bump(x,1)} aria-label={'Thêm '+x}>＋</button>
+                <button className="chip" style={{minWidth:44,padding:'5px 0',justifyContent:'center'}} onClick={()=>bump(x,1)} aria-label={'Thêm '+x}><Ico n="plus" size={20}/></button>
               </div>
             </div>))}
         </div>}
@@ -1444,7 +1558,7 @@ function LiveTally({onEnd}){
           </div>))}
         {other.length>0 &&
           <div style={{marginTop:8}}>
-            <div className="muted small" style={{fontWeight:800,margin:'2px 0 5px'}}>🆕 Khác (tự thêm)</div>
+            <div className="muted small" style={{fontWeight:800,margin:'2px 0 5px'}}>Khác (tự thêm)</div>
             <div className="presets" style={{justifyContent:'flex-start'}}>
               {other.map(x=>{ const n=tally[x]||0; return (
                 <button key={x} className={'chip'+(n>0?' on':'')} onClick={()=>bump(x,1)}>{x}{n>0?' · '+n:''}</button>); })}
@@ -1520,27 +1634,27 @@ function MatchLog(){
 
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-        <div className="h">Nhật ký trận đấu</div>
-        <button className="chip on" onClick={()=>setForm({date:todayStr(),result:'W',game:'10-bi',mistakes:[],feel:3})}>＋ Ghi trận</button>
-      </div>
-
       <Seg val={view2} set={setView2} opts={orderedOpts('log')}/>
+      {/* Thanh mục con đứng đầu như 03 tab kia; nút Ghi trận là nút chính của tab nên tô đặc. */}
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:10}}>
+        <div className="h">Nhật ký trận đấu</div>
+        <button className="btn sm" onClick={()=>setForm({date:todayStr(),result:'W',game:'10-bi',mistakes:[],feel:3})}><Ico n="plus" size={16}/>Ghi trận</button>
+      </div>
 
       {view2==='log' && analysis && (analysis.fresh.length>0||analysis.heavy.length>0||(analysis.detected&&analysis.detected.length>0)) &&
         <div className="card" style={{padding:'12px 14px',marginTop:8,borderColor:'var(--gold)'}}>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-            <b style={{fontSize:'0.875rem'}}>🔎 Phân tích trận vừa ghi</b>
-            <button onClick={()=>setAnalysis(null)} className="xbtn">✕</button>
+            <b style={{fontSize:'0.875rem'}}>Phân tích trận vừa ghi</b>
+            <button onClick={()=>setAnalysis(null)} className="xbtn"><Ico n="x" size={18}/></button>
           </div>
-          {analysis.fresh.length>0 && <div className="small" style={{marginTop:6}}>🆕 <b>Lỗi mới:</b> {analysis.fresh.join(', ')}</div>}
-          {analysis.heavy.length>0 && <div className="small" style={{marginTop:6}}>⚠️ <b>Lặp nhiều, nên tập:</b> {analysis.heavy.join(', ')}</div>}
-          {analysis.detected&&analysis.detected.length>0 && <div className="small" style={{marginTop:6}}>🔎 <b>Tự nhận ra từ ghi chú:</b> {analysis.detected.join(', ')}</div>}
+          {analysis.fresh.length>0 && <div className="small" style={{marginTop:6}}><b>Lỗi mới:</b> {analysis.fresh.join(', ')}</div>}
+          {analysis.heavy.length>0 && <div className="small" style={{marginTop:6}}><b>Lặp nhiều, nên tập:</b> {analysis.heavy.join(', ')}</div>}
+          {analysis.detected&&analysis.detected.length>0 && <div className="small" style={{marginTop:6}}><b>Tự nhận ra từ ghi chú:</b> {analysis.detected.join(', ')}</div>}
           <div className="muted small" style={{marginTop:6}}>Mở tab <b>Rèn luyện → Tổng hợp</b> để xem lỗi và bài tập gợi ý; dựng thế bi khó ở <b>Thi đấu → Điều bi</b>.</div>
         </div>}
 
       {view2==='log' && list.length===0 &&
-        <Empty ico="📓" t="Chưa ghi trận nào"
+        <Empty ico={<Ico n="journal" size={28}/>} t="Chưa ghi trận nào"
           s="Ghi lại kết quả, đối thủ và lỗi mắc phải sau mỗi trận, app tự tổng kết tỉ lệ thắng và lỗi bạn hay lặp."/>}
 
       {view2==='log' && list.length>0 && <>
@@ -1552,7 +1666,7 @@ function MatchLog(){
         </div>
         {top.length>0 &&
           <div className="card" style={{padding:'12px 14px',marginTop:8}}>
-            <div className="h" style={{marginBottom:8}}>⚠️ Lỗi hay mắc nhất</div>
+            <div className="h" style={{marginBottom:8}}>Lỗi hay mắc nhất</div>
             <div className="tags">
               {top.map(([m,c])=><span key={m} className="tag2" style={{color:'var(--warn)',borderColor:'var(--warn)'}}>{m} · {c}×</span>)}
             </div>
@@ -1581,7 +1695,7 @@ function MatchLog(){
                   <div style={{fontWeight:800}}>{m.opp||'Không rõ đối thủ'}{m.score&&<span className="muted" style={{fontWeight:700}}> · {m.score}</span>}</div>
                   <div className="muted" style={{fontSize:'0.75rem',fontWeight:600}}>{fmtDate(m.date)} · {m.game}{m.handicap? ' · '+m.handicap:''}</div>
                 </div>
-                {feel&&<div style={{fontSize:'1.375rem'}}>{feel.e}</div>}
+                {feel&&<FeelMeter v={feel.v}/>}
               </div>
               {(m.mistakes||[]).length>0 &&
                 <div className="tags">{m.mistakes.map(x=><span key={x} className="tag2">{x}</span>)}</div>}
@@ -1593,16 +1707,16 @@ function MatchLog(){
 
       {view2==='opps' && <>
         {opps.length===0
-          ? <Empty ico="🧑‍🤝‍🧑" t="Chưa có đối thủ nào" s="Ghi tên đối thủ trong mỗi trận để xem thành tích đối đầu với từng người."/>
+          ? <Empty ico={<Ico n="users" size={28}/>} t="Chưa có đối thủ nào" s="Ghi tên đối thủ trong mỗi trận để xem thành tích đối đầu với từng người."/>
           : <>
               {opps.length>=2 &&
                 <div className="card" style={{padding:'12px 14px',marginTop:8}}>
-                  <div className="h" style={{marginBottom:8}}>🏆 Tỉ lệ thắng theo đối thủ</div>
+                  <div className="h" style={{marginBottom:8}}>Tỉ lệ thắng theo đối thủ</div>
                   {rankTop.map(o=><Bar key={o.name} label={o.name} right={o.w+'-'+o.l+(o.d?(' ('+o.d+'h)'):'')+' · '+oppWr(o)+'%'} val={o.w} max={o.w+o.l}/>)}
                   {(domin||nemesis) &&
                     <div className="small" style={{marginTop:8,display:'flex',flexWrap:'wrap',gap:'4px 14px'}}>
-                      {domin && <span>😤 Áp đảo: <b style={{color:'var(--ok)'}}>{domin.name}</b> ({oppWr(domin)}%)</span>}
-                      {nemesis && nemesis!==domin && <span>☠️ Khắc tinh: <b style={{color:'var(--danger)'}}>{nemesis.name}</b> ({oppWr(nemesis)}%)</span>}
+                      {domin && <span>Áp đảo: <b style={{color:'var(--ok)'}}>{domin.name}</b> ({oppWr(domin)}%)</span>}
+                      {nemesis && nemesis!==domin && <span>Khắc tinh: <b style={{color:'var(--danger)'}}>{nemesis.name}</b> ({oppWr(nemesis)}%)</span>}
                     </div>}
                   <div className="muted small" style={{marginTop:6}}>Thanh = phần thắng trong các trận có phân định (bỏ hòa).</div>
                 </div>}
@@ -1627,14 +1741,14 @@ function MatchLog(){
                     </div>
                     <div style={{textAlign:'right'}}>
                       <b style={{fontSize:'1.25rem',color:'var(--gold)',display:'block',lineHeight:1}}>{r}%</b>
-                      <small className="muted" style={{fontSize:'0.625rem',fontWeight:700}}>bạn thắng</small>
+                      <small className="muted" style={{fontSize:'0.6875rem',fontWeight:600}}>bạn thắng</small>
                     </div>
                   </div>
                   <div className="hh">
                     <span className="w">{o.w} thắng</span><span className="l">{o.l} thua</span>{o.d>0&&<span className="d">{o.d} hòa</span>}
                   </div>
                   {o.hc &&
-                    <div className="muted" style={{fontSize:'0.78125rem',fontWeight:600}}>🎯 Kèo gần nhất: <b style={{color:'var(--gold)'}}>{o.hc}</b></div>}
+                    <div className="muted" style={{fontSize:'0.78125rem',fontWeight:600}}>Kèo gần nhất: <b style={{color:'var(--gold)'}}>{o.hc}</b></div>}
                   {tm.length>0 &&
                     <div className="tags">{tm.map(([x,c])=><span key={x} className="tag2">{x} · {c}×</span>)}</div>}
                 </div>);
@@ -1756,7 +1870,7 @@ function DieuBiAdvisor(){
                 {o.potRate!=null?<span className={'chip'+(o.potRate>=0.6?' on':'')}>ăn chắc {Math.round(o.potRate*100)}%</span>:null}
                 {o.rails>0?<span className="chip">{o.rails} băng</span>:null}
                 {o.posSpread!=null&&o.posSpread*100>15?<span className="chip">vùng ra bi ~{Math.round(o.posSpread*100)}cm</span>:null}
-                {o.scr>0.5?<span className="chip">⚠ rủi ro lỗ/bi10</span>:null}
+                {o.scr>0.5?<span className="chip"><Ico n="warn" size={16}/>rủi ro lỗ/bi10</span>:null}
               </div>
             </div>
           </div>
@@ -1769,8 +1883,8 @@ function DieuBiSeg(){
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
       <div className="modeseg" style={{alignSelf:'center',margin:'6px 0 2px'}}>
-        <button className={m==='advisor'?'on':''} onClick={()=>setM('advisor')}>🎯 Cố vấn</button>
-        <button className={m==='journal'?'on':''} onClick={()=>setM('journal')}>📓 Nhật ký</button>
+        <button className={m==='advisor'?'on':''} onClick={()=>setM('advisor')}><Ico n="target" size={16}/>Cố vấn</button>
+        <button className={m==='journal'?'on':''} onClick={()=>setM('journal')}><Ico n="journal" size={16}/>Nhật ký</button>
       </div>
       {m==='advisor'?<DieuBiAdvisor/>:<PositionsView/>}
     </div>
@@ -1793,8 +1907,8 @@ function PositionsView(){
           <span className="muted small">{fmtDate(p.date)}</span>
           <div style={{display:'flex',gap:8}}>
             <button className={'chip'+(p.done?' on':'')} onClick={()=>togglePosDone(p.id)}>{p.done?'↩ Tập lại':'✓ Đã tập'}</button>
-            <button className="chip" onClick={()=>setPform(p)}>✎</button>
-            <button className="xbtn" onClick={()=>delPos(p.id)}>✕</button>
+            <button className="chip" onClick={()=>setPform(p)}><Ico n="pencil" size={16}/></button>
+            <button className="xbtn" onClick={()=>delPos(p.id)}><Ico n="x" size={18}/></button>
           </div>
         </div>
       </div>);
@@ -1806,7 +1920,7 @@ function PositionsView(){
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
       <div className="h">Điều bi</div>
-      <button className="btn acc wide" style={{margin:'8px 0 4px'}} onClick={()=>setPform({})}>＋ Thêm tình huống điều bi</button>
+      <button className="btn acc wide" style={{margin:'8px 0 4px'}} onClick={()=>setPform({})}><Ico n="plus" size={16}/>Thêm tình huống điều bi</button>
       <div className="tsub">Dựng lại thế bi bạn điều lỗi. Tập lại được rồi thì tick "Đã tập".</div>
       <div className="poslegend">
         <span><i className="posdot" style={{background:'#f4f1e6'}}/>Bi cái</span>
@@ -1815,15 +1929,15 @@ function PositionsView(){
       </div>
       {todo.length>0 &&
         <div className="card" style={{padding:'12px 14px',marginTop:8}}>
-          <div className="drow" style={{marginBottom:8}}><b style={{fontSize:'0.875rem'}}>📊 Đầu cơ và thế bi còn kém</b><span className="muted small">{todo.length} thế cần tập</span></div>
+          <div className="drow" style={{marginBottom:8}}><b style={{fontSize:'0.875rem'}}>Đầu cơ và thế bi còn kém</b><span className="muted small">{todo.length} thế cần tập</span></div>
           {tipRows.map(([l,n])=>(
             <Bar key={l} label={'Đầu cơ: '+l} right={n+' thế'} val={n} max={tMax}/>))}
         </div>}
       {positions.length===0 &&
-        <Empty ico="🎱" t="Chưa có tình huống nào" s="Bấm nút trên để dựng lại thế bi bạn điều lỗi và rút kinh nghiệm."/>}
+        <Empty ico={<Ico n="ball" size={28}/>} t="Chưa có tình huống nào" s="Bấm nút trên để dựng lại thế bi bạn điều lỗi và rút kinh nghiệm."/>}
       {todo.length>0 && <div className="list">{todo.map(posCard)}</div>}
       {positions.filter(p=>p.done).length>0 && <>
-        <div className="h2">✅ Đã tập ({positions.filter(p=>p.done).length})</div>
+        <div className="h2">Đã tập ({positions.filter(p=>p.done).length})</div>
         <div className="list">{positions.filter(p=>p.done).map(posCard)}</div>
       </>}
       {pform && <PositionEditor init={pform.id?pform:null} onSave={upsertPos} onDel={pform.id?()=>{delPos(pform.id);setPform(null);}:null} close={()=>setPform(null)}/>}
@@ -1853,10 +1967,14 @@ function SummaryView(){
     <div key={m} className="card" style={{padding:'11px 13px'}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:8,marginBottom:4}}><b style={{fontSize:'0.875rem'}}>{m}</b><span className="muted small">{n}×</span></div>
       <div className="mbar" style={{marginBottom:6}}><div style={{width:Math.round(n/mx*100)+'%'}}/></div>
-      {FIX_TIPS[m] && <div className="muted" style={{fontSize:'0.78125rem',lineHeight:1.5}}>💡 {FIX_TIPS[m]}</div>}
+      {FIX_TIPS[m] && <div className="muted" style={{fontSize:'0.78125rem',lineHeight:1.5}}>{FIX_TIPS[m]}</div>}
       {dr.length>0 && <div style={{marginTop:7,display:'flex',flexWrap:'wrap',gap:6,alignItems:'center'}}>
-        <span className="muted small">🎯 Nên tập:</span>
-        {dr.map(name=><span key={name} className="tag2">{name}</span>)}
+        <span className="muted small" style={{display:'inline-flex',alignItems:'center',gap:5}}><Ico n="target" size={15}/>Nên tập:</span>
+        {dr.slice(0,3).map(name=><span key={name} className="tag2">{name}</span>)}
+        {/* Một lỗi có thể khớp hơn 25 bài: chỉ bày 03 bài đầu, còn lại gập trong «+N bài khác» (luật không nhồi thông tin). */}
+        {dr.length>3 && <details className="more"><summary>+{dr.length-3} bài khác</summary>
+          <div style={{display:'flex',flexWrap:'wrap',gap:6,marginTop:6}}>{dr.slice(3).map(name=><span key={name} className="tag2">{name}</span>)}</div>
+        </details>}
       </div>}
     </div>); };
   const empty=!tech.length && !psy.length && !todo.length;
@@ -1865,11 +1983,11 @@ function SummaryView(){
       <div className="h">Tổng hợp từ Nhật ký</div>
       <div className="tsub">Toàn cảnh cần luyện: kỹ thuật, tâm lý và thế bi, rút từ nhật ký của bạn.</div>
       <div className="drow" style={{margin:'8px 0 2px'}}>
-        <span className="muted small">🧾 Phân tích {matches.length} trận · lúc {stamp}</span>
-        <button className="chip" onClick={reAnalyze}>🔄 Phân tích lại</button>
+        <span className="muted small">Phân tích {matches.length} trận · lúc {stamp}</span>
+        <button className="chip" onClick={reAnalyze}><Ico n="reset" size={16}/>Phân tích lại</button>
       </div>
       {empty
-        ? <Empty ico="📊" t="Chưa có dữ liệu" s="Ghi vài trận (kèm lỗi và ghi chú), dựng thế bi ở mục Điều bi, app tự tổng hợp về đây."/>
+        ? <Empty ico={<Ico n="chart" size={28}/>} t="Chưa có dữ liệu" s="Ghi vài trận (kèm lỗi và ghi chú), dựng thế bi ở mục Điều bi, app tự tổng hợp về đây."/>
         : <>
           <div className="statstrip">
             <div className="stat"><b>{tech.reduce((s,r)=>s+r[1],0)}</b><small>lỗi kỹ thuật</small></div>
@@ -1877,19 +1995,19 @@ function SummaryView(){
             <div className="stat"><b style={{color:'var(--gold)'}}>{todo.length}</b><small>thế bi cần tập</small></div>
           </div>
           {tech.length>0 && <>
-            <div className="h2">🔧 Kỹ thuật cần tập</div>
+            <div className="h2">Kỹ thuật cần tập</div>
             <div className="tsub" style={{marginBottom:2}}>Lỗi kỹ thuật hay mắc, kèm cách sửa và bài nên tập.</div>
             <div className="list">{tech.slice(0,8).map(r=>drillRow(r,techMax))}</div>
           </>}
           {psy.length>0 && <>
-            <div className="h2">🧠 Tâm lý cần ổn định</div>
+            <div className="h2">Tâm lý cần ổn định</div>
             <div className="list">{psy.map(r=>drillRow(r,psyMax))}</div>
           </>}
           {todo.length>0 && <>
-            <div className="h2">🎱 Thế bi cần tập ({todo.length})</div>
+            <div className="h2">Thế bi cần tập ({todo.length})</div>
             {tipRows.length>0 &&
               <div className="card" style={{padding:'12px 14px',marginTop:8}}>
-                <div className="drow" style={{marginBottom:8}}><b style={{fontSize:'0.875rem'}}>📊 Đầu cơ còn kém</b><span className="muted small">{todo.length} thế</span></div>
+                <div className="drow" style={{marginBottom:8}}><b style={{fontSize:'0.875rem'}}>Đầu cơ còn kém</b><span className="muted small">{todo.length} thế</span></div>
                 {tipRows.map(([l,n])=>(
                   <Bar key={l} label={'Đầu cơ: '+l} right={n+' thế'} val={n} max={tMax}/>))}
               </div>}
@@ -1901,7 +2019,7 @@ function SummaryView(){
                   <div style={{flex:1,minWidth:0}}>
                     {p.note && <div className="preline" style={{fontSize:'0.8125rem',lineHeight:1.4}}>{p.note}</div>}
                     <div className="muted small" style={{marginTop:3}}>bạn đánh: {p.tip?tipLabel(p.tip):'chưa ghi'} · <span style={{color:'var(--gold)'}}>gợi ý: {tipLabel(sug)}</span></div>
-                    <div className="muted small" style={{marginTop:2}}>{fmtDate(p.date)} · <span style={{color:'var(--accent)'}}>🎱 Điều bi ›</span></div>
+                    <div className="muted small" style={{marginTop:2}}>{fmtDate(p.date)} · <span style={{color:'var(--accent)'}}>Điều bi ›</span></div>
                   </div>
                 </div>); })}
             </div>
@@ -1918,7 +2036,7 @@ function CustomMisAdd({onAdd}){
     <div style={{display:'flex',gap:6,marginTop:6}}>
       <input value={v} onChange={e=>setV(e.target.value)} placeholder="Lỗi khác (tự ghi)…" style={{flex:1,minWidth:0}}
         onKeyDown={e=>{ if(e.key==='Enter'){ e.preventDefault(); add(); } }}/>
-      <button type="button" className="btn ghost" style={{padding:'0 14px',flex:'none'}} onClick={add}>＋ Thêm</button>
+      <button type="button" className="btn ghost" style={{padding:'0 14px',flex:'none'}} onClick={add}><Ico n="plus" size={16}/>Thêm</button>
     </div>
   );
 }
@@ -1986,8 +2104,8 @@ function PositionEditor({init,onSave,onDel,close}){
         </div>
 
         <div className="modeseg" style={{alignSelf:'center',margin:'10px 0 2px',maxWidth:'100%'}}>
-          <button className={mode==='tip'?'on':''} onClick={()=>setMode('tip')}>🎯 Đầu cơ→Đường bi</button>
-          <button className={mode==='path'?'on':''} onClick={()=>setMode('path')}>➡️ Đường bi→Đầu cơ</button>
+          <button className={mode==='tip'?'on':''} onClick={()=>setMode('tip')}><Ico n="target" size={16}/>Đầu cơ→Đường bi</button>
+          <button className={mode==='path'?'on':''} onClick={()=>setMode('path')}><Ico n="arrow" size={16}/>Đường bi→Đầu cơ</button>
         </div>
 
         <div className="field" style={{alignItems:'center',marginTop:6}}>
@@ -2012,7 +2130,7 @@ function PositionEditor({init,onSave,onDel,close}){
         <div className="field"><label>Ghi chú (điều bi sai chỗ nào, nên đánh thế nào)</label>
           <textarea rows="3" value={note} onChange={e=>setNote(e.target.value)} placeholder="Ví dụ: định ra giữa bàn nhưng bi cái đi quá, kẹt sau bi 10..."/></div>
         <div className="rowbtns">
-          {onDel && <button className="btn ghost" onClick={onDel} style={{color:'var(--danger)',flex:'0 0 auto'}}>🗑 Xoá</button>}
+          {onDel && <button className="btn ghost" onClick={onDel} style={{color:'var(--danger)',flex:'0 0 auto'}}><Ico n="trash" size={16}/>Xoá</button>}
           <button className="btn" onClick={()=>onSave({...(init||{}),cue,obj,nxt,tip:effTip,power:effPower,note:note.trim()})}>Lưu</button>
         </div>
       </div>
@@ -2077,12 +2195,12 @@ function MatchForm({init,names,lastHc,onSave,onDel,close}){
                 </div></div>
               <div className="field"><label>Tỉ số trận 2 (tuỳ ý)</label>
                 <input value={m.score2} onChange={e=>set('score2',e.target.value)} placeholder="Ví dụ: 5-4"/></div>
-              <button type="button" className="chip" style={{alignSelf:'flex-start',marginBottom:8}} onClick={()=>setTwo(false)}>✕ Bỏ trận 2</button>
+              <button type="button" className="chip" style={{alignSelf:'flex-start',marginBottom:8}} onClick={()=>setTwo(false)}><Ico n="x" size={16}/>Bỏ trận 2</button>
             </>
-          : <button type="button" className="chip" style={{alignSelf:'flex-start',marginBottom:8}} onClick={enableTwo}>＋ Ghi thêm trận 2 (cùng đối thủ)</button>)}
+          : <button type="button" className="chip" style={{alignSelf:'flex-start',marginBottom:8}} onClick={enableTwo}><Ico n="plus" size={16}/>Ghi thêm trận 2 (cùng đối thủ)</button>)}
         <div className="field"><label>Phong độ của bạn</label>
-          <div className="presets" style={{justifyContent:'flex-start'}}>
-            {FEELS.map(f=><button key={f.v} className={'chip'+(m.feel===f.v?' on':'')} style={{fontSize:'1.1875rem'}} onClick={()=>set('feel',f.v)}>{f.e}</button>)}
+          <div className="feelrow">
+            {FEELS.map(f=><button key={f.v} type="button" className={'chip'+(m.feel===f.v?' on':'')} onClick={()=>set('feel',f.v)} aria-pressed={m.feel===f.v}>{f.t}</button>)}
           </div></div>
         <div className="field"><label>Lỗi mắc phải (chọn nhiều){!init.id&&two?', chung cả 2 trận':''}</label>
           <div className="presets" style={{justifyContent:'flex-start'}}>
@@ -2093,7 +2211,7 @@ function MatchForm({init,names,lastHc,onSave,onDel,close}){
           <textarea rows="4" value={m.note} onChange={e=>set('note',e.target.value)}
             placeholder="Rút ra điều gì cho lần sau? Có thể xuống dòng, ghi nhiều ý."/></div>
         <div className="rowbtns">
-          {init.id && <button className="btn ghost" onClick={()=>onDel(init.id)} style={{color:'var(--danger)',flex:'0 0 auto'}}>🗑 Xoá</button>}
+          {init.id && <button className="btn ghost" onClick={()=>onDel(init.id)} style={{color:'var(--danger)',flex:'0 0 auto'}}><Ico n="trash" size={16}/>Xoá</button>}
           <button className="btn" onClick={submit}>{!init.id&&two?'Lưu 2 trận':'Lưu'}</button>
         </div>
       </div>
@@ -2933,14 +3051,13 @@ function DrillCard({d,recs,onScore,onDelete,onEdit,onArchive,archived}){
   return (
     <div className="card drillC">
       <div className="drillH" onClick={()=>setOpen(o=>!o)}>
-        <span className="catpill" style={{border:'1px solid '+cat.c,color:cat.c}}>{cat.t}{d.custom?' ✎':''}</span>
-        <div className="dn"><b>{d.name}</b><small>Mục tiêu {d.target} · đã tập {recs.length} lần</small></div>
+        <div className="dn"><span className="catpill" style={{'--cc':cat.c}}>{cat.t}{d.custom?' ✎':''}</span><b>{d.name}</b><small>Mục tiêu {d.target} · đã tập {recs.length} lần</small></div>
         <div className="sc">{last
           ? <><b>{last.score}/{d.max}</b><small>gần nhất</small></>
           : <span className="muted small">chưa tập</span>}</div>
-        {onEdit && <button className="chip" onClick={(e)=>{e.stopPropagation();onEdit();}} style={{marginLeft:6,flex:'none'}}>✎</button>}
+        {onEdit && <button className="chip" onClick={(e)=>{e.stopPropagation();onEdit();}} style={{marginLeft:6,flex:'none'}}><Ico n="pencil" size={16}/></button>}
         {onArchive && <button className="archbtn" title={archived?'Bỏ lưu trữ':'Lưu trữ bài này'} aria-label={archived?'Bỏ lưu trữ':'Lưu trữ bài này'} onClick={(e)=>{e.stopPropagation();onArchive();}} style={{marginLeft:4}}>{archived?<IconUnarchive/>:<IconArchive/>}</button>}
-        {onDelete && <button className="xbtn" title="Xoá bài này" aria-label="Xoá bài này" onClick={(e)=>{e.stopPropagation();onDelete();}} style={{marginLeft:4}}>✕</button>}
+        {onDelete && <button className="xbtn" title="Xoá bài này" aria-label="Xoá bài này" onClick={(e)=>{e.stopPropagation();onDelete();}} style={{marginLeft:4}}><Ico n="x" size={18}/></button>}
       </div>
       {open &&
         <div className="drillB">
@@ -2959,7 +3076,7 @@ function DrillCard({d,recs,onScore,onDelete,onEdit,onArchive,archived}){
               {best!=null && <span>Tốt nhất <b>{best}/{d.max}</b></span>}
               {vals.length>=2 && <span style={{display:'flex',alignItems:'center',gap:6}}>Tiến bộ <Spark vals={vals}/></span>}
             </div>}
-          <button className="btn acc sm" style={{alignSelf:'flex-start'}} onClick={()=>onScore(d)}>＋ Ghi điểm buổi tập</button>
+          <button className="btn acc sm" style={{alignSelf:'flex-start'}} onClick={()=>onScore(d)}><Ico n="plus" size={16}/>Ghi điểm buổi tập</button>
         </div>}
     </div>
   );
@@ -2973,9 +3090,9 @@ function ScoreModal({d,onSave,close}){
         <h3>{d.name}</h3>
         <div className="muted small" style={{margin:'-8px 0 6px'}}>{d.scoring} · mục tiêu {d.target}</div>
         <div className="stepper">
-          <button onClick={()=>setScore(s=>Math.max(0,s-1))} aria-label="Giảm">－</button>
+          <button onClick={()=>setScore(s=>Math.max(0,s-1))} aria-label="Giảm"><Ico n="minus" size={20}/></button>
           <div className="sv">{score}<small>trên {d.max}</small></div>
-          <button onClick={()=>setScore(s=>Math.min(d.max,s+1))} aria-label="Tăng">＋</button>
+          <button onClick={()=>setScore(s=>Math.min(d.max,s+1))} aria-label="Tăng"><Ico n="plus" size={20}/></button>
         </div>
         <input type="range" min="0" max={d.max} value={score} onChange={e=>setScore(+e.target.value)}
           style={{width:'100%',accentColor:'var(--gold)',margin:'6px 0 14px'}}/>
@@ -3001,7 +3118,7 @@ function SessionBuilder({init,drills,weakKeys,onSave,onDel,close}){
         <div className="field"><label>Ngày tập</label>
           <input type="date" value={date} onChange={e=>setDate(e.target.value)}/></div>
         {(weakKeys&&weakKeys.length>0) &&
-          <button className="btn ghost wide" style={{marginBottom:10}} onClick={addWeak}>🎯 Thêm bài theo điểm yếu của tôi</button>}
+          <button className="btn ghost wide" style={{marginBottom:10}} onClick={addWeak}><Ico n="target" size={16}/>Thêm bài theo điểm yếu của tôi</button>}
         <div className="field"><label>Chọn bài tập ({keys.length})</label>
           {Object.entries(DRILL_CATS).map(([ck,cv])=>{ const ds=drills.filter(d=>d.cat===ck); if(!ds.length) return null; return (
             <div key={ck} style={{marginBottom:6}}>
@@ -3012,7 +3129,7 @@ function SessionBuilder({init,drills,weakKeys,onSave,onDel,close}){
             </div>); })}
         </div>
         <div className="rowbtns">
-          {onDel && <button className="btn ghost" onClick={onDel} style={{color:'var(--danger)',flex:'0 0 auto'}}>🗑 Xoá</button>}
+          {onDel && <button className="btn ghost" onClick={onDel} style={{color:'var(--danger)',flex:'0 0 auto'}}><Ico n="trash" size={16}/>Xoá</button>}
           <button className="btn" onClick={()=>{ if(!keys.length) return; onSave({...(init||{}),name:name.trim()||'Buổi tập',date,drills:keys}); }}>Lưu buổi tập</button>
         </div>
       </div>
@@ -3056,7 +3173,7 @@ function DrillBuilder({init,onSave,close}){
         <div className="ghostform" style={{justifyContent:'center',marginTop:8}}>
           <button className="chip" onClick={rmBall} disabled={!balls.length}>－ Bớt bi</button>
           <span className="muted small">{balls.length} bi + bi cái</span>
-          <button className="chip" onClick={addBall} disabled={balls.length>=15}>＋ Thêm bi</button>
+          <button className="chip" onClick={addBall} disabled={balls.length>=15}><Ico n="plus" size={16}/>Thêm bi</button>
         </div>
         <div className="field" style={{marginTop:8}}><label>Tên bài tập</label>
           <input value={name} onChange={e=>setName(e.target.value)} placeholder="Ví dụ: Chạy 6 bi vị trí"/></div>
@@ -3116,7 +3233,7 @@ function ProblemBuilder({init,onSave,close}){
         <div className="ghostform" style={{justifyContent:'center',marginTop:8}}>
           <button className="chip" onClick={rmBall} disabled={!balls.length}>－ Bớt bi</button>
           <span className="muted small">{balls.length} bi + bi cái</span>
-          <button className="chip" onClick={addBall} disabled={balls.length>=15}>＋ Thêm bi</button>
+          <button className="chip" onClick={addBall} disabled={balls.length>=15}><Ico n="plus" size={16}/>Thêm bi</button>
         </div>
         <div className="field" style={{marginTop:8}}><label>Tên tình huống</label>
           <input value={name} onChange={e=>setName(e.target.value)} placeholder="Ví dụ: Bi kẹt góc"/></div>
@@ -3301,7 +3418,7 @@ function RunoutCoach(){
                 {s.isCombo ? <TipFace tip={{x:s.bx,y:-s.by}}/> : <TipFace tip={s.last?null:{x:s.bx,y:-s.by}}/>}
                 <div style={{flex:1,minWidth:0,fontSize:'0.8125rem',lineHeight:1.4}}>
                   {s.isCombo
-                    ? <><b>🎯 Bi {s.n} {s.comboMode==='combo'?'combo bi '+s.comboBn:'gãi bi '+s.comboBn} → lỗ {RN_PK[s.pk]}</b> · đầu cơ {tipLabel({x:s.bx,y:-s.by})}<br/><span className="muted">{s.comboMode==='combo'?'kẹt → đẩy bi '+s.comboBn+' vào lỗ (dọn chắn), bi '+s.n+' bắn tiếp':'kẹt → gãi (carom) ăn bi '+s.n} · lực {s.speed<2.3?'vừa':'chắc'}</span></>
+                    ? <><b>Bi {s.n} {s.comboMode==='combo'?'combo bi '+s.comboBn:'gãi bi '+s.comboBn} → lỗ {RN_PK[s.pk]}</b> · đầu cơ {tipLabel({x:s.bx,y:-s.by})}<br/><span className="muted">{s.comboMode==='combo'?'kẹt → đẩy bi '+s.comboBn+' vào lỗ (dọn chắn), bi '+s.n+' bắn tiếp':'kẹt → gãi (carom) ăn bi '+s.n} · lực {s.speed<2.3?'vừa':'chắc'}</span></>
                     : s.last
                     ? <b>Bi {s.n} (cuối) → lỗ {RN_PK[s.pk]}. Bắn vào là xong ván.</b>
                     : <><b>Bi {s.n} → lỗ {RN_PK[s.pk]}</b> · đầu cơ {tipLabel({x:s.bx,y:-s.by})}<br/><span className="muted">lực {s.speed<1.3?'nhẹ':s.speed<2.3?'vừa':'chắc'}{s.rails>0?' · '+s.rails+' băng':''} · ra bi cho bi {s.n+1}</span></>}
@@ -3310,17 +3427,17 @@ function RunoutCoach(){
         </div>))}
     </div>
   );
-  const boardEl=(dia)=>(<div className="rnboardwrap"><CoachTable dia={dia} photo={photo} cls="rnboard"/>{busy&&<div className="dbspin-wrap"><div className="ncspin"/></div>}<button className="rnfull" onClick={()=>setFull(true)} title="Toàn màn hình">⛶</button></div>);
+  const boardEl=(dia)=>(<div className="rnboardwrap"><CoachTable dia={dia} photo={photo} cls="rnboard"/>{busy&&<div className="dbspin-wrap"><div className="ncspin"/></div>}<button className="rnfull" onClick={()=>setFull(true)} title="Toàn màn hình" aria-label="Xem bàn toàn màn hình"><Ico n="expand" size={20}/></button></div>);
   const clr=steps.filter(s=>!s.potFail).length, stuck=steps.some(s=>s.potFail);
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
       <div className="h">Hướng dẫn dọn bàn</div>
       <div className="tsub">Tự tạo thế 9/10-bi hoặc tự đặt bi → app tính <b>thứ tự dọn bàn</b>, mỗi viên vào <b>lỗ nào</b>, <b>đầu cơ · lực</b> và <b>đường bi cái</b> (né mọi bi, nối vị trí sang cú sau), giống mục Điều bi.</div>
       <div className="presets" style={{justifyContent:'flex-start'}}>
-        <button className="chip" onClick={()=>newRack(9)}>🎲 9-bi</button>
-        <button className="chip" onClick={()=>newRack(10)}>🎲 10-bi</button>
-        <button className="chip" onClick={startEdit}>✍️ Tự đặt</button>
-        <button className="chip" onClick={()=>fileRef.current&&fileRef.current.click()}>📷 Từ ảnh</button>
+        <button className="chip" onClick={()=>newRack(9)}><Ico n="dice" size={16}/>9-bi</button>
+        <button className="chip" onClick={()=>newRack(10)}><Ico n="dice" size={16}/>10-bi</button>
+        <button className="chip" onClick={startEdit}><Ico n="pencil" size={16}/>Tự đặt</button>
+        <button className="chip" onClick={()=>fileRef.current&&fileRef.current.click()}><Ico n="camera" size={16}/>Từ ảnh</button>
         <input ref={fileRef} type="file" accept="image/*" style={{display:'none'}} onChange={onFile}/>
       </div>
       {edit
@@ -3328,7 +3445,7 @@ function RunoutCoach(){
             <div className="tsub" style={{marginTop:0}}>Chạm bàn để đặt <b>bi cái</b> trước, rồi lần lượt <b>bi 1 → N</b>. Chạm vào bi để xoá.{photo?' (đang có ảnh nền)':''}</div>
             <CoachTable dia={editDia} photo={photo} onClick={onPlace}/>
             <div className="presets" style={{justifyContent:'flex-start',marginTop:8}}>
-              <button className="btn acc sm" onClick={finishEdit}>✅ Dùng thế này</button>
+              <button className="btn acc sm" onClick={finishEdit}><Ico n="check" size={16}/>Dùng thế này</button>
               <button className="chip" onClick={()=>{setPcue(null);setPballs([]);}}>Xoá hết</button>
               <button className="chip" onClick={()=>{setEdit(false);setPhoto(null);}}>Huỷ</button>
             </div>
@@ -3336,14 +3453,14 @@ function RunoutCoach(){
           </div>
         : <>
             <div className="presets" style={{justifyContent:'flex-start',marginTop:2}}>
-              <button className={'chip'+(mode==='guide'?' on':'')} onClick={()=>setMode('guide')}>📖 Hướng dẫn</button>
-              <button className={'chip'+(mode==='quiz'?' on':'')} onClick={startQuiz}>🎯 Luyện</button>
+              <button className={'chip'+(mode==='guide'?' on':'')} onClick={()=>setMode('guide')}><Ico n="book" size={16}/>Hướng dẫn</button>
+              <button className={'chip'+(mode==='quiz'?' on':'')} onClick={startQuiz}><Ico n="target" size={16}/>Luyện</button>
             </div>
             {planning
               ? <>
                   {boardEl(mainDia)}
                   <div className="tsub">Nhìn thế bi, lập bản đồ dọn cả bàn trong đầu (thứ tự + đầu cơ từng viên). Xong thì bấm.</div>
-                  <button className="btn acc wide" style={{marginTop:6}} onClick={reveal}>✅ Đã có bản đồ</button>
+                  <button className="btn acc wide" style={{marginTop:6}} onClick={reveal}><Ico n="check" size={16}/>Đã có bản đồ</button>
                 </>
               : <>
                   {mode==='quiz' &&
@@ -3354,10 +3471,10 @@ function RunoutCoach(){
                     </div>}
                   {boardEl(mainDia)}
                   <div className="presets" style={{justifyContent:'flex-start',marginTop:6}}>
-                    <button className={'chip'+(shot===-1?' on':'')} onClick={()=>setShot(-1)}>🗺️ Tổng quan</button>
+                    <button className={'chip'+(shot===-1?' on':'')} onClick={()=>setShot(-1)}><Ico n="route" size={16}/>Tổng quan</button>
                     <button className="chip" onClick={()=>setShot(Math.max(0,shot-1))}>‹ Cú trước</button>
                     <button className="chip" onClick={()=>setShot(Math.min(steps.length-1,(shot<0?0:shot)+1))}>Cú sau ›</button>
-                    <button className="chip" title="Chép toạ độ để báo lỗi" onClick={(e)=>{const t=e.currentTarget,o=t.textContent;try{navigator.clipboard.writeText(dbgPos());t.textContent='✓ Đã chép';}catch(err){t.textContent='(lỗi chép)';}setTimeout(()=>{t.textContent=o;},1500);}}>📋 Chép vị trí</button>
+                    <button className="chip" title="Chép toạ độ để báo lỗi" onClick={(e)=>{const t=e.currentTarget,o=t.textContent;try{navigator.clipboard.writeText(dbgPos());t.textContent='✓ Đã chép';}catch(err){t.textContent='(lỗi chép)';}setTimeout(()=>{t.textContent=o;},1500);}}>Chép vị trí</button>
                   </div>
                   {false && nZones>0 && computeAlt && <span/>}{/* bấm-mới-tính tạm ẩn (đang chỉnh độ tin cậy worker); vùng để bi ②③ vẫn hiện trên bàn */}
                   {shot>=0 && steps[shot] && !steps[shot].potFail && dispStep &&
@@ -3365,7 +3482,7 @@ function RunoutCoach(){
                       {!dispStep.last && <TipFace tip={{x:dispStep.bx,y:-dispStep.by}} size={78}/>}
                       {dispStep.last && dispStep.isCombo && <TipFace tip={{x:dispStep.bx,y:-dispStep.by}} size={78}/>}
                       <div className="rncurinfo">
-                        <div className="rncurhead"><span className="rnnum">{dispStep.n}</span><b>{dispStep.isCombo?('🎯 Bi '+dispStep.n+(dispStep.comboMode==='combo'?' combo bi ':' gãi bi ')+dispStep.comboBn+' → lỗ '+RN_PK[dispStep.pk]):('Bi '+dispStep.n+' → lỗ '+RN_PK[dispStep.pk])}</b></div>
+                        <div className="rncurhead"><span className="rnnum">{dispStep.n}</span><b>{dispStep.isCombo?('Bi '+dispStep.n+(dispStep.comboMode==='combo'?' combo bi ':' gãi bi ')+dispStep.comboBn+' → lỗ '+RN_PK[dispStep.pk]):('Bi '+dispStep.n+' → lỗ '+RN_PK[dispStep.pk])}</b></div>
                         {dispStep.isCombo
                           ? (dispStep.comboMode==='combo'
                             ? <div style={{marginTop:3}}><b>Combo dọn chắn</b>: bi {dispStep.comboBn} đang cản, đánh bi {dispStep.n} đẩy bi {dispStep.comboBn} vào lỗ {RN_PK[dispStep.pk]} · đầu cơ <b>{tipLabel({x:dispStep.bx,y:-dispStep.by})}</b> · lực {dispStep.speed<2.3?'vừa':'chắc'}<br/><span className="muted">hợp lệ (chạm bi {dispStep.n} trước) · dọn xong bi {dispStep.n} thông → bắn tiếp</span></div>
@@ -3375,13 +3492,13 @@ function RunoutCoach(){
                           : <div style={{marginTop:3}}>đầu cơ <b>{tipLabel({x:dispStep.bx,y:-dispStep.by})}</b> · lực {dispStep.speed<1.3?'nhẹ':dispStep.speed<2.3?'vừa':'chắc'}{dispStep.rails>0?' · '+dispStep.rails+' băng':''}<br/><span className="muted">ra bi cho bi {dispStep.n+1}{dispStep.leaveAlts&&dispStep.leaveAlts.length?(' · '+(dispStep.leaveAlts.length+1)+' cách điều, vùng xanh ②'+(dispStep.leaveAlts.length>1?'③':'')+' là chỗ để bi khác'):''}</span></div>}
                       </div>
                     </div>}
-                  <div className="muted small" style={{marginTop:6}}>{busy?'⏳ Đang tính lộ trình (né mọi bi)…':(stuck?('⚠ Lộ trình dừng ở cú '+(clr+1)+': kẹt, cần đánh thủ'):('✓ Lộ trình sạch '+clr+' bi'))}</div>
+                  <div className="muted small" style={{marginTop:6}}>{busy?'Đang tính lộ trình (né mọi bi)…':(stuck?('⚠ Lộ trình dừng ở cú '+(clr+1)+': kẹt, cần đánh thủ'):('✓ Lộ trình sạch '+clr+' bi'))}</div>
                   <div className="tsub" style={{marginTop:4}}>{mode==='quiz'?'Đối chiếu với bản đồ của bạn. Chạm từng cú để xem trên bàn:':'Chạm từng cú để xem đường bi trên bàn:'}</div>
                   <StepList/>
                   {mode==='quiz' &&
                     <div className="presets" style={{justifyContent:'flex-start',marginTop:8}}>
-                      <button className="btn acc sm" onClick={()=>score(true)}>👍 Khớp</button>
-                      <button className="chip" onClick={()=>score(false)}>👎 Chưa khớp</button>
+                      <button className="btn acc sm" onClick={()=>score(true)}><Ico n="thumbup" size={16}/>Khớp</button>
+                      <button className="chip" onClick={()=>score(false)}><Ico n="thumbdown" size={16}/>Chưa khớp</button>
                       <button className="chip" onClick={()=>newRack(layout.game)}>Thế khác →</button>
                     </div>}
                 </>}
@@ -3395,15 +3512,15 @@ function RunoutCoach(){
         {shot>=0 && steps[shot] && steps[shot].isCombo &&
           <div className="rntipfs" onClick={e=>e.stopPropagation()}>
             <TipFace tip={{x:steps[shot].bx,y:-steps[shot].by}} size={186}/>
-            <div className="rntiplbl">🎯 {steps[shot].comboMode==='combo'?'Combo dọn chắn':'Gãi bi'}<br/>Bi {steps[shot].n} {steps[shot].comboMode==='combo'?'combo bi '+steps[shot].comboBn:'gãi bi '+steps[shot].comboBn} → lỗ {RN_PK[steps[shot].pk]}<br/>đầu cơ {tipLabel({x:steps[shot].bx,y:-steps[shot].by})}<br/><small>lực {steps[shot].speed<2.3?'vừa':'chắc'} · {steps[shot].comboMode==='combo'?'dọn chắn, bắn tiếp':'ăn bi kẹt'}</small></div>
+            <div className="rntiplbl">{steps[shot].comboMode==='combo'?'Combo dọn chắn':'Gãi bi'}<br/>Bi {steps[shot].n} {steps[shot].comboMode==='combo'?'combo bi '+steps[shot].comboBn:'gãi bi '+steps[shot].comboBn} → lỗ {RN_PK[steps[shot].pk]}<br/>đầu cơ {tipLabel({x:steps[shot].bx,y:-steps[shot].by})}<br/><small>lực {steps[shot].speed<2.3?'vừa':'chắc'} · {steps[shot].comboMode==='combo'?'dọn chắn, bắn tiếp':'ăn bi kẹt'}</small></div>
           </div>}
         <div className="rnfullinner" onClick={e=>e.stopPropagation()}>
           <CoachTable dia={mainDia} photo={photo} cls="rnfulltable"/>
           <div className="presets" style={{justifyContent:'center',marginTop:8}}>
-            <button className={'chip'+(shot===-1?' on':'')} onClick={()=>setShot(-1)}>🗺️ Tổng quan</button>
+            <button className={'chip'+(shot===-1?' on':'')} onClick={()=>setShot(-1)}><Ico n="route" size={16}/>Tổng quan</button>
             <button className="chip" onClick={()=>setShot(Math.max(0,shot-1))}>‹ Trước</button>
             <button className="chip" onClick={()=>setShot(Math.min(steps.length-1,(shot<0?0:shot)+1))}>Sau ›</button>
-            <button className="btn acc sm" onClick={()=>setFull(false)}>✕ Đóng</button>
+            <button className="btn acc sm" onClick={()=>setFull(false)}><Ico n="x" size={16}/>Đóng</button>
           </div>
           {shot>=0 && steps[shot] && !steps[shot].potFail && <div className="tsub" style={{textAlign:'center',marginTop:6}}>Cú {steps[shot].n}: {steps[shot].last?('bi cuối → lỗ '+RN_PK[steps[shot].pk]):('lỗ '+RN_PK[steps[shot].pk]+' · đầu cơ '+tipLabel({x:steps[shot].bx,y:-steps[shot].by})+' · lực '+(steps[shot].speed<1.3?'nhẹ':steps[shot].speed<2.3?'vừa':'chắc'))}</div>}
         </div>
@@ -3416,7 +3533,8 @@ function Training(){
   const [recs,setRecs]=useState(()=>store.get('nc.training',[]));     // {id,date,drill,score,max,note}
   const [ghost,setGhost]=useState(()=>store.get('nc.ghost',[]));      // {id,date,game,won}
   const [scoring,setScoring]=useState(null);
-  const [cat,setCat]=useState('all');
+  const [cat,setCat]=useState(null);   // null = thư viện gập, 'all' = mọi bài, còn lại = khoá nhóm trong DRILL_GROUPS
+  const [probOpen,setProbOpen]=useState(false);
   const [tseg,setTseg]=useState(orderedOpts('train')[0][0]);
   const [plans,setPlans]=useState(()=>store.get('nc.plans',[]));   // buổi tập tự thiết kế
   const [builder,setBuilder]=useState(null);                       // null | {} | bản ghi
@@ -3498,7 +3616,8 @@ function Training(){
   // Buổi hôm nay = đúng ngày tương ứng trong kế hoạch tuần
   const plan=(todayDay.keys||[]).map(k=>({d:drillOf(k),role:todayDay.sub})).filter(x=>x.d);
 
-  const lib=cat==='all'? allDrills : allDrills.filter(d=>d.cat===cat);
+  const libGroup=DRILL_GROUPS.find(g=>g.k===cat);
+  const lib=cat==='all'? allDrills : libGroup? allDrills.filter(d=>libGroup.cats.includes(d.cat)) : [];
   const g20=ghost.slice(0,20), gw=g20.filter(x=>x.won).length;
   const grate=g20.length? Math.round(gw/g20.length*100):null;
 
@@ -3537,7 +3656,7 @@ function Training(){
         </div>}
 
       {(perfVals.length>=2 || winVals.length>=2) && <>
-        <div className="h2">📈 Tiến bộ</div>
+        <div className="h2">Tiến bộ</div>
         {perfVals.length>=2 &&
           <div className="card" style={{padding:'12px 14px',marginTop:8}}>
             <div className="chartcap"><span><b>Điểm phong độ</b> theo lượt chấm</span><span>hiện <b>{perfVals[perfVals.length-1]}</b>/100</span></div>
@@ -3550,12 +3669,12 @@ function Training(){
           </div>}
       </>}
 
-      <div className="h2">📌 Ghi nhớ cách chơi đúng</div>
+      <div className="h2">Ghi nhớ cách chơi đúng</div>
       <MyTips/>
 
       <div className="h2" style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-        <span>🗓️ Kế hoạch tuần</span>
-        <button className="chip" onClick={regenWeek} title="Tạo lại theo điểm yếu mới nhất">🔁 Tạo lại</button>
+        <span><Ico n="calendar" size={16} style={{marginRight:6}}/>Kế hoạch tuần</span>
+        <button className="chip" onClick={regenWeek} title="Tạo lại theo điểm yếu mới nhất"><Ico n="reset" size={16}/>Tạo lại</button>
       </div>
       <div className="tsub" style={{marginTop:2}}>Tự sinh theo điểm yếu (từ Nhật ký) · xoay vòng 7 ngày. Chạm một ngày để xem bài.</div>
       <div className="card" style={{padding:'12px 14px',marginTop:8}}>
@@ -3568,26 +3687,26 @@ function Training(){
               style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',alignItems:'center',gap:3,padding:'7px 2px',borderRadius:10,cursor:'pointer',
                 border:'1.5px solid '+(isToday?'var(--gold)':sel?'var(--accent)':'var(--line)'),
                 background:isToday?'var(--card2)':'transparent',color:'var(--text)'}}>
-              <small style={{fontSize:'0.625rem',fontWeight:800,color:isToday?'var(--gold)':'var(--muted)'}}>{WEEK_DOW[i]}</small>
-              <span style={{fontSize:'1rem',lineHeight:1}}>{done?'✅':d.icon}</span>
+              <small style={{fontSize:'0.6875rem',fontWeight:700,color:isToday?'var(--gold)':'var(--muted)'}}>{WEEK_DOW[i]}</small>
+              <span style={{lineHeight:1,color:done?'var(--ok)':'inherit'}}><Ico n={done?'check':dayIco(d.icon)} size={17}/></span>
             </button>); })}
         </div>
       </div>
       {expDay!=null && expDay!==todayIdx && (()=>{ const d=weekplan.days[expDay]; if(!d) return null; return (
         <div className="card plan" style={{marginTop:8}}>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:8,marginBottom:6}}>
-            <b>{d.icon} {WEEK_DOW[expDay]} · {d.theme}</b>
-            <small className="muted">{dayDone(expDay)?'đã tập ✅':d.sub}</small>
+            <b>{WEEK_DOW[expDay]} · {d.theme}</b>
+            <small className="muted">{dayDone(expDay)?'đã tập':d.sub}</small>
           </div>
           {(d.keys||[]).map(k=>{ const dr=drillOf(k); if(!dr) return null; return (
             <div key={k} className="planrow">
-              <div className="pi">{dayDone(expDay)?'✅':'•'}</div>
+              <div className="pi">{dayDone(expDay)?<Ico n="check" size={17}/>:'•'}</div>
               <div className="pt"><b>{dr.name}</b><small>mục tiêu {dr.target}</small></div>
               <button className="btn acc sm" onClick={()=>setScoring(dr)}>Ghi điểm</button>
             </div>); })}
           {d.ghost &&
             <div className="planrow">
-              <div className="pi">👻</div>
+              <div className="pi"><Ico n="ghost" size={17}/></div>
               <div className="pt"><b>Đấu với Ghost</b><small>ván đo trình cuối tuần</small></div>
               <div style={{display:'flex',gap:6}}>
                 <button className="btn acc sm" onClick={()=>addGhost(true)}>Thắng</button>
@@ -3596,25 +3715,25 @@ function Training(){
             </div>}
         </div>); })()}
 
-      <div className="h2">{todayDay.icon} Hôm nay · {todayDay.theme}</div>
+      <div className="h2">Hôm nay · {todayDay.theme}</div>
       <div className="card plan">
         {plan.filter(({d})=>!planHide.includes(d.key)).map(({d,role},i)=>(
           <div key={d.key} className="planrow">
-            <div className="pi">{doneToday(d.key)?'✅':i+1}</div>
+            <div className="pi">{doneToday(d.key)?<Ico n="check" size={17}/>:i+1}</div>
             <div className="pt"><b>{d.name}</b><small>{role} · mục tiêu {d.target}</small></div>
             <button className="btn acc sm" onClick={()=>setScoring(d)}>{doneToday(d.key)?'Ghi lại':'Ghi điểm'}</button>
-            <button className="xbtn" onClick={()=>hidePlanItem(d.key)} style={{marginLeft:2}}>✕</button>
+            <button className="xbtn" onClick={()=>hidePlanItem(d.key)} style={{marginLeft:2}}><Ico n="x" size={18}/></button>
           </div>
         ))}
         {planAdd.filter(k=>!plan.some(p=>p.d.key===k)).map(k=>{ const d=drillOf(k); if(!d) return null; return (
           <div key={k} className="planrow">
-            <div className="pi">{doneToday(k)?'✅':'＋'}</div>
+            <div className="pi">{doneToday(k)?<><Ico n="check" size={16}/></>:<><Ico n="plus" size={16}/></>}</div>
             <div className="pt"><b>{d.name}</b><small>bạn thêm · mục tiêu {d.target}</small></div>
             <button className="btn acc sm" onClick={()=>setScoring(d)}>{doneToday(k)?'Ghi lại':'Ghi điểm'}</button>
-            <button className="xbtn" onClick={()=>togglePlanAdd(k)} style={{marginLeft:2}}>✕</button>
+            <button className="xbtn" onClick={()=>togglePlanAdd(k)} style={{marginLeft:2}}><Ico n="x" size={18}/></button>
           </div>); })}
         <div className="planrow">
-          <div className="pi">👻</div>
+          <div className="pi"><Ico n="ghost" size={17}/></div>
           <div className="pt"><b>Đấu với Ghost</b><small>Kết thúc bằng 1 ván đo trình với chính mình</small></div>
           <div style={{display:'flex',gap:6}}>
             <button className="btn acc sm" onClick={()=>addGhost(true)}>Thắng</button>
@@ -3622,11 +3741,11 @@ function Training(){
           </div>
         </div>
       </div>
-      <button className="btn ghost wide" style={{marginTop:8}} onClick={()=>setAddPlanOpen(true)}>＋ Thêm bài vào hôm nay</button>
+      <button className="btn ghost wide" style={{marginTop:8}} onClick={()=>setAddPlanOpen(true)}><Ico n="plus" size={16}/>Thêm bài vào hôm nay</button>
 
-      <div className="h2">📋 Buổi tập của tôi</div>
+      <div className="h2">Buổi tập của tôi</div>
       <div className="tsub" style={{marginTop:2}}>Tự lên lịch và thiết kế buổi tập riêng (cho hôm nay hoặc cho từng điểm yếu).</div>
-      <button className="btn acc wide" style={{marginTop:8}} onClick={()=>setBuilder({})}>＋ Thiết kế buổi tập</button>
+      <button className="btn acc wide" style={{marginTop:8}} onClick={()=>setBuilder({})}><Ico n="plus" size={16}/>Thiết kế buổi tập</button>
       {plans.length>0 &&
         <div className="list">
           {[...plans].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(pl=>(
@@ -3634,15 +3753,15 @@ function Training(){
               <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8}}>
                 <div style={{minWidth:0}}><b>{pl.name}</b> <span className="muted small">{pl.date===todayStr()?'· hôm nay':(pl.date?'· '+fmtDate(pl.date):'')}</span></div>
                 <div style={{display:'flex',gap:8,flex:'none'}}>
-                  <button className="chip" onClick={()=>setBuilder(pl)}>✎</button>
-                  <button className="xbtn" onClick={()=>delPlan(pl.id)}>✕</button>
+                  <button className="chip" onClick={()=>setBuilder(pl)}><Ico n="pencil" size={16}/></button>
+                  <button className="xbtn" onClick={()=>delPlan(pl.id)}><Ico n="x" size={18}/></button>
                 </div>
               </div>
               <div style={{marginTop:8,display:'flex',flexDirection:'column',gap:6}}>
                 {(pl.drills||[]).map(k=>{ const d=drillOf(k); if(!d) return null; const rs=recsFor(k);
                   return (
                   <div key={k} className="planrow">
-                    <div className="pi">{doneToday(k)?'✅':'•'}</div>
+                    <div className="pi">{doneToday(k)?<Ico n="check" size={17}/>:'•'}</div>
                     <div className="pt"><b>{d.name}</b><small>mục tiêu {d.target}{rs[0]?' · gần nhất '+rs[0].score+'/'+d.max:''}</small></div>
                     <button className="btn acc sm" onClick={()=>setScoring(d)}>{doneToday(k)?'Ghi lại':'Ghi điểm'}</button>
                   </div>); })}
@@ -3651,7 +3770,7 @@ function Training(){
         </div>}
 
       {weak.filter(([m])=>!weakHide.includes(m)).length>0 && <>
-        <div className="h2">🎯 Điểm yếu cần sửa (từ Nhật ký)</div>
+        <div className="h2">Điểm yếu cần sửa (từ Nhật ký)</div>
         <div className="list">
           {weak.filter(([m])=>!weakHide.includes(m)).map(([mis,c])=>{
             const d=DRILLS.find(x=>x.fixes.includes(mis));
@@ -3659,7 +3778,7 @@ function Training(){
             const vals=rs.slice(0,8).reverse().map(r=>Math.round(r.score/r.max*100));
             return (
             <div key={mis} className="card drill">
-              <div className="drow"><b className="warn">{mis}</b><span style={{display:'flex',alignItems:'center',gap:8}}><span className="muted small">mắc {c} lần</span><button className="xbtn" onClick={()=>hideWeak(mis)}>✕</button></span></div>
+              <div className="drow"><b className="warn">{mis}</b><span style={{display:'flex',alignItems:'center',gap:8}}><span className="muted small">mắc {c} lần</span><button className="xbtn" onClick={()=>hideWeak(mis)}><Ico n="x" size={18}/></button></span></div>
               {d && <>
                 <div className="dt">{d.name}</div>
                 <div className="drow2">
@@ -3673,19 +3792,23 @@ function Training(){
         </div>
       </>}
 
-      <div className="h2">📚 Thư viện bài tập</div>
-      <div className="catbar">
-        <button className={'chip'+(cat==='all'?' on':'')} onClick={()=>setCat('all')}>Tất cả</button>
-        {Object.entries(DRILL_CATS).map(([k,v])=>
-          <button key={k} className={'chip'+(cat===k?' on':'')} onClick={()=>setCat(k)}>{v.t}</button>)}
+      <div className="h2">Thư viện bài tập · {allDrills.length} bài</div>
+      {/* 06 nhóm (gộp từ 09 nhóm của DRILL_CATS) bày lưới 3×2; bấm lại ô đang chọn là gập thư viện.
+          Thư viện mặc định GẬP: mở hết 78 bài thì màn Bài tập dài 20 lần màn hình (đo 18/12/2026). */}
+      <div className="cattiles">
+        {DRILL_GROUPS.map(g=>{ const n=allDrills.filter(d=>g.cats.includes(d.cat)).length; return (
+          <button key={g.k} className={'cattile'+(cat===g.k?' on':'')} aria-pressed={cat===g.k} onClick={()=>setCat(c=>c===g.k?null:g.k)}>
+            <Ico n={g.ic} size={20}/><span>{g.t}</span><small className="ctn">{n} bài</small>
+          </button>); })}
       </div>
       <div style={{display:'flex',gap:8,marginTop:8,flexWrap:'wrap'}}>
-        <button className="btn acc sm" onClick={()=>setDrillBuilder({})}>＋ Tạo bài tập (tự vẽ bàn)</button>
+        <button className="btn ghost sm" onClick={()=>setCat(c=>c==='all'?null:'all')}>{cat==='all'?'Gập thư viện':'Xem tất cả '+allDrills.length+' bài'}</button>
+        <button className="btn ghost sm" onClick={()=>setDrillBuilder({})}><Ico n="plus" size={16}/>Tạo bài tập</button>
       </div>
       <div className="list">
         {lib.map(d=><DrillCard key={d.key} d={d} recs={recsFor(d.key)} onScore={setScoring} onArchive={()=>toggleArchD(d.key)} onDelete={()=>delDrill(d)} onEdit={d.custom?()=>setDrillBuilder(d):undefined}/>)}
       </div>
-      {lib.length===0 && <div className="muted small" style={{padding:'10px 2px'}}>Nhóm này không còn bài nào đang hiện.</div>}
+      {cat && lib.length===0 && <div className="muted small" style={{padding:'10px 2px'}}>Nhóm này không còn bài nào đang hiện.</div>}
       {archivedDrills.length>0 && <>
         <button className="btn ghost wide" style={{marginTop:10}} onClick={()=>setShowArchD(v=>!v)}>{showArchD?'Ẩn mục lưu trữ':'Bài đã lưu trữ ('+archivedDrills.length+')'}</button>
         {showArchD && <>
@@ -3695,16 +3818,17 @@ function Training(){
       </>}
       {hiddenD.some(k=>DRILLS.some(d=>d.key===k)) && <button className="btn ghost wide" style={{marginTop:8}} onClick={()=>{ if(window.confirm('Hiện lại mọi bài dựng sẵn đã xoá?')) restoreDrills(); }}>Hiện lại bài đã xoá ({hiddenD.filter(k=>DRILLS.some(d=>d.key===k)).length})</button>}
 
-      <div className="h2">🧩 Thế khó thường gặp</div>
-      <div className="tsub" style={{marginTop:2}}>Tình huống thực tế + cách xử lý. Chạm để mở.</div>
-      <div style={{display:'flex',gap:8,marginTop:6,flexWrap:'wrap'}}>
-        <button className="btn acc sm" onClick={()=>setPbuilder({})}>＋ Thêm thế khó (tự vẽ bàn)</button>
+      <div className="h2">Thế khó thường gặp</div>
+      <div className="tsub" style={{marginTop:2}}>Tình huống thực tế và cách xử lý.</div>
+      <div style={{display:'flex',gap:8,marginTop:8,flexWrap:'wrap'}}>
+        <button className="btn ghost sm" onClick={()=>setProbOpen(v=>!v)}><span className="chev" style={{transform:probOpen?'rotate(90deg)':'none'}}><Ico n="chev" size={16}/></span>{probOpen?'Gập danh sách':'Xem '+allProblems.length+' thế khó'}</button>
+        <button className="btn ghost sm" onClick={()=>setPbuilder({})}><Ico n="plus" size={16}/>Thêm thế khó</button>
       </div>
-      <div className="list">
+      {probOpen && <div className="list">
         {allProblems.map(p=><ProblemCard key={p.key} p={p} onDelete={()=>hideProblem(p.key)} onEdit={p.custom?()=>setPbuilder(p):undefined}/>)}
-      </div>
+      </div>}
 
-      <div className="h2">👻 Đấu với Ghost</div>
+      <div className="h2">Đấu với Ghost</div>
       <GhostSection ghost={ghost} setGhost={setGhost}/>
 
       <div style={{height:8}}/>
@@ -3782,16 +3906,16 @@ function ShotClock(){
         <div className="drow" style={{margin:'4px 0 8px'}}><b className="h" style={{margin:0}}>Phân bổ {total}s</b><span className="muted small">chỉnh từng bước bằng −/＋</span></div>
         {ph.map((p,i)=>(
           <div key={i} className="planrow" style={{alignItems:'center'}}>
-            <div className="pi" style={{background:p.c,color:'#04231a',borderColor:p.c,width:'auto',minWidth:40,padding:'0 7px',fontSize:'0.8125rem'}}>{p.dur}s</div>
+            <div className="pi" style={{background:p.c,color:p.c==='var(--gold)'?'var(--on-gold)':p.c==='var(--danger)'?'var(--on-danger)':'var(--on-accent)',borderColor:p.c,width:'auto',minWidth:40,padding:'0 7px',fontSize:'0.8125rem'}}>{p.dur}s</div>
             <div className="pt" style={{flex:1}}><b>{p.name}</b><small>{p.sub}</small></div>
             <div style={{display:'flex',gap:6,flex:'none'}}>
-              <button className="chip" style={{minWidth:34,fontSize:'1rem',padding:'6px 0'}} onClick={()=>step(i,-1)} aria-label={'Giảm '+p.name}>−</button>
-              <button className="chip" style={{minWidth:34,fontSize:'1rem',padding:'6px 0'}} onClick={()=>step(i,1)} aria-label={'Tăng '+p.name}>＋</button>
+              <button className="chip" style={{minWidth:44,padding:'6px 0',justifyContent:'center'}} onClick={()=>step(i,-1)} aria-label={'Giảm '+p.name}><Ico n="minus" size={20}/></button>
+              <button className="chip" style={{minWidth:44,padding:'6px 0',justifyContent:'center'}} onClick={()=>step(i,1)} aria-label={'Tăng '+p.name}><Ico n="plus" size={20}/></button>
             </div>
           </div>
         ))}
       </div>
-      <button className="btn acc wide" onClick={()=>setRun(true)}>▶ Vào chế độ thi đấu (toàn màn hình)</button>
+      <button className="btn acc wide" onClick={()=>setRun(true)}><Ico n="play" size={16}/>Vào chế độ thi đấu (toàn màn hình)</button>
       {run && <ShotClockRun durs={durs} close={()=>setRun(false)}/>}
     </div>
   );
@@ -3830,14 +3954,14 @@ function ShotClockRun({durs,close}){
 
   return (
     <div className="scOverlay" style={{background:done?'#7a1414':'var(--bg)'}} onClick={()=>!done&&setPaused(p=>!p)}>
-      <button className="scClose" onClick={(e)=>{e.stopPropagation();close();}} aria-label="Thoát">✕</button>
+      <button className="scClose" onClick={(e)=>{e.stopPropagation();close();}} aria-label="Thoát"><Ico n="x" size={22}/></button>
       {!done ? <>
         <div className="scStep">Bước {curIdx+1}/{ph.length}</div>
         <div className="scPhase" style={{color:cur.c}}>{cur.name}</div>
         <div className="scSub">{cur.sub}</div>
         <div className={'scNum'+(danger?' pulse':'')} style={{color:danger?'var(--danger)':'var(--text)'}}>{Math.ceil(remaining)}</div>
         <div className="scBar"><div style={{height:'100%',borderRadius:99,width:(remaining/total*100)+'%',background:cur.c,transition:'width .1s linear'}}/></div>
-        <div className="scHint">{paused?'⏸ Tạm dừng, chạm để tiếp tục':'chạm bất kỳ đâu để tạm dừng'}</div>
+        <div className="scHint">{paused?'Tạm dừng, chạm để tiếp tục':'chạm bất kỳ đâu để tạm dừng'}</div>
       </> : <>
         <div className="scPhase" style={{color:'#fff'}}>Hết giờ, bắn!</div>
         <div className="scNum" style={{color:'#fff'}}>0</div>
@@ -3904,7 +4028,7 @@ function AngleCalc(){
       <div className="statline" style={{justifyContent:'center'}}>
         <span>Số băng: <b>{path.bounces}</b></span>
         {path.made && <span style={{color:'var(--ok)'}}>● Vào lỗ!</span>}
-        <button className="chip" onClick={()=>{setA({x:24,y:38});setB({x:62,y:18});}}>↺ Đặt lại</button>
+        <button className="chip" onClick={()=>{setA({x:24,y:38});setB({x:62,y:18});}}><Ico n="reset" size={16}/>Đặt lại</button>
       </div>
     </div>
   );
@@ -3914,11 +4038,10 @@ function ProblemCard({p,onDelete,onEdit}){
   return (
     <div className="card drillC">
       <div className="drillH" onClick={()=>setOpen(o=>!o)}>
-        <span className="catpill" style={{border:'1px solid var(--warn)',color:'var(--warn)'}}>{p.tag}</span>
-        <div className="dn"><b>{p.name}</b><small>{open?'thu gọn':'xem cách xử lý'}</small></div>
-        <span className="muted" style={{fontSize:'1rem'}}>{open?'▾':'▸'}</span>
-        {onEdit && <button className="chip" onClick={(e)=>{e.stopPropagation();onEdit();}} style={{marginLeft:6,flex:'none'}}>✎</button>}
-        {onDelete && <button className="xbtn" onClick={(e)=>{e.stopPropagation();onDelete();}} style={{marginLeft:4}}>✕</button>}
+        <div className="dn"><span className="catpill" style={{'--cc':'var(--warn)'}}>{p.tag}</span><b>{p.name}</b><small>{open?'thu gọn':'xem cách xử lý'}</small></div>
+        <span className="muted chev" style={{transform:open?'rotate(90deg)':'none'}}><Ico n="chev" size={18}/></span>
+        {onEdit && <button className="chip" onClick={(e)=>{e.stopPropagation();onEdit();}} style={{marginLeft:6,flex:'none'}}><Ico n="pencil" size={16}/></button>}
+        {onDelete && <button className="xbtn" onClick={(e)=>{e.stopPropagation();onDelete();}} style={{marginLeft:4}}><Ico n="x" size={18}/></button>}
       </div>
       {open &&
         <div className="drillB">
@@ -6486,16 +6609,16 @@ function LuuQuoteBar(){
     }
     boChon();
   };
-  if(bao) return <div className="quotebar"><div className="qbao">✅ {bao}</div></div>;
+  if(bao) return <div className="quotebar"><div className="qbao">{bao}</div></div>;
   if(!chon) return null;
   return (
     // Giữ vùng bôi đen khi bấm bằng chuột; chạm tay thì không chặn, đã có nhịp chờ 600ms ở trên.
     <div className="quotebar" onPointerDown={e=>{ if(e.pointerType==='mouse') e.preventDefault(); }}>
-      <div className="qnguon">{ten?('🎙️ Lời của '+ten):('📚 '+(bai?bai.title:'Kiến thức'))}</div>
+      <div className="qnguon">{ten?('Lời của '+ten):(bai?bai.title:'Kiến thức')}</div>
       <div className="qtxt">“{chon.t}”</div>
       <div className="qacts">
         <button className="btn ghost sm" onClick={boChon}>Bỏ chọn</button>
-        <button className="btn acc sm" style={{flex:1}} onClick={luu}>💾 Lưu vào Nhắc nhở</button>
+        <button className="btn acc sm" style={{flex:1}} onClick={luu}><Ico n="check" size={16}/>Lưu vào Nhắc nhở</button>
       </div>
     </div>
   );
@@ -6523,12 +6646,12 @@ function KnowCard({a,defaultOpen,onArchive,archived,onFav,fav,onPin,pinned,navKe
           {onPin && <button className={"archbtn"+(pinned?" on":"")} title={pinned?'Bỏ ghim':'Ghim lên đầu'} aria-label={pinned?'Bỏ ghim':'Ghim lên đầu'} onClick={(e)=>{e.stopPropagation();onPin();}}><IconPin on={pinned}/></button>}
           {onArchive && <button className="archbtn" title={archived?'Bỏ lưu trữ':'Lưu trữ bài này'} aria-label={archived?'Bỏ lưu trữ':'Lưu trữ bài này'} onClick={(e)=>{e.stopPropagation();onArchive();}}>{archived?<IconUnarchive/>:<IconArchive/>}</button>}
         </div>
-        <span className="muted" style={{fontSize:'1rem',flex:'none'}}>{open?'▾':'▸'}</span>
+        <span className="muted chev" style={{flex:'none',transform:open?'rotate(90deg)':'none'}}><Ico n="chev" size={18}/></span>
       </div>
       {open &&
         // data-know-key: mốc để LuuQuoteBar biết đoạn bôi đen thuộc bài nào.
         <div className="drillB" data-know-key={a.key}>
-          {a.intro && <div className="kv" style={{color:'var(--soft)',fontStyle:'italic'}}>{a.intro}</div>}
+          {a.intro && <div className="kv kintro">{a.intro}</div>}
           {a.body.map((s,i)=>(
             <div key={i} className="kv">
               <b>{s.h}</b>
@@ -6539,53 +6662,62 @@ function KnowCard({a,defaultOpen,onArchive,archived,onFav,fav,onPin,pinned,navKe
   );
 }
 // Kiến thức phân theo mục (nhóm theo tag)
+/* Ôn luyện lọc theo đúng 06 mục của màn Đọc; mục Thể chất gộp 03 tag. */
+const REV_SECS=[
+  {k:'psy',    t:'Tâm lý',                ic:'brain',    tags:['Tâm lý']},
+  {k:'coThu',  t:'Cơ thủ',                ic:'mic',      tags:['Cơ thủ']},
+  {k:'tactic', t:'Tư duy và chiến thuật', ic:'compass',  tags:['Chiến thuật']},
+  {k:'tech',   t:'Kỹ thuật và điều bi',   ic:'target',   tags:['Kỹ thuật']},
+  {k:'phys',   t:'Thể chất và dinh dưỡng',ic:'dumbbell', tags:['Thể trạng','Dinh dưỡng','Thể lực']},
+  {k:'other',  t:'Kiến thức khác',        ic:'video',    tags:['Kiến thức khác']},
+];
 const KNOW_CATS=[
-  {tag:'Chiến thuật', label:'🎯 Tư duy và chiến thuật'},
-  {tag:'Kỹ thuật', label:'🎯 Kỹ thuật và điều bi'},
-  {tag:'Thể trạng', label:'🔋 Thể trạng và sức bền'},
-  {tag:'Dinh dưỡng', label:'🥗 Dinh dưỡng'},
-  {tag:'Thể lực', label:'💪 Thể lực'},
-  {tag:'Tâm lý', label:'🧠 Tâm lý'},
-  {tag:'Cơ thủ', label:'🎙️ Cơ thủ'},
-  {tag:'Kiến thức khác', label:'📺 Kiến thức khác'},
+  {tag:'Chiến thuật', label:'Tư duy và chiến thuật'},
+  {tag:'Kỹ thuật', label:'Kỹ thuật và điều bi'},
+  {tag:'Thể trạng', label:'Thể trạng và sức bền'},
+  {tag:'Dinh dưỡng', label:'Dinh dưỡng'},
+  {tag:'Thể lực', label:'Thể lực'},
+  {tag:'Tâm lý', label:'Tâm lý'},
+  {tag:'Cơ thủ', label:'Cơ thủ'},
+  {tag:'Kiến thức khác', label:'Kiến thức khác'},
 ];
 // Kiến thức Chiến thuật chia nhỏ theo dòng chảy một ván (bài lạ rơi vào "Khác").
 const TAC_SUBCATS=[
-  {label:'💡 Triết lý nền', keys:['tac_makeeasy','percent','energy']},
-  {label:'🚀 Phá bi và mở ván', keys:['tac_break']},
-  {label:'🗺️ Đọc bàn và chạy hình', keys:['tac_readtable','tac_readfast','tac_position_simple','tac_tangent','tac_natural','tac_speed','tac_planb']},
-  {label:'⚖️ Chọn cú và phòng thủ', keys:['tac_riskreward','tac_safety','tac_hardballs','tac_kickbank']},
-  {label:'🎛️ Quyền chủ động và nhịp trận', keys:['tac_initiative','tac_keepinit','tac_regain','tac_tempo']},
-  {label:'🔍 Đối thủ và quản trận', keys:['tac_coldenemy','tac_racemgmt','tac_scouting']},
+  {label:'Triết lý nền', keys:['tac_makeeasy','percent','energy']},
+  {label:'Phá bi và mở ván', keys:['tac_break']},
+  {label:'Đọc bàn và chạy hình', keys:['tac_readtable','tac_readfast','tac_position_simple','tac_tangent','tac_natural','tac_speed','tac_planb']},
+  {label:'Chọn cú và phòng thủ', keys:['tac_riskreward','tac_safety','tac_hardballs','tac_kickbank']},
+  {label:'Quyền chủ động và nhịp trận', keys:['tac_initiative','tac_keepinit','tac_regain','tac_tempo']},
+  {label:'Đối thủ và quản trận', keys:['tac_coldenemy','tac_racemgmt','tac_scouting']},
 ];
 const TAC_INSUB=new Set(TAC_SUBCATS.flatMap(s=>s.keys));
 // Kiến thức Kỹ thuật chia nhỏ theo chuỗi nhân quả của một cú đánh (bài lạ rơi vào "Khác").
 const TECH_SUBCATS=[
-  {label:'🗺️ Bản đồ và nền tảng cơ thể', keys:['tec_intro','tec_stroke','tec_stance','tec_bridge','tec_grip','tec_followthrough','tec_timing']},
-  {label:'🎯 Điểm chạm và xoáy', keys:['tec_tipcontact','tec_miscue','tec_slideroll']},
-  {label:'⚠️ Ba thứ làm lệch đường ngắm', keys:['tec_squirt','tec_swerve','tec_squerve','tec_throw','tec_cling','tec_aimcomp']},
-  {label:'🎱 Bàn, băng và dụng cụ', keys:['tec_cloth','tec_rail','tec_equipment']},
-  {label:'🔬 Ngắm, quy trình và tự hiệu chỉnh', keys:['tec_aiming','tec_preshot','tec_calibrate','tec_diagnose','tec_practice']},
+  {label:'Bản đồ và nền tảng cơ thể', keys:['tec_intro','tec_stroke','tec_stance','tec_bridge','tec_grip','tec_followthrough','tec_timing']},
+  {label:'Điểm chạm và xoáy', keys:['tec_tipcontact','tec_miscue','tec_slideroll']},
+  {label:'Ba thứ làm lệch đường ngắm', keys:['tec_squirt','tec_swerve','tec_squerve','tec_throw','tec_cling','tec_aimcomp']},
+  {label:'Bàn, băng và dụng cụ', keys:['tec_cloth','tec_rail','tec_equipment']},
+  {label:'Ngắm, quy trình và tự hiệu chỉnh', keys:['tec_aiming','tec_preshot','tec_calibrate','tec_diagnose','tec_practice']},
 ];
 const TECH_INSUB=new Set(TECH_SUBCATS.flatMap(s=>s.keys));
 // Kiến thức Tâm lý chia nhỏ thành các nhóm con (mọi bài tag 'Tâm lý' đều phải nằm trong 1 nhóm; bài lạ rơi vào "Khác").
 const PSY_SUBCATS=[
-  {label:'🧭 Nền tảng và quy trình', keys:['psy_intro','psy_focus','psy_trust','psy_breath','psy_selftalk','psy_visual','psy_confidence','psy_flow','serious']},
-  {label:'🎯 Trước trận và khởi động', keys:['psy_prematch','psy_slowstart']},
-  {label:'🔥 Áp lực và khoảnh khắc quyết định', keys:['psy_pressure','psy_expect','psy_coldchance','psy_closeout','psy_stakes','psy_yips','psy_crowd']},
-  {label:'💢 Cảm xúc, lỗi và phục hồi', keys:['psy_after','psy_variance','behind','psy_resilience']},
-  {label:'♟️ Đối thủ và thế trận', keys:['psy_momentum','psy_shark','psy_pokerface','psy_handicap','psy_chair','psy_chairlong']},
-  {label:'🎚️ Độ ổn định và phong độ đều', keys:['psy_consistency','psy_floor','psy_sameness','psy_decconsist','psy_varmeasure','psy_offtable','psy_awaytable','psy_tinker','psy_onegame','psy_layoff']},
-  {label:'📈 Đường dài và rèn luyện', keys:['psy_stamina','psy_discipline','psy_goals','psy_burnout','psy_slump']},
+  {label:'Nền tảng và quy trình', keys:['psy_intro','psy_focus','psy_trust','psy_breath','psy_selftalk','psy_visual','psy_confidence','psy_flow','serious']},
+  {label:'Trước trận và khởi động', keys:['psy_prematch','psy_slowstart']},
+  {label:'Áp lực và khoảnh khắc quyết định', keys:['psy_pressure','psy_expect','psy_coldchance','psy_closeout','psy_stakes','psy_yips','psy_crowd']},
+  {label:'Cảm xúc, lỗi và phục hồi', keys:['psy_after','psy_variance','behind','psy_resilience']},
+  {label:'Đối thủ và thế trận', keys:['psy_momentum','psy_shark','psy_pokerface','psy_handicap','psy_chair','psy_chairlong']},
+  {label:'Độ ổn định và phong độ đều', keys:['psy_consistency','psy_floor','psy_sameness','psy_decconsist','psy_varmeasure','psy_offtable','psy_awaytable','psy_tinker','psy_onegame','psy_layoff']},
+  {label:'Đường dài và rèn luyện', keys:['psy_stamina','psy_discipline','psy_goals','psy_burnout','psy_slump']},
 ];
 const PSY_INSUB=new Set(PSY_SUBCATS.flatMap(s=>s.keys));
 // Kiến thức Thể chất chia nhỏ theo dòng chảy một ngày chơi (bài lạ rơi vào "Khác").
 // Nhóm theo CHỦ ĐỀ, không theo tag — tag ('Thể trạng'/'Dinh dưỡng'/'Thể lực') chỉ còn để lọc mục.
 const PHYS_SUBCATS=[
-  {label:'🔋 Sức bền và quản lý năng lượng', keys:['phy_intro','tired','allday','phy_sleep','phy_warmup','phy_recovery']},
-  {label:'👁️ Mắt, tay và bệnh nghề nghiệp', keys:['phy_eyes','phy_tremor','phy_backpain','phy_substances']},
-  {label:'🥗 Ăn uống và nước', keys:['nutrition','phy_caffeine','phy_hydration','phy_awayfood']},
-  {label:'💪 Thể lực và phòng chấn thương', keys:['fitness','phy_program','phy_stretch']},
+  {label:'Sức bền và quản lý năng lượng', keys:['phy_intro','tired','allday','phy_sleep','phy_warmup','phy_recovery']},
+  {label:'Mắt, tay và bệnh nghề nghiệp', keys:['phy_eyes','phy_tremor','phy_backpain','phy_substances']},
+  {label:'Ăn uống và nước', keys:['nutrition','phy_caffeine','phy_hydration','phy_awayfood']},
+  {label:'Thể lực và phòng chấn thương', keys:['fitness','phy_program','phy_stretch']},
 ];
 const PHYS_INSUB=new Set(PHYS_SUBCATS.flatMap(s=>s.keys));
 function KnowledgeView(){
@@ -6631,29 +6763,28 @@ function KnowledgeView(){
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
       <div className="h">Kiến thức bi-a</div>
-      <div className="tsub">Chạm để mở/đóng. ⭐ yêu thích · 📌 ghim lên đầu · 🗄 lưu trữ cho gọn.</div>
+      <div className="tsub">Chạm vào bài để mở hoặc đóng. Ba nút ở góc bài: sao để đánh dấu yêu thích, ghim để đưa bài lên đầu, lưu trữ để cất bài cho gọn.</div>
       <div className="tsub">Bôi đen một đoạn trong bài để lưu thành câu Nhắc nhở. Đoạn lấy từ bài cơ thủ được ghi kèm tên người nói.</div>
       {favList.length>0 &&
         <div className="presets" style={{justifyContent:'flex-start',margin:'2px 0 6px'}}>
           <button className={'chip'+(!favMode?' on':'')} onClick={()=>setFavMode(false)}>Duyệt theo mục</button>
-          <button className={'chip'+(favMode?' on':'')} onClick={()=>setFavMode(true)}>⭐ Yêu thích ({favList.length})</button>
+          <button className={'chip'+(favMode?' on':'')} onClick={()=>setFavMode(true)}><Ico n="star" size={15}/>Yêu thích ({favList.length})</button>
         </div>}
       {favMode
         ? <div className="list">
             {favList.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
           </div>
         : <>
-            <div className="catbar wrap" style={{marginTop:2,marginBottom:4}}>
-              <button className={'chip'+(sec==='psy'?' on':'')} onClick={()=>setSec('psy')}>🧠 Tâm lý</button>
-              <button className={'chip'+(sec==='coThu'?' on':'')} onClick={()=>setSec('coThu')}>🎙️ Cơ thủ</button>
-              <button className={'chip'+(sec==='tactic'?' on':'')} onClick={()=>setSec('tactic')}>🎯 Tư duy và chiến thuật</button>
-              <button className={'chip'+(sec==='tech'?' on':'')} onClick={()=>setSec('tech')}>🎯 Kỹ thuật và điều bi</button>
-              <button className={'chip'+(sec==='phys'?' on':'')} onClick={()=>setSec('phys')}>💪 Thể chất và dinh dưỡng</button>
-              <button className={'chip'+(sec==='other'?' on':'')} onClick={()=>setSec('other')}>📺 Kiến thức khác</button>
+            <div className="cattiles">
+              {[['psy','brain','Tâm lý'],['coThu','mic','Cơ thủ'],['tactic','compass','Tư duy và chiến thuật'],
+                ['tech','target','Kỹ thuật và điều bi'],['phys','dumbbell','Thể chất và dinh dưỡng'],['other','video','Kiến thức khác']].map(([k,ic,t])=>
+                <button key={k} className={'cattile'+(sec===k?' on':'')} onClick={()=>setSec(k)} aria-pressed={sec===k}>
+                  <Ico n={ic} size={20}/><span>{t}</span>
+                </button>)}
             </div>
             {pinList.length>0 &&
               <div>
-                <div className="h2">📌 Đã ghim</div>
+                <div className="h2">Đã ghim</div>
                 <div className="list">
                   {pinList.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
                 </div>
@@ -6667,13 +6798,13 @@ function KnowledgeView(){
                       <div key={sc.label}>
                         <div className="h2">{sc.label}</div>
                         <div className="list">
-                          {arts.map(a=><KnowCard key={a.key} a={a} defaultOpen={a.key==='tec_intro'} {...cardProps(a)}/>)}
+                          {arts.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
                         </div>
                       </div>);
                   })}
                   {techOther.length>0 &&
                     <div>
-                      <div className="h2">🗂️ Khác</div>
+                      <div className="h2">Khác</div>
                       <div className="list">
                         {techOther.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
                       </div>
@@ -6688,13 +6819,13 @@ function KnowledgeView(){
                       <div key={sc.label}>
                         <div className="h2">{sc.label}</div>
                         <div className="list">
-                          {arts.map(a=><KnowCard key={a.key} a={a} defaultOpen={a.key==='tac_makeeasy'} {...cardProps(a)}/>)}
+                          {arts.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
                         </div>
                       </div>);
                   })}
                   {tacOther.length>0 &&
                     <div>
-                      <div className="h2">🗂️ Khác</div>
+                      <div className="h2">Khác</div>
                       <div className="list">
                         {tacOther.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
                       </div>
@@ -6702,14 +6833,14 @@ function KnowledgeView(){
                 </>
               : sec==='coThu'
               ? <div>
-                  <div className="h2">🎙️ Học từ cơ thủ đỉnh cao</div>
+                  <div className="h2">Học từ cơ thủ đỉnh cao</div>
                   {coThuList.length
                     ? <div className="list">{coThuList.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}</div>
                     : <div className="tsub" style={{marginTop:2}}>Chưa có bài nào. Mỗi ngày app sẽ tự thêm dần.</div>}
                 </div>
               : sec==='other'
               ? <div>
-                  <div className="h2">📺 Rút từ phỏng vấn trên YouTube</div>
+                  <div className="h2">Rút từ phỏng vấn trên YouTube</div>
                   <div className="tsub" style={{marginTop:0,marginBottom:6}}>Tổng hợp từ các buổi phỏng vấn huấn luyện viên và cơ thủ, mỗi ý ghi rõ ai nói, ở tập nào.</div>
                   {otherList.length
                     ? <div className="list">{otherList.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}</div>
@@ -6724,13 +6855,13 @@ function KnowledgeView(){
                       <div key={sc.label}>
                         <div className="h2">{sc.label}</div>
                         <div className="list">
-                          {arts.map(a=><KnowCard key={a.key} a={a} defaultOpen={a.key==='phy_intro'} {...cardProps(a)}/>)}
+                          {arts.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
                         </div>
                       </div>);
                   })}
                   {physOther.length>0 &&
                     <div>
-                      <div className="h2">🗂️ Khác</div>
+                      <div className="h2">Khác</div>
                       <div className="list">
                         {physOther.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
                       </div>
@@ -6744,13 +6875,13 @@ function KnowledgeView(){
                       <div key={sc.label}>
                         <div className="h2">{sc.label}</div>
                         <div className="list">
-                          {arts.map(a=><KnowCard key={a.key} a={a} defaultOpen={a.key==='psy_intro'} {...cardProps(a)}/>)}
+                          {arts.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
                         </div>
                       </div>);
                   })}
                   {psyOther.length>0 &&
                     <div>
-                      <div className="h2">🗂️ Khác</div>
+                      <div className="h2">Khác</div>
                       <div className="list">
                         {psyOther.map(a=><KnowCard key={a.key} a={a} {...cardProps(a)}/>)}
                       </div>
@@ -6759,7 +6890,7 @@ function KnowledgeView(){
             {secArch.length>0 &&
               <div style={{marginTop:16}}>
                 <div className="h2" style={{cursor:'pointer',display:'flex',alignItems:'center',gap:8}} onClick={()=>setShowArch(s=>!s)}>
-                  <span style={{flex:1}}>🗄️ Lưu trữ ({secArch.length})</span>
+                  <span style={{flex:1}}>Lưu trữ ({secArch.length})</span>
                   <span className="muted" style={{fontSize:'0.9375rem'}}>{showArch?'▾':'▸'}</span>
                 </div>
                 {showArch
@@ -6784,47 +6915,52 @@ function KnowReview(){
   const [pos,setPos]=useState(0);
   const [flip,setFlip]=useState(false);
   const boxOf=(id)=>rev[id]||1;   // hộp Leitner 1–5: 1 = chưa thuộc, ≥4 = đã thuộc
-  const build=(c)=> KNOW_CARDS.filter(k=>c==='all'||k.cat===c)
+  const inSec=(k,c)=> c==='all' || ((REV_SECS.find(x=>x.k===c)||{tags:[]}).tags.includes(k.cat));
+  const build=(c)=> KNOW_CARDS.filter(k=>inSec(k,c))
     .map((k,i)=>({k,i})).sort((a,b)=>(boxOf(a.k.id)-boxOf(b.k.id))||(a.i-b.i)).map(x=>x.k);
   useEffect(()=>{ setQueue(build(cat)); setPos(0); setFlip(false); },[cat]);
   const restart=()=>{ setQueue(build(cat)); setPos(0); setFlip(false); };
   const answer=(known)=>{ const c=queue[pos]; if(c){ const nb=known?Math.min(5,boxOf(c.id)+1):1; setRev(prev=>({...prev,[c.id]:nb})); } setFlip(false); setPos(p=>p+1); };
   const card=queue[pos];
-  const catCards=KNOW_CARDS.filter(k=>cat==='all'||k.cat===cat);
+  const catCards=KNOW_CARDS.filter(k=>inSec(k,cat));
   const learned=catCards.filter(k=>boxOf(k.id)>=4).length;
-  const cats=[['all','Tất cả'],...KNOW_CATS.map(c=>[c.tag,c.tag])];
   return (
     <div style={{display:'flex',flexDirection:'column',flex:1}}>
-      <div className="h">🎴 Ôn luyện kiến thức</div>
+      <div className="h">Ôn luyện kiến thức</div>
       <div className="tsub">Nhớ lại trong đầu rồi lật thẻ kiểm tra. Thẻ bấm “Chưa nhớ” sẽ được ôn lại nhiều hơn.</div>
-      <div className="catbar" style={{marginTop:8}}>
-        {cats.map(([k,l])=><button key={k} className={'chip'+(cat===k?' on':'')} onClick={()=>setCat(k)}>{l}</button>)}
+      {/* 06 mục như màn Đọc, lưới 3×2; bấm lại ô đang chọn là ôn tất cả (luật menu ≤06 mục). */}
+      <div className="cattiles">
+        {REV_SECS.map(x=>
+          <button key={x.k} className={'cattile'+(cat===x.k?' on':'')} aria-pressed={cat===x.k} onClick={()=>setCat(c=>c===x.k?'all':x.k)}>
+            <Ico n={x.ic} size={20}/><span>{x.t}</span>
+          </button>)}
       </div>
+      <div className="muted small" style={{marginTop:6}}>{cat==='all'?'Đang ôn mọi mục. Chọn một ô để ôn riêng mục đó.':'Bấm lại ô đang chọn để ôn mọi mục.'}</div>
       <div className="statstrip">
         <div className="stat"><b style={{color:'var(--gold)'}}>{learned}/{catCards.length}</b><small>đã thuộc</small></div>
         <div className="stat"><b>{queue.length?(card?pos+1:queue.length):0}/{queue.length}</b><small>thẻ</small></div>
       </div>
       {!card
         ? <div className="card" style={{padding:'28px 18px',textAlign:'center',marginTop:10}}>
-            <div style={{fontSize:'2.5rem',marginBottom:8}}>🎉</div>
+            <div className="empty-ic" style={{margin:'0 auto 10px'}}><Ico n="trophy" size={30}/></div>
             <div style={{fontWeight:800,color:'var(--soft)',marginBottom:6}}>Xong lượt ôn!</div>
             <div className="muted small" style={{marginBottom:14}}>Ôn lại nhiều lần giúp nhớ sâu và lâu hơn.</div>
-            <button className="btn acc" onClick={restart}>🔁 Ôn lại</button>
+            <button className="btn acc" onClick={restart}><Ico n="reset" size={16}/>Ôn lại</button>
           </div>
         : <>
           <div className="card" data-know-key={card.akey} onClick={()=>setFlip(f=>!f)} style={{padding:18,marginTop:10,minHeight:190,display:'flex',flexDirection:'column',cursor:'pointer'}}>
             <div className="muted small" style={{fontWeight:800}}>{card.cat} · {card.article}</div>
             <div style={{fontWeight:800,fontSize:'1.125rem',color:'var(--soft)',margin:'10px 0 6px',lineHeight:1.35}}>{card.front}</div>
             {!flip
-              ? <div className="muted" style={{marginTop:'auto',fontSize:'0.8125rem',fontStyle:'italic'}}>Nhớ lại trong đầu, rồi chạm để xem đáp án.</div>
+              ? <div className="muted" style={{marginTop:'auto',fontSize:'0.8125rem'}}>Nhớ lại trong đầu, rồi chạm để xem đáp án.</div>
               : <div className="preline" style={{fontSize:'0.84375rem',lineHeight:1.6,marginTop:4}}>{renderKnowText(card.back)}</div>}
           </div>
           {flip
             ? <div className="rowbtns" style={{marginTop:12}}>
-                <button className="btn ghost" style={{flex:1,color:'var(--danger)'}} onClick={()=>answer(false)}>❌ Chưa nhớ</button>
-                <button className="btn acc" style={{flex:1}} onClick={()=>answer(true)}>✅ Nhớ rồi</button>
+                <button className="btn ghost" style={{flex:1,color:'var(--danger)'}} onClick={()=>answer(false)}><Ico n="x" size={16}/>Chưa nhớ</button>
+                <button className="btn acc" style={{flex:1}} onClick={()=>answer(true)}><Ico n="check" size={16}/>Nhớ rồi</button>
               </div>
-            : <button className="btn wide" style={{marginTop:12}} onClick={()=>setFlip(true)}>👁 Xem đáp án</button>}
+            : <button className="btn wide" style={{marginTop:12}} onClick={()=>setFlip(true)}><Ico n="eye" size={16}/>Xem đáp án</button>}
         </>}
     </div>
   );
@@ -6860,7 +6996,7 @@ function PreMatch(){
                 {s.n} <span className="muted" style={{fontWeight:600}}>{s.s}s</span>
               </span>))}
           </div>
-          <button className="btn acc wide" style={{marginTop:12}} onClick={()=>setG(true)}>▶ Khởi động theo nhịp</button>
+          <button className="btn acc wide" style={{marginTop:12}} onClick={()=>setG(true)}><Ico n="play" size={16}/>Khởi động theo nhịp</button>
         </> : <GuidedStretch onDone={()=>setG(false)}/>}
       </div>
 
@@ -6888,7 +7024,7 @@ function GuidedStretch({onDone}){
   });
   if(done) return (
     <div className="card" style={{padding:18,textAlign:'center',marginTop:8}}>
-      <div style={{fontSize:'2.375rem'}}>✅</div>
+      <div className="empty-ic" style={{margin:'0 auto'}}><Ico n="check" size={30}/></div>
       <div style={{fontWeight:800,fontSize:'1rem',margin:'6px 0'}}>Xong khởi động, sẵn sàng vào bàn!</div>
       <button className="btn ghost wide" onClick={onDone}>Đóng</button>
     </div>
@@ -6935,14 +7071,14 @@ function MindsetQuotes(){
         </div>
       ) : (
         <div style={{display:'flex',gap:8,marginTop:10}}>
-          <button className="btn acc" style={{flex:1}} onClick={()=>setAddOpen(true)}>＋ Thêm câu</button>
-          {cur && <button className="btn ghost" style={{flex:'0 0 auto',color:'var(--danger)'}} onClick={()=>del(cur.id)}>🗑</button>}
+          <button className="btn ghost" style={{flex:1}} onClick={()=>setAddOpen(true)}><Ico n="plus" size={18}/>Thêm câu</button>
+          {cur && <button className="btn ghost" style={{flex:'0 0 auto',color:'var(--danger)'}} onClick={()=>del(cur.id)} aria-label="Xoá câu này"><Ico n="trash" size={18}/></button>}
         </div>
       )}
     </div>
   );
 }
-function platformIco(u){ if(/spotify/i.test(u)) return '🟢'; if(/youtu/i.test(u)) return '▶️'; return '🔗'; }
+function platformIco(u){ return <Ico n={/youtu/i.test(u)?'video':/spotify/i.test(u)?'volume':'arrow'} size={20}/>; }
 function platformName(u){ if(/spotify/i.test(u)) return 'Spotify'; if(/youtu/i.test(u)) return 'YouTube'; return 'Đường dẫn nhạc'; }
 function MusicLinks({kkey}){
   const KK=kkey||'nc.music';
@@ -6955,7 +7091,7 @@ function MusicLinks({kkey}){
     <div style={{marginTop:8}}>
       <div className="editrow"><input value={label} onChange={e=>setLabel(e.target.value)} placeholder="Tên (ví dụ: Máu chiến)" style={{flex:'0 0 36%'}}/>
         <input value={url} onChange={e=>setUrl(e.target.value)} placeholder="Dán đường dẫn Spotify hoặc YouTube"/></div>
-      <button className="btn ghost wide" onClick={add} style={{marginBottom:10}}>＋ Thêm đường dẫn</button>
+      <button className="btn ghost wide" onClick={add} style={{marginBottom:10}}><Ico n="plus" size={16}/>Thêm đường dẫn</button>
       {list.length===0
         ? <div className="muted small">Chưa có đường dẫn. Dán đường dẫn danh sách nhạc của bạn ở trên để mở nhanh.</div>
         : <div className="list">
@@ -6963,7 +7099,7 @@ function MusicLinks({kkey}){
               <div key={m.id} className="musicRow">
                 <span style={{fontSize:'1.25rem'}}>{platformIco(m.url)}</span>
                 <a href={m.url} target="_blank" rel="noopener noreferrer" className="musicLink">{m.label||m.url}</a>
-                <button onClick={()=>del(m.id)} className="xbtn">✕</button>
+                <button onClick={()=>del(m.id)} className="xbtn"><Ico n="x" size={18}/></button>
               </div>))}
           </div>}
     </div>
@@ -6984,7 +7120,7 @@ function MyTips(){
       <div className="editrow"><input value={txt} onChange={e=>setTxt(e.target.value)}
         placeholder="Ví dụ: Giữ cơ sau khi đánh · mắt ở bi mục tiêu" onKeyDown={e=>{ if(e.key==='Enter') submit(); }}/></div>
       <div style={{display:'flex',gap:8,marginBottom:10}}>
-        <button className="btn ghost" style={{flex:1}} onClick={submit}>{editId?'💾 Lưu sửa':'＋ Thêm ghi nhớ'}</button>
+        <button className="btn ghost" style={{flex:1}} onClick={submit}>{editId?<><Ico n="check" size={16}/>Lưu sửa</>:<><Ico n="plus" size={16}/>Thêm ghi nhớ</>}</button>
         {editId && <button className="chip" onClick={()=>{setEditId(null);setTxt('');}}>Huỷ</button>}
       </div>
       {list.length===0
@@ -6992,10 +7128,10 @@ function MyTips(){
         : <div className="list">
             {list.map(t=>(
               <div key={t.id} className="card" style={{padding:'11px 13px',display:'flex',gap:10,alignItems:'flex-start'}}>
-                <span style={{color:'var(--gold)',fontSize:'1rem',flex:'none'}}>📌</span>
+                <span style={{color:'var(--gold)',flex:'none'}}><Ico n="pin" size={17}/></span>
                 <div className="preline" style={{flex:1,fontSize:'0.875rem',lineHeight:1.5}}>{t.t}</div>
-                <button onClick={()=>startEdit(t)} className="chip" style={{flex:'none'}}>✎</button>
-                <button onClick={()=>del(t.id)} className="xbtn">✕</button>
+                <button onClick={()=>startEdit(t)} className="chip" style={{flex:'none'}}><Ico n="pencil" size={16}/></button>
+                <button onClick={()=>del(t.id)} className="xbtn"><Ico n="x" size={18}/></button>
               </div>))}
           </div>}
     </div>
@@ -7025,8 +7161,8 @@ function GhostSection({ghost,setGhost}){
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8}}>
             <div style={{minWidth:0}}><b>{t.name}</b> <span className="muted small">{rate!=null? rate+'% ('+w+'/'+r20.length+')':'chưa có'}</span></div>
             <div style={{display:'flex',gap:8,flex:'none'}}>
-              <button className="chip" onClick={()=>{ setRenameId(renameId===t.id?null:t.id); setNmeta(t.name); }}>✎</button>
-              <button className="xbtn" onClick={()=>delType(t.id)}>✕</button>
+              <button className="chip" onClick={()=>{ setRenameId(renameId===t.id?null:t.id); setNmeta(t.name); }}><Ico n="pencil" size={16}/></button>
+              <button className="xbtn" onClick={()=>delType(t.id)}><Ico n="x" size={18}/></button>
             </div>
           </div>
           {renameId===t.id &&
@@ -7036,8 +7172,8 @@ function GhostSection({ghost,setGhost}){
             </div>}
           {r20.length>0 && <div style={{marginTop:8}}>{r20.slice(0,16).map((x,i)=><span key={i} className={'dot '+(x.won?'W':'L')}/>)}</div>}
           <div className="ghostform">
-            <button className="btn acc sm" onClick={()=>add(true,t.id)}>👍 Thắng</button>
-            <button className="btn ghost sm" onClick={()=>add(false,t.id)}>👎 Thua</button>
+            <button className="btn acc sm" onClick={()=>add(true,t.id)}><Ico n="thumbup" size={16}/>Thắng</button>
+            <button className="btn ghost sm" onClick={()=>add(false,t.id)}><Ico n="thumbdown" size={16}/>Thua</button>
             {rs.length>0 && <button className="chip" style={{marginLeft:'auto'}} onClick={()=>setEditId(editId===t.id?null:t.id)}>{editId===t.id?'Xong':'✎ Sửa kết quả'}</button>}
           </div>
           {editId===t.id &&
@@ -7046,7 +7182,7 @@ function GhostSection({ghost,setGhost}){
                 <div key={g.id} style={{display:'flex',alignItems:'center',gap:10,padding:'7px 10px',border:'1px solid var(--line)',borderRadius:10}}>
                   <span className="muted small" style={{flex:1}}>{fmtDate(g.date)}</span>
                   <button className={'chip'+(g.won?' on':'')} onClick={()=>toggleRes(g.id)}>{g.won?'Thắng':'Thua'}</button>
-                  <button className="xbtn" onClick={()=>delRes(g.id)}>✕</button>
+                  <button className="xbtn" onClick={()=>delRes(g.id)}><Ico n="x" size={18}/></button>
                 </div>))}
             </div>}
         </div>); })}
@@ -7054,9 +7190,9 @@ function GhostSection({ghost,setGhost}){
         ? <div className="editrow" style={{marginTop:10}}>
             <input value={nmeta} onChange={e=>setNmeta(e.target.value)} placeholder="Ví dụ: Ghost 10-bi · Ghost phá-dọn"/>
             <button className="chip" onClick={addType}>Thêm</button>
-            <button className="chip" onClick={()=>{setAdding(false);setNmeta('');}}>✕</button>
+            <button className="chip" onClick={()=>{setAdding(false);setNmeta('');}} aria-label="Huỷ"><Ico n="x" size={16}/></button>
           </div>
-        : <button className="btn ghost wide" style={{marginTop:10}} onClick={()=>{setAdding(true);setNmeta('');}}>＋ Thêm bài Ghost</button>}
+        : <button className="btn ghost wide" style={{marginTop:10}} onClick={()=>{setAdding(true);setNmeta('');}}><Ico n="plus" size={16}/>Thêm bài Ghost</button>}
     </div>
   );
 }
@@ -7077,7 +7213,7 @@ function ResetOverlay({close}){
   const breathsLeft=Math.max(1,cycles-Math.floor(t/cyc));
   return (
     <div className="scOverlay" style={{background:'var(--bg)',gap:22}} onClick={(e)=>{ if(done) close(); }}>
-      <button className="scClose" onClick={(e)=>{e.stopPropagation();close();}} aria-label="Đóng">✕</button>
+      <button className="scClose" onClick={(e)=>{e.stopPropagation();close();}} aria-label="Đóng"><Ico n="x" size={22}/></button>
       <div className="resetLine">{line}</div>
       <div className="orb" style={{width:'min(58vw,220px)',transform:`scale(${done?1.05:ph[2]})`,transitionDuration:done?'.6s':ph[1]+'s'}}>
         <div><div className="ph">{done?'Sẵn sàng':ph[0]}</div></div>
@@ -7105,9 +7241,9 @@ function FocusAnchor(){
       <div className="h">Neo mắt: thu nhỏ tiêu điểm</div>
       <div className="tsub">Khi thấy mình tuột tập trung, hoặc bị đám đông và ánh mắt làm phân tâm, thở ra một hơi thật dài rồi <b>neo mắt vào một điểm</b> cho tới khi xung quanh mờ đi. Khoảng 10 giây là kéo được chú ý trở lại.</div>
       <div className="card" style={{alignItems:'center',textAlign:'center',gap:12,padding:'22px 16px'}}>
-        <div style={{fontSize:'2.625rem',lineHeight:1}}>🎯</div>
+        <div className="empty-ic" style={{margin:'0 auto'}}><Ico n="eye" size={30}/></div>
         <div className="preline" style={{color:'var(--soft)',fontSize:'0.875rem',maxWidth:300,lineHeight:1.55}}>Xả một hơi, để thế giới thu về một điểm, rồi mang sự tập trung đó vào cú đánh. Vào bàn, chọn ngay một điểm thật (một chấm trên bi hoặc điểm chạm) và giữ mắt trên điểm đó.</div>
-        <button className="btn acc wide" style={{maxWidth:260}} onClick={()=>setRun(true)}>▶ Bắt đầu · 10 giây</button>
+        <button className="btn acc wide" style={{maxWidth:260}} onClick={()=>setRun(true)}><Ico n="play" size={16}/>Bắt đầu · 10 giây</button>
       </div>
     </div>
   );
@@ -7130,7 +7266,7 @@ function AnchorRun({close}){
   const dur=!armed?0.3:(done?0.7:ph[3]);
   return (
     <div className="scOverlay" style={{background:'var(--bg)',gap:26}} onClick={()=>{ if(done) close(); }}>
-      <button className="scClose" onClick={(e)=>{e.stopPropagation();close();}} aria-label="Đóng">✕</button>
+      <button className="scClose" onClick={(e)=>{e.stopPropagation();close();}} aria-label="Đóng"><Ico n="x" size={22}/></button>
       <div className="resetLine">{ANCHOR_LINES[key]}</div>
       <div className="orb" style={{width:'min(64vw,240px)',transform:`scale(${scale})`,transitionDuration:dur+'s',transitionTimingFunction:'ease-out'}}>
         <div><div className="ph"></div></div>
