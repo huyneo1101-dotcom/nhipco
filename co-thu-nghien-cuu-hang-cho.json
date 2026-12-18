@@ -12,6 +12,7 @@
   "_bu_18_12_2026": "hang_cho còn 44/50 (đo 18/12/2026 sau khi Jeffrey De Luna vào da_xong). Không bù được: đã so 100 tên của API TopListsForWeb sống với da_xong/hang_cho/khong_du_tu_lieu, không có tên mới nào. Mười tên trong hàng chờ đã rớt khỏi top-100 sống (Jesson Marabi, Michael Feliciano, Francisco Bustamante, Ralf Souquet, The Kien Do, Thorsten Hohmann, Harry Vergara, Siming Chen, Mohammad Soufi, Jerico Bonus) nhưng vẫn giữ trong hàng chờ vì chưa có quyết định bỏ họ (chưa đo họ còn thi đấu hay không). 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người: khi xử lý một trong hai thì xoá luôn cái kia.",
   "_bu_18_12_2026_toi": "hang_cho còn 43/50 (đo 18/12/2026 sau khi Gerson Martinez vào da_xong). Chưa bù: API TopListsForWeb chỉ trả 100 người và lượt sáng cùng ngày đã so không có tên mới (chưa so lại lượt này). 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người: khi xử lý một trong hai thì xoá luôn cái kia.",
   "_bu_18_12_2026_sang": "hang_cho còn 41/50 (đo 18/12/2026 sáng sau khi Assis Tadique vào khong_du_tu_lieu và Jesus Atencio vào da_xong). Không bù được: đã đọc đủ API TopListsForWeb sống (16.792 byte, mã 200) và đối chiếu bằng mắt với da_xong/hang_cho/khong_du_tu_lieu, không thấy tên mới nào (đối chiếu thủ công, không có script). 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người: khi xử lý một trong hai thì xoá luôn cái kia.",
+  "_bu_18_12_2026_trua": "hang_cho còn 40/50 (đo 18/12/2026 sau khi Baseth Mocaibat vào da_xong). Không bù được: đã đọc API TopListsForWeb sống (16.792 byte, mã 200), đối chiếu 100 tên với da_xong/hang_cho/khong_du_tu_lieu, không có tên mới nào (đối chiếu bằng mắt, không có script). Ghi nhận: ngày 18/12/2026 đã có 04 người ra khỏi hàng chờ (Jeffrey De Luna, Gerson Martinez, Assis Tadique, Jesus Atencio) trước lượt này, trên mức 01 bài/ngày. 'Jerico Bonus' và 'Jerico Banares' nhiều khả năng cùng một người: khi xử lý một trong hai thì xoá luôn cái kia.",
   "_nguon_danh_sach": "Top 100 World của FargoRate (fargorate.com/top-ten-lists), đọc bằng trình duyệt ngày 08/08/2026. Huy chốt: chỉ cơ thủ pool 9 bi, lấy 50 hạng đầu, xếp hàng chờ đúng thứ tự hạng. FargoRate xếp theo rating đối kháng, KHÔNG xét độ phủ truyền thông — cơ thủ hạng sau (nhất là Philippines, Trung Quốc, Đài Loan) có thể thiếu phỏng vấn công khai tiếng Anh, khi đó routine ghi vào khong_du_tu_lieu và bỏ qua.",
   "da_xong": [
     {
@@ -438,10 +439,17 @@
       "hang_fargo": 71,
       "rating": 801,
       "ghi_chu": "Venezuela, sống ở Mỹ. Tư liệu chính là một bài chân dung PoolRoom (Panozzo, 22/04/2026, hơn 20 câu trích trực tiếp); nguồn thứ hai là lời sau trận thắng Gorst ở Florida Open 08/2025 (World Nineball Tour và Absolute Pool, hai bản lệch câu chữ, ý trùng). Hầu hết nét tâm lý chỉ dựa vào bài PoolRoom; riêng gia đình trên khán đài có hai nguồn xác nhận. Không có video hay Shorts có chữ; podcast The Boom and Freezer Show (01/2026) chỉ đọc được phần mô tả. Đáng dò lại: bản chép lời podcast và phỏng vấn tiếng Tây Ban Nha."
+    },
+    {
+      "ten": "Baseth Mocaibat",
+      "key": "psy_pro_basethmocaibat",
+      "ngay": "2026-12-18",
+      "hang_fargo": 72,
+      "rating": 801,
+      "ghi_chu": "Biệt danh The Kingpin, Philippines. Tư liệu mỏng: chỉ 08 câu nói thật từ 03 lần trả lời báo ngay sau trận (Sharks 01/2023 qua Manila Times, Philippine Star, RPN Radio; IPHA Joy Hey 12/2023 qua PhilBoxing; Philippines Open 10/2026 qua bản tin Matchroom), cộng lời Gorst do ESPN dẫn. Không có phỏng vấn dài, podcast hay Shorts có chữ. Không nguồn nào nói về chuẩn bị trước cú đánh hay cách xử lý trận thua (thua Anton Raga 6-10 bán kết, không có lời anh). Dữ kiện lệch: Van Boening dẫn 6-1 (IBTimes UK) hay 7-1 (Matchroom), bài ghi cả hai. AZBilliards, Manila Bulletin, Manila Standard, Abante, Spin.ph, Malaya chặn đọc; bài Abante tiếng Filipino và Spin.ph 23/10/2026 có thể có thêm lời anh. yt-dlp bị khoá nên chưa tải phụ đề en-orig. Đáng dò lại."
     }
   ],
   "hang_cho": [
-    "Baseth Mocaibat",
     "Aivhan Maluto",
     "Hui Chan Lu",
     "John Morra",
