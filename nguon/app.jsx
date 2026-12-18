@@ -3452,7 +3452,7 @@ function RunoutCoach(){
             <div className="muted small" style={{marginTop:4}}>Đã đặt: {pcue?'bi cái':'chưa có bi cái'} · {pballs.length} bi {pballs.length<2?'(cần ≥2)':''}</div>
           </div>
         : <>
-            <div className="presets" style={{justifyContent:'flex-start',marginTop:2}}>
+            <div className="presets" style={{justifyContent:'flex-start',marginTop:10}}>
               <button className={'chip'+(mode==='guide'?' on':'')} onClick={()=>setMode('guide')}><Ico n="book" size={16}/>Hướng dẫn</button>
               <button className={'chip'+(mode==='quiz'?' on':'')} onClick={startQuiz}><Ico n="target" size={16}/>Luyện</button>
             </div>
