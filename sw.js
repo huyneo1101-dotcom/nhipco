@@ -1,5 +1,5 @@
 /* CueZen service worker — app shell offline + cập nhật ưu tiên mạng cho trang chính */
-const CACHE = 'nhipco-v106';
+const CACHE = 'nhipco-v107';
 // Phông chữ tự lưu (giao diện 18/12/2026) nằm trong lõi để mở app lần đầu không mạng vẫn đúng chữ.
 const CORE = ['./', './index.html', './manifest.json', './icon.svg',
   './fonts/bvp-Regular.woff2', './fonts/bvp-SemiBold.woff2', './fonts/bvp-Bold.woff2', './fonts/lora-italic.woff2'];
