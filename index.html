@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-BeyEdoUBmLggZOP7FUt++myGGUNvogElUoqUX8/sKTg=' 'sha256-61DlUdgjWFzg9JY1GxgjJwZWQxBjO8B85rRiZQNzxjE=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-BeyEdoUBmLggZOP7FUt++myGGUNvogElUoqUX8/sKTg=' 'sha256-5NlKsB8HBqF1JmsJ7drt6xBMABPjGR6bChi1BWPxe84=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1b16" />
 <meta name="robots" content="noindex" />
@@ -26751,7 +26751,7 @@ const KNOWLEDGE = [{
   intro: 'Bi-a có phần may rủi: bi kê nhau, lăn trớ, đối thủ đánh trượt mà bi lại nằm đẹp, bạn đánh hoàn hảo mà bi lại dội ra. Tức vì xui là cách nhanh nhất để thua thêm, vì cú đã qua thì chịu, chỉ còn cú sắp tới là đổi được. Người bản lĩnh biết cái gì mình làm được, cái gì không.',
   body: [{
     h: 'Đánh dở khác với gặp xui',
-    p: 'Đánh dở là bạn ngắm hoặc đánh sai, nhìn lại thì học được. Gặp xui là bạn làm đúng mà vẫn hỏng vì chuyện ngoài tầm tay (bi kê, mặt bàn, lăn trớ). Đánh dở thì sửa, gặp xui thì bỏ qua. Xui mà tưởng mình dở thì mất tự tin oan; dở mà đổ tại xui thì chẳng bao giờ sửa. Nên phải xem cho đúng đã. Có một kiểu trượt nhìn y hệt lỗi của bạn nhưng thật ra do bụi bám giữa hai viên bi. (Xem "Bi dính" ở mục Kỹ thuật.)'
+    p: 'Đánh dở là bạn ngắm hoặc đánh sai, nhìn lại thì học được. Gặp xui là bạn làm đúng mà vẫn hỏng vì chuyện ngoài tầm tay (bi kê, mặt bàn, lăn trớ). Đánh dở thì sửa, gặp xui thì bỏ qua. Xui mà tưởng mình dở thì mất tự tin oan; dở mà đổ tại xui thì chẳng bao giờ sửa. Nên phải xem cho đúng đã. Có một kiểu trượt nhìn y hệt lỗi của bạn nhưng thật ra do bụi bám giữa hai viên bi. (Xem "Bi dính (skid, kick): cú trượt không do lỗi của bạn".)'
   }, {
     h: 'Tức vì xui thì mất gấp mấy lần',
     p: 'Cú xui lấy của bạn 1 điểm. Bạn cáu, mất bình tĩnh rồi hỏng thêm 3 cú sau thì mất 4. Cái bàn chẳng nợ nần gì bạn, bạn giận nó cũng không đền. Tức chỉ thêm mệt và cứng tay, viên bi đã nằm đâu thì vẫn nằm đó.'
@@ -33692,7 +33692,7 @@ function renderKnowText(text) {
       navToKnowArticle(key);
     }
   }, part);
-  return text.split(/(\(Xem[^)]*\))/g).map((seg, si) => {
+  return text.split(/(\(Xem(?:"[^"]*"|[^)"])*\))/g).map((seg, si) => {
     const xem = /^\(Xem/.test(seg) && !/bài tập/.test(seg),
       xemBai = /^\(Xem bài tập/.test(seg);
     const quoted = (seg.match(/"[^"]+"/g) || []).length;
