@@ -457,6 +457,12 @@ body.theme-court .orbkhung,body.theme-peach .orbkhung,body.theme-sage .orbkhung,
 .mqhero .mqtext{font-family:var(--font-quote);font-style:italic;font-size:var(--f7);font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--text);z-index:1;text-wrap:balance}
 .mqhero.mqempty .mqtext{font-size:var(--f6);color:var(--soft);line-height:1.4}
 .mqhero .mqhint{font-size:var(--f1);color:var(--muted);z-index:1}
+ 
+.mqhero.dangsua{cursor:default}
+.mqhero.dangsua:active{transform:none}
+.mqhero .mqsua{width:100%;min-width:0;padding:12px;text-align:center;resize:none;field-sizing:content;max-height:14rem;
+  background:color-mix(in srgb,var(--bg) 45%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:var(--b2)}
+.mqhero .mqsua:focus{outline:none;border-color:var(--gold)}
 
  
 .list{display:flex;flex-direction:column;gap:12px;margin-top:12px;padding-bottom:8px}
@@ -36477,7 +36483,16 @@ function MindsetQuotes() {
   const [list, save] = usePersist('nc.mindsetquotes', []);
   const [newT, setNewT] = useState('');
   const [addOpen, setAddOpen] = useState(false);
+  const [sua, setSua] = useState(null); 
   const [idx, setIdx] = useState(0);
+  const oSua = useRef(null); 
+  useEffect(() => {
+    const o = oSua.current;
+    if (o) {
+      o.focus();
+      o.setSelectionRange(o.value.length, o.value.length);
+    }
+  }, [sua && sua.id]);
   useEffect(() => {
     if (list.length > 1) setIdx(Math.floor(Math.random() * list.length));
   }, []);
@@ -36505,19 +36520,48 @@ function MindsetQuotes() {
     save(l);
     setIdx(v => Math.max(0, Math.min(v, l.length - 1)));
   };
+  const chuSua = sua ? sua.t.replace(/\s+/g, ' ').trim() : '';
+  const luuSua = () => {
+    if (!chuSua) return;
+    if (list.some(x => x.id !== sua.id && x.t === chuSua)) {
+      baoNho('Câu này bạn đã có rồi.', 1);
+      return;
+    }
+    save(list.map(x => x.id === sua.id ? {
+      ...x,
+      t: chuSua
+    } : x));
+    setSua(null);
+  };
   return  React.createElement("div", null, cur ?  React.createElement("div", {
-    className: "card mqhero",
-    onClick: next
+    className: 'card mqhero' + (sua ? ' dangsua' : ''),
+    onClick: sua ? undefined : next
   },  React.createElement("div", {
     className: "mqlabel"
   },  React.createElement(IcoTab, {
     n: "table",
     size: 16
-  }), "Tâm thế thi đấu"),  React.createElement("div", {
+  }), "Tâm thế thi đấu"), sua ?  React.createElement("textarea", {
+    className: "mqtext mqsua",
+    rows: 3,
+    value: sua.t,
+    ref: oSua,
+    "aria-label": "Sửa khẩu quyết",
+    onChange: e => setSua({
+      ...sua,
+      t: e.target.value
+    }),
+    onKeyDown: e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        luuSua();
+      }
+    }
+  }) :  React.createElement("div", {
     className: "mqtext"
   }, cur.t),  React.createElement("div", {
     className: "mqhint"
-  }, list.length > 1 ? 'chạm để đổi câu · ' + list.length + ' câu' : 'khẩu quyết của bạn')) :  React.createElement("div", {
+  }, sua ? 'đang sửa câu này' : list.length > 1 ? 'chạm để đổi câu · ' + list.length + ' câu' : 'khẩu quyết của bạn')) :  React.createElement("div", {
     className: "card mqhero mqempty",
     onClick: () => setAddOpen(true)
   },  React.createElement("div", {
@@ -36535,7 +36579,23 @@ function MindsetQuotes() {
   },  React.createElement(Ico, {
     n: "plus",
     size: 16
-  }), "Thêm khẩu quyết")), addOpen ?  React.createElement("div", {
+  }), "Thêm khẩu quyết")), sua ?  React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8,
+      marginTop: 12
+    }
+  },  React.createElement("button", {
+    className: "btn ghost",
+    onClick: () => setSua(null)
+  }, "Huỷ"),  React.createElement("button", {
+    className: "btn acc",
+    style: {
+      flex: 1
+    },
+    disabled: !chuSua,
+    onClick: luuSua
+  }, "Lưu câu")) : addOpen ?  React.createElement("div", {
     className: "editrow",
     style: {
       marginTop: 12
@@ -36569,7 +36629,20 @@ function MindsetQuotes() {
   },  React.createElement(Ico, {
     n: "plus",
     size: 18
-  }), "Thêm câu"), cur &&  React.createElement("button", {
+  }), "Thêm câu"),  React.createElement("button", {
+    className: "btn ghost",
+    style: {
+      flex: '0 0 auto'
+    },
+    onClick: () => setSua({
+      id: cur.id,
+      t: cur.t
+    }),
+    "aria-label": "Sửa câu này"
+  },  React.createElement(Ico, {
+    n: "pencil",
+    size: 18
+  }), "Sửa"), cur &&  React.createElement("button", {
     className: "btn ghost",
     style: {
       flex: '0 0 auto',
