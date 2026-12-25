@@ -12477,7 +12477,11 @@ const PRO_GAN = {
   pro_l_sixstar: 'nhin binh',
   pro_l_terrific3: 'quabang vung',
   pro_l_yoyo: 'vung quabang',
-  pro_l_colddrill: 'nhin binh'
+  pro_l_colddrill: 'nhin binh',
+  pro_n_onethree: 'quabang nhin',
+  pro_n_side2side: 'quabang apphe',
+  pro_n_longroll: 'xa binh',
+  pro_n_therack: 'vung letro'
   
 };
 const nhanPro = d => (PRO_GAN[d.key] || '').split(' ').filter(Boolean);
@@ -17169,11 +17173,11 @@ const PRO_THEM3 = [
   name: 'Tám bi cái một hàng (Ruysink Center Line)',
   max: 8,
   target: '8/8 rồi lùi hàng bi ra sau một chấm',
-  setup: 'Xếp 8 bi cách đều nhau trên vạch đầu bàn, thêm một bi ở chính giữa bàn. Bi nào trong hàng 8 bi cũng được dùng làm bi cái: chọn một bi, đánh cho bi giữa bàn vào một trong hai lỗ tít phía xa. Bi vừa dùng làm bi cái phải dừng lại trong vùng giữa hai vạch đứt trên hình, vì nó là bi mục tiêu của cú kế. Đánh tới khi hết 8 bi. Xong thì lùi cả hàng về sau một chấm rồi làm lại.',
+  setup: 'Xếp 8 bi cách đều nhau trên vạch đầu bàn, thêm một bi ở chính giữa bàn. Bi nào trong hàng 8 bi cũng được dùng làm bi cái: chọn một bi, đánh cho bi giữa bàn vào một trong hai lỗ tít phía xa. Bi vừa dùng làm bi cái phải dừng lại trong vùng giữa hai vạch đứt trên hình, vì nó là bi mục tiêu của cú kế. Đánh tới khi hết 8 bi. Xong thì lùi cả hàng về sau một chấm rồi làm lại. Niels Feijen dạy bản dài hơn: trình C đặt 10 bi trên vạch đầu bàn, trình B lùi 10 bi về vạch chấm 1, trình A xếp 15 bi trên vạch chấm 1. Vùng dừng của Feijen rộng hơn hình vẽ, từ chấm 3 bên này tới chấm 3 bên kia.',
   scoring: 'Số cú đạt liên tiếp (bi vào lỗ và bi cái dừng trong vùng) trước cú hỏng đầu tiên, trên 8',
   why: 'Cú nào cũng dài, gần thẳng, lại phải giữ bi cái gần chỗ va chạm, nên bài ghép cú thẳng dài với cú đứng bi làm một. Mấy cú đầu còn nhiều bi để chọn góc cho dễ. Đánh được bốn bi thì lựa chọn cạn dần, lúc ấy mới biết bạn có nhìn trước hay không.',
   who: 'Johan Ruysink soạn. Fedor Gorst học bài này năm 2012 ở đợt tập huấn trước giải trẻ châu Âu, tới giờ vẫn dùng để khởi động. Jasmin Ouschan cũng có video đánh bài tám bi cái.',
-  src: 'Billiards Digest tháng 3/2019, bài về Johan Ruysink (https://www.billiardsdigest.com/new_current_issue/mar_19/bb_index.php), mục Center Line; video Exercise #2 Center Line, kênh Fedor Gorst, 11/12/2022, https://www.youtube.com/watch?v=KORRutCzXA4. Bề rộng vùng giữa bàn (một chấm) đo từ ảnh trong video. Cách đếm chuỗi do app đặt.',
+  src: 'Billiards Digest tháng 3/2019, bài về Johan Ruysink (https://www.billiardsdigest.com/new_current_issue/mar_19/bb_index.php), mục Center Line; video Exercise #2 Center Line, kênh Fedor Gorst, 11/12/2022, https://www.youtube.com/watch?v=KORRutCzXA4; bản 10 và 15 bi theo video Pool Drill | How To Become A Better Pressure Player! "The Center-Line", kênh Niels The Terminator Feijen, https://www.youtube.com/watch?v=I7uL1PlHghA. Bề rộng vùng giữa bàn (một chấm) đo từ ảnh trong video của Gorst. Cách đếm chuỗi do app đặt.',
   fixes: ['Cú thẳng dài hỏng', 'Mất vị trí bi cái', 'Giật tay khi bắn'],
   dia: {
     balls: [NB(1, 30, 12.5), NB(2, 30, 17.5), NB(3, 30, 22.5), NB(4, 30, 27.5), NB(5, 30, 32.5), NB(6, 30, 37.5), NB(7, 30, 42.5), NB(8, 30, 47.5), NB(9, 50, 30)],
@@ -17363,11 +17367,11 @@ const PRO_THEM3 = [
   name: 'Chuỗi cú thủ về hai băng đối diện (Styer Safety Run)',
   max: 10,
   target: '≥5 cú liên tiếp',
-  setup: 'Đặt bi cái và một bi mục tiêu ngang nhau trên cùng một vạch ngang bàn như hình. Đánh một cú thủ sao cho hai bi dừng ở hai băng đối diện. Sau đó cứ đánh tiếp từ thế vừa để lại, cú nào cũng là cú thủ. Chuỗi dừng khi bạn để hở một cú ăn dễ.',
+  setup: 'Đặt bi cái và một bi mục tiêu ngang nhau trên cùng một vạch ngang bàn như hình. Đánh một cú thủ sao cho hai bi dừng ở hai băng đối diện. Sau đó cứ đánh tiếp từ thế vừa để lại, cú nào cũng là cú thủ. Chuỗi dừng khi bạn để hở một cú ăn dễ. Niels Feijen dạy bài cùng kiểu và thêm một luật: cú thủ chạm nhẹ đơn giản chỉ được dùng một lần, lần sau phải nghĩ cách khác. Mới tập thì nhắm 4 tới 6 cú liền, quen tay rồi lên 8, 10 cú.',
   scoring: 'Số cú thủ liên tiếp trước khi để hở cú ăn dễ. Ghi chuỗi dài nhất của buổi, trên 10',
   why: 'Bàn chỉ có hai bi, không có bi nào che giúp, nên bạn sống nhờ khoảng cách: hai bi càng xa nhau, càng sát băng thì đối thủ càng khó. Cú trước để lại thế nào thì cú sau phải gỡ thế ấy, y như lúc đấu thủ cuối ván 9 bi.',
-  who: 'Margaret Fefilova Styer và Tyler Styer, hai vợ chồng đều là cơ thủ chuyên nghiệp, cùng đánh bài này trong video.',
-  src: 'Video Great safety exercise!, kênh Margaret Fefilova Styer, 6/10/2022, https://www.youtube.com/watch?v=xoEdQoY0LAg, luật theo mô tả video. Trần 10 cú và mục tiêu do app đặt; thế mở đầu đo từ ảnh trong video.',
+  who: 'Margaret Fefilova Styer và Tyler Styer, hai vợ chồng đều là cơ thủ chuyên nghiệp, cùng đánh bài này trong video. Niels Feijen kể bài cùng kiểu anh dạy là do Alex Lely, cựu huấn luyện viên ở Mosconi Cup, soạn.',
+  src: 'Video Great safety exercise!, kênh Margaret Fefilova Styer, 6/10/2022, https://www.youtube.com/watch?v=xoEdQoY0LAg, luật theo mô tả video; luật thêm và mốc số cú theo video "Containing Safeties", kênh Niels The Terminator Feijen, https://www.youtube.com/watch?v=81SED0J8jVA. Trần 10 cú và mục tiêu do app đặt; thế mở đầu đo từ ảnh trong video.',
   fixes: ['Phòng thủ hớ', 'Thiếu phòng thủ', 'Thiếu kiên nhẫn'],
   dia: {
     balls: [CB(70, 20), NB(1, 70, 44)],
@@ -17974,6 +17978,114 @@ const PRO_THEM4 = [
   fixes: ['Không tính đường ra bi', 'Mất vị trí bi cái', 'Lực quá mạnh'],
   dia: {
     balls: [NB(1, 40, 20), NB(2, 50, 30), NB(3, 30, 20), NB(4, 15, 25), NB(5, 30, 12.1), NB(6, 45, 15), NB(7, 60, 40), NB(8, 70, 25), NB(9, 70, 30), CB(25, 35)]
+  }
+},
+
+{
+  key: 'pro_n_onethree',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 3,
+  name: 'Một ba, hai ba của Alex Lely (One-Three, Two-Three Drill)',
+  max: 10,
+  target: '≥8/10',
+  setup: 'Bản một dùng 8 bi, đặt sát hai băng dài, hở băng một chút, mỗi nửa băng hai bi. Đếm chấm từ lỗ tít: nửa băng này đặt ở chấm 1 và chấm 3, nửa còn lại của băng ấy đặt ở chấm 2 và chấm 3. Băng dài đối diện thì đảo lại, chỗ bên này là một ba thì bên kia là hai ba. Số bi bốc ngẫu nhiên, chỉ cần nhớ trong mỗi cặp bi số nhỏ nằm gần lỗ tít hơn. Đặt bi cái tự do sau vạch đầu bàn rồi dọn theo thứ tự số, băng nào cũng được chạm. Bản hai thêm bi 1 ở chấm chân bàn, tám chỗ kia là bi 2 tới bi 9, cú mở đầu lúc nào cũng là ăn bi 1 từ sau vạch đầu bàn. Bản ba thêm bi 10 ở chính giữa bàn. Ăn xong bi 9, bi cái phải về nằm giữa băng ngắn đầu bàn và vạch chấm 1, rồi từ đó mới ăn bi 10. Hình vẽ một lần xếp của bản một.',
+  scoring: 'Số bi ăn liên tiếp đúng thứ tự trước khi hỏng. Bản một có 8 bi, bản hai 9 bi, bản ba 10 bi. Ăn hết bi 9 mà bi cái không về đúng chỗ thì dừng ở 9. Trên 10',
+  why: 'Bi nào cũng nằm sát băng nên góc ăn hẹp, bi cái lại phải chạy từ bên này bàn sang bên kia, quá lực một chút là trốn sau hai bi khác. Mỗi lần xếp ra một thế mới, bạn phải tự nhìn đường đi trước khi cúi xuống. Gặp thế quá khó thì tách từng cú ra tập riêng, hoặc tập 10 phút rồi xếp thế khác. Khi nào dọn được khoảng ba bàn bản một trong 30 phút thì hãy lên bản hai.',
+  who: 'Alex Lely, cựu huấn luyện viên ở Mosconi Cup, soạn bài này. Niels Feijen, cơ thủ Hà Lan, lấy nó để tìm lại cảm giác tay, và bảo bản ba dành cho người trình B+ trở lên.',
+  src: 'Video Pool Drill | The Most Complete Position Workout You Will Ever Do (Must Watch!), kênh Niels The Terminator Feijen, 16/2/2022, https://www.youtube.com/watch?v=SQJjgaZE9ss. Luật và ba bản theo lời thoại; thế bi trên hình đo từ video, phút 1:58. Cách ghi điểm gộp ba bản trên 10 và mục tiêu 8/10 do app đặt.',
+  fixes: ['Không tính đường ra bi', 'Mất vị trí bi cái', 'Căn băng kém'],
+  dia: {
+    balls: [NB(4, 20, 12.5), NB(7, 40, 12.5), NB(8, 60, 12.5), NB(3, 70, 12.5), NB(5, 30, 47.5), NB(6, 40, 47.5), NB(2, 60, 47.5), NB(1, 80, 47.5), CB(30, 27)],
+    line: [32.1, 27.8, 76, 45]
+  }
+},
+
+{
+  key: 'pro_n_side2side',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 2,
+  name: 'Từ băng này sang băng kia (Side to Side Drill)',
+  max: 20,
+  target: '≥6/20',
+  setup: 'Mức đầu có 6 bi, đều hở băng một chút và nằm về một bên bàn. Bi 1 sát băng ngắn chân bàn ở chấm gần góc, bi 2 và bi 3 sát băng dài ở chấm 1 và chấm 2 tính từ góc đó. Đầu bàn bên kia xếp y như vậy: bi 5 sát băng ngắn, bi 6 và bi 7 sát băng dài ở chấm 1 và chấm 2. Bi 4 để dành cho mức sau. Đặt bi cái tự do, dọn theo thứ tự số. Ăn bi nào nằm sát băng dài thì bi cái cũng phải chạm cả hai băng dài rồi mới ra vị trí cho bi kế. Hết bàn thì xếp lại và đánh tiếp, nên cú ở bi cuối nhớ đưa bi cái về chỗ ăn được bi 1. Người mới thì ăn bi 7 cho bi cái chạm đủ hai băng là xong bàn. Mức hai có 8 bi, thêm một bi ở chấm 3 của mỗi nửa băng dài. Mức ba có 10 bi, mỗi nửa băng dài bốn bi chia đều từ gần lỗ tít tới gần lỗ 10. Hình vẽ mức đầu, mũi tên là đường bi cái sau khi ăn bi 2.',
+  scoring: 'Số bi ăn liên tiếp đúng luật, hết bàn xếp lại thì đếm tiếp. Dọn sạch một bàn mức đầu là 6. Ghi chuỗi dài nhất của buổi, trên 20',
+  why: 'Bi cái chạy ngang bàn hay chui lỗ 10, bài này bắt bạn gặp cảnh đó liên tục để biết lúc nào cho nó dừng trước lỗ, lúc nào cho nó vượt qua lỗ. Mẹo của Feijen: đánh thấp kèm áp phê mà bi cái cứ rơi lỗ 10 thì nhích điểm đánh lên cao một đầu cơ, bớt xoáy đi, bi cái sẽ tới băng bên kia trước khi chạm lỗ. Đừng lần nào cũng đánh một điểm trên bi cái.',
+  who: 'Niels Feijen, cơ thủ Hà Lan, dạy trên kênh của anh và chia ba mức: mức đầu cho trình C, mức hai cho B và B+, mức ba cho trình A trở lên.',
+  src: 'Video Don\'t Scratch In The Side Pocket Any Longer! The Side To Side Drill (Must Watch!), kênh Niels The Terminator Feijen, 29/12/2021, https://www.youtube.com/watch?v=D0CoPGEklmM. Luật và ba mức theo lời thoại; thế bi và đường bi cái đo từ video, phút 1:41 và 2:21. Trần 20 bi và mục tiêu 6/20 do app đặt.',
+  fixes: ['Chết cái', 'Mất vị trí bi cái', 'Căn băng kém'],
+  dia: {
+    balls: [NB(1, 87.7, 40), NB(2, 80, 47.6), NB(3, 70, 47.6), NB(5, 12.3, 40), NB(6, 20, 47.6), NB(7, 30, 47.6), CB(79, 29)],
+    line: [80.4, 30.3, 85.4, 34.6],
+    arrows: [[76.8, 45.6, 54.3, 12.1], [54.3, 12.1, 41, 34.5]]
+  }
+},
+
+{
+  key: 'pro_n_longroll',
+  cat: 'pro',
+  nhom: 'an',
+  muc: 2,
+  name: 'Lăn nhẹ cú xa, mười cú liền (Long Roll Shots)',
+  max: 10,
+  target: '≥4/10',
+  bands: [['0-2', 'Đang làm quen'], ['3-4', 'Trình C, C+'], ['5-9', 'Trình B, B+'], ['10', 'Trình A, A+']],
+  bandsUnit: 'cú liên tiếp',
+  setup: 'Đặt một bi mục tiêu cách băng dài chừng một bi, nằm giữa lỗ 10 và chấm kế tiếp về phía chân bàn. Bi cái đặt tự do trên vạch đầu bàn. Đánh thật nhẹ cho bi mục tiêu lăn vào lỗ tít chân bàn cùng bên, bi cái chạm ngay băng dài ấy rồi lăn sang băng dài đối diện. Bi cái dừng ở đâu thì đặt một bi mục tiêu mới vào đúng chỗ đó, cầm bi cái về vạch đầu bàn và đánh tiếp sang bên kia. Bi cái phải dừng trong khoảng từ lỗ 10 tới chấm thứ hai tính từ góc chân bàn (hai vạch đứt ngắn trên hình), không được chạm băng ngắn. Cố cho nó nằm sát băng, vì xa băng quá là cú sau hết đường sang. Đủ 10 cú liền rồi thì chọn một trong hai cách khó hơn: thu khoảng dừng lại còn một chấm kể từ lỗ 10, hoặc giữ khoảng cũ mà lùi bi cái về sau thêm một chấm.',
+  scoring: 'Số cú liên tiếp vừa vào bi vừa đưa bi cái sang đúng khoảng. Hỏng thì đếm lại từ đầu. Ghi chuỗi dài nhất, trên 10',
+  why: 'Lăn nhẹ một cú hơi xa lúc đang căng là cú khó chịu bậc nhất: không dùng lực được, không trô được, chỉ còn cách cúi yên và ra cơ thẳng. Bù lại, bi đi chậm thì chạm mép lỗ vẫn dễ rơi. Đánh liền nhiều cú thì tay quen dần, tới cú thứ tám, thứ chín bạn sẽ thấy run như trong trận. Lúc ấy đừng đánh vội.',
+  who: 'Niels Feijen, cơ thủ Hà Lan. Trong video anh đánh đủ 10 cú ở lượt thứ hai, lượt đầu hỏng ngay cú thứ mười.',
+  src: 'Video Best Drill For Your Long Roll Shots! Get More Consistent And Stay Down Better Under Pressure, kênh Niels The Terminator Feijen, 2/2/2022, https://www.youtube.com/watch?v=1-wYuJzMGtk. Luật và hai cách khó hơn theo lời thoại; thế bi đo từ video, phút 5:36. Feijen khuyên trình C, C+ nhắm 3 tới 4 cú, B, B+ nhắm 4 tới 6 hoặc 7, A, A+ nhắm 10; app chia lại cho các mốc khỏi chồng nhau. Mục tiêu 4/10 do app đặt.',
+  fixes: ['Bắn lỗ xa kém', 'Nhổm người sớm', 'Run tay khi căng'],
+  dia: {
+    balls: [CB(30, 26.8), NB(9, 56.4, 47.4)],
+    lines: [[31.6, 28.3, 50.8, 45.8], [70, 8, 70, 15], [70, 45, 70, 52]],
+    arrows: [[52.9, 45.2, 59, 14]]
+  }
+},
+
+{
+  key: 'pro_n_therack',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 2,
+  name: 'Khung bi chắn đường (Ruysink The Rack)',
+  max: 30,
+  target: '≥10/30',
+  setup: 'Đặt khung tam giác rỗng nằm trên bàn, giữa cạnh đáy đè lên chấm chân bàn, đỉnh quay về phía đầu bàn. Mười bi xếp thẳng hàng với cạnh đáy ấy, mỗi bên năm bi: một bi sát băng dài, một bi cách khung chừng một bi, ba bi còn lại rải ở giữa. Đặt bi cái tự do cho cú đầu. Ăn bi vào hai lỗ tít chân bàn, một bi bên này rồi tới một bi bên kia, cứ thế đổi bên. Luật cấm có hai điều: bi cái không được chạm băng ngắn chân bàn và không được chạm khung. Hết 10 bi thì xếp lại rồi đánh tiếp. Bản hai bớt mỗi bên một bi, còn 8 bi xếp sát nhau, khung đẩy lên phía đầu bàn đúng một thân khung. Bản ba bớt tiếp còn 6 bi, khung đẩy lên thêm một thân nữa. Hình vẽ bản một, tam giác xanh là khung, bi cái ở chỗ Feijen đặt cho cú đầu.',
+  scoring: 'Số bi ăn liên tiếp đúng luật, xếp lại bàn mới thì đếm tiếp. Dọn sạch một bàn bản một là 10. Ghi chuỗi dài nhất, trên 30',
+  why: 'Phần lớn các cú, bi cái phải quay về khoảng giữa bàn phía trên khung. Trô quá tay thì nó đi xa, đứng bi thì có khi nó đâm vào khung, nên bạn phải tập cú nằm giữa hai cú đó. Nên ăn sớm bi cạnh khung và bi sát băng, hai loại này khó ra vị trí nhất. Mấy bi ở giữa để dành về sau làm đường lui.',
+  who: 'Johan Ruysink, từng dẫn đội ở Mosconi Cup, soạn bài này hơn hai mươi năm trước. Niels Feijen dạy lại, bảo bản một là bản nên tập kỹ; bản ba anh mất chừng một tiếng mới xong.',
+  src: 'Video Pool Drill | "The Rack" - Maximum Center Table Speed Control, kênh Niels The Terminator Feijen, 20/12/2023, https://www.youtube.com/watch?v=jxMFGZVmvt4. Luật và ba bản theo lời thoại; chỗ đặt khung và bi đo từ video, phút 1:47, bi vẽ nhỏ lại cho đúng tỉ lệ với khung. Hai lỗ tít chân bàn xem theo các cú trong video. Trần 30 bi và mục tiêu 10/30 do app đặt.',
+  fixes: ['Mất vị trí bi cái', 'Cú trô (draw) kém', 'Không tính đường ra bi'],
+  dia: {
+    balls: [NB(1, 70, 47.9), NB(3, 70, 45.4), NB(6, 70, 42.9), NB(8, 70, 40.4), NB(5, 70, 37.9), NB(7, 70, 22.1), NB(4, 70, 19.6), NB(2, 70, 17.1), NB(10, 70, 14.6), NB(9, 70, 12.1)].map(b => ({
+      ...b,
+      r: 1.2
+    })).concat([CB(53, 29, 1.2)]),
+    path: [{
+      x: 61.2,
+      y: 30
+    }, {
+      x: 70.6,
+      y: 35.3
+    }, {
+      x: 70.6,
+      y: 24.7
+    }, {
+      x: 61.2,
+      y: 30
+    }, {
+      x: 70.6,
+      y: 35.3
+    }, {
+      x: 70.6,
+      y: 24.7
+    }, {
+      x: 61.2,
+      y: 30
+    }]
   }
 }];
 PRO_DRILLS.push(...PRO_THEM4);
@@ -19004,7 +19116,7 @@ function DrillCard({
 
 
 const DEM_LOAI = {};
-[['cu', 'stop follow_draw speed tempo longpot wagon position3 cuecircle safety bank breakdrill routine20 center follow_lane thincut longrail combo banksys break9 snooker_esc pressure discipline3 cheappath mapfirst pro_mightyx pro_a_hangercenter pro_a_lagangle pro_a_onetarget pro_a_cardtarget pro_a_crossline pro_b_kick7 pro_b_bank7 pro_b_elevated pro_b_jumpmasse pro_b_saws pro_b_pocket10 pro_b_frozencombo pro_b_mirror pro_b_railfirst pro_c_bu_hide pro_c_shortkick pro_c_shotclock pro_c_angledsafe dc_clock dc_chalk dc_onebody dc_tangent dc_30deg dc_sidebounce dc_railstop dc_drawangle dc_followangle dc_slowdraw dc_vertline dc_lowlimit dc_stuncut x_callzone x_diamond4 pro_d_colenso pro_d_zendraw pro_d_nohands pro_d_followmatrix pro_d_drawmatrix pro_d_softside pro_d_3ball pro_d_fraction pro_d_gapcombo pro_d_throw pro_d_stunfd pro_d_ghostaim pro_e_mirrorkick pro_e_bankcutangle pro_e_basicsafe pro_e_stunsafe pro_e_kisssafe pro_e_clever4rail pro_e_closesafe pro_e_breakkiss pro_e_sidebreak pro_e_longsafe pro_g_kinister pro_g_stopladder pro_g_nofiddle pro_g_softdraw pro_g_golftee pro_g_johnson pro_g_stats9 pro_h_obrail pro_h_thinrail pro_h_tuckroll pro_h_insideout pro_h_scoot pro_h_railtuck pro_h_endsafe pro_h_kickmid pro_h_banksquare pro_h_reftrack pro_h_onetip pro_h_kicksonly pro_h_kickdraw pro_h_magicspot pro_i_lightsout pro_i_railfrozen pro_i_railrandom pro_i_railhanger pro_i_caromcorner pro_i_pocketspeed pro_i_speedcross pro_i_buxsidespin pro_i_lrecover pro_j_straight25 pro_j_stop4 pro_j_lagbreak pro_j_foursquares pro_j_bigbrother pro_j_obspeed pro_j_tworail pro_j_patspeed'], ['chuoi', 'lineup pro_a_linerot pro_a_finesse pro_i_speedzone x_diag x_railline x_lshape x_circle x_pocketarc x_triangle x_zigzag x_cross x_sidebox x_frozenrail x_9fixed x_8open x_cluster x_twocluster x_vertonly x_stunonly x_drawonly x_followonly x_mirror x_spokes x_endrow x_sideline x_bowtie x_tworows x_corner4 x_longshort x_tipcards x_snake x_stunchain x_twopockets x_figure8 x_8blocked x_twoends pro_j_center8 pro_j_diamond9 pro_j_groupies pro_j_parade pro_j_brainwash pro_k_wilson15'], ['dai', 'streak10 pro_b_railcut pro_c_moneyballs pro_d_spotrun pro_f_run30 pro_f_141run pro_f_monster pro_f_diamond9 pro_f_fourlevel pro_f_fiveupdown pro_f_endgame2 pro_f_endgame3 pro_j_updown pro_j_safetyrun pro_j_onepocket9 pro_j_side15 pro_j_side10 pro_j_touch15 pro_k_ladder pro_k_ydrill pro_k_allrail10 pro_k_monster9 pro_k_perfect9 pro_k_cross pro_k_varner9 pro_k_zigzag15']].forEach(([loai, ks]) => ks.split(' ').forEach(k => {
+[['cu', 'stop follow_draw speed tempo longpot wagon position3 cuecircle safety bank breakdrill routine20 center follow_lane thincut longrail combo banksys break9 snooker_esc pressure discipline3 cheappath mapfirst pro_mightyx pro_a_hangercenter pro_a_lagangle pro_a_onetarget pro_a_cardtarget pro_a_crossline pro_b_kick7 pro_b_bank7 pro_b_elevated pro_b_jumpmasse pro_b_saws pro_b_pocket10 pro_b_frozencombo pro_b_mirror pro_b_railfirst pro_c_bu_hide pro_c_shortkick pro_c_shotclock pro_c_angledsafe dc_clock dc_chalk dc_onebody dc_tangent dc_30deg dc_sidebounce dc_railstop dc_drawangle dc_followangle dc_slowdraw dc_vertline dc_lowlimit dc_stuncut x_callzone x_diamond4 pro_d_colenso pro_d_zendraw pro_d_nohands pro_d_followmatrix pro_d_drawmatrix pro_d_softside pro_d_3ball pro_d_fraction pro_d_gapcombo pro_d_throw pro_d_stunfd pro_d_ghostaim pro_e_mirrorkick pro_e_bankcutangle pro_e_basicsafe pro_e_stunsafe pro_e_kisssafe pro_e_clever4rail pro_e_closesafe pro_e_breakkiss pro_e_sidebreak pro_e_longsafe pro_g_kinister pro_g_stopladder pro_g_nofiddle pro_g_softdraw pro_g_golftee pro_g_johnson pro_g_stats9 pro_h_obrail pro_h_thinrail pro_h_tuckroll pro_h_insideout pro_h_scoot pro_h_railtuck pro_h_endsafe pro_h_kickmid pro_h_banksquare pro_h_reftrack pro_h_onetip pro_h_kicksonly pro_h_kickdraw pro_h_magicspot pro_i_lightsout pro_i_railfrozen pro_i_railrandom pro_i_railhanger pro_i_caromcorner pro_i_pocketspeed pro_i_speedcross pro_i_buxsidespin pro_i_lrecover pro_j_straight25 pro_j_stop4 pro_j_lagbreak pro_j_foursquares pro_j_bigbrother pro_j_obspeed pro_j_tworail pro_j_patspeed'], ['chuoi', 'lineup pro_a_linerot pro_a_finesse pro_i_speedzone x_diag x_railline x_lshape x_circle x_pocketarc x_triangle x_zigzag x_cross x_sidebox x_frozenrail x_9fixed x_8open x_cluster x_twocluster x_vertonly x_stunonly x_drawonly x_followonly x_mirror x_spokes x_endrow x_sideline x_bowtie x_tworows x_corner4 x_longshort x_tipcards x_snake x_stunchain x_twopockets x_figure8 x_8blocked x_twoends pro_j_center8 pro_j_diamond9 pro_j_groupies pro_j_parade pro_j_brainwash pro_k_wilson15 pro_n_onethree'], ['dai', 'streak10 pro_b_railcut pro_c_moneyballs pro_d_spotrun pro_f_run30 pro_f_141run pro_f_monster pro_f_diamond9 pro_f_fourlevel pro_f_fiveupdown pro_f_endgame2 pro_f_endgame3 pro_j_updown pro_j_safetyrun pro_j_onepocket9 pro_j_side15 pro_j_side10 pro_j_touch15 pro_k_ladder pro_k_ydrill pro_k_allrail10 pro_k_monster9 pro_k_perfect9 pro_k_cross pro_k_varner9 pro_k_zigzag15 pro_n_side2side pro_n_longroll pro_n_therack']].forEach(([loai, ks]) => ks.split(' ').forEach(k => {
   DEM_LOAI[k] = loai;
 }));
 const kieuDem = d => DEM_LOAI[d.key] || null;
@@ -25733,7 +25845,7 @@ const KNOWLEDGE = [{
     p: 'Tưởng tượng trước cảnh mình chơi bình tĩnh, xử lý thế khó gọn gàng, hỏng một cú là lấy lại bình tĩnh ngay. Xem trước lúc mình đánh tốt thì tới nơi người biết phải làm gì, và bớt lo mấy chuyện chưa biết. (Xem "Đánh trước một lần trong đầu".)'
   }, {
     h: 'Lần nào cũng làm y như thế',
-    p: 'Trước trận nào cũng làm y hệt (cùng thứ tự khởi động, cùng vài hơi thở, cùng câu tự nhủ) thì thấy quen, mà thấy quen thì tới chỗ lạ người cũng yên lại. Đi quán nào bạn cũng mang theo mấy việc này được.'
+    p: 'Trước trận nào cũng làm y hệt (cùng thứ tự khởi động, cùng vài hơi thở, cùng câu tự nhủ) thì thấy quen, mà thấy quen thì tới chỗ lạ người cũng yên lại. Đi quán nào bạn cũng mang theo mấy việc này được. (Xem "Vào trận cứ lơ mơ thì xem lại lúc chưa ra bàn".)'
   }, {
     h: 'Hồi hộp trước trận là chuyện thường',
     p: 'Tim đập nhanh, bụng nôn nao trước giờ đấu là bình thường, nhà vô địch cũng vậy. Đừng nghĩ thành “mình đang sợ, hỏng rồi”. Cứ coi là người đang sẵn sàng, đang có sức để tập trung. (Xem "Lúc căng: tim đập, tay siết thì làm gì".)'
@@ -31710,6 +31822,36 @@ const KNOWLEDGE = [{
     h: 'Nguồn',
     p: 'Ba clip tiếng Trung có phụ đề Việt trên trang Bi Em Ơi (Facebook và TikTok biemoi6789): Chu Bingjie (楚秉杰) dạy bi sát băng https://www.tiktok.com/@biemoi6789/video/7715110667811982610 ; Tong Lu nói chuyện kỹ thuật https://www.tiktok.com/@biemoi6789/video/7716740917826309384 ; Tong Lu nói về tập lực https://www.tiktok.com/@biemoi6789/video/7720269497126505746 . Câu nào đứng sau mốc phút là ý thêm của bài.'
   }]
+}, {
+  key: 'psy_nf_ready',
+  tag: 'Tâm lý',
+  title: 'Vào trận cứ lơ mơ thì xem lại lúc chưa ra bàn (Niels Feijen)',
+  intro: 'Nhiều người hỏi Niels Feijen vì sao đầu trận mình cứ lơ mơ, mãi không tập trung được. Ông hỏi lại một câu: thế trước trận bạn làm gì? Cơ thủ Hà Lan này từng vô địch thế giới 9 bi năm 2014 và dạy tâm lý thi đấu nhiều năm nay. Bài này gom bốn video ngắn của ông về những việc phải lo từ trước khi cầm cơ.',
+  body: [{
+    h: 'Bạn có biết lúc mình sẵn sàng thì trông thế nào không',
+    p: 'Feijen bảo trận đấu bắt đầu từ trước lúc nó bắt đầu. Đầu trận hay mất tập trung thì khoan tìm cách chữa lúc đang đánh, hỏi hai câu này đã: trước trận mình làm những gì để chuẩn bị, và mình có biết lúc sẵn sàng thì người mình thế nào không? Trả lời được thì đầu trận hết phải trông vào may rủi.'
+  }, {
+    h: 'Người cần ngồi yên, người cần đùa vài câu',
+    p: 'Mỗi người chuẩn bị một kiểu. Có người cần chỗ yên, thêm ít nhạc, gom dần sự tập trung rồi mới ra bàn. Có người lại phải nói chuyện, đùa với bạn bè cho bớt hồi hộp, xong mới quay về chuyện đánh bi. Kiểu nào cũng được, miễn là hợp với bạn. Đừng phó mặc, hôm nào hay hôm ấy.'
+  }, {
+    h: 'Thử vài trận cho ra kiểu của mình rồi giữ lấy',
+    p: 'Feijen khuyên cứ thử, xem kiểu nào làm mình vào trận tốt. Biết càng rõ cái gì hợp với mình thì càng dễ biến nó thành thói quen trước mỗi trận, và đầu trận càng đều. Cách ghi của app cho dễ làm: trận này ngồi yên nghe nhạc, trận sau nói chuyện thoải mái, trận nào cũng chấm xem ba ván đầu mình tỉnh tới đâu. (Xem "Trước trận nên làm gì cho đầu tĩnh, tay nóng".)'
+  }, {
+    h: 'Tìm một việc làm bạn có sức cả ngày',
+    p: 'Muốn thắng giải, bạn đâu cần là người có năng khiếu nhất phòng. Theo Feijen, việc cần là buổi tập nào đã định thì cũng tới, và tới lúc còn sức. Ông bảo tìm cho ra một việc giúp mình khởi động cả ngày: tập thể dục buổi sáng, ngủ một giấc ngon, hay đi dạo ngoài trời. Với ông là ngủ đủ 8 tiếng không bị dựng dậy giữa chừng. Ngủ dưới 6 tiếng thì ông tả mình đi lại như xác sống: kém ý chí, ăn vặt linh tinh, quyết định dở, chẳng muốn tập bi mà cũng chẳng muốn vận động. (Xem "Ăn ngủ có đều thì đánh mới đều: chuyện ngoài bàn".)'
+  }, {
+    h: 'Ai cũng có lúc ngã, hơn nhau ở chỗ dậy nhanh',
+    p: 'Có những hôm người mệt, việc gì cũng hỏng, thói xấu cũ quay lại. Feijen bảo hãy tưởng tượng mình đang đi trên một thanh xà và vừa ngã xuống. Chuyện ngã thì sớm muộn cũng tới, cái đáng để ý là bạn leo lại lên nhanh tới đâu. Ông gọi đó là trò chơi giữ thăng bằng (equanimity game), và những người giỏi nhất là những người lấy lại thăng bằng nhanh nhất.'
+  }, {
+    h: 'Viết sẵn việc nên làm và việc nên bỏ',
+    p: 'Để leo lại cho nhanh, ông hỏi hai câu: bắt đầu làm việc gì, và bỏ việc gì, thì mình lấy lại thăng bằng nhanh nhất? App khuyên bạn trả lời sẵn từ hôm đang khoẻ, chẳng hạn việc nên làm là ngủ sớm và tập một buổi ngắn toàn cú dễ, việc nên bỏ là xem điện thoại tới khuya. Tới hôm tụt dốc thì mở ra làm theo, khỏi phải nghĩ.'
+  }, {
+    h: 'Cùng cái điện thoại, người tiến nhanh, người đứng im',
+    p: 'Feijen tận mắt thấy lớp trẻ bây giờ lên trình sớm hơn thế hệ ông năm tới bảy năm, nhờ xem trận miễn phí, nghe podcast hay và có sẵn bài để tập. Nhưng cũng cái điện thoại ấy mà cứ lướt vô thức, xem đời người khác, xem chó trượt ván thì bao nhiêu lợi thế mất hết, có khi còn đi lùi. Xem gì là do bạn chọn.'
+  }, {
+    h: 'Nguồn',
+    p: 'Bốn video ngắn loạt Mental Mondays, kênh YouTube Niels The Terminator Feijen: số 11 It Begins Before It Begins (27/10/2025) https://www.youtube.com/watch?v=LYSltNXeddc · số 16 Your Energy Is Your Edge (08/12/2025) https://www.youtube.com/watch?v=YU_jchf3sMs · số 9 The Equanimity Game (13/10/2025) https://www.youtube.com/watch?v=ao317wURAks · số 15 The Time Is Now The Place Is Here (24/11/2025) https://www.youtube.com/watch?v=l2gJD0bPHBM. Câu nào ghi của app là ý thêm của bài.'
+  }]
 }];
 const IconArchive = () =>  React.createElement("svg", {
   viewBox: "0 0 24 24",
@@ -34469,7 +34611,7 @@ const PSY_SUBCATS = [{
   keys: ['psy_intro', 'psy_focus', 'psy_trust', 'psy_breath', 'psy_selftalk', 'psy_visual', 'psy_confidence', 'psy_flow', 'serious']
 }, {
   label: 'Trước trận và khởi động',
-  keys: ['psy_prematch', 'psy_slowstart']
+  keys: ['psy_prematch', 'psy_slowstart', 'psy_nf_ready']
 }, {
   label: 'Áp lực và những cú quyết định',
   keys: ['psy_pressure', 'psy_expect', 'psy_coldchance', 'psy_closeout', 'psy_stakes', 'psy_yips', 'psy_crowd']
