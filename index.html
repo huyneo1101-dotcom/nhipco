@@ -12491,7 +12491,13 @@ const PRO_GAN = {
   pro_l_matryoshka15: 'xa',
   pro_l_drawlong15: 'letro',
   pro_l_norail14: 'vung',
-  pro_l_baulkback15: 'vung'
+  pro_l_baulkback15: 'vung',
+  pro_l_tworail10: 'quabang',
+  pro_l_pickoff15: 'xa',
+  pro_l_bottomcorners10: 'xa',
+  pro_l_sidetoside15: 'quabang',
+  pro_l_onepocket10rail: 'xa',
+  pro_l_cornerdrill9: 'xa'
   
 };
 const nhanPro = d => (PRO_GAN[d.key] || '').split(' ').filter(Boolean);
@@ -18456,6 +18462,120 @@ const PRO_THEM4 = [
   dia: {
     balls: [NB(1, 38, 20), NB(2, 45, 15), NB(3, 52, 22), NB(4, 60, 16), NB(5, 68, 20), NB(6, 75, 15), NB(7, 82, 20), NB(9, 38, 42), NB(10, 45, 46), NB(11, 52, 40), NB(12, 60, 46), NB(13, 68, 42), NB(14, 75, 46), NB(15, 82, 40), NB(8, 58, 30), CB(70, 30)],
     line: [30, 10, 30, 50]
+  }
+},
+
+{
+  key: 'pro_l_tworail10',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 2,
+  name: 'Mười bi, cú nào cũng qua hai băng (2 Rail 10 Ball Drill)',
+  max: 10,
+  target: '≥6/10',
+  setup: 'Xếp mười bi cố định: bi 1 dính băng dài bên trái, bi 2 dính băng dài bên phải, cùng ở hàng giữa bàn; bi 3, 5, 10, 8 nằm ngang gần một đầu bàn; bi 6, 7, 9, 4 nằm ngang gần đầu bàn còn lại. Đặt bi cái gần góc bàn, lệch về phía bi 1. Ăn từ bi 1 tới bi 10 theo đúng thứ tự, không được chạm bi nào ngoài bi đang ăn. Mọi cú đều phải để bi cái chạm ít nhất hai băng trước khi dừng, trừ cú ăn bi 10 thì không bắt buộc.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự và đủ hai băng trước khi hỏng cú, trên 10',
+  why: 'Bắt bi cái đi qua hai băng ngay cả khi đường thẳng ngắn hơn có sẵn, nên phải tính lực và góc văng, không chỉ bắn thẳng theo thói quen. Cú duy nhất được miễn (ăn bi 10) cho thấy luật này nhắm vào việc luyện tính đường, không nhằm làm khó vô cớ.',
+  who: 'Elliott Sanderson, cơ thủ người Anh.',
+  src: 'Video 2 Rail 10 Ball Drill (Intermediate), kênh Elliott Sanderson, 28/11/2020, https://www.youtube.com/watch?v=bs-xaIyYQJ8. Luật lấy nguyên văn mô tả video, mười vị trí bi đo từ sơ đồ trong ảnh thumbnail. Mục tiêu do app đặt.',
+  fixes: ['Căn băng kém', 'Mất vị trí bi cái', 'Tính sai đường bi'],
+  dia: {
+    balls: [NB(3, 20, 12.1), NB(5, 40, 12.1), NB(10, 60, 12.1), NB(8, 80, 12.1), CB(15, 23), NB(1, 12.1, 30), NB(2, 87.9, 30), NB(6, 20, 47.9), NB(7, 40, 47.9), NB(9, 60, 47.9), NB(4, 80, 47.9)]
+  }
+},
+
+{
+  key: 'pro_l_pickoff15',
+  cat: 'pro',
+  nhom: 'an',
+  muc: 2,
+  name: 'Tỉa dần mười lăm bi, bi 15 vào lỗ 10 (Picking Them Off)',
+  max: 15,
+  target: '≥10/15',
+  setup: 'Rải bốn cụm ba bi gần bốn góc bàn (bi 1-2-3, 4-5-6, 7-8-9, 10-11-12), bi 13 và 14 đặt gần giữa bàn, bi 15 đặt gần một lỗ 10. Đặt bi cái tự do. Ăn từ bi 1 tới bi 15 theo đúng thứ tự, không được chạm bi nào ngoài bi đang ăn; riêng bi 15 bắt buộc phải vào đúng lỗ 10, không được ăn lỗ khác.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự trước khi chạm nhầm bi hoặc hỏng cú, trên 15; bi 15 sai lỗ coi như hỏng',
+  why: 'Bốn cụm góc tỉa dần rồi mới ra hai bi giữa bàn trống trải, buộc đổi hẳn cách tính khi bàn vãn bi. Luật riêng cho bi cuối phải vào đúng lỗ 10, cấm ăn lỗ gần nhất, buộc giữ góc cắt chuẩn tới tận cú cuối cùng, không được thả lỏng vì sắp xong.',
+  who: 'Elliott Sanderson, cơ thủ người Anh.',
+  src: 'Video Picking Them Off 15 Ball Drill (Intermediate/Difficult), kênh Elliott Sanderson, 28/11/2020, https://www.youtube.com/watch?v=sP0pg2U-BPg. Luật lấy nguyên văn mô tả video, vị trí mười lăm bi do app đặt theo đúng ý bốn cụm góc và lỗ 10. Mục tiêu do app đặt.',
+  fixes: ['Sai góc cắt', 'Bắn lỗ xa kém', 'Mất vị trí bi cái'],
+  dia: {
+    balls: [NB(1, 18, 15), NB(2, 24, 13), NB(3, 20, 20), NB(4, 82, 15), NB(5, 76, 13), NB(6, 80, 20), NB(7, 18, 45), NB(8, 24, 47), NB(9, 20, 40), NB(10, 82, 45), NB(11, 76, 47), NB(12, 80, 40), NB(13, 40, 30), NB(14, 60, 30), NB(15, 50, 18), CB(50, 30)]
+  }
+},
+
+{
+  key: 'pro_l_bottomcorners10',
+  cat: 'pro',
+  nhom: 'an',
+  muc: 2,
+  name: 'Mười bi về hai lỗ tít chân bàn (Bottom Corners)',
+  max: 10,
+  target: '≥6/10',
+  setup: 'Rải mười bi ở nửa bàn phía đầu bàn: bi 1 tới 5 lệch về nửa trái, bi 6 tới 10 lệch về nửa phải. Đặt bi cái tự do gần giữa băng ngắn đầu bàn. Ăn từ bi 1 tới bi 10 theo đúng thứ tự, không được chạm bi nào ngoài bi đang ăn; bi 1 tới 5 chỉ được vào lỗ tít chân bàn bên trái, bi 6 tới 10 chỉ được vào lỗ tít chân bàn bên phải.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự và đúng lỗ tít chân bàn trước khi hỏng cú, trên 10',
+  why: 'Bi nằm tuốt đầu bàn mà lỗ ăn lại ở tận chân bàn, nên mọi cú đều là cú bắn xa đòi lực và góc chuẩn suốt cả chiều dài bàn. Luyện đúng kiểu cú mà người chơi phong trào hay rén không dám đánh vì sợ hỏng lực.',
+  who: 'Elliott Sanderson, cơ thủ người Anh.',
+  src: 'Video Bottom Corners 10 Ball Drill (Difficult), kênh Elliott Sanderson, 7/7/2020, https://www.youtube.com/watch?v=cO_jiNXr7uE. Luật lấy nguyên văn mô tả video, vị trí mười bi do app đặt theo đúng ý rải nửa bàn trên, hai lỗ tít chân bàn theo đúng tên bài. Mục tiêu do app đặt.',
+  fixes: ['Sai góc cắt', 'Mất vị trí bi cái', 'Bắn lỗ xa kém'],
+  dia: {
+    balls: [NB(1, 25, 20), NB(2, 35, 15), NB(3, 20, 30), NB(4, 30, 25), NB(5, 40, 20), NB(6, 60, 20), NB(7, 70, 15), NB(8, 80, 30), NB(9, 65, 25), NB(10, 75, 20), CB(50, 15)]
+  }
+},
+
+{
+  key: 'pro_l_sidetoside15',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 2,
+  name: 'Mười lăm bi từ bên này sang bên kia (Side to Side)',
+  max: 15,
+  target: '≥10/15',
+  setup: 'Xếp mười lăm bi zic zắc dọc bàn, lần lượt bên băng dài này rồi sang băng dài kia, đi dần từ đầu bàn tới chân bàn. Đặt bi cái tự do gần đầu bàn. Ăn từ bi 1 tới bi 15 theo đúng thứ tự, không được chạm bi nào ngoài bi đang ăn; mỗi cú bi cái được chạm tối đa một băng, quá một băng coi như hỏng.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự mà bi cái không quá một băng, trên 15',
+  why: 'Bi zic zắc nên bi cái phải tạt từ băng này sang băng kia gần như từng cú một, giới hạn một băng buộc chọn đúng lực ngay từ đầu, không còn nhờ thêm một băng chữa lại lỡ tay.',
+  who: 'Elliott Sanderson, cơ thủ người Anh.',
+  src: 'Video 1-15 Side To Side Drill (Intermediate), kênh Elliott Sanderson, 6/7/2020, https://www.youtube.com/watch?v=X7t3bpFYKmA. Luật lấy nguyên văn mô tả video, vị trí mười lăm bi do app đặt theo đúng ý zic zắc hai băng dài. Mục tiêu do app đặt.',
+  fixes: ['Căn băng kém', 'Mất vị trí bi cái', 'Tính sai đường bi'],
+  dia: {
+    balls: [NB(1, 16, 15), NB(2, 21, 45), NB(3, 26, 15), NB(4, 31, 45), NB(5, 36, 15), NB(6, 41, 45), NB(7, 46, 15), NB(8, 51, 45), NB(9, 56, 15), NB(10, 61, 45), NB(11, 66, 15), NB(12, 71, 45), NB(13, 76, 15), NB(14, 81, 45), NB(15, 86, 15), CB(13, 30)]
+  }
+},
+
+{
+  key: 'pro_l_onepocket10rail',
+  cat: 'pro',
+  nhom: 'an',
+  muc: 2,
+  name: 'Mười bi một lỗ, chỉ một băng (One Pocket 1 Rail)',
+  max: 10,
+  target: '≥6/10',
+  setup: 'Chọn một lỗ tít làm lỗ duy nhất được ăn. Rải mười bi rải rác quanh bàn, mỗi bi đứng ở góc cần đúng một lần dội băng mới tới được lỗ đã chọn. Đặt bi cái tự do ở xa lỗ. Ăn từ bi 1 tới bi 10 theo đúng thứ tự, không được chạm bi nào ngoài bi đang ăn, mỗi cú đều phải cho bi mục tiêu dội đúng một băng trước khi vào lỗ.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự và đúng kiểu một băng trước khi hỏng cú, trên 10',
+  why: 'Bắt bi mục tiêu dội băng ở mọi cú, không còn chỗ cho cắt thẳng, nên phải tính điểm dội cho từng góc khác nhau liên tục, không lúc nào được nghỉ tay. One Pocket vốn đã đòi giữ bình tĩnh về đúng một lỗ, cộng thêm luật một băng là bỏ luôn lối cắt thẳng dễ dãi.',
+  who: 'Elliott Sanderson, cơ thủ người Anh.',
+  src: 'Video 10 Ball One Pocket Drill (Intermediate), kênh Elliott Sanderson, 10/7/2020, https://www.youtube.com/watch?v=ZHbwv15vw-g. Luật lấy nguyên văn mô tả video, vị trí mười bi do app đặt theo đúng ý rải quanh một lỗ cần dội băng. Mục tiêu do app đặt.',
+  fixes: ['Căn băng kém', 'Bắn lỗ xa kém', 'Mất vị trí bi cái'],
+  dia: {
+    balls: [NB(1, 30, 15), NB(2, 45, 20), NB(3, 60, 15), NB(4, 75, 20), NB(5, 85, 30), NB(6, 70, 40), NB(7, 55, 45), NB(8, 40, 42), NB(9, 25, 38), NB(10, 50, 30), CB(80, 15)]
+  }
+},
+
+{
+  key: 'pro_l_cornerdrill9',
+  cat: 'pro',
+  nhom: 'an',
+  muc: 2,
+  name: 'Bài một góc bàn (Corner Drill)',
+  max: 9,
+  target: '≥6/9',
+  setup: 'Chọn một lỗ tít làm lỗ duy nhất được ăn. Rải chín bi rải rác khắp bàn, mỗi bi một góc và một cự ly khác nhau tới lỗ đã chọn. Đặt bi cái tự do gần giữa bàn. Ăn từ bi 1 tới bi 9 theo đúng thứ tự, mọi bi đều phải vào đúng lỗ tít đã chọn từ đầu, không được chạm bi nào ngoài bi đang ăn.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự và đúng lỗ đã chọn trước khi hỏng cú, trên 9',
+  why: 'Đổ dồn cả chín bi về một lỗ buộc tính vị trí bi cái cho cú sau ngay từ lúc ngắm cú trước, không thể đánh xong rồi mới nghĩ tiếp. Fedor Gorst kể đã tập bài này từ năm mười tuổi, coi đây là bài nền đầu tiên học về chơi vị trí.',
+  who: 'Fedor Gorst, cơ thủ người Nga từng vô địch thế giới 9-bi.',
+  src: 'Video Corner Drill | GoPro View, kênh Fedor Gorst, 14/12/2022, https://www.youtube.com/watch?v=fhoyr-fBAgM. Luật lấy nguyên văn mô tả video, vị trí chín bi do app đặt theo đúng ý rải quanh một lỗ. Mục tiêu do app đặt.',
+  fixes: ['Bắn lỗ xa kém', 'Sai góc cắt', 'Mất vị trí bi cái'],
+  dia: {
+    balls: [NB(1, 70, 20), NB(2, 55, 15), NB(3, 40, 25), NB(4, 25, 15), NB(5, 60, 35), NB(6, 35, 40), NB(7, 75, 40), NB(8, 45, 45), NB(9, 20, 35), CB(50, 30)]
   }
 }];
 PRO_DRILLS.push(...PRO_THEM4);
