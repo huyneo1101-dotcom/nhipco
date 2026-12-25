@@ -1,8 +1,9 @@
-const CACHE = 'nhipco-v181';
+const CACHE = 'nhipco-v182';
 
 const CORE = ['./', './index.html', './manifest.json', './icon.svg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png', './icons/icon-ios-180.png',
-  './fonts/bvp-Regular.woff2', './fonts/bvp-SemiBold.woff2', './fonts/bvp-Bold.woff2', './fonts/lora-italic.woff2'];
+  './fonts/bvp-Regular.woff2', './fonts/bvp-SemiBold.woff2', './fonts/bvp-Bold.woff2', './fonts/lora-italic.woff2',
+  './lib/react-18.2.0.min.js', './lib/react-dom-18.2.0.min.js', './lib/supabase-2.45.4.min.js'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -12,7 +13,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      
+      .then((ks) => Promise.all(ks.filter((k) => k.startsWith('nhipco-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -26,7 +28,9 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
-        .then((r) => { const cp = r.clone(); caches.open(CACHE).then((c) => c.put('./index.html', cp)); return r; })
+        
+        .then((r) => { if (r.ok && !r.redirected && /\/(index\.html)?$/.test(url.pathname)) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put('./index.html', cp)); } return r; })
+        
         .catch(() => caches.match('./index.html').then((r) => (r && !r.redirected ? r : caches.match('./'))))
     );
     return;
@@ -36,7 +40,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.match(req).then((cached) =>
       cached || fetch(req).then((r) => {
-        if (r && r.ok && (url.origin === location.origin || url.host.includes('jsdelivr'))) {
+        if (r && r.ok && url.origin === location.origin) {
           const cp = r.clone();
           caches.open(CACHE).then((c) => c.put(req, cp));
         }

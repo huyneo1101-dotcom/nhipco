@@ -3,8 +3,10 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-WOOGQDJb0asDzlIKJZNnw9KtuO+mMxxK79x7SnlmAOw=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1b16" />
+<meta name="robots" content="noindex" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" href="./icon.svg" />
 <link rel="apple-touch-icon" href="./icons/icon-ios-180.png" />
@@ -1425,9 +1427,9 @@ h3+.dongsua{border-top:none}
 })();
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="./lib/react-18.2.0.min.js"></script>
+<script src="./lib/react-dom-18.2.0.min.js"></script>
+<script src="./lib/supabase-2.45.4.min.js"></script>
 <script>if(!window.React||!window.ReactDOM) window.__thieuThuVien();</script>
 
 <script type="text/js-worker" id="dieubi-engine">
@@ -1782,15 +1784,36 @@ function usePersist(key, def) {
   return [val, save];
 }
 
+
+
+try {
+  const q = new URLSearchParams(location.search),
+    b = q.get('bientap');
+  if (b === '1' || b === '0') localStorage.setItem('nc._bienTap', b);else if (localStorage.getItem('nc._bienTap') == null) localStorage.setItem('nc._bienTap', Object.keys(localStorage).some(k => k.indexOf('nc.') === 0) ? '1' : '0');
+  if (b != null) {
+    q.delete('bientap');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  }
+} catch (e) {}
+const bienTap = () => {
+  try {
+    return localStorage.getItem('nc._bienTap') === '1';
+  } catch (e) {
+    return false;
+  }
+};
+
  
 const SB_URL = 'https://ltmlueqkajqmduoqghdf.supabase.co';
 const SB_KEY = 'sb_publishable_74Lm6cc0CkoOOzy3A4IRrQ_BX0jHQcg';
+
 let sbc = null;
 try {
   if (window.supabase && window.supabase.createClient) sbc = window.supabase.createClient(SB_URL, SB_KEY, {
     auth: {
       persistSession: true,
-      autoRefreshToken: true
+      autoRefreshToken: true,
+      detectSessionInUrl: false
     }
   });
 } catch (e) {}
@@ -1832,7 +1855,7 @@ const cloudSnap = () => {
 const cloudApply = data => {
   if (!data) return;
   Object.keys(data).forEach(k => {
-    if (k.indexOf('nc.') === 0 && k.charAt(3) !== '_') {
+    if (SYNC_KEYS.includes(k)) {
       const v = data[k];
       try {
         localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
@@ -1840,7 +1863,7 @@ const cloudApply = data => {
     }
   });
 };
-const cloudHasLocal = () => ['nc.matches', 'nc.training', 'nc.ghost', 'nc.positions', 'nc.mistakes', 'nc.plans', 'nc.customDrills', 'nc.customProblems', 'nc.tips', 'nc.kiemtra', 'nc.runout'].some(k => {
+const coGi = ds => ds.some(k => {
   try {
     const v = JSON.parse(localStorage.getItem(k) || 'null');
     return v && (Array.isArray(v) ? v.length : Object.keys(v).length);
@@ -1848,6 +1871,9 @@ const cloudHasLocal = () => ['nc.matches', 'nc.training', 'nc.ghost', 'nc.positi
     return false;
   }
 });
+const cloudHasLocal = () => coGi(['nc.matches', 'nc.training', 'nc.ghost', 'nc.positions', 'nc.mistakes', 'nc.plans', 'nc.customDrills', 'nc.customProblems', 'nc.tips', 'nc.kiemtra', 'nc.runout', 'nc.customcues', 'nc.customMistakes', 'nc.mindsetquotes', 'nc.vanloi', 'nc.ghostTypes']);
+
+const conDauVet = () => coGi([...DATA_KEYS.filter(k => k !== 'nc.weekplan'), 'nc.music', 'nc.musicMatch', 'nc.routine']);
 
 
 let pushT = null,
@@ -1859,8 +1885,30 @@ const danhDauBan = () => {
     localStorage.setItem('nc._ban', '1');
   } catch (e) {}
 };
+
+
+const dungChu = () => !!cloudUser && localStorage.getItem('nc._chu') === cloudUser.id;
+const duocGhi = () => {
+  if (!cloudUser || dungChu()) return true;
+  baoNho('Chưa nối xong dữ liệu trên máy với tài khoản này. Bấm Tải dữ liệu mây về rồi làm lại.', 1);
+  return false;
+};
+let dangTai = false; 
+const taiLai = () => {
+  dangTai = true;
+  location.reload();
+};
+const KHOA_RIENG = ['nc._syncAt', 'nc._ban', 'nc._chu', 'nc._moiVao', 'nc._demCu', 'nc._buoi', 'nc._liveMoc'];
+const GIU_KHI_GO = ['nc.theme', 'nc.themeMay', 'nc.fontsize'];
+const xoaMay = () => [...PREF_KEYS, ...DATA_KEYS, ...KHOA_RIENG].forEach(k => {
+  if (!GIU_KHI_GO.includes(k)) localStorage.removeItem(k);
+});
+
+window.addEventListener('storage', e => {
+  if (e.key === 'nc._chu' && e.oldValue && e.oldValue !== e.newValue) taiLai();
+});
 const schedulePush = () => {
-  if (!sbc || !cloudUser) return;
+  if (!sbc || !dungChu()) return;
   setStatus('syncing');
   clearTimeout(pushT);
   pushT = setTimeout(cloudPush, 1500);
@@ -1872,6 +1920,8 @@ const cungLuc = (a, b) => {
   return !isNaN(x) && x === y;
 }; 
 const giongNhau = data => SYNC_KEYS.filter(k => !PREF_KEYS.includes(k) && k !== 'nc.weekplan' && k !== 'nc.liveTally').every(k => chuCua(data[k]) === chuCua(localStorage.getItem(k)));
+const khopMay = data => SYNC_KEYS.every(k => chuCua(data[k]) === chuCua(localStorage.getItem(k))); 
+const mayTrong = row => !row || !row.data || !Object.keys(row.data).length;
 const demMuc = (d, k) => {
   try {
     const v = JSON.parse(chuCua(d && d[k]) || 'null');
@@ -1922,7 +1972,7 @@ async function giuTruoc(viec) {
   }
 }
 async function cloudPush() {
-  if (!sbc || !cloudUser) return false;
+  if (!sbc || !dungChu()) return false;
   const lan = banLan;
   try {
     const at = new Date().toISOString();
@@ -1936,7 +1986,7 @@ async function cloudPush() {
     });
     if (error) throw error;
     localStorage.setItem('nc._syncAt', at);
-    if (lan === banLan) localStorage.removeItem('nc._ban');
+    if (lan === banLan && khopMay(snap)) localStorage.removeItem('nc._ban');
     if (cloudHasLocal()) {
       try {
         await cloudBanSao('ngay', snap);
@@ -1970,10 +2020,11 @@ const cloudLayVe = row => {
   cloudApply(row.data);
   localStorage.setItem('nc._syncAt', row.updated_at);
   localStorage.removeItem('nc._ban');
-  location.reload();
+  taiLai();
 };
 
-async function cloudChon(row) {
+
+async function cloudChon(row, ra) {
   const layMay = await hoiY({
     t: 'Máy này và trên mây đang khác nhau',
     s: 'Máy này: ' + tomChu(tomTat(cloudSnap())) + '.\nTrên mây: ' + tomChu(tomTat(row.data)) + ', lưu lúc ' + ngayGio(row.updated_at) + '.\n\nBản không chọn vẫn còn ở Cài đặt, mục Quay lại ngày trước.',
@@ -1991,33 +2042,129 @@ async function cloudChon(row) {
       ok: 'Đã hiểu',
       huy: null
     });
-    return;
+    return false;
   }
-  if (layMay) cloudLayVe(row);else await cloudPush();
+  if (!layMay) return (await cloudPush()) ? 'day' : false;
+  if (!ra) cloudLayVe(row);
+  return 'lay';
 }
+
+async function raPhien() {
+  let loi = 1;
+  try {
+    loi = (await Promise.race([sbc.auth.signOut({
+      scope: 'local'
+    }), new Promise(r => setTimeout(() => r({
+      error: 1
+    }), 6000))])).error;
+  } catch (e) {}
+  if (loi) localStorage.removeItem('sb-' + new URL(SB_URL).hostname.split('.')[0] + '-auth-token');
+  return !!loi;
+}
+const raGiuMay = async () => {
+  if (await raPhien()) taiLai();
+};
+
+
+async function cloudNhanChu(row) {
+  const id = cloudUser.id,
+    chu = localStorage.getItem('nc._chu'),
+    moc = localStorage.getItem('nc._syncAt');
+  const nhan = () => {
+    localStorage.setItem('nc._chu', id);
+    localStorage.removeItem('nc._moiVao');
+    if (cloudHasLocal() && (mayTrong(row) || !giongNhau(row.data))) danhDauBan();
+    return true;
+  }; 
+  if (chu === id) {
+    localStorage.removeItem('nc._moiVao');
+    return true;
+  }
+  if (!chu) {
+    if (!cloudHasLocal()) return nhan();
+    if (moc && (!localStorage.getItem('nc._moiVao') || row && cungLuc(moc, row.updated_at))) return nhan();
+    if (await hoiY({
+      t: 'Đưa dữ liệu trên máy này vào tài khoản?',
+      s: 'Tài khoản: ' + cloudUser.email + '.\nMáy này đang có ' + tomChu(tomTat(cloudSnap())) + '.\n\nDữ liệu của người khác, hoặc gõ nhầm email, thì chọn Đăng xuất. Máy vẫn giữ nguyên.',
+      ok: 'Đưa vào',
+      huy: 'Đăng xuất',
+      khoa: 1
+    })) return nhan();
+    await raGiuMay();
+    return false;
+  }
+  if (!conDauVet()) {
+    xoaMay();
+    return nhan();
+  }
+  if (localStorage.getItem('nc._ban') || !moc) {
+    await hoiY({
+      t: 'Máy này còn dữ liệu của tài khoản khác',
+      s: 'Phần đó chưa lưu hết lên mây nên app giữ nguyên, tài khoản ' + cloudUser.email + ' chưa dùng ở máy này được.\n\nChủ cũ đăng nhập lại là app lưu nốt. Muốn bỏ hẳn thì dùng Xoá toàn bộ dữ liệu ở cuối Cài đặt.',
+      ok: 'Đã hiểu',
+      huy: null,
+      khoa: 1
+    });
+    await raGiuMay();
+    return false;
+  }
+  if (!(await hoiY({
+    t: 'Máy này đang có dữ liệu của tài khoản khác',
+    s: 'Dữ liệu đó đã lưu đủ trên mây của chủ cũ. Tiếp tục thì app gỡ nó khỏi máy này, không đưa vào tài khoản ' + cloudUser.email + '.',
+    ok: 'Gỡ và tiếp tục',
+    huy: 'Đăng xuất',
+    xau: 1,
+    khoa: 1
+  })) || localStorage.getItem('nc._ban')) {
+    await raGiuMay();
+    return false;
+  }
+  xoaMay();
+  localStorage.setItem('nc._chu', id);
+  if (!mayTrong(row)) {
+    cloudApply(row.data);
+    localStorage.setItem('nc._syncAt', row.updated_at);
+  }
+  taiLai();
+  return false;
+}
+let dangSo = false;
 async function cloudSoKhop() {
+  if (dangSo) return;
+  dangSo = true;
+  try {
+    await soKhop();
+  } finally {
+    dangSo = false;
+  }
+}
+async function soKhop() {
   setStatus('syncing');
   const row = await cloudRow();
-  if (row === undefined) {
-    setStatus('error');
+  if (row === undefined || !cloudUser) {
+    setStatus(cloudUser ? 'error' : 'off');
     return;
   }
+  if (!(await cloudNhanChu(row))) return;
   const mayCo = cloudHasLocal();
-  if (!row || !row.data || !Object.keys(row.data).length) {
+  if (mayTrong(row)) {
     if (mayCo) await cloudPush();else setStatus('synced');
     return;
   }
   const moc = localStorage.getItem('nc._syncAt'),
-    ban = !!localStorage.getItem('nc._ban');
+    ban = !!localStorage.getItem('nc._ban'),
+    khac = !giongNhau(row.data);
+  
   if (moc && cungLuc(moc, row.updated_at)) {
-    if (ban && mayCo) await cloudPush();else setStatus('synced');
+    if ((ban || khac) && mayCo) await cloudPush();else setStatus('synced');
     return;
   }
-  if (mayCo && (ban || !moc) && !giongNhau(row.data)) await cloudChon(row);else cloudLayVe(row);
+  if (mayCo && (ban || !moc) && khac) await cloudChon(row);else cloudLayVe(row);
 }
 const cloudPullOnMount = cloudSoKhop,
   cloudFreshLogin = cloudSoKhop;
 async function cloudPullManual() {
+  if (!dungChu()) return cloudSoKhop();
   setStatus('syncing');
   const row = await cloudRow();
   if (row === undefined) {
@@ -2044,6 +2191,7 @@ async function cloudDsBanSao() {
 }
 
 async function cloudQuayLai(b) {
+  if (!dungChu()) throw new Error('chưa đúng chủ');
   const {
     data,
     error
@@ -2056,7 +2204,7 @@ async function cloudQuayLai(b) {
   cloudApply(data.data);
   danhDauBan();
   await cloudPush();
-  location.reload();
+  taiLai();
 }
 async function cloudSignIn(email, pass) {
   const {
@@ -2098,13 +2246,67 @@ const chuLoi = (err, viec) => {
   if (/different from the old/i.test(m)) return 'Mật khẩu mới phải khác mật khẩu đang dùng.';
   if (/validate email|email.*invalid|invalid.*email/i.test(m)) return 'Email chưa đúng, kiểm tra lại rồi thử.';
   if (/session.*(missing|expired)|jwt expired/i.test(m)) return 'Phiên đăng nhập đã hết hạn. Đăng xuất rồi đăng nhập lại.';
-  return viec + '. Thử lại sau ít phút' + (m ? ' (' + m + ')' : '') + '.';
+  const ma = err && (err.code || err.status);
+  return viec + '. Thử lại sau ít phút' + (ma ? ' (mã ' + ma + ')' : '') + '.';
 };
+
+async function luuHet() {
+  const lan = banLan,
+    row = await cloudRow();
+  if (row === undefined || !dungChu()) return false;
+  const cat = async () => {
+    try {
+      await cloudGiu(cloudSnap());
+      return lan === banLan;
+    } catch (e) {
+      return false;
+    }
+  }; 
+  if (!mayTrong(row)) {
+    if (khopMay(row.data)) return lan === banLan;
+    if (!cloudHasLocal()) return conDauVet() ? cat() : true; 
+    const moc = localStorage.getItem('nc._syncAt');
+    if (!moc || !cungLuc(moc, row.updated_at)) {
+      
+      if (moc && !localStorage.getItem('nc._ban')) return cat();
+      const kq = await cloudChon(row, 1);
+      if (kq !== 'day') return kq === 'lay' && lan === banLan;
+    } else if (!(await cloudPush())) return false;
+  } else if (!(await cloudPush())) return false;
+  const lai = await cloudRow();
+  return !!lai && !mayTrong(lai) && khopMay(lai.data) && lan === banLan;
+}
 async function cloudSignOut() {
-  try {
-    await sbc.auth.signOut();
-  } catch (e) {}
-  localStorage.removeItem('nc._syncAt');
+  if (!cloudUser) return;
+  if (!dungChu()) {
+    if (await hoiY({
+      t: 'Đăng xuất?',
+      s: cloudHasLocal() ? 'Dữ liệu trên máy này chưa lưu vào tài khoản ' + cloudUser.email + ' nên app giữ nguyên trên máy.' : '',
+      ok: 'Đăng xuất'
+    })) await raGiuMay();
+    return;
+  }
+  if (!(await hoiY({
+    t: 'Đăng xuất?',
+    s: 'App lưu nốt dữ liệu lên mây rồi gỡ khỏi máy này. Đăng nhập lại là có đủ.',
+    ok: 'Đăng xuất'
+  }))) return;
+  clearTimeout(pushT);
+  setStatus('syncing');
+  if (!(await luuHet())) {
+    danhDauBan();
+    setStatus('error');
+    if (await hoiY({
+      t: 'Chưa lưu được lên mây',
+      s: 'Có thể đang mất mạng. Vẫn đăng xuất thì dữ liệu được giữ nguyên trên máy này, đăng nhập lại đúng tài khoản này là app lưu tiếp.',
+      ok: 'Vẫn đăng xuất'
+    })) await raGiuMay();
+    return;
+  }
+  const lan = banLan;
+  await raPhien();
+  if (lan === banLan) xoaMay();else danhDauBan(); 
+  taiLai();
 }
 function cloudInit() {
   if (!sbc) return;
@@ -2198,16 +2400,28 @@ const chuyenDuLieuCu = (k, v) => {
   return v;
 };
 const mem = {};
+
+
+const dungKieu = (v, d) => {
+  if (d == null) return v;
+  if (Array.isArray(d)) return Array.isArray(v) ? v.filter(x => x != null) : d;
+  if (typeof d === 'object') return v && typeof v === 'object' && !Array.isArray(v) ? {
+    ...d,
+    ...v
+  } : d;
+  return typeof v === typeof d ? v : d;
+};
 const store = {
   get(k, d) {
     try {
       const v = localStorage.getItem(k);
-      return v == null ? d : chuyenDuLieuCu(k, JSON.parse(v));
+      return v == null ? d : dungKieu(chuyenDuLieuCu(k, JSON.parse(v)), d);
     } catch (e) {
       return k in mem ? mem[k] : d;
     }
   },
   set(k, v) {
+    if (dangTai) return;
     let doi = true;
     try {
       const s = JSON.stringify(v);
@@ -7209,6 +7423,7 @@ function DongCD({
     size: 20
   }),  React.createElement("span", null,  React.createElement("b", null, t),  React.createElement("small", null, s)));
 }
+const MK_MOI = 8; 
 function Settings({
   theme,
   setTheme,
@@ -7229,13 +7444,18 @@ function Settings({
   const [busy, setBusy] = useState(false);
   const [showPass, setShowPass] = useState(false);
   const [chOpen, setChOpen] = useState(false);
+  const [cupass, setCupass] = useState('');
   const [npass, setNpass] = useState('');
   const [npass2, setNpass2] = useState('');
   const [npMsg, setNpMsg] = useState('');
   const [npBusy, setNpBusy] = useState(false);
   const changePass = async () => {
-    if (npass.length < 6) {
-      setNpMsg('Mật khẩu tối thiểu 6 ký tự.');
+    if (!cupass) {
+      setNpMsg('Nhập mật khẩu đang dùng.');
+      return;
+    }
+    if (npass.length < MK_MOI) {
+      setNpMsg('Mật khẩu mới cần từ ' + MK_MOI + ' ký tự.');
       return;
     }
     if (npass !== npass2) {
@@ -7244,9 +7464,18 @@ function Settings({
     }
     setNpBusy(true);
     setNpMsg('');
+    
+    try {
+      await cloudSignIn(cuser.email, cupass);
+    } catch (err) {
+      setNpMsg(/invalid login credentials/i.test(err.message || '') ? 'Mật khẩu đang dùng chưa đúng.' : chuLoi(err, 'Chưa đổi được mật khẩu'));
+      setNpBusy(false);
+      return;
+    }
     try {
       await cloudChangePassword(npass);
-      setNpMsg('✓ Đã đổi mật khẩu. Dùng mật khẩu mới này để đăng nhập trên điện thoại.');
+      setNpMsg('✓ Đã đổi mật khẩu. Máy khác thì đăng nhập bằng mật khẩu mới này.');
+      setCupass('');
       setNpass('');
       setNpass2('');
     } catch (err) {
@@ -7283,12 +7512,29 @@ function Settings({
     }
     setBusy(true);
     setAmsg('');
+    localStorage.setItem('nc._moiVao', '1');
     try {
       await cloudSignIn(e, pass);
       setAmsg('');
       cloudFreshLogin();
     } catch (err) {
       if (/invalid login credentials/i.test(err.message || '')) {
+        
+        if (!(await hoiY({
+          t: 'Tạo tài khoản mới?',
+          s: 'Email: ' + e + '\n\nEmail này chưa có tài khoản, hoặc mật khẩu chưa đúng. Đã có tài khoản rồi thì bấm Quay lại, xem lại email và mật khẩu.',
+          ok: 'Tạo tài khoản',
+          huy: 'Quay lại'
+        }))) {
+          setAmsg('Chưa đăng nhập. Xem lại email và mật khẩu.');
+          setBusy(false);
+          return;
+        }
+        if (pass.length < MK_MOI) {
+          setAmsg('Tài khoản mới cần mật khẩu từ ' + MK_MOI + ' ký tự.');
+          setBusy(false);
+          return;
+        }
         try {
           const d = await cloudSignUp(e, pass);
           if (d.session) {
@@ -7358,8 +7604,9 @@ function Settings({
         const obj = JSON.parse(r.result);
         const data = obj && obj.data ? obj.data : obj;
         if (!data || typeof data !== 'object') throw 0;
-        const keys = Object.keys(data).filter(k => k.indexOf('nc.') === 0 && k.charAt(3) !== '_');
+        const keys = Object.keys(data).filter(k => SYNC_KEYS.includes(k) && data[k] != null);
         if (!keys.length) throw 0;
+        if (!duocGhi()) return;
         if (!(await hoiY({
           t: 'Nhập file sao lưu?',
           s: 'Dữ liệu đang có trên máy này sẽ bị ghi đè.',
@@ -7368,10 +7615,9 @@ function Settings({
         }))) return;
         if (!(await giuTruoc('Nhập'))) return;
         keys.forEach(k => localStorage.setItem(k, typeof data[k] === 'string' ? data[k] : JSON.stringify(data[k])));
-        if (cuser) {
-          localStorage.removeItem('nc._syncAt');
-          cloudPush().finally(() => location.reload());
-        } else location.reload();
+        danhDauBan();
+        localStorage.removeItem('nc._syncAt'); 
+        if (cuser) cloudPush().finally(taiLai);else taiLai();
       } catch (err) {
         baoNho('File này không phải bản sao lưu của CueZen.', 1);
       }
@@ -7518,6 +7764,7 @@ function Settings({
       const add = demo.filter(x => !ids.has(x.id));
       store.set(key, [...add, ...cur]);
     };
+    if (!duocGhi()) return;
     if (!(await hoiY({
       t: 'Nạp dữ liệu mẫu?',
       s: 'Thêm 5 trận, 2 thế bi và vài buổi tập vào dữ liệu đang có. Xoá lại được sau.',
@@ -7528,10 +7775,11 @@ function Settings({
     merge('nc.training', T);
     if (cuser) {
       localStorage.removeItem('nc._syncAt');
-      cloudPush().finally(() => location.reload());
-    } else location.reload();
+      cloudPush().finally(taiLai);
+    } else taiLai();
   };
   const clearAll = async () => {
+    if (!duocGhi()) return;
     if (!(await hoiY({
       t: 'Xoá toàn bộ dữ liệu?',
       s: 'Trận, thế bi, lỗi, điểm tập trên máy này sẽ mất. Cài đặt và giao diện được giữ lại. ' + (cuser ? 'Muốn lấy lại thì vào Quay lại ngày trước.' : 'Bạn chưa đăng nhập nên xoá rồi là không lấy lại được.'),
@@ -7540,10 +7788,12 @@ function Settings({
     }))) return;
     if (!(await giuTruoc('Xoá'))) return;
     DATA_KEYS.forEach(k => localStorage.removeItem(k));
-    if (cuser) {
-      localStorage.removeItem('nc._syncAt');
-      cloudPush().finally(() => location.reload());
-    } else location.reload();
+    localStorage.removeItem('nc._syncAt');
+    
+    if (cuser) cloudPush().finally(taiLai);else {
+      ['nc._chu', 'nc._ban'].forEach(k => localStorage.removeItem(k));
+      taiLai();
+    }
   };
   return  React.createElement(Bang, {
     close: close
@@ -7619,7 +7869,17 @@ function Settings({
     style: {
       color: 'var(--soft)'
     }
-  }, cuser.email), " (không cần mật khẩu cũ). Dùng mật khẩu mới này để đăng nhập trên điện thoại."),  React.createElement("div", {
+  }, cuser.email), ". Các máy khác đăng nhập lại bằng mật khẩu mới."),  React.createElement("input", {
+    type: showPass ? 'text' : 'password',
+    autoComplete: "current-password",
+    value: cupass,
+    onChange: e => setCupass(e.target.value),
+    placeholder: "Mật khẩu đang dùng",
+    style: {
+      width: '100%',
+      marginBottom: 8
+    }
+  }),  React.createElement("div", {
     style: {
       display: 'flex',
       gap: 8,
@@ -7628,9 +7888,10 @@ function Settings({
     }
   },  React.createElement("input", {
     type: showPass ? 'text' : 'password',
+    autoComplete: "new-password",
     value: npass,
     onChange: e => setNpass(e.target.value),
-    placeholder: "Mật khẩu mới (≥6 ký tự)",
+    placeholder: 'Mật khẩu mới (từ ' + MK_MOI + ' ký tự)',
     style: {
       flex: 1,
       minWidth: 0
@@ -7649,6 +7910,7 @@ function Settings({
     size: 18
   }))),  React.createElement("input", {
     type: showPass ? 'text' : 'password',
+    autoComplete: "new-password",
     value: npass2,
     onChange: e => setNpass2(e.target.value),
     placeholder: "Nhập lại mật khẩu mới",
@@ -7672,6 +7934,7 @@ function Settings({
     className: "btn ghost",
     onClick: () => {
       setChOpen(false);
+      setCupass('');
       setNpass('');
       setNpass2('');
       setNpMsg('');
@@ -7695,6 +7958,7 @@ function Settings({
     }
   }, "Đăng nhập để tự lưu lên mây mỗi ngày một bản và dùng chung giữa các máy."),  React.createElement("input", {
     type: "email",
+    autoComplete: "email",
     value: email,
     onChange: e => setEmail(e.target.value),
     placeholder: "Email",
@@ -7709,9 +7973,10 @@ function Settings({
     }
   },  React.createElement("input", {
     type: showPass ? 'text' : 'password',
+    autoComplete: "current-password",
     value: pass,
     onChange: e => setPass(e.target.value),
-    placeholder: "Mật khẩu (≥6 ký tự)",
+    placeholder: "Mật khẩu",
     style: {
       flex: 1,
       minWidth: 0
@@ -7741,7 +8006,14 @@ function Settings({
     style: {
       marginTop: 8
     }
-  }, amsg)))),  React.createElement(NhomCD, {
+  }, amsg),  React.createElement("div", {
+    className: "muted",
+    style: {
+      fontSize: 'var(--f2)',
+      marginTop: 8,
+      lineHeight: 1.5
+    }
+  }, "Quên mật khẩu thì hiện chưa tự lấy lại được, hãy lưu vào trình quản lý mật khẩu. Không có tài khoản vẫn dùng app bình thường.")))),  React.createElement(NhomCD, {
     t: "Hiển thị"
   },  React.createElement("button", {
     type: "button",
@@ -7932,7 +8204,7 @@ function Settings({
     }))))));
   }))),  React.createElement(NhomCD, {
     t: "Dữ liệu"
-  }, cuser &&  React.createElement(BanSaoList, null),  React.createElement(VanLoiDong, {
+  }, cuser &&  React.createElement(BanSaoList, null), bienTap() &&  React.createElement(VanLoiDong, {
     close: close
   }),  React.createElement(DongCD, {
     ic: "download",
@@ -8002,6 +8274,7 @@ function BanSaoList() {
     return WEEK_DOW[(new Date(b.ngay + 'T12:00:00').getDay() + 6) % 7] + ' ' + fmtDate(b.ngay);
   };
   const quay = async b => {
+    if (!duocGhi()) return;
     if (!(await hoiY({
       t: 'Quay lại bản lúc ' + ngayGio(b.luu_luc) + '?',
       s: 'Trong bản này: ' + tomChu(b.tom) + '.\nBản đang dùng được giữ lại trước, nằm đầu danh sách này.',
@@ -32990,12 +33263,13 @@ function tenNoiLay(vt) {
 function LuuQuoteBar() {
   const [chon, setChon] = useState(null); 
   const [ghichu, setGhichu] = useState('');
-  const baoQua = useRef(0);
+  const baoQua = useRef(0),
+    bt = bienTap(); 
   useEffect(() => {
     let hen = null;
     const doc = () => {
       const c = docVungChon();
-      if (!c) return;
+      if (!c || !bt && !c.luuDuoc) return;
       if (c.qua) {
         if (Date.now() - baoQua.current > 4000) {
           baoQua.current = Date.now();
@@ -33091,7 +33365,7 @@ function LuuQuoteBar() {
     className: "qnguon"
   }, noi),  React.createElement("div", {
     className: "qtxt"
-  }, "“", chon.t, "”"),  React.createElement("input", {
+  }, "“", chon.t, "”"), bt &&  React.createElement("input", {
     className: "qghichu",
     type: "text",
     maxLength: 200,
@@ -33106,7 +33380,7 @@ function LuuQuoteBar() {
   },  React.createElement("button", {
     className: "btn ghost sm",
     onClick: boChon
-  }, "Bỏ chọn"),  React.createElement("button", {
+  }, "Bỏ chọn"), bt &&  React.createElement("button", {
     className: 'btn sm ' + (chon.luuDuoc ? 'ton' : 'acc'),
     onClick: luuVan
   },  React.createElement(Ico, {
@@ -33181,7 +33455,7 @@ function VanLoiDong({
   const chepHet = () => {
     const dong = chua.map((x, i) => i + 1 + '. “' + x.t + '” | ' + tenNoiLay(x.vt) + ' | ' + x.ngay + (x.ghichu ? ' | Ghi chú: ' + x.ghichu : '')).join('\n');
     const chu = 'CueZen: ' + chua.length + ' đoạn văn dở, mùi A.I chưa sửa\n' + dong;
-    (navigator.clipboard ? navigator.clipboard.writeText(chu) : Promise.reject()).then(() => baoNho('Đã chép ' + chua.length + ' đoạn, dán cho Claude là xong'), () => baoNho('Máy không cho chép, thử lại sau', 1));
+    (navigator.clipboard ? navigator.clipboard.writeText(chu) : Promise.reject()).then(() => baoNho('Đã chép ' + chua.length + ' đoạn, dán vào khung chat là xong'), () => baoNho('Máy không cho chép, thử lại sau', 1));
   };
   const moBai = x => {
     close && close();
@@ -36747,7 +37021,7 @@ function MusicLinks({
       fontSize: 'var(--f6)'
     }
   }, platformIco(m.url)),  React.createElement("a", {
-    href: m.url,
+    href: /^https?:\/\//i.test(m.url || '') ? m.url : undefined,
     target: "_blank",
     rel: "noopener noreferrer",
     className: "musicLink"
