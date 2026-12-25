@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-WOOGQDJb0asDzlIKJZNnw9KtuO+mMxxK79x7SnlmAOw=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-uJzbFoiEry0r/6SNiqzliOfvOSfjpneSBAf1Mx0jzPw=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1b16" />
 <meta name="robots" content="noindex" />
@@ -25092,7 +25092,7 @@ const KNOWLEDGE = [{
   intro: 'Đầu cơ chạm bi cái trong khoảng một phần nghìn giây; sau đó bạn làm gì cũng không ảnh hưởng tới bi nữa. Vậy sao vẫn phải đưa cơ? Vì bạn định kết thúc cú đánh thế nào thì đoạn trước đó tay làm thế ấy. Đầu không định đưa hết cơ thì tay tự chậm lại sớm, và cú đánh hỏng từ trước khi chạm bi.',
   body: [{
     h: 'Đưa cơ không đẩy thêm được bi, nhưng cho biết mình đánh đúng',
-    p: 'Cơ còn đang đi tới thì bi đã rời đi từ lâu. Đưa cơ được cái khác: chỉ khi bạn tăng tốc xuyên qua bi, không phanh lại, thì cơ mới tự đi hết như vậy. Nhìn cơ đưa hết là biết cú đó đánh không sợ. Ai không đưa hết cơ được thì gần như chắc chắn đang chậm lại trước lúc chạm bi.'
+    p: 'Cơ còn đang đi tới thì bi đã rời đi từ lâu. Đưa cơ được cái khác: chỉ khi bạn tăng tốc xuyên qua bi, không phanh lại, thì cơ mới tự đi hết như vậy. Nhìn cơ đưa hết là biết cú đó đánh không sợ. Ai không đưa hết cơ được thì gần như chắc chắn đang chậm lại trước lúc chạm bi. (Xem "Các cách ra ngọn: pop stroke, smooth stroke, rút ngắn rút dài, đưa ngắn đưa dài".)'
   }, {
     h: 'Đánh xong đầu cơ nằm ở đâu',
     p: 'Mốc dễ nhớ: đánh một cú bình thường xong, đầu cơ dừng ở khoảng 10-15cm phía trước chỗ cũ của bi cái, và vẫn nằm trên đường ngắm. Cú nhẹ thì đưa cơ ngắn hơn, cú mạnh thì dài hơn, nhưng hướng luôn phải giữ nguyên. Đầu cơ dừng lệch sang bên là cơ đã đi chéo, nên sau mỗi cú cứ nhìn chỗ đầu cơ dừng mà tự chấm.'
@@ -25111,6 +25111,48 @@ const KNOWLEDGE = [{
   }, {
     h: 'Thử xem đánh xong đầu cơ có nằm trên đường ngắm không',
     p: 'Bài thử: đánh 10 cú, sau mỗi cú giữ nguyên và xem đầu cơ đang nằm ở đâu so với đường ngắm ban đầu. Đếm số lần lệch và lệch về phía nào. Lần nào cũng lệch về một phía thì lỗi đó rất đáng sửa, vì nó làm cú nào của bạn cũng dính thêm áp phê mà bạn không biết.'
+  }]
+}, {
+  key: 'tec_strokes',
+  tag: 'Kỹ thuật',
+  title: 'Các cách ra ngọn: pop stroke, smooth stroke, rút ngắn rút dài, đưa ngắn đưa dài',
+  intro: 'Có người kéo cơ về một chút rồi bật cái bụp, có người kéo dài tay rồi đưa mượt qua bi, mà cả hai đều dọn bàn. Bài này nói sáu cách ra ngọn hay được nhắc tới: pop stroke, smooth stroke, và bốn kiểu ghép từ rút ngắn, rút dài với đưa ngắn, đưa dài. Cách nào cũng có phần đánh thế nào, hợp cú nào, hay hỏng ở đâu. Cuối bài có cách tự thử để biết tay mình hợp kiểu nào.',
+  body: [{
+    h: 'Sáu cái tên, gom lại có hai chuyện',
+    p: 'Rút là kéo cơ ra sau. Đưa là đầu cơ đi tiếp qua chỗ bi cái vừa nằm. Rút ngắn hay dài, đưa ngắn hay dài là nói cơ đi bao xa, ghép lại thành bốn kiểu. Pop và smooth nói chuyện khác: cơ nhanh lên thế nào. Pop thì bật nhanh trong một quãng ngắn, smooth thì nhanh dần từ lúc đổi chiều tới lúc chạm bi. Vậy nên rút ngắn đưa ngắn vẫn đánh smooth được, còn pop thì thường đi với rút ngắn, đưa ngắn. Trên mạng nhiều người gọi smooth là extension stroke và hiểu luôn là phải đưa dài. Ở bài này, smooth chỉ nói chuyện cơ nhanh dần đều.'
+  }, {
+    h: 'Bi cái không biết bạn đưa cơ dài hay ngắn',
+    p: 'Đầu cơ chỉ chạm bi cái chừng một phần nghìn giây rồi bi đi mất. Tiến sĩ Dave Alciatore (Dr. Dave), người viết chuyên mục cho Billiards Digest, nói bi cái chỉ ăn theo mấy thứ lúc chạm: đầu cơ chạm chỗ nào, nhanh bao nhiêu, đi hướng nào, dốc hay ngang. Hai cú giống nhau mấy thứ ấy thì đưa dài hay đưa ngắn bi cái cũng chạy như nhau. Ông nhắc thêm: đưa quá ngắn có thể là dấu hiệu bạn đã hãm cơ hoặc gồng tay từ trước lúc chạm bi. Bạn đổi kiểu mà thấy bi cái trô nhiều hơn thì do cơ đã nhanh hơn, hoặc chạm thấp hơn. Cho nên cứ chọn kiểu nào giúp mình chạm đúng chỗ, đúng lực, đều tay nhất. (Xem "Đưa cơ và giữ yên: chạm bi rồi sao vẫn phải đưa hết cơ".)'
+  }, {
+    h: 'Smooth stroke: kéo chậm, nghỉ một thoáng, nhanh dần tới bi',
+    p: 'Dr. Dave gom kiểu này vào mười điều nên làm để ra cơ tốt: kéo về chậm, nghỉ một thoáng ở cuối, đổi chiều đừng vội, rồi nhanh dần tới lúc chạm bi, tay cầm lỏng từ đầu tới cuối. Có nghiên cứu đo các cơ thủ hàng đầu thì thấy phần lớn đạt tốc độ cao nhất vào lúc chạm bi, trừ cú phá mạnh. Tới lúc ấy cơ đã thôi tăng tốc, nên chạm sớm hay muộn một tí thì lực vẫn gần như cũ, và bạn dễ đánh đều lực hơn. Phần lớn cú trong ván đánh kiểu này được. Nó hay hỏng ở cú nhẹ: kéo thật dài rồi ủi cơ đi đều đều cho ra vẻ mượt. Cú nhẹ thì rút ngắn lại, vẫn nhanh dần như thường. (Xem "Nhịp ra cơ: vì sao cùng một lực lại ra hai kết quả".)'
+  }, {
+    h: 'Pop stroke: quãng ngắn, bật nhanh, qua bi một chút là dừng',
+    p: 'Chữ pop mỗi người chơi ở Mỹ hiểu một khác, nhưng hay dùng nhất là để gọi cú đánh ngắn, bật nhanh, đưa ít. Gần với nó có punch stroke, kiểu đánh dứt: Tom Ross tả là cơ bật thêm một nhịp ngay trước lúc chạm bi. Ông dùng nó cho cú đứng bi, và cho cú cu lê cần bi cái chạy rộng ra. Dưới video so hai kiểu của kênh Sensei Nate, mỗi người xem kể một khác: người dùng pop ở cú gần, người dùng trên bàn nhỏ, có người dùng lúc phải kê tay qua bi khác. Vài người bảo cú xa thì họ quay về đưa dài. Có người thấy đánh pop thì bi cái ăn bi xong còn chạy theo đường tiếp tuyến lâu hơn rồi mới cong, người khác lại thấy pop ăn xoáy ngay. Theo bài này thì bi cái cong sớm hay muộn là do lực và chỗ chạm, pop không tự cho thêm xoáy. Pop khó ở chỗ quãng ngắn mà phải nhanh: Dr. Dave nhắc rằng đánh ngắn mà cần mạnh thì tay dễ giật, kém chuẩn và khó đều lực.'
+  }, {
+    h: 'Rút ngắn đưa ngắn: cú nhẹ, cú gần',
+    p: 'Tony Robles, dạy lâu năm ở New York, lúc muốn đánh thật nhẹ thì chỉ kéo cơ về chừng 2,5 tới 5 phân, đưa qua bi cũng chừng ấy. Bi cái chỉ cần nhích vài phân, hay cú thủ phải để hai bi nằm sát nhau, thì dùng kiểu này: cơ đi ngắn, ít chỗ để lệch, cũng khó quá tay. Tom Ross dặn: muốn cú ngắn thì thả cây cơ đi một quãng ngắn, đừng níu nó lại. Robles cũng chê kiểu chọc bi, vì cơ không đi hết đà thì không có lực. Adam King kể Joshua Filler kéo ngắn, đưa ngắn mà cơ đi vẫn rất có đà. Theo bài này thì tay đã cứng là đánh kiểu này cả ván cũng được.'
+  }, {
+    h: 'Rút ngắn đưa dài: lực vừa, cần chắc tay',
+    p: 'Kéo về ít cho đầu cơ khó chệch, rồi để cơ đi hết đà. Robles nói ai biết đưa cơ cho hết thì đánh nhẹ hơn mà bi cái vẫn chạy bằng cú đánh mạnh rồi dừng sớm, nhờ vậy rút ngắn lại được. Theo bài này thì đó là vì đã định đưa hết đà, tay khỏi hãm cơ trước lúc chạm bi. Ông khuyên tập cú thẳng bằng nửa lực thường ngày, đưa dài hơn, xong giữ yên xem đầu cơ qua chỗ cũ của bi cái bao xa. Cơ tự dừng ở đâu thì để ở đó, đừng định trước là phải qua mấy phân. Darren Appleton cũng chuộng kéo ngắn, chỉ chừng 15 phân (anh không nói đưa dài hay ngắn). Lúc tập anh tưởng tượng mình đang căng: kéo dài thì thấy cú ấy năm ăn năm thua, còn đặt cầu tay gần bi cái hơn và kéo ngắn thì tin 20 cú vào 19. Kiểu này hỏng khi bạn cố vươn tay cho dài, thành ra ủi bi. Bi cái nằm gần bi mục tiêu càng phải coi chừng, đầu cơ chạm bi cái hai lần là lỗi.'
+  }, {
+    h: 'Rút dài đưa dài: lúc cần bi cái chạy',
+    p: 'Dr. Dave ví như chân ga: đạp càng lâu xe càng nhanh. Cần lực thì rút dài thêm, tay vẫn nhanh dần như cũ, khỏi phải gồng hay giật. Trô xa, đưa bi cái qua hết bàn, phá bi là lúc dùng tới. Adam King lấy Fedor Gorst làm ví dụ, kéo rất dài, đưa dài; Shane Van Boening thì cầu tay rất dài, đưa dài. Kênh Sensei Nate lại xếp Van Boening vào nhóm dùng pop, chắc vì một người vẫn đánh được cả hai kiểu. Đổi lại, cơ đi càng xa càng dễ lệch. Appleton bảo kéo dài thì khó chạm đúng điểm trên bi cái hơn nhiều, nên bi cái sát băng là anh kéo ngắn. Ko Pin-Yi sang bàn lỗ hẹp cũng bớt nhịp kéo cuối còn chừng một nửa. (Xem "Ko Pin-Yi sang bàn Trung sửa gì ở tay: khuỷu mở hơn 90 độ, nhịp kéo cuối ngắn còn một nửa".)'
+  }, {
+    h: 'Rút dài đưa ngắn: kiểu hay hỏng nhất',
+    p: 'Kiểu này hay ra do lỡ tay: kéo dài như sắp đánh mạnh, tới nửa đường thấy sợ quá lực nên hãm lại. Robles thấy người mới và người chơi tầm trung chưa quen đánh nhẹ, phần nhiều là hãm cơ giữa chừng cho cú đánh nhẹ đi. Cơ chậm lại trước khi chạm bi thì lực lúc được lúc không, trô cũng yếu. Muốn chữa thì rút ngắn ngay từ đầu rồi để cơ đi hết. Cũng có khi bạn cố ý dùng: cần lực mà phía trước chật, đưa dài là đụng bi khác. Khi ấy cơ vẫn phải nhanh tới tận lúc chạm, qua bi rồi mới dừng. Cú này khó, và trong phần Nguồn bên dưới chưa thầy nào khuyên lấy nó làm kiểu chính.'
+  }, {
+    h: 'Cú nào dùng kiểu nào',
+    p: 'Bảng này là ý của bài, gom từ mấy mục trên.\nBi cái chỉ nhích vài phân, cú thủ nhẹ: rút ngắn đưa ngắn, smooth.\nCú ăn bi thường ngày, lực vừa: rút ngắn hoặc vừa, đưa hết đà, smooth.\nĐứng bi ở gần, chỗ kéo cơ chật: pop.\nTrô xa, bi cái phải chạy mấy băng: rút dài đưa dài, smooth.\nBi cái sát băng: rút ngắn, đừng tham lực.\nĐang run tay: rút ngắn lại, đánh tâm bi, như Appleton làm lúc căng.'
+  }, {
+    h: 'Bốn mươi cú để biết tay mình hợp kiểu nào',
+    p: 'Đặt một cú thẳng vào lỗ tít, hai bi cách nhau chừng hai chấm, đánh cho bi cái đứng chết. Mỗi kiểu 10 cú, cứ 5 cú lại đổi kiểu cho công bằng: ngắn ngắn, ngắn dài, dài dài, dài ngắn. Ghi hai số: mấy bi vào, và mấy lần bi cái đứng lại trong vòng một gang tay. Trong ba kiểu đầu, kiểu nào cả hai số đều cao thì lấy làm kiểu thường ngày. Kiểu dài ngắn chỉ thử cho biết, để dành lúc phía trước chật. Muốn thử pop thì thêm 10 cú nữa. Hôm khác kéo bi cái ra xa gấp đôi rồi làm lại, vì kiểu ăn nhiều ở gần chưa chắc còn hơn ở xa. Nhớ để điện thoại quay ngang người: nhiều khi bạn tưởng mình rút ngắn mà xem lại vẫn dài. (Xem "Ra cơ thẳng: phải có cái này trước đã".)'
+  }, {
+    h: 'Kiểu nào cũng được, miễn đừng ghìm cơ trước lúc chạm bi',
+    p: 'Adam King so mấy cơ thủ hàng đầu thì mỗi người ra cơ một kiểu, chỉ giống nhau là không ai giữ cây cơ lại lúc nó đi qua bi. Đánh pop hay lúc phía trước chật thì đành dừng sớm, nhưng cơ phải qua bi rồi mới được dừng. Dr. Dave nói cứ đúng hướng và đều lực là cú ra cơ tốt: Allen Hopkins đánh ngắn và dứt, John Schmidt khoá cổ tay, cả hai vẫn chuẩn nên chẳng việc gì phải đổi. Còn ai đánh chưa thẳng, chưa đều thì ông khuyên thử mấy điều ở mục smooth. Theo bài này thì bạn nên lấy smooth, rút ngắn hoặc vừa làm gốc, tập quen rồi thêm rút dài đưa dài cho cú cần lực, sau cùng mới tới pop. Vào trận thì chỉ dùng kiểu mình đã tập quen, kiểu mới để dành lúc tập.'
+  }, {
+    h: 'Nguồn',
+    p: 'Tony Robles, Billiards Digest tháng 3/2022: https://www.billiardsdigest.com/showinstruction.php?id=248\nDarren Appleton, Billiards Digest tháng 4/2016: https://www.billiardsdigest.com/showinstruction.php?id=113 và tháng 9/2017: https://www.billiardsdigest.com/showinstruction.php?id=145\nDr. Dave Alciatore, bài Speed Control tháng 6/2020: https://billiards.colostate.edu/bd_articles/2020/june20.pdf ; bài 10 Secrets of a Good Stroke tháng 3/2021: https://billiards.colostate.edu/bd_articles/2021/mar21.pdf ; các trang về đưa cơ https://drdavepoolinfo.com/faq/stroke/follow-through/ , tăng tốc https://drdavepoolinfo.com/faq/stroke/acceleration/ , độ dài cầu tay https://drdavepoolinfo.com/faq/bridge/length/\nTom Ross, hai bài năm 2006: https://billiards.colostate.edu/resource_files/trcd/OZONE%20PDFs/OZTR306%20Stroke.pdf và https://billiards.colostate.edu/resource_files/trcd/OZONE%20PDFs/OZTR1206%20Follow%20with%20Punch.pdf\nAdam King, podcast Cue the Experts tập 10, phút 27-28: https://www.youtube.com/watch?v=Ds3Hjx9YJGc\nKênh Sensei Nate Plays Pool, video so pop với extension: https://www.youtube.com/watch?v=UfU3RLbw-Bc (bài chỉ đọc được phần giới thiệu và bình luận, chưa nghe được lời trong video). Nghĩa chữ pop đọc thêm từ diễn đàn AZBilliards qua kết quả tìm kiếm.\nSố phân đổi từ inch.'
   }]
 }, {
   key: 'tec_timing',
@@ -26415,22 +26457,22 @@ const KNOWLEDGE = [{
     p: 'Nguội một lúc cả ba: tay (mất cảm giác lực), nhịp (đang quen tốc độ thì bị cắt ngang) và đầu (rảnh quá nên bắt đầu nghĩ ngợi). Niels Feijen tả cảnh này năm 2025: ngồi ghế dễ quay ra thương thân, cứ nghĩ mãi mấy cú xui; ông gọi đó là ngã ba đường, cứ nghe theo cái giọng tủi thân ấy là tuột rất nhanh. Thấy khó chịu là bình thường: Eklent Kaçi, sau trận chung kết UK Open 2023 thắng Joshua Filler 13-4, nhận xét về Filler rằng ngồi ghế quá lâu thì người ta không thấy thoải mái.'
   }, {
     h: 'Nhận ra là họ đang cố tình giữ mình trên ghế',
-    p: 'Bạn đang lên tay mà đối thủ đổi sang thủ bi thì thường là có tính toán: giữ bạn trên ghế, không để lại cú dễ nào cho bạn nóng tay, chờ bạn ra bàn lúc tay nguội nhất. Biết vậy thì đỡ bực: họ vừa đi một nước trên bàn, bạn cũng đáp lại bằng một nước trên bàn. Feijen (2020) kể riêng một kiểu mất bình tĩnh (tilt) do đối thủ, ví dụ bực vì thái độ của người bên kia rồi tự mình phân tâm và đánh dở. Biết mình bực vì đâu là đã xử lý được một nửa. (Xem "Làm đối thủ “mất tay”: giữ họ ngồi ghế, đừng cho cú dễ".)'
+    p: 'Bạn đang lên tay mà đối thủ đổi sang thủ bi thì thường là có tính toán: giữ bạn trên ghế, không để lại cú dễ nào cho bạn nóng tay, chờ bạn ra bàn lúc tay nguội nhất. Biết vậy thì đỡ bực: họ vừa đi một nước trên bàn, bạn cũng đáp lại bằng một nước trên bàn. Feijen kể riêng một kiểu mất bình tĩnh (tilt) do đối thủ, ví dụ bực vì thái độ của người bên kia rồi tự mình phân tâm và đánh dở. Biết mình bực vì đâu là đã xử lý được một nửa. (Xem "Làm đối thủ “mất tay”: giữ họ ngồi ghế, đừng cho cú dễ".)'
   }, {
     h: 'Ngồi ghế thì thở, vừa thở vừa đếm',
-    p: 'Albin Ouschan nói phần lớn anh dùng kỹ thuật thở khi đang ngồi ghế: hít vào 5 giây, thở ra 5 giây, nín 7 giây, làm ba bốn lượt khi gặp tình huống khó (podcast Doggin\' It, 11/2025). Fedor Gorst hít vào đếm 4, nín 4-5, thở ra 7-8 giây, làm liên tục suốt lúc ngồi chờ (2025). Mỗi người đếm một kiểu, nhưng ai cũng đếm và thở ra chậm, để đầu có việc mà làm, khỏi nghĩ lại cú vừa hỏng. Trong app: Thi đấu → 🫁 Nhịp thở, chọn kiểu Thư giãn 4-7-8, kiểu này có ghi chú là hợp lúc ngồi chờ đối thủ.'
+    p: 'Albin Ouschan nói phần lớn anh dùng kỹ thuật thở khi đang ngồi ghế: hít vào 5 giây, thở ra 5 giây, nín 7 giây, làm ba bốn lượt khi gặp tình huống khó (podcast Doggin\' It, 11/2025). Fedor Gorst hít vào đếm 4, nín 4-5, thở ra 7-8 giây, làm liên tục suốt lúc ngồi chờ. Mỗi người đếm một kiểu, nhưng ai cũng đếm và thở ra chậm, để đầu có việc mà làm, khỏi nghĩ lại cú vừa hỏng. Trong app: Thi đấu → 🫁 Nhịp thở, chọn kiểu Thư giãn 4-7-8, kiểu này có ghi chú là hợp lúc ngồi chờ đối thủ.'
   }, {
     h: 'Soạn sẵn ba từ cho lúc thấy tủi thân',
-    p: 'Feijen khuyên: thở sâu vài hơi, xong nhìn hoặc nhắc lại một cụm không quá ba từ đã chuẩn bị từ trước, ví dụ “tập trung, tin tưởng, tấn công” (2025). Ouschan thì dùng một câu ngắn: chung kết thế giới 2021, anh trượt một bi 6 dễ để Omar Al Shaheen vượt lên, ngồi ghế nhìn xuống sàn ba tới năm phút, rồi tự nhủ ván vừa rồi là ván cuối của đối thủ. Anh kể sau đó đối thủ không thắng thêm ván nào. Ghi ba từ của bạn bằng nút ＋ Tạo câu nhắc nhở ở Thi đấu → 🔔 Nhắc nhở, để lúc ngồi ghế mở ra nhìn.'
+    p: 'Feijen khuyên: thở sâu vài hơi, xong nhìn hoặc nhắc lại một cụm không quá ba từ đã chuẩn bị từ trước, ví dụ “tập trung, tin tưởng, tấn công”. Ouschan thì dùng một câu ngắn: chung kết thế giới 2021, anh trượt một bi 6 dễ để Omar Al Shaheen vượt lên, ngồi ghế nhìn xuống sàn ba tới năm phút, rồi tự nhủ ván vừa rồi là ván cuối của đối thủ. Anh kể sau đó đối thủ không thắng thêm ván nào. Ghi ba từ của bạn bằng nút ＋ Tạo câu nhắc nhở ở Thi đấu → 🔔 Nhắc nhở, để lúc ngồi ghế mở ra nhìn.'
   }, {
     h: 'Hoặc theo dõi trận, hoặc nghĩ hẳn chuyện khác',
-    p: 'Hai lối ngược nhau, lối nào cũng có nhà vô địch dùng.\n• Vẫn ở trong trận: mắt theo bàn và đọc bàn. Feijen (2026) khuyên mỗi lần hỏng thì hỏi cái bàn vừa cho mình biết gì: đánh mỏng hay dày, xoáy nhiều hay ít, mạnh hay nhẹ, bi chạy ra sao. Ngồi ghế thì hỏi y như vậy với cú của đối thủ: nỉ đang nhanh hay chậm, băng nảy thế nào, tới lượt mình sẽ đánh cú gì. Bình luận lại trận bị Dennis Orcollo dẫn 5-3 ở World Pool Masters, Feijen (2020) kể lúc ngồi ghế ông để tâm vào hơi thở và kế hoạch trận.\n• Nghĩ hẳn chuyện khác: ở chung kết World Pool Masters 2021, mỗi lần ngồi ghế chờ trọng tài xếp bi, Alex Kazakis cố ý nghĩ chuyện không dính gì tới bi-a như bạn bè, gia đình, chuyện buồn cười; ra bàn anh chỉ nghĩ ván bi. Anh thắng 9-0.\nHỏng là kiểu nửa nọ nửa kia: mắt nhìn chằm chằm đối thủ chạy bi mà đầu cứ nhớ lại cú mình vừa trượt.'
+    p: 'Hai lối ngược nhau, lối nào cũng có nhà vô địch dùng.\n• Vẫn ở trong trận: mắt theo bàn và đọc bàn. Feijen khuyên mỗi lần hỏng thì hỏi cái bàn vừa cho mình biết gì: đánh mỏng hay dày, xoáy nhiều hay ít, mạnh hay nhẹ, bi chạy ra sao. Ngồi ghế thì hỏi y như vậy với cú của đối thủ: nỉ đang nhanh hay chậm, băng nảy thế nào, tới lượt mình sẽ đánh cú gì. Bình luận lại trận bị Dennis Orcollo dẫn 5-3 ở World Pool Masters, Feijen kể lúc ngồi ghế ông để tâm vào hơi thở và kế hoạch trận.\n• Nghĩ hẳn chuyện khác: ở chung kết World Pool Masters 2021, mỗi lần ngồi ghế chờ trọng tài xếp bi, Alex Kazakis cố ý nghĩ chuyện không dính gì tới bi-a như bạn bè, gia đình, chuyện buồn cười; ra bàn anh chỉ nghĩ ván bi. Anh thắng 9-0.\nHỏng là kiểu nửa nọ nửa kia: mắt nhìn chằm chằm đối thủ chạy bi mà đầu cứ nhớ lại cú mình vừa trượt.'
   }, {
     h: 'Đối thủ câu giờ quá thì nhờ luật, đừng ngồi bực',
     p: 'UK Open 2023, Kaçi đang dẫn 4-0 thì trận bỗng lê thê: đối thủ đánh cú nào cũng rất lâu, anh ngồi ghế chừng một tiếng. Anh đề nghị áp đồng hồ bấm giờ và kể là mọi thứ khác hẳn; anh cũng nói không trách đối thủ, nhưng cú nào cũng phải đánh. Giải nào có luật chống đánh chậm hay bấm giờ thì bạn có thể nhờ trọng tài xem xét. Giải không có luật đó thì bực chỉ làm mình mất tập trung, cứ quay về hơi thở và ba từ của mình.'
   }, {
     h: 'Đứng dậy trước khi tới lượt',
-    p: 'Đừng đợi đối thủ trượt mới bật dậy khi người còn nguội. Thấy họ sắp hết đường hoặc đang chuẩn bị thủ bi:\n1) Đứng dậy sớm vài giây, cầm cơ, cho người đổi thế.\n2) Thở ra một hai hơi thật dài.\n3) Nhìn vào một điểm cho tới khi xung quanh mờ đi (Thi đấu → 🎯 Neo mắt).\n4) Đứng sau đường đánh mà tưởng tượng hết cú: lực, xoáy, bi cái dừng ở đâu. Gorst (2023) tưởng tượng xong mới cúi xuống, nhấp vài lần, kéo cơ hết thì dừng lại, sau đó mới đánh.\nMấy bước vào lại sau khi ngồi ghế có tả kỹ ở bài về ghế chờ. (Xem "Ngồi chờ tới lượt: cứ nói chuyện là mất tập trung".)'
+    p: 'Đừng đợi đối thủ trượt mới bật dậy khi người còn nguội. Thấy họ sắp hết đường hoặc đang chuẩn bị thủ bi:\n1) Đứng dậy sớm vài giây, cầm cơ, cho người đổi thế.\n2) Thở ra một hai hơi thật dài.\n3) Nhìn vào một điểm cho tới khi xung quanh mờ đi (Thi đấu → 🎯 Neo mắt).\n4) Đứng sau đường đánh mà tưởng tượng hết cú: lực, xoáy, bi cái dừng ở đâu. Gorst tưởng tượng xong mới cúi xuống, nhấp vài lần, kéo cơ hết thì dừng lại, sau đó mới đánh.\nMấy bước vào lại sau khi ngồi ghế có tả kỹ ở bài về ghế chờ. (Xem "Ngồi chờ tới lượt: cứ nói chuyện là mất tập trung".)'
   }, {
     h: 'Cú đầu tiên: chọn cú chắc, đừng đòi nóng tay ngay',
     p: 'Người giữ bạn trên ghế thường để lại cú khó: a băng, gỡ snooker, bi cái dính băng. Cú đầu chỉ cần chạm hợp lệ và trả lại cho họ một thế khó; cố đánh cho đẹp để “lấy lại tay” là tự biếu ván. Cũng đừng mong một cú là hết run: theo bài Feijen tự viết năm 2012, sau một cú suýt trượt giữa loạt 416 bi liên tiếp ở thể thức 14-1, ông mất thêm chừng 30 bi mới thư giãn lại được. Vài cú đầu cứ coi là để nóng lại, và chấm mình ở chỗ có làm đủ các bước trước cú đánh (pre-shot routine) không, đừng chấm ở bi vào hay trượt. (Xem bài tập "Thoát snooker" ở tab Rèn luyện.)'
@@ -26442,7 +26484,7 @@ const KNOWLEDGE = [{
     p: 'David Alcaide nói đối thủ là ai không quan trọng, với anh thì mình đang đấu với cái bàn; mỗi lần hỏng, anh thả lỏng trên ghế và tự nhắc đừng mất tự tin, cứ đánh hết sức (podcast Doggin\' It, 06/2023). Không nghĩ tới người kia nữa thì cũng chẳng còn ai để mà bực. Ra bàn thì mặt cứ bình thản: đừng thở dài, đừng liếc đối thủ trách móc, vì họ đang chờ xem bạn đã bực chưa. (Xem "Mặt lạnh".)'
   }, {
     h: 'Tập trước cho quen cảnh ngồi ghế lâu',
-    p: 'Max Lechner cố tình ra luật cho bài tập để tự mình phải bực, ví dụ hỏng là quay lại làm từ đầu, vì theo anh, lúc tập đã quen xử lý cơn bực thì ở giải, trượt bi hay hỏng vị trí vẫn giữ được bình tĩnh (2022, 2024). Bạn tập cảnh ngồi ghế cũng thế: rủ bạn đánh những ván chỉ được thủ bi qua lại; hoặc sau mỗi lần trượt, tự ngồi ghế ba phút, thở và nhắc đủ ba từ, rồi đánh cú đầu với đủ các bước. Bài này gần với chuyện vào trận chậm, xem thêm "Vào trận chậm, nóng máy muộn (slow starter)".'
+    p: 'Max Lechner cố tình ra luật cho bài tập để tự mình phải bực, ví dụ hỏng là quay lại làm từ đầu, vì theo anh, lúc tập đã quen xử lý cơn bực thì ở giải, trượt bi hay hỏng vị trí vẫn giữ được bình tĩnh. Bạn tập cảnh ngồi ghế cũng thế: rủ bạn đánh những ván chỉ được thủ bi qua lại; hoặc sau mỗi lần trượt, tự ngồi ghế ba phút, thở và nhắc đủ ba từ, rồi đánh cú đầu với đủ các bước. Bài này gần với chuyện vào trận chậm, xem thêm "Vào trận chậm, nóng máy muộn (slow starter)".'
   }]
 }, {
   key: 'psy_after',
@@ -28362,7 +28404,7 @@ const KNOWLEDGE = [{
   tag: 'Cơ thủ',
   title: 'Max Lechner: tập tâm lý như tập một cú đánh, hồ sơ từ 09 video/bài phỏng vấn',
   who: 'Max Lechner',
-  intro: 'Bài này rút từ 09 nguồn công khai có lời trực tiếp của Max Lechner (Áo, hạng 35 FargoRate, á quân US Open 2022 và International Open 2019), từ 11/2019 tới 06/2026: phỏng vấn dài 24 phút của kênh Sharivari (07/2024), podcast Doggin\' It 36 phút ghi ngay sau US Open 2022, hai buổi quay tại bàn của kênh pocketed! (2022), một bản tin có trích lời của World Nineball Tour và bốn bài báo Áo. Anh không ngồi chờ cho mình thấy tự tin, yếu chỗ nào về tâm lý thì tập chỗ ấy. Lúc mọi thứ hỏng hết thì anh quay về làm cho đúng mấy việc nhỏ nhất, không gồng lên.',
+  intro: 'Bài này rút từ 09 nguồn công khai có lời trực tiếp của Max Lechner (Áo, hạng 35 FargoRate, á quân US Open 2022 và International Open 2019), từ 11/2019 tới 06/2026: phỏng vấn dài 24 phút của kênh Sharivari (07/2024), podcast Doggin\' It 36 phút ghi ngay sau US Open 2022, hai buổi quay tại bàn của kênh pocketed!, một bản tin có trích lời của World Nineball Tour và bốn bài báo Áo. Anh không ngồi chờ cho mình thấy tự tin, yếu chỗ nào về tâm lý thì tập chỗ ấy. Lúc mọi thứ hỏng hết thì anh quay về làm cho đúng mấy việc nhỏ nhất, không gồng lên.',
   body: [{
     h: 'Mấy lần liền tự đánh hỏng ở tứ kết',
     p: 'Lechner cứ thua đau ở đúng một vòng, và anh kể rất cụ thể: tứ kết giải vô địch thế giới 2022, dẫn 9-4 trong trận chạm 11 rồi thua 9-11; năm trước đó cũng tứ kết, cũng hỏng, gặp David Alcaide. Qua được tứ kết US Open 2022, câu đầu tiên anh nói là: "Trước hết, tôi nhẹ cả người, chưa bao giờ nhẹ như thế, sau bao nhiêu trận tứ kết tự tay làm hỏng. Lần này tôi thắng được lũ quỷ trong đầu mình, và tôi đã đi qua được." (World Nineball Tour, 10/2022). Bốn ngày sau, trên podcast Doggin\' It, anh lại nói “lũ quỷ”, nên chắc anh nghĩ về nó đúng như thế, chẳng phải nói cho hay.'
@@ -28635,7 +28677,7 @@ const KNOWLEDGE = [{
     p: 'Năm 2018, được hỏi khuyên gì cho người trẻ, anh trả lời bằng tiếng Filipino: "Luôn nhớ mình từ đâu tới, và đừng bao giờ quên những người đã giúp mình chạm tới giấc mơ." Năm 2023, vô địch thế giới xong anh nói: "Tôi muốn cảm ơn bạn bè, gia đình và tất cả người Philippines ở quê nhà. Không có gia đình thì tôi đã không ở đây." Năm 2025, anh lại nhắc những người Philippines ở bên mình. Ba lần cách nhau bảy năm, lần nào anh cũng nhớ tới người khác, không nhắc tiền, thứ hạng hay chuyện chứng minh với ai. Chuyện này anh nhắc còn đều hơn cả chuyện hồi hộp.'
   }, {
     h: 'Tới ván quyết định anh thắng nhiều hơn ngày thường',
-    p: 'Theo trang dữ liệu Billiard Walker (cập nhật 30/08/2026), ở vòng chính Aranas thắng 62,1% số trận (77 thắng / 47 thua), nhưng những trận hill-hill (hai bên cùng chạm ván quyết định) thì thắng tới 69,2% (09 trên 13). Phần lớn cơ thủ tới ván ấy là đuối đi, anh lại đánh tốt hơn. Số này khớp với chuyện ở trên: người chỉ nhìn thế bi mà đánh thì lúc căng vẫn còn thế bi để nhìn. Có lần anh hỏng thì ngược hẳn: bán kết Masters 2023 anh dẫn Ko Pin-Yi 9-7, chỉ còn hai ván là vào chung kết, rồi thua bốn ván liên tiếp. Bài này đoán lúc ấy đầu anh đã rời thế bi trước mặt để nghĩ tới chuyện sắp thắng.'
+    p: 'Theo trang dữ liệu Billiard Walker, tính tới 30/08/2026, ở vòng chính Aranas thắng 62,1% số trận (77 thắng / 47 thua), nhưng những trận hill-hill (hai bên cùng chạm ván quyết định) thì thắng tới 69,2% (09 trên 13). Phần lớn cơ thủ tới ván ấy là đuối đi, anh lại đánh tốt hơn. Số này khớp với chuyện ở trên: người chỉ nhìn thế bi mà đánh thì lúc căng vẫn còn thế bi để nhìn. Có lần anh hỏng thì ngược hẳn: bán kết Masters 2023 anh dẫn Ko Pin-Yi 9-7, chỉ còn hai ván là vào chung kết, rồi thua bốn ván liên tiếp. Bài này đoán lúc ấy đầu anh đã rời thế bi trước mặt để nghĩ tới chuyện sắp thắng.'
   }]
 }, {
   key: 'psy_pro_skylerwoodward',
@@ -28785,7 +28827,7 @@ const KNOWLEDGE = [{
     p: 'Chung kết vô địch thế giới 9 bi ở Doha ngày 14/12/2017, Garcia gặp đồng hương Carlo Biado. Cả tuần anh hạ Feijen, Ko Pin Yi và Kaçi, vậy mà vào chung kết thì mắc ba lỗi liền, bị dẫn 0-7 và thua 5-13. Sau trận anh nói với AZBilliards: “Tôi vào chung kết với cảm xúc lẫn lộn, vì phải đánh với một người Philippines khác. Không dễ đâu. Và áp lực thì hình như không có như ở những trận khác.” Cũng hôm ấy, Biado nói trận này ít áp lực nên anh “rất thoải mái, vì thế đánh tốt”. Cùng một trận nhẹ nhàng mà người đánh tốt, người đánh hỏng. Bài này đoán Garcia đánh hay nhất khi trận còn căng, hết căng thì anh cũng lơi đi.'
   }, {
     h: 'Nói lỗi một câu rồi “dù sao thì”',
-    p: 'Cũng sau trận ấy anh nói: “Tôi mở đầu bằng vài lỗi, anh ấy tận dụng, và thế là hết. Dù sao thì tôi vẫn vui lắm. Lần đầu dự giải này mà tôi đã đi được tới đây. Hy vọng năm sau tôi dùng được kinh nghiệm này.” Chín năm sau, thua Biado 1-5 ở chung kết US Open One Pocket (03/2026), anh viết trên Facebook cũng y như thế: “Rất vui với màn thể hiện trong chuyến này, tôi chỉ cần luyện thêm vài thứ nữa.” Nghĩ được vậy thì thua xong không bị chìm. Có điều anh chỉ nói “vài lỗi”, “vài thứ”, không nói rõ là lỗi gì, mà phải biết rõ lỗi gì thì về mới có cái để tập.'
+    p: 'Cũng sau trận ấy anh nói: “Tôi mở đầu bằng vài lỗi, anh ấy tận dụng, và thế là hết. Dù sao thì tôi vẫn vui lắm. Lần đầu dự giải này mà tôi đã đi được tới đây. Hy vọng năm sau tôi dùng được kinh nghiệm này.” Chín năm sau, thua Biado 1-5 ở chung kết US Open One Pocket tháng 3/2026, anh viết trên Facebook cũng y như thế: “Rất vui với màn thể hiện trong chuyến này, tôi chỉ cần luyện thêm vài thứ nữa.” Nghĩ được vậy thì thua xong không bị chìm. Có điều anh chỉ nói “vài lỗi”, “vài thứ”, không nói rõ là lỗi gì, mà phải biết rõ lỗi gì thì về mới có cái để tập.'
   }, {
     h: 'Mình thua nhưng bạn mình thắng, nước mình thắng',
     p: 'Với Gulf Times ngày 15/12/2017 anh nói: “Tôi nghĩ Carlo xứng đáng với nó hơn tôi. Tôi rất vui và tự hào cho anh ấy, tôi vui vì danh hiệu đã về với Philippines.” Với AZBilliards cùng ngày anh còn nói thêm: “Bạn tôi, đồng hương tôi là Carlo thắng, nghĩa là tôi cũng là người thắng.” Câu “Carlo xứng đáng hơn tôi” có ở cả hai tờ báo, tức anh nói ra ít nhất hai lần. Năm 2026 anh vẫn chúc mừng như thế, còn khen hẳn một điểm: Biado “đánh rất chắc ở chung kết”. Khen người ta thì cụ thể, còn nói về mình thì chỉ có chữ “vui”.'
@@ -28969,7 +29011,7 @@ const KNOWLEDGE = [{
   tag: 'Cơ thủ',
   title: 'Ruslan Chinakhov: hay run nên đang đánh thì cấm nghĩ tới cúp, hồ sơ từ 05 bài phỏng vấn',
   who: 'Ruslan Chinakhov',
-  intro: 'Bài này rút từ 05 bài phỏng vấn dạng viết (03 tiếng Nga, 02 tiếng Anh), từ 04/2009 tới 11/2026. Chinakhov là người Nga, sinh 1992, vô địch thế giới trẻ 2009, vô địch châu Âu 9 bi 2017. Từ năm 17 tuổi anh đã nhận mình hay run. Anh sống chung với nó bằng ba cách: đang đánh thì không nghĩ tới danh hiệu, có một huấn luyện viên chịu ngồi nghe mình, và cứ thắng thêm một giải lớn lại tin mình thêm một chút.',
+  intro: 'Bài này rút từ 05 bài phỏng vấn dạng viết, từ 04/2009 tới 11/2026. Chinakhov là người Nga, sinh 1992, vô địch thế giới trẻ 2009, vô địch châu Âu 9 bi 2017. Từ năm 17 tuổi anh đã nhận mình hay run. Anh sống chung với nó bằng ba cách: đang đánh thì không nghĩ tới danh hiệu, có một huấn luyện viên chịu ngồi nghe mình, và cứ thắng thêm một giải lớn lại tin mình thêm một chút.',
   body: [{
     h: 'Lúc thì run quá, lúc lại chẳng thấy gì',
     p: 'Năm 2009, ở giải vô địch châu Âu, anh kể: “Tới lúc bị dẫn 4-7 tôi đánh rất gò bó, rồi tôi thả lỏng ra và trong khoảng 15 phút thắng trận 9-7.” Ở hai nội dung trước đó thì “tay như bông”, thua xong chỉ muốn về nhà. Năm 2017 anh kể rõ hơn: “Có những lúc đang đánh tôi hồi hộp quá mức, hoặc ngược lại, thấy hoàn toàn dửng dưng với tình huống.” Bài này đoán anh đánh hay nhất khi ở khoảng giữa hai thứ ấy, nên trận năm 2009 thả lỏng ra là gỡ được.'
@@ -29096,7 +29138,7 @@ const KNOWLEDGE = [{
     p: 'Bán kết The World Games 2025, Joshua Filler dẫn 7-4. Theo bản tin của Liên đoàn Thể thao Bi-a Thế giới, anh xin một lần hội ý, sau đó quay sang thủ là chính, thắng phần lớn các pha thủ và gỡ lên 7-7; Filler hỏng một ván gần như chắc ăn, anh thắng 9-7. Vậy là giữ nhịp thì giữ, cần đổi cách đánh vẫn đổi được, miễn là dừng lại nghĩ một lúc đã. Chuyện này lấy từ bản tin, chưa có lời anh kể lại.'
   }, {
     h: 'Thua sát nút thì nói hai câu',
-    p: 'Sau khi cùng Cristopher Tévez dừng ở bán kết đôi nam thế giới 10 bi tại Bali (10/2025), anh nói ngay với báo Panamericana: “Lại một lần nữa chúng tôi đã ở gần vinh quang, nhưng tôi biết vẫn còn nhiều thứ phải cải thiện.” Rồi nói tiếp: “Những gì chúng tôi đang làm bắt đầu cho trái ngọt, dù nó vẫn chưa hoàn thiện.” Một câu nhận là còn thiếu, một câu nhận là đang đi đúng hướng. Anh không nhắc may rủi, cũng không nhắc đối thủ.'
+    p: 'Sau khi cùng Cristopher Tévez dừng ở bán kết đôi nam thế giới 10 bi tại Bali tháng 10/2025, anh nói ngay với báo Panamericana: “Lại một lần nữa chúng tôi đã ở gần vinh quang, nhưng tôi biết vẫn còn nhiều thứ phải cải thiện.” Rồi nói tiếp: “Những gì chúng tôi đang làm bắt đầu cho trái ngọt, dù nó vẫn chưa hoàn thiện.” Một câu nhận là còn thiếu, một câu nhận là đang đi đúng hướng. Anh không nhắc may rủi, cũng không nhắc đối thủ.'
   }, {
     h: 'Được hạng ba thì càng muốn đánh tiếp',
     p: 'Cũng trong bài ấy anh nói: “Giành hạng ba ở giải thế giới sẽ là một động lực cực lớn để không ngừng thi đấu.” Anh chỉ nói là muốn đánh tiếp, chưa nhắc tới danh hiệu nào. Từ năm 2016 anh đã thế: 21 tuổi, tập năm tới sáu tiếng mỗi ngày, anh nói với Diario Correo: “Ở Peru tôi đã chạm trần rồi”, và muốn ra nước ngoài tập để giỏi hơn. Ý anh là ở Peru thì tập thế nào cũng chỉ tới đó. Về sau anh đi thi đấu thường xuyên ở Mỹ cùng World Nineball Tour.'
@@ -30466,7 +30508,7 @@ const KNOWLEDGE = [{
   tag: 'Cơ thủ',
   title: 'Imran Majid: vào giải hay run thì cứ đánh thêm giải, hồ sơ từ 13 bài blog và 4 bài báo',
   who: 'Imran Majid',
-  intro: 'Rút từ 13 bài blog anh tự viết (08/2010 tới 03/2011) và 4 bài báo về World Cup of Pool (2017 và 2022). Majid sinh năm 1972 ở London, biệt danh The Maharaja, vô địch hai chặng Euro Tour, vô địch đồng đội thế giới 2010 và khoác áo châu Âu ở Mosconi Cup 2006. Blog viết đã lâu nên bài này kể về anh hồi đó nhiều hơn bây giờ.',
+  intro: 'Rút từ 13 bài blog anh tự viết (08/2010 tới 03/2011) và 4 bài báo về World Cup of Pool. Majid sinh năm 1972 ở London, biệt danh The Maharaja, vô địch hai chặng Euro Tour, vô địch đồng đội thế giới 2010 và khoác áo châu Âu ở Mosconi Cup 2006. Blog viết đã lâu nên bài này kể về anh hồi đó nhiều hơn bây giờ.',
   body: [{
     h: 'Tập thì bay, vào giải thì hỏng',
     p: 'Majid viết rằng người tập không trượt bi nào mà vào giải hỏng bét là vì chưa quen đánh giải. Anh bảo: “Rồi bạn sẽ thấy càng vào nhiều giải thì đánh giải càng dễ. Áp lực đánh giải sẽ bớt dần.” Giải to hay nhỏ anh đều thấy có lợi. Anh không nói phải đánh bao nhiêu giải mới đủ. Bạn hay cóng tay ở giải thì thử ghi tên thêm vài giải nhỏ quanh nhà.'
@@ -30713,7 +30755,7 @@ const KNOWLEDGE = [{
   tag: 'Cơ thủ',
   title: 'Jeanette Lee: cú nào làm mình thua thì hôm sau đánh lại 400 lần, hồ sơ từ 7 tập podcast và 4 bài phỏng vấn',
   who: 'Jeanette Lee',
-  intro: 'Rút từ 7 tập của một buổi trò chuyện dài trên podcast Legends of the Cue (2026) và 4 bài phỏng vấn khác (2010 tới 2024). Jeanette Lee sinh năm 1971 ở New York, biệt danh Black Widow, chơi bi-a từ năm 18 tuổi, từng đứng số 1 thế giới của hệ thống giải nữ và lấy huy chương vàng World Games 2001. Bài này đoán là chị tự tin chủ yếu nhờ đã tập kỹ những cú từng đánh hỏng. Phần lớn là chuyện chị nhớ lại sau nhiều năm.',
+  intro: 'Rút từ 7 tập của một buổi trò chuyện dài trên podcast Legends of the Cue và 4 bài phỏng vấn khác (2010 tới 2024). Jeanette Lee sinh năm 1971 ở New York, biệt danh Black Widow, chơi bi-a từ năm 18 tuổi, từng đứng số 1 thế giới của hệ thống giải nữ và lấy huy chương vàng World Games 2001. Bài này đoán là chị tự tin chủ yếu nhờ đã tập kỹ những cú từng đánh hỏng. Phần lớn là chuyện chị nhớ lại sau nhiều năm.',
   body: [{
     h: 'Cú làm mình thua, hôm sau đánh lại 400 lần',
     p: 'Hồi mới vào nghề, cú nào làm chị thua giải thì cứ chạy đi chạy lại trong đầu. Sáng hôm sau chị đánh lại cú đó 200 lần bên trái, 200 lần bên phải, xong mà chưa vào được 15 trên 15 thì làm thêm 200 cú nữa. Chị bảo: “Khi biết mình đã xử lý nó rồi thì mình tin được là chuyện đó sẽ không lặp lại. Tôi có thể trượt cú khác, nhưng cú đó thì tôi không trượt.” Bạn không cần tập tới 400 cú. Thua xong nhớ lại một cú mình hỏng, hôm sau tập cú đó tới một mốc đặt sẵn.'
@@ -31370,7 +31412,7 @@ const KNOWLEDGE = [{
     p: 'Garrett Williams, huấn luyện viên PBIA ở Santa Fe, thấy nhiều người trượt thì đập bàn, nhăn mặt, vung tay. Ông cho là họ xấu hổ nhiều hơn giận, vì trong bụng đã ngờ mình sẽ trượt, và làm ầm lên như vậy thì khỏi phải nhận là mình cần tập thêm (tập 6, phút 4). Còn ông, cú nào trong trận làm khó mà còn nhớ thì vẽ sơ đồ ngay cạnh bàn, rồi lấy làm bài tập cho vài tuần tới. Không cần tập tới mòn, chỉ cần hiểu vì sao cú ấy khó với mình và làm sao cho dễ hơn. Ông in cho học viên tờ giấy mỗi mặt sáu hình bàn để vẽ thế bi, nhờ vậy buổi tập nhắm vào chỗ yếu, khỏi đánh lan man hàng giờ. Tony Piazza cũng đã đổi thói quen này: trước mỗi giải ông viết ra những thứ cần tập, như cân băng, đường điều bi hai ba băng, kỹ thuật nền, rồi tập lần lượt từng mục. Ông cố ý tập chỗ yếu, không nán lại với cú mình đã giỏi (tập 7, phút 11).'
   }, {
     h: 'Tập cả thứ ít ai tập, kể cả đánh không lơ',
-    p: 'Finkelstein hỏi có mấy người tập tâm lý, tập thở, tập đánh với cầu tay (phụ đề chỉ ghi “playing with the bridge”, chưa rõ là cây cầu tay rời hay bàn tay làm cầu), tập phòng thủ. Ông lấy ví dụ thua 3-2 vì một lần điều bi xấu, vì bi cái rơi lỗ ở cú phá, hay vì hỏng hai cú phải dùng cầu tay: ít ai nhắc tới mấy thứ này, nhưng phải đưa vào bài tập. Ông còn một bài lạ: bắt học viên đánh không lơ, dán băng dính lên đầu cơ hoặc lau sạch lơ. Không có lơ thì chẳng ai dám lạm dụng xoáy, phải nghĩ, chọn bên bi, để lại góc; theo ông, lúc thật cần thì xoáy mới quan trọng. Ông đặt mốc: ở 9 bi hoặc 8 bi mà thắng được “bóng ma bảy” hay “bóng ma tám” (ghost, lối tự đấu một mình; phụ đề không giải thích con số) khi không lơ thì mới gọi là biết chơi. Ông nói bạn có thể đánh giải một hai tuần không lơ mà chẳng ai hay (mùa 3 tập 1, phút 16).'
+    p: 'Finkelstein hỏi có mấy người tập tâm lý, tập thở, tập đánh với cầu tay, tập phòng thủ. Ông lấy ví dụ thua 3-2 vì một lần điều bi xấu, vì bi cái rơi lỗ ở cú phá, hay vì hỏng hai cú phải dùng cầu tay: ít ai nhắc tới mấy thứ này, nhưng phải đưa vào bài tập. Ông còn một bài lạ: bắt học viên đánh không lơ, dán băng dính lên đầu cơ hoặc lau sạch lơ. Không có lơ thì chẳng ai dám lạm dụng xoáy, phải nghĩ, chọn bên bi, để lại góc; theo ông, lúc thật cần thì xoáy mới quan trọng. Ông đặt mốc: ở 9 bi hoặc 8 bi mà thắng được “bóng ma bảy” hay “bóng ma tám” (ghost, lối tự đấu một mình) khi không lơ thì mới gọi là biết chơi. Ông nói bạn có thể đánh giải một hai tuần không lơ mà chẳng ai hay (mùa 3 tập 1, phút 16).'
   }, {
     h: 'Lên lịch cả năm, vừa tập vừa đi đấu',
     p: 'Finkelstein nói người ta ngày nào cũng tập để “giỏi hơn” mà chẳng có kế hoạch gì. Ông thì lấy tờ lịch, chọn trong năm giải nào mình có cơ hội đánh tốt, rồi tính ngược lại: mỗi giải trước đó giao một việc để luyện, giải này luyện tâm lý, giải kia luyện ăn bi, giải khác luyện điều bi, còn giải đã chọn thì đi để thắng. Giữa các giải ông chia từng quãng: vài tháng luyện ra cơ, vài tháng làm bài khó ở mức 80%, rồi nghỉ hai ba ngày trước giải mục tiêu, vì tập nặng rồi nghỉ một chút thì quay lại khoẻ hơn (mùa 3 tập 1, phút 17). Adam King dặn đổi thứ lớn như cách nắm cơ hay thế đứng thì mất tối thiểu khoảng hai tuần, nên phải đổi cho xong trong quãng tập (tập 10, phút 13). Garrett giữ nếp bằng một cuốn lịch có đèn: ngày nào tập thật thì bấm cho đèn sáng, bỏ ngày nào là hở một ô tới hết năm; ông còn đặt chỉ tiêu 10 giải một năm, kể cả giải nhỏ (tập 6, phút 1). Chisolm Woodson coi tập và đấu có lợi ngang nhau: không thi đấu thì khó biết mình lên bao nhiêu, vì đánh bài tập khác hẳn lúc trượt là phải trả giá, còn chỉ đấu mà không tập thì không sửa được lỗi (tập 8, phút 54). Thầy của Keller là Chuck Nielsen nói gọn hơn: đừng đợi giỏi rồi mới đi giải, phải đi giải thì mới giỏi lên (tập 9, phút 11). (Xem "Đặt mục tiêu sao cho khỏi tự làm khổ mình".)'
@@ -31379,7 +31421,7 @@ const KNOWLEDGE = [{
     p: '1) Buổi tập tới chia đôi: 20 phút luyện đúng một động tác, rồi một bài thử thách xếp sẵn hình, ăn hết mà không trượt mới tính là qua.\n2) Chọn một bài đếm được và ghi số lại: cú đứng bi ở bảy chấm, 10 cú mỗi chấm, đủ 8/10 mới lùi; hoặc 15 bi tiến lùi để biết cự ly của mình.\n3) Đi đánh trận thì mang theo giấy bút: cú nào làm khó, vẽ lại thế bi ngay cạnh bàn, tuần sau tập đúng cú đó.\n4) Mở lịch giải phong trào ba tháng tới, giao cho mỗi giải một việc để luyện, và chừa ít nhất hai tuần nếu định đổi cách cầm cơ hay thế đứng. (Xem "Tập điều bi thế nào để lên trình thật".)'
   }, {
     h: 'Nguồn',
-    p: 'Podcast Cue the Experts, kênh YouTube Bullseye Billiards, người dẫn Jeremiah Gage và Digital Dave. Mốc phút lấy theo phụ đề gốc tiếng Anh; dữ liệu tải về không ghi ngày đăng.\nTập 9, Bob Keller: The Practice Secret That Changes Everything, https://www.youtube.com/watch?v=305MPKbw7VU\nTập 11, Randy “Pops” Goettlicher: 60 Years of Pool Secrets Revealed, https://www.youtube.com/watch?v=WI93vD_r-04\nMùa 3 tập 1, Mark Finkelstein: A Three-Cent Stroke Is a Three-Cent Game, https://www.youtube.com/watch?v=_7j12ahqIxI\nMùa 3 tập 5, Rob Moreno: The Marine Who Taught Okinawa to Play Pool, https://www.youtube.com/watch?v=Iyozie-X68E\nTập 6, Garrett Williams: How to Practice Smarter and Finally Play Your Best, https://www.youtube.com/watch?v=ruKEE54x-A8\nMùa 3 tập 9, Nic Barrow: How to Cue Like a Snooker Pro on a Pool Table, https://www.youtube.com/watch?v=sj8051IgRjw\nTập 7, Tony Piazza: Beating the World’s Best and Building a Thriving Pool Business, https://www.youtube.com/watch?v=veDVD8KIgig\nTập 10, Adam King: Breaking Through Your Pool Ceiling, https://www.youtube.com/watch?v=Ds3Hjx9YJGc\nTập 8, Chisolm Woodson: Strategy Beats Talent, https://www.youtube.com/watch?v=GjwDAxtPEH8'
+    p: 'Podcast Cue the Experts, kênh YouTube Bullseye Billiards, người dẫn Jeremiah Gage và Digital Dave. Mốc phút lấy theo phụ đề gốc tiếng Anh; dữ liệu tải về không ghi ngày đăng. Chỗ tập đánh với cầu tay, phụ đề chỉ ghi “playing with the bridge”, chưa rõ là cây cầu tay rời hay bàn tay làm cầu. Hai con số bóng ma bảy, bóng ma tám thì phụ đề không giải thích.\nTập 9, Bob Keller: The Practice Secret That Changes Everything, https://www.youtube.com/watch?v=305MPKbw7VU\nTập 11, Randy “Pops” Goettlicher: 60 Years of Pool Secrets Revealed, https://www.youtube.com/watch?v=WI93vD_r-04\nMùa 3 tập 1, Mark Finkelstein: A Three-Cent Stroke Is a Three-Cent Game, https://www.youtube.com/watch?v=_7j12ahqIxI\nMùa 3 tập 5, Rob Moreno: The Marine Who Taught Okinawa to Play Pool, https://www.youtube.com/watch?v=Iyozie-X68E\nTập 6, Garrett Williams: How to Practice Smarter and Finally Play Your Best, https://www.youtube.com/watch?v=ruKEE54x-A8\nMùa 3 tập 9, Nic Barrow: How to Cue Like a Snooker Pro on a Pool Table, https://www.youtube.com/watch?v=sj8051IgRjw\nTập 7, Tony Piazza: Beating the World’s Best and Building a Thriving Pool Business, https://www.youtube.com/watch?v=veDVD8KIgig\nTập 10, Adam King: Breaking Through Your Pool Ceiling, https://www.youtube.com/watch?v=Ds3Hjx9YJGc\nTập 8, Chisolm Woodson: Strategy Beats Talent, https://www.youtube.com/watch?v=GjwDAxtPEH8'
   }]
 }, {
   key: 'oth_stroke',
@@ -31511,7 +31553,7 @@ const KNOWLEDGE = [{
   intro: 'Bạn đứng trước một cú khó và tự hỏi: công hay thủ? Nhiều người chọn công vì ngại bị chê là chơi hèn, rồi trượt và biếu bàn. Người dẫn chương trình Cue the Experts hỏi gần như mọi khách mời cùng một câu: phải vào bao nhiêu phần trăm mới nên công. Không ai đưa ra một mức chung cho mọi người. Bài này tổng hợp câu trả lời của Chisolm Woodson, Nic Barrow, Garrett Williams, Chris McDaniel, Mark Finkelstein và Tony Piazza. Gom lại thì các thầy dặn ba điều: biết tỷ lệ thật của chính mình, hỏi xem cú này có đưa mình tới thắng ván không, và đã chọn thì đánh dứt khoát.',
   body: [{
     h: 'Thủ được 98% mà vẫn đòi công cú 55%',
-    p: 'Chisolm Woodson, nhiều lần vô địch quốc gia BCA, thấy nhiều người có ngay trước mặt một cú phòng thủ làm được khoảng 98%, vậy mà vẫn chọn cú tấn công chỉ vào khoảng 55%, vì đánh thủ thì thấy chạm tự ái. Ông nhắc rốt cuộc đánh là để thắng. Ông thích 8 bi vì ở đó phải dùng chiến thuật nhiều hơn hẳn các trò đánh lần lượt theo số bi (phụ đề ghi “a ball”, nhiều khả năng là 8 bi) (tập 8, phút 26). Nên trước khi hỏi cú kia khó cỡ nào, hãy xem ngoài cú ấy ra bạn còn cách nào khác. (Xem "Đánh thủ".)'
+    p: 'Chisolm Woodson, nhiều lần vô địch quốc gia BCA, thấy nhiều người có ngay trước mặt một cú phòng thủ làm được khoảng 98%, vậy mà vẫn chọn cú tấn công chỉ vào khoảng 55%, vì đánh thủ thì thấy chạm tự ái. Ông nhắc rốt cuộc đánh là để thắng. Ông thích 8 bi vì ở đó phải dùng chiến thuật nhiều hơn hẳn các trò đánh lần lượt theo số bi (tập 8, phút 26). Nên trước khi hỏi cú kia khó cỡ nào, hãy xem ngoài cú ấy ra bạn còn cách nào khác. (Xem "Đánh thủ".)'
   }, {
     h: 'Cú này mình vào mấy trên 10',
     p: 'Nic Barrow, huấn luyện viên snooker người Anh, nói cơ thủ chuyên nghiệp nhìn một cú là nói được cú này 7 trên 10, cú kia 3 trên 10, vì loại cú nào họ cũng đã đánh đi đánh lại 50 tới 100 lần. Người chơi câu lạc bộ thì ngay một nửa số cú đang đánh cũng không biết mình vào mấy phần, nên không cân được lợi hại, và chọn sai lúc nào công lúc nào thủ. Ông lấy ví dụ golf: người mới luôn tưởng mình gạt bóng vào lỗ từ khoảng cách 8 bộ giỏi hơn thực tế. Người dẫn chương trình đem số của mình ra: cú bi cách hai chấm có thể khoảng 65%, cách ba chấm rưỡi khoảng 35%; ghi lại chỗ bi cái dừng cũng thấy mình thường lệch nhiều hơn mình tưởng (mùa 3 tập 9, phút 55 tới 58). Muốn biết mình vào được tới cự ly nào thì Mark Finkelstein có một bài tập. (Xem "Bài tiến lùi: xem mình bắn chắc tới cự ly nào" trong "Tập cho lên trình: mỗi buổi một việc, đừng chỉ rải bi ra dọn bàn".)'
@@ -31541,7 +31583,7 @@ const KNOWLEDGE = [{
     p: '1) Chọn năm cú bạn hay gặp nhất trong trận, mỗi cú đánh 10 lần, ghi lại vào được mấy trên 10. Sau này gặp cú nào thì đem so với cú phòng thủ bạn đang có.\n2) Trước cú khó, hỏi câu của McDaniel: vào rồi có dẫn tới thắng ván không. Không thì né.\n3) Đánh thủ thì ra đứng ở chỗ muốn đặt bi cái trước khi cúi xuống, và tự trả lời: bi cái có cần dính bi không, lệch bao nhiêu thì vẫn kín.\n4) Mỗi tuần dừng hình một trận trên mạng ba lần, đoán thứ tự bi rồi so với cơ thủ. (Xem "Đánh thủ".)'
   }, {
     h: 'Nguồn',
-    p: 'Podcast Cue the Experts, kênh YouTube Bullseye Billiards, người dẫn Jeremiah Gage và Digital Dave. Mốc phút lấy theo phụ đề gốc tiếng Anh; dữ liệu tải về không ghi ngày đăng.\nTập 8, Chisolm Woodson: Strategy Beats Talent, https://www.youtube.com/watch?v=GjwDAxtPEH8\nMùa 3 tập 9, Nic Barrow: How to Cue Like a Snooker Pro on a Pool Table, https://www.youtube.com/watch?v=sj8051IgRjw\nTập 6, Garrett Williams: How to Practice Smarter and Finally Play Your Best, https://www.youtube.com/watch?v=ruKEE54x-A8\nTập 5, Chris McDaniel: The Power of the Chair Game and Other Mental Tricks, https://www.youtube.com/watch?v=J5-1bkIXewA\nTập 7, Tony Piazza: Beating the World’s Best and Building a Thriving Pool Business, https://www.youtube.com/watch?v=veDVD8KIgig\nMùa 3 tập 1, Mark Finkelstein: A Three-Cent Stroke Is a Three-Cent Game, https://www.youtube.com/watch?v=_7j12ahqIxI'
+    p: 'Podcast Cue the Experts, kênh YouTube Bullseye Billiards, người dẫn Jeremiah Gage và Digital Dave. Mốc phút lấy theo phụ đề gốc tiếng Anh; dữ liệu tải về không ghi ngày đăng. Chỗ Woodson nói thích 8 bi, phụ đề ghi “a ball”, nhiều khả năng là 8 bi.\nTập 8, Chisolm Woodson: Strategy Beats Talent, https://www.youtube.com/watch?v=GjwDAxtPEH8\nMùa 3 tập 9, Nic Barrow: How to Cue Like a Snooker Pro on a Pool Table, https://www.youtube.com/watch?v=sj8051IgRjw\nTập 6, Garrett Williams: How to Practice Smarter and Finally Play Your Best, https://www.youtube.com/watch?v=ruKEE54x-A8\nTập 5, Chris McDaniel: The Power of the Chair Game and Other Mental Tricks, https://www.youtube.com/watch?v=J5-1bkIXewA\nTập 7, Tony Piazza: Beating the World’s Best and Building a Thriving Pool Business, https://www.youtube.com/watch?v=veDVD8KIgig\nMùa 3 tập 1, Mark Finkelstein: A Three-Cent Stroke Is a Three-Cent Game, https://www.youtube.com/watch?v=_7j12ahqIxI'
   }]
 }, {
   key: 'oth_learn',
@@ -32771,7 +32813,7 @@ const KNOWLEDGE = [{
   key: 'oth_fb_tq_five_tests',
   tag: 'Kiến thức khác',
   title: 'Chấm trình trên bàn Trung: năm bài thử, tối đa 315 điểm, dưới 100 là còn non',
-  intro: 'Muốn biết mình đang ở đâu thì đem ra chấm điểm cho nhanh. Thầy trong clip P3 (đoạn sau của clip ghi tên 王孟南, Vương Mạnh Nam) có một bộ năm bài thử cộng lại được 315 điểm: bi thẳng, đẩy bi về chỗ, cú đứng bi, bi góc và một bài gộp cả ăn bi lẫn giữ bi cái. Đánh hết cả bộ mất chừng nửa tiếng, mỗi tháng làm một lần là thấy mình lên hay xuống.',
+  intro: 'Muốn biết mình đang ở đâu thì đem ra chấm điểm cho nhanh. Thầy trong clip P3 có một bộ năm bài thử cộng lại được 315 điểm: bi thẳng, đẩy bi về chỗ, cú đứng bi, bi góc và một bài gộp cả ăn bi lẫn giữ bi cái. Đánh hết cả bộ mất chừng nửa tiếng, mỗi tháng làm một lần là thấy mình lên hay xuống.',
   body: [{
     h: 'Bài 1: mười bi thẳng, tối đa 55',
     p: 'Đặt bi thẳng, đánh vào giữa bi cái, tất cả mười bi. Vào bi đầu được 1 điểm, vào liền bi nữa được 2, cứ thế tới 10, nên ăn liền cả mười thì được 55 (phút 0:07-0:15). Clip không nói rõ trượt một bi thì tính tiếp ra sao. Bạn cứ quy ước trượt là đếm lại từ 1, và tháng nào cũng tính như nhau.'
@@ -32798,7 +32840,7 @@ const KNOWLEDGE = [{
     p: 'Ghi riêng điểm từng bài, đừng chỉ ghi tổng. Tổng tăng mà bài 2 đứng im thì tay bạn vẫn chưa giữ được lực. Nhớ ghi cả loại bàn, vì đổi bàn là điểm đổi theo. (Xem "Ra cơ thẳng: phải có cái này trước đã".)'
   }, {
     h: 'Nguồn',
-    p: 'Clip P3 của loạt dạy cơ bản, tiếng Trung có phụ đề Việt, trên trang Bi Em Ơi (Facebook và TikTok biemoi6789) https://www.tiktok.com/@biemoi6789/video/7706542122882583816 . Câu nào đứng sau mốc phút là ý thêm của bài.'
+    p: 'Clip P3 của loạt dạy cơ bản, tiếng Trung có phụ đề Việt, trên trang Bi Em Ơi (Facebook và TikTok biemoi6789) https://www.tiktok.com/@biemoi6789/video/7706542122882583816 . Đoạn sau của clip P3 ghi tên thầy là 王孟南, Vương Mạnh Nam. Câu nào đứng sau mốc phút là ý thêm của bài.'
   }]
 }, {
   key: 'oth_fb_tq_straight_stroke',
@@ -32915,7 +32957,7 @@ const KNOWLEDGE = [{
   key: 'oth_fb_tq_draw_power',
   tag: 'Kiến thức khác',
   title: 'Trô mãi không về: tập ra cơ không trước, rồi lên dần năm nấc lực từ cẳng tay tới cổ tay',
-  intro: 'Trô không về thì ai cũng nghĩ phải đánh mạnh hơn. Thầy trong clip P3 (đoạn sau của clip ghi tên 王孟南, Vương Mạnh Nam) lại nhìn vào tốc độ đầu cơ lúc chạm bi cái, và bắt học trò ra cơ không chừng 20 lần rồi mới được đánh bi. Thầy còn chia cách ra lực làm năm nấc, từ dễ tới khó, để bạn biết mình đang ở nấc nào.',
+  intro: 'Trô không về thì ai cũng nghĩ phải đánh mạnh hơn. Thầy trong clip P3 lại nhìn vào tốc độ đầu cơ lúc chạm bi cái, và bắt học trò ra cơ không chừng 20 lần rồi mới được đánh bi. Thầy còn chia cách ra lực làm năm nấc, từ dễ tới khó, để bạn biết mình đang ở nấc nào.',
   body: [{
     h: 'Bi cái không về vì đầu cơ chậm',
     p: 'Thầy xem học trò trô rồi bảo ngay là do tốc độ ra cơ chưa đủ. Đầu cơ chạm vào bi cái đúng lúc nó phải đang đi nhanh. Cổ tay chưa kịp ra mà đầu cơ đã chạm bi, hoặc cổ tay ra sớm quá, thì tới lúc chạm bi đều hết đà (clip P3, phút 1:44-3:44).'
@@ -32945,7 +32987,37 @@ const KNOWLEDGE = [{
     p: 'Phần này là ý thêm của bài. Đánh 9 bi ở quán ít khi phải trô hết sức, nấc 1 và nấc 2 là đủ cho phần lớn ván. Lấy một bi thẳng cách bi cái hai chấm, trô 10 cú bằng nấc 1, đếm số lần bi cái về quá chỗ xuất phát. Được 7 trên 10 mà bi vẫn vào thì lên nấc 2. (Xem "Trượt cơ: đánh lệch tâm tới đâu thì còn an toàn".)'
   }, {
     h: 'Nguồn',
-    p: 'Ba clip tiếng Trung có phụ đề Việt trên trang Bi Em Ơi (Facebook và TikTok biemoi6789). Clip P3 https://www.tiktok.com/@biemoi6789/video/7706542122882583816 ; clip P7 https://www.tiktok.com/@biemoi6789/video/7708172075701243143 ; clip quay chậm cú trô https://www.tiktok.com/@biemoi6789/video/7713796318388391169 . Câu nào đứng sau mốc phút là ý thêm của bài.'
+    p: 'Ba clip tiếng Trung có phụ đề Việt trên trang Bi Em Ơi (Facebook và TikTok biemoi6789). Clip P3 https://www.tiktok.com/@biemoi6789/video/7706542122882583816 ; clip P7 https://www.tiktok.com/@biemoi6789/video/7708172075701243143 ; clip quay chậm cú trô https://www.tiktok.com/@biemoi6789/video/7713796318388391169 . Đoạn sau của clip P3 ghi tên thầy là 王孟南, Vương Mạnh Nam. Câu nào đứng sau mốc phút là ý thêm của bài.'
+  }]
+}, {
+  key: 'oth_v_frozen_rail_first',
+  tag: 'Kiến thức khác',
+  title: 'Bi dính băng, góc cắt tới 90 độ: đánh mạnh kèm nhiều áp phê, cho bi cái chạm băng ngay trước bi',
+  intro: 'Ván bi 8, bạn còn một viên cuối nằm dính băng, mà bi cái lại ở chỗ gần như vuông góc với đường vào lỗ. Cắt thẳng thì không tới, nhiều người đành cân băng cầu may. Clip số 21 trong loạt Shot of the Week của kênh Bullseye Billiards chỉ một cách khác: cho bi cái chạm băng trước rồi mới tới bi. Clip dài chưa tới hai phút, do người dẫn của kênh dạy.',
+  body: [{
+    h: 'Thế bi: bi 2 dính băng, chẳng có chỗ mà thủ',
+    p: 'Bạn còn đúng bi 2, nó nằm dính vào băng, bi cái tạo với nó một góc khoảng 90 độ. Góc ấy quá lớn để cắt thẳng vào lỗ. Thế này cũng không có cú thủ nào dễ, nên tốt nhất là cố ăn bi 2 để thắng luôn ván (phút 0:04-0:34). Lần sau gặp thế tương tự, bạn vẫn nên liếc xem có cửa thủ không đã, có cửa thủ dễ thì chưa cần liều. (Xem "Đánh thủ (safety): khi nào và đánh thế nào".)'
+  }, {
+    h: 'Cân băng cũng được, nhưng rất khó',
+    p: 'Có thể cân băng bi 2 về lỗ tít chéo phía bên kia bàn. Cú này rất khó, mà trượt là mất ván (phút 0:34-1:06).'
+  }, {
+    h: 'Cho bi cái chạm băng ngay trước bi 2',
+    p: 'Cách nên chọn là đánh nhanh, thật nhiều áp phê, cho bi cái chạm băng ngay trước khi chạm bi 2. Bi cái từ băng bật sang, đẩy bi 2 chạy vào lỗ tít. Trong clip, bi 2 vào lỗ tít trên bên phải và người dạy dùng áp phê trái (phút 0:34-1:06). Theo bài này thì có một cách nhớ: đứng nhìn thẳng vào băng, lỗ định ăn nằm bên tay nào thì đánh áp phê bên ấy. Áp phê bám vào băng sẽ kéo bi cái về phía lỗ, và bi 2 bị đẩy theo hướng đó.'
+  }, {
+    h: 'Bi cái chạy đi đâu',
+    p: 'Đánh kiểu này bi cái chạy dọc về phía cuối bàn bên kia và rất khó rơi lỗ (phút 0:34-1:06). Nếu còn phải đánh bi 8 nữa thì bạn nhớ xem trước nó nằm ở đâu, vì cú này đánh mạnh, khó bắt bi cái dừng đúng chỗ.'
+  }, {
+    h: 'Bi hở băng một chút thì đổi cách đánh',
+    p: 'Trước khi cúi xuống, bạn nhìn kỹ xem bi có dính hẳn vào băng không. Bi chỉ cần hở băng một chút là cú chạm băng trước khó hơn nhiều, bù lại cắt thẳng vào lỗ lại dễ hơn (phút 0:34-1:37). Đứng xa nhìn chéo rất dễ nhầm, nên đi tới tận nơi mà xem. (Xem "Bi khó: bi sát băng, bi kê, bi dính".)'
+  }, {
+    h: 'Góc lớn hơn 90 độ vẫn có khi ăn được',
+    p: 'Tay đủ giỏi thì trên một số bàn, góc còn lớn hơn thế vẫn vào. Nhưng cú này không dễ, phải tập trước rồi mới đem ra trận (phút 1:06-1:37). Ra quán lạ thì đánh thử vài cú lúc khởi động, xem băng ở đó ăn áp phê nhiều hay ít. Còn nếu bi cái cũng nằm sát băng và vẫn còn chút góc thì có một bài khác nói riêng về thế ấy. (Xem "Trô kèm áp phê ngoài và cú áp phê trong dọc băng: nắm lỏng, giữ cơ ngang, để bi cái còn xoáy tới tận bi mục tiêu".)'
+  }, {
+    h: 'Ba việc làm ngay ở buổi tập tới',
+    p: '1) Đặt một bi dính băng dài, cách lỗ tít chừng một chấm. Đặt bi cái ở giữa bàn, ngang với bi ấy, để góc cắt khoảng 90 độ. Đánh áp phê về phía lỗ, nhắm cho bi cái chạm băng ngay sát bi.\n2) Đánh 10 cú, giữ nguyên lực và áp phê, chỉ dời điểm chạm băng từng chút một. Trượt thì ghi lại bi cái chạm bi trước hay chạm băng quá xa bi.\n3) Kéo bi mục tiêu hở ra khỏi băng một chút, bớt góc đi rồi thử cả hai cách, cắt thẳng và chạm băng trước. Đánh vài lượt là biết lúc nào nên chọn cách nào.'
+  }, {
+    h: 'Nguồn',
+    p: 'Kênh Bullseye Billiards, loạt Shot of the Week, người dẫn của kênh nói một mình. Mốc phút lấy theo phụ đề tự sinh tiếng Anh. Câu nào đứng sau mốc phút là ý thêm của bài, cả mục Ba việc làm ngay cũng do bài tự đặt. Phụ đề không tả rõ chỗ từng viên bi, muốn bày đúng thế trong clip thì xem hình ở video gốc.\nClip số 21: Shot of the Week #21 - Use Sidespin to Pocket a Ball that is Frozen to a Rail, dài 1 phút 41 giây, https://www.youtube.com/watch?v=B3TTJmDYwMw'
   }]
 }];
 const IconArchive = () =>  React.createElement("svg", {
@@ -33004,6 +33076,33 @@ const IconPin = ({
 }),  React.createElement("path", {
   d: "M12 14v6"
 }));
+
+
+const _TEN_BAO = 'Mental Mondays|EPBF|AZBilliards|Radio Kielce|The Boom and Freezer|Doggin|Matchroom Pool|World Nineball Tour|Sharivari|pocketed!|Tiroler|The Golden Break|SpadePoker|Manila Standard|PhilBoxing|Yorkshire Post|bet365|WPA, |KAMUI|Kamui|Billiards D|Web Cue|Diario Correo|Sky Sports|OnTheRail|Predator Cues|MeridianSport|Tề Lỗ|báo Hungary|bốn bài viết có trích|hai của kênh|\\d+ podcast|hỏi đáp \\d';
+const LA_NGUON = new RegExp('^\\((?:[^()]*(?:phút|giây) \\d|đầu video|clip (?:số |P)\\d|video \\d|(?:mùa \\d+ )?tập \\d' + '|(?:podcast |phỏng vấn )?(?:' + _TEN_BAO + ')|(?:(?:cuối|phát tháng|tháng) )?\\d{1,2}\\/(?:19|20)\\d\\d|phát tháng |(?:19|20)\\d\\d(?:-| tới )[^()]*(?:ký tự|(?:19|20)\\d\\d)\\))');
+function boNguon(t) {
+  let ra = '',
+    tu = 0,
+    i = t.indexOf('(');
+  while (i >= 0) {
+    const j = t.indexOf(')', i);
+    if (j < 0) break;
+    if (LA_NGUON.test(t.slice(i, j + 1))) {
+      ra += t.slice(tu, i).trimEnd();
+      tu = j + 1;
+      if (t[tu] === '.' && /[.!?…]["”]?$/.test(ra)) tu++;
+    } 
+    i = t.indexOf('(', j);
+  }
+  return tu ? ra + t.slice(tu) : t;
+}
+const suaMucNguon = t => t.replace('Câu nào đứng sau mốc phút là ý thêm của bài.', 'Trong bài có xen vài ý thêm của app.').replace('Đoạn nào nói với bạn mà không ghi mốc phút là ý thêm của bài này.', 'Trong bài có xen vài ý thêm của app.').replace(/([Mm])ốc phút (lấy|ghi) theo/g, (m, c) => (c === 'M' ? 'L' : 'l') + 'ời thoại lấy theo');
+KNOWLEDGE.forEach(a => {
+  a.intro = boNguon(a.intro);
+  a.body.forEach(b => {
+    b.p = /^Nguồn/.test(b.h) ? suaMucNguon(b.p) : boNguon(b.p);
+  });
+});
 
 const KNOW_TITLE_TO_KEY = Object.fromEntries(KNOWLEDGE.map(a => [a.title, a.key]));
 
@@ -35686,7 +35785,7 @@ const TAC_INSUB = new Set(TAC_SUBCATS.flatMap(s => s.keys));
 
 const TECH_SUBCATS = [{
   label: 'Tư thế, cầu tay, ra cơ',
-  keys: ['tec_intro', 'tec_stroke', 'tec_stance', 'tec_bridge', 'tec_grip', 'tec_followthrough', 'tec_timing']
+  keys: ['tec_intro', 'tec_stroke', 'tec_stance', 'tec_bridge', 'tec_grip', 'tec_followthrough', 'tec_strokes', 'tec_timing']
 }, {
   label: 'Điểm chạm và xoáy',
   keys: ['tec_tipcontact', 'tec_miscue', 'tec_slideroll']
