@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-BeyEdoUBmLggZOP7FUt++myGGUNvogElUoqUX8/sKTg=' 'sha256-q0PiADH0R67dJs5qMxbEnpufH0lsaql9F6aqkf8zoz8=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-BeyEdoUBmLggZOP7FUt++myGGUNvogElUoqUX8/sKTg=' 'sha256-ZnLyJLngPWCvXkIRIeeeXmL8VWtl/2eA5NtvIw6L0Lg=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1b16" />
 <meta name="robots" content="noindex" />
@@ -859,6 +859,7 @@ body.theme-court .orbkhung,body.theme-peach .orbkhung,body.theme-sage .orbkhung,
 .rncur{display:flex;align-items:center;gap:16px;padding:12px 16px;margin-top:8px;border:1px solid var(--gold)}
 .rncur .rncurinfo{flex:1;min-width:0;font-size:var(--f4);line-height:1.5}
 .rncur .rncurhead{display:flex;align-items:center;gap:8px;font-size:var(--f5)}
+.rnvisao{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:var(--f3);line-height:1.5}
 .ghostform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px}
 .dot.W{background:var(--ok)} .dot.L{background:var(--danger)}
@@ -1573,7 +1574,7 @@ function reachDist(L,shotDir,felt){
  return best;}
 function reachPen(L,nb,felt){var d=sb(nb,L);if(ln(d)<1e-6)return 0;var rc=reachDist(L,nm(d),felt);return rc>0.70?Math.min(rc-0.70,0.7)*8:0;} 
 var SQUIRT=0.06; 
-function launchSpin(speed,dir,bx,by){var u=nm(dir),sq=-bx*SQUIRT,cs=Math.cos(sq),sn=Math.sin(sq),ud=[u[0]*cs-u[1]*sn,u[0]*sn+u[1]*cs],k=2.5*by*speed/R;return{p:null,v:ml(ud,speed),w:[k*(-ud[1]),k*(ud[0]),2.5*bx*speed/R]};}
+function launchSpin(speed,dir,bx,by){var u=nm(dir),sq=-bx*SQUIRT,cs=Math.cos(sq),sn=Math.sin(sq),ud=[u[0]*cs-u[1]*sn,u[0]*sn+u[1]*cs],k=2.5*by*speed/R;return{p:null,v:ml(ud,speed),w:[k*(-ud[1]),k*(ud[0]),-2.5*bx*speed/R]};} 
 function slip(b){return[b.v[0]-R*b.w[1], b.v[1]+R*b.w[0]];}
 
 
@@ -1585,20 +1586,20 @@ function clothStep(b,dt){var v=b.v,w=b.w,p=b.p,sx=v[0]-R*w[1],sy=v[1]+R*w[0],sl=
 function atRest(b){var v=b.v,w=b.w;if(v[0]*v[0]+v[1]*v[1]>=1.6e-5)return false;var sx=v[0]-R*w[1],sy=v[1]+R*w[0];return sx*sx+sy*sy<9e-4;}
 function ballCollide(cue,obj){var n=nm(sb(obj.p,cue.p)),t=pp(n),vn=dt2(cue.v,n),vt=dt2(cue.v,t);
  var cueN=(1-E_BALL)/2*vn,objN=(1+E_BALL)/2*vn,wc=cue.w;
- var surf=[wc[2]*R*n[1],-wc[2]*R*n[0]],csv=[cue.v[0]+surf[0],cue.v[1]+surf[1]],slipT=dt2(csv,t),vs=Math.abs(slipT);
+ var surf=[-wc[2]*R*n[1],wc[2]*R*n[0]],csv=[cue.v[0]+surf[0],cue.v[1]+surf[1]],slipT=dt2(csv,t),vs=Math.abs(slipT);
  
  var mub=muBall(vs),Jn=objN,cap=mub*Math.abs(Jn)+1e-9,throwV=Math.sign(slipT)*cap*Math.tanh((vs/2)/cap);
  obj.v=ad(ml(n,objN),ml(t,throwV));obj.w=[0,0,0];cue.v=ad(ml(n,cueN),ml(t,vt-throwV));}
 function cushionCollide(b,rt){var n;if(rt=='x0')n=[1,0];else if(rt=='x1')n=[-1,0];else if(rt=='y0')n=[0,1];else n=[0,-1];
- var t=pp(n),vn=dt2(b.v,n),vt=dt2(b.v,t);if(vn>=0)return;var eng=MU_RAIL*(b.w[2]*R);if(vt*eng<-1e-9&&Math.abs(vt)>0.15)b.rev=(b.rev||0)+1;vt+=eng;vn=-E_RAIL*vn;vt=vt*0.95;b.v=ad(ml(n,vn),ml(t,vt)); 
+ var t=pp(n),vn=dt2(b.v,n),vt=dt2(b.v,t);if(vn>=0)return;var eng=MU_RAIL*(b.w[2]*R);if(Math.abs(vt)>0.15){if(vt*eng<-1e-9)b.rev=(b.rev||0)+1;else if(vt*eng>1e-9)b.thuan=(b.thuan||0)+1;}vt+=eng;vn=-E_RAIL*vn;vt=vt*0.95;b.v=ad(ml(n,vn),ml(t,vt)); 
  b.w[2]*=0.7;b.w[0]=-b.v[1]/R;b.w[1]=b.v[0]/R;} 
 function simulate(A,speed,dir,bx,by,O,opts){opts=opts||{};var f=opts.felt||null,cush=!!opts.cushions,noPath=!!opts.noPath,dt=opts.dt||1e-4,maxT=opts.maxT||12,obs=opts.obs||(opts.tenBall?[opts.tenBall]:null);
  var cue=launchSpin(speed,dir,bx,by);cue.p=A.slice();var obj={p:O.slice(),v:[0,0],w:[0,0,0]};
- var path=noPath?null:[cue.p.slice()],t=0,collided=false,obsHit=obs?obs.map(function(){return false;}):null,rails=0,objV0=0;
+ var path=noPath?null:[cue.p.slice()],t=0,collided=false,obsHit=obs?obs.map(function(){return false;}):null,rails=0,objV0=0,cham=0;
  var mc=!!opts.mc,MCP=mc?[[0,0],[2.54,0],[0,1.27],[2.54,1.27],[1.27,0],[1.27,1.27]]:null,nineMin=Infinity,nineSlip=0,nineDir=null; 
  var R4=4*R*R,nObs=obs?obs.length:0,xx,yy,lx=path?path[0][0]:0,ly=path?path[0][1]:0;
  while(t<maxT){
-  if(!collided){xx=cue.p[0]-obj.p[0];yy=cue.p[1]-obj.p[1];if(xx*xx+yy*yy<=R4){ballCollide(cue,obj);collided=true;objV0=ln(obj.v);}}
+  if(!collided){xx=cue.p[0]-obj.p[0];yy=cue.p[1]-obj.p[1];if(xx*xx+yy*yy<=R4){yy=cue.v[0]*cue.v[0]+cue.v[1]*cue.v[1];cham=yy>1e-9?R*(cue.w[1]*cue.v[0]-cue.w[0]*cue.v[1])/yy:0;ballCollide(cue,obj);collided=true;objV0=ln(obj.v);}} 
   for(var oi=0;oi<nObs;oi++){xx=cue.p[0]-obs[oi][0];yy=cue.p[1]-obs[oi][1];if(xx*xx+yy*yy<=R4&&!obsHit[oi]){ballCollide(cue,{p:obs[oi].slice(),v:[0,0],w:[0,0,0]});obsHit[oi]=true;}} 
   var inside=!f||(cue.p[0]>f[0]+R-1e-6&&cue.p[0]<f[1]-R+1e-6&&cue.p[1]>f[2]+R-1e-6&&cue.p[1]<f[3]-R+1e-6);
   if(inside&&(xx=cue.v[0]-R*cue.w[1],yy=cue.v[1]+R*cue.w[0],xx*xx+yy*yy<9e-4)&&ln(cue.v)>2e-3){var s=ln(cue.v),d=nm(cue.v),a=MU_ROLL*gg,D=s*s/(2*a),L=Infinity;
@@ -1613,7 +1614,7 @@ function simulate(A,speed,dir,bx,by,O,opts){opts=opts||{};var f=opts.felt||null,
   t+=dt;if(atRest(cue))break;}
  if(path&&(path.length===0||ln(sb(path[path.length-1],cue.p))>1e-4))path.push(cue.p.slice()); 
  if(mc&&collided){var gg2=0,ndt=4e-4;while(gg2++<10000){var dnn=ln(sb(obj.p,opts.pocket));if(dnn<nineMin){nineMin=dnn;nineSlip=ln(slip(obj));nineDir=nm(obj.v);}if(nineMin<=0.7*R||atRest(obj))break;if(f&&(obj.p[0]<f[0]-3*R||obj.p[0]>f[1]+3*R||obj.p[1]<f[2]-3*R||obj.p[1]>f[3]+3*R))break;clothStep(obj,ndt);}} 
- var out={cueRest:cue.p.slice(),cuePath:path,rails:rails,rev:cue.rev||0,objV0:objV0};
+ var out={cueRest:cue.p.slice(),cuePath:path,rails:rails,rev:cue.rev||0,thuan:cue.thuan||0,cham:cham,objV0:objV0};
  if(mc){var cuePk=Infinity,restPk=Infinity,pI,pK;if(path)for(pI=0;pI<path.length;pI++)for(pK=0;pK<6;pK++){var dP=ln(sb(path[pI],MCP[pK]));if(dP<cuePk)cuePk=dP;}for(pK=0;pK<6;pK++){var dR=ln(sb(cue.p,MCP[pK]));if(dR<restPk)restPk=dR;} 
   var accR=1.4*R;if(nineDir&&nineSlip>0.03)accR*=(1-rattleDirShrink(opts.pocket,nineDir)); out.ninePotted=nineMin<=accR;out.cueScratch=(cuePk<0.06||restPk<0.07);out.cueHitObs=obsHit?obsHit.indexOf(true)>=0:false;}
  return out;}
@@ -1637,6 +1638,7 @@ function mcHash(){var h=2166136261>>>0;for(var i=0;i<arguments.length;i++){var q
 function solveFast(cue,nine,pocket,Tt,opts){opts=opts||{};if(opts.quick2||opts.quick3)opts.quick=true;var felt=opts.felt||null,others=opts.others||(opts.ten?[opts.ten]:null),dt=opts.quick?2e-4:1e-4; 
  var POCK=[[0,0],[2.54,0],[0,1.27],[2.54,1.27],[1.27,0],[1.27,1.27]];
  var bxG=opts.quick3?[-0.2,0,0.2]:opts.quick2?[-0.22,0,0.22]:opts.quick?[-0.3,-0.12,0,0.12,0.3]:[-0.42,-0.28,-0.14,0,0.14,0.28,0.42],byG=opts.quick3?[-0.3,0,0.3]:opts.quick2?[-0.3,-0.1,0,0.1,0.3]:opts.quick?[-0.4,-0.2,-0.08,0,0.08,0.2,0.4]:[-0.45,-0.3,-0.18,-0.08,0,0.08,0.18,0.3,0.45],spG=opts.quick3?[1.5,2.5]:opts.quick2?[1.0,1.7,2.5]:[0.7,1.1,1.6,2.1,2.6,3.2]; 
+ if(opts.truc){bxG=[0];byG=[-0.4,-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4];spG=[0.7,1.0,1.3,1.6,1.9,2.2,2.6,3.0];} 
  function cl(v,a,b){return Math.max(a,Math.min(b,v));}
  var tgtPk=Infinity;for(var q=0;q<6;q++){var dq=ln(sb(Tt,POCK[q]));if(dq<tgtPk)tgtPk=dq;} 
  var tgtRail=felt?Math.min(Tt[0]-felt[0],felt[1]-Tt[0],Tt[1]-felt[2],felt[3]-Tt[1]):9; 
@@ -1649,9 +1651,13 @@ function solveFast(cue,nine,pocket,Tt,opts){opts=opts||{};if(opts.quick2||opts.q
   if(tgtPk>0.20){if(minD>=0.06&&minD<0.15)pen+=(0.15-minD)*3.5;if(minR>=0.07&&minR<0.17)pen+=(0.17-minR)*2.5;} 
   if(felt&&tgtRail>0.16){var rr=Math.min(rest[0]-felt[0],felt[1]-rest[0],rest[1]-felt[2],felt[3]-rest[1]);if(rr<0.10)pen+=(0.10-rr)*2.2;} 
   if(others){if(minT<2.2*R)pen+=80;if(minT<3*R)pen+=(3*R-minT)/R*8;}return pen;} 
- var aimC={};function getAim(bx,sp){var qb=Math.round(bx/0.02)*0.02,qs=Math.round(sp/0.2)*0.2,k=qb.toFixed(2)+','+qs.toFixed(1);if(!(k in aimC))aimC[k]=aimToPot(cue,nine,pocket,qb,qs);return aimC[k];} 
- function evalC(bx,by,sp){if(Math.hypot(bx,by)>0.5)return null;var sol=getAim(bx,sp);if(!sol)return null;var r=simulate(cue,sp,sol.aim,bx,by,nine,{cushions:!!felt,felt:felt,dt:dt,obs:others});return{cueRest:r.cueRest,aim:sol.aim,potErr:sol.err,bx:bx,by:by,sp:sp,path:r.cuePath,rails:r.rails,rev:r.rev,objReach:(POT_K*r.objV0*r.objV0>=dPotReach),hard:(RATT>0?Math.min(1,SLIDE_K*r.objV0*r.objV0/Math.max(0.05,dPotReach)):0),scr:hazardPen(r.cuePath,r.cueRest)};} 
+ var kho=opts.kho||{a:{},s:{}},aimC=kho.a;function getAim(bx,sp){var qb=Math.round(bx/0.02)*0.02,qs=Math.round(sp/0.2)*0.2,k=qb.toFixed(2)+','+qs.toFixed(1);if(!(k in aimC))aimC[k]=aimToPot(cue,nine,pocket,qb,qs);return aimC[k];} 
+ function evalC(bx,by,sp){if(Math.hypot(bx,by)>(opts.pro?0.42:0.5))return null;if(opts.pro){var axx=Math.abs(bx);if(axx>0.001&&(opts.truc||axx<0.1))return null;if(opts.nhe&&by<-RN_TRO)return null;}var sol=getAim(bx,sp);if(!sol)return null;var kk=bx.toFixed(4)+','+by.toFixed(4)+','+sp.toFixed(4),r=opts.kho&&kho.s[kk];if(!r){r=simulate(cue,sp,sol.aim,bx,by,nine,{cushions:!!felt,felt:felt,dt:dt,obs:others});if(opts.kho)kho.s[kk]=r;}return{cueRest:r.cueRest,aim:sol.aim,potErr:sol.err,bx:bx,by:by,sp:sp,path:r.cuePath,rails:r.rails,rev:r.rev,thuan:r.thuan,cham:r.cham,objReach:(POT_K*r.objV0*r.objV0>=dPotReach),hard:(RATT>0?Math.min(1,SLIDE_K*r.objV0*r.objV0/Math.max(0.05,dPotReach)):0),scr:hazardPen(r.cuePath,r.cueRest)};} 
  function score(e){ if(!e) return Infinity; if(opts.quick&&e.objReach===false) return Infinity; 
+   if(opts.cuoi)return 0.25*Math.abs(e.by)+0.10*Math.abs(e.sp-1.9)+0.45*Math.abs(e.bx)+0.02*e.rails+e.scr+0.7*RATT*(e.hard||0); 
+   if(opts.pro){var dd=ln(sb(e.cueRest,Tt)),pl=0,pi;if(opts.vung)dd=rnLechVung(e.cueRest,opts.vung,felt)+0.12; 
+    for(pi=1;pi<e.path.length;pi++)pl+=ln(sb(e.path[pi],e.path[pi-1])); 
+    return Math.max(0,dd-0.12)+0.15*dd+(Math.abs(e.bx)>=0.1?0.3:0)+0.6*Math.max(0,Math.abs(e.bx)-0.03)+0.10*Math.max(0,Math.abs(e.by)-0.2)+0.6*Math.max(0,-e.by-RN_TRO)+0.14*pl+0.05*e.rails+0.22*Math.max(0,e.rails-1)+0.5*Math.max(0,e.rails-2)+0.08*Math.max(0,e.sp-2.4)+(Math.abs(e.bx)>=0.1?(e.rev||0)*1.2:0)+e.scr+0.7*RATT*(e.hard||0);}
    return ln(sb(e.cueRest,Tt)) 
    +0.045*Math.abs(e.bx)+0.08*Math.max(0,e.sp-2.4)+0.08*Math.max(0,1.5-e.sp)+(opts.quick?0:0.03*Math.max(0,-e.by-0.25))+0.035*e.rails+(opts.quick?(e.rev||0)*0.045+Math.abs(e.bx)*0.07+0.6*Math.max(0,e.rails-1):0)+0.15*Math.max(0,Math.hypot(e.bx,e.by)-0.46)+e.scr+0.7*RATT*(e.hard||0); } 
  function stabCost(e){return (e.sensitivity||0)+0.10*Math.abs(e.bx)+0.04*Math.max(0,-e.by-0.32)+0.05*e.rails+0.10*Math.max(0,1.5-e.sp)+0.08*Math.max(0,e.sp-2.4)+0.25*Math.max(0,Math.hypot(e.bx,e.by)-0.46);} 
@@ -1669,7 +1675,7 @@ function solveFast(cue,nine,pocket,Tt,opts){opts=opts||{};if(opts.quick2||opts.q
  if(opts.quick&&!pool.some(function(e){return e.objReach;}))return{potFail:true}; 
  pool.sort(function(a,b){return score(a)-score(b);});
  
- var maxSeeds=opts.quick?1:4; var seeds=[],seen={};for(var p=0;p<pool.length&&seeds.length<maxSeeds;p++){var kk=techKey(pool[p]);if(seen[kk])continue;seen[kk]=1;seeds.push(pool[p]);} 
+ var maxSeeds=opts.vung?3:opts.quick?1:4; var seeds=[],seen={};for(var p=0;p<pool.length&&seeds.length<maxSeeds;p++){var kk=techKey(pool[p]);if(seen[kk])continue;seen[kk]=1;seeds.push(pool[p]);} 
  var missSeeds=[]; if(!opts.quick){var byMiss=pool.slice().sort(function(a,b){return ln(sb(a.cueRest,Tt))-ln(sb(b.cueRest,Tt));});for(var m2=0;m2<3&&m2<byMiss.length;m2++)missSeeds.push(byMiss[m2]);} 
  var refined=opts.quick3?seeds.slice():seeds.map(function(s){return refineFrom(s,score);}).concat(missSeeds.map(function(s){return refineFrom(s,missObj);})); 
  var nextBall=(!opts.quick&&others&&others.length)?others[0]:null; 
@@ -1688,12 +1694,12 @@ function solveFast(cue,nine,pocket,Tt,opts){opts=opts||{};if(opts.quick2||opts.q
   var mx=sx/MC_N,my=sy/MC_N,ss=0;for(var q2=0;q2<cloud.length;q2++){var ex=cloud[q2][0]-mx,ey=cloud[q2][1]-my;ss+=ex*ex+ey*ey;}
   return{potRate:pots/MC_N,posSpread:Math.sqrt(ss/MC_N),riskHit:risk/MC_N,cloud:cloud};} 
  function finalize(e){
-  if(opts.quick){var probes=[];if(!opts.quick3)for(var a2 of[-0.06,0.06])for(var s2 of[-0.25,0.25]){var pe=evalC(cl(e.bx+a2,-0.48,0.48),e.by,cl(e.sp+s2,0.5,3.3));if(pe)probes.push(ln(sb(pe.cueRest,e.cueRest)));} 
+  if(opts.quick){var probes=[];if(!opts.quick3&&!opts.pro)for(var a2 of[-0.06,0.06])for(var s2 of[-0.25,0.25]){var pe=evalC(cl(e.bx+a2,-0.48,0.48),e.by,cl(e.sp+s2,0.5,3.3));if(pe)probes.push(ln(sb(pe.cueRest,e.cueRest)));} 
    e.sensitivity=probes.length?probes.reduce(function(a,b){return a+b;},0)/probes.length:0;e.posSpread=e.sensitivity;e.potRate=null;e.riskHit=0;e.cloud=null;}
   else{var rb=robustness(e);e.potRate=rb.potRate;e.posSpread=rb.posSpread;e.riskHit=rb.riskHit;e.cloud=rb.cloud;e.sensitivity=rb.posSpread;} 
   e.leaveAng=leaveAng(e.cueRest);
   e.missBy=ln(sb(e.cueRest,Tt));e.onTarget=e.missBy<2*R;e.reachable=e.missBy<5*R;e.potted=Math.abs(e.potErr)<0.03;e.speed=e.sp;
-  var v=e.by>0.14?'cu lê':e.by<-0.14?'rút':'stun',s=e.bx>0.12?' phải':e.bx<-0.12?' trái':'',pw=e.sp<1.3?'nhẹ':e.sp<2.3?'vừa':'chắc';e.label=v+s+' · '+pw;return e;}
+  var v=e.by>0.14?'cu lê':e.by<-0.14?'trô':'đứng bi',s=e.bx>0.12?' phải':e.bx<-0.12?' trái':'',pw=e.sp<1.3?'nhẹ':e.sp<2.3?'vừa':'chắc';e.label=v+s+' · '+pw;return e;}
  refined.forEach(finalize);
  
  function rankKey(e){var potPen=1-(e.potRate==null?1:e.potRate); 
@@ -1703,7 +1709,7 @@ function solveFast(cue,nine,pocket,Tt,opts){opts=opts||{};if(opts.quick2||opts.q
  var opts=[];for(var r2=0;r2<refined.length;r2++){var o=refined[r2],dup=false;for(var z=0;z<opts.length;z++)if(techKey(opts[z])===techKey(o)){dup=true;break;}if(!dup)opts.push(o);} 
  var REACH=5*R;var kept=opts.filter(function(o,idx){return idx===0||o.missBy<REACH;}).slice(0,3); 
  var b=kept[0];
- return{reachable:b.reachable,onTarget:b.onTarget,potted:b.potted,bx:b.bx,by:b.by,speed:b.speed,aim:b.aim,cueRest:b.cueRest,missBy:b.missBy,sensitivity:b.sensitivity,posSpread:b.posSpread,potRate:b.potRate,riskHit:b.riskHit,cloud:b.cloud,rails:b.rails,rev:b.rev||0,path:b.path,scr:b.scr,potFrag:potFrag,
+ return{reachable:b.reachable,onTarget:b.onTarget,potted:b.potted,bx:b.bx,by:b.by,speed:b.speed,aim:b.aim,cueRest:b.cueRest,missBy:b.missBy,sensitivity:b.sensitivity,posSpread:b.posSpread,potRate:b.potRate,riskHit:b.riskHit,cloud:b.cloud,rails:b.rails,rev:b.rev||0,thuan:b.thuan||0,cham:b.cham,path:b.path,scr:b.scr,potFrag:potFrag,
   options:kept.map(function(o){return{bx:o.bx,by:o.by,speed:o.speed,aim:o.aim,cueRest:o.cueRest,missBy:o.missBy,onTarget:o.onTarget,sensitivity:o.sensitivity,posSpread:o.posSpread,potRate:o.potRate,riskHit:o.riskHit,cloud:o.cloud,rails:o.rails,path:o.path,scr:o.scr,label:o.label};})};}
 
 function distSeg(p,a,b){var ab=sb(b,a),d2=dt2(ab,ab)||1e-9,t=Math.max(0,Math.min(1,dt2(sb(p,a),ab)/d2));return ln(sb(p,ad(a,ml(ab,t))));}
@@ -1750,7 +1756,7 @@ function rnLeaves(nb,after,felt){var npk=pickPocket(null,nb,after),npos=npk>=0?R
  var back=nm(sb(nb,npos)),perp=[-back[1],back[0]];
  var mk=function(a,sd,D){var cs=Math.cos(a),sn=Math.sin(a),d=[back[0]*cs+perp[0]*sd*sn,back[1]*cs+perp[1]*sd*sn];return[Math.max(felt[0]+2*R,Math.min(felt[1]-2*R,nb[0]+d[0]*D)),Math.max(felt[2]+2*R,Math.min(felt[3]-2*R,nb[1]+d[1]*D))];};
  var clr=function(t){for(var q=0;q<after.length;q++){if(ln(sb(after[q],t))<3*R)return false;if(distSeg(after[q],t,nb)<2.9*R)return false;}return true;};
- var last=after.length===0,angs=last?[0.04,0.09,0.15]:[0.22,0.35,0.48],dists=[0.3,0.42,0.55],cand=[],any=[]; 
+ var last=after.length===0,angs=last?[0.02,0.04,0.07]:[0.42,0.52,0.62],dists=[0.3,0.42,0.55],cand=[],any=[]; 
  for(var ai=0;ai<3;ai++)for(var sd=-1;sd<=1;sd+=2)for(var di=0;di<3;di++){var t=mk(angs[ai],sd,dists[di]);if(!clr(t))continue;
   var sc=ln(sb(t,C))*1.5,k,dp; 
   var rail=Math.min(t[0]-felt[0],felt[1]-t[0],t[1]-felt[2],felt[3]-t[1]);if(rail<0.18)sc+=(0.18-rail)*12; 
@@ -1761,6 +1767,16 @@ function rnLeaves(nb,after,felt){var npk=pickPocket(null,nb,after),npos=npk>=0?R
  var pool=cand.length?cand:any;pool.sort(function(a,b){return a.sc-b.sc;}); 
  var out=[];for(var ci=0;ci<pool.length&&out.length<3;ci++){var tt=pool[ci].t,dup=false;for(var z=0;z<out.length;z++)if(ln(sb(out[z],tt))<0.16){dup=true;break;}if(!dup)out.push(tt);} 
  return out.length?out:[mk(0.26,1,0.42)];}
+function rnLeaves2(nb,after,felt){ 
+ var a=rnLeaves(nb,after,felt),npk=pickPocket(null,nb,after),npos=npk>=0?RN_POCK[npk]:[1.27,0.635],ax=nm(sb(nb,npos)),out=a.slice(0,2);
+ if(!after.length)return a; 
+ function phia(t){var v=sb(t,nb);return ax[0]*v[1]-ax[1]*v[0]>=0?1:-1;}
+ function trong(t,k){return t[0]>felt[0]+k*R&&t[0]<felt[1]-k*R&&t[1]>felt[2]+k*R&&t[1]<felt[3]-k*R&&pickPocket(t,nb,after)>=0;}
+ if(out.length&&!out.some(function(t){return phia(t)!==phia(out[0]);})){
+  var v=sb(out[0],nb),al=dt2(v,ax),m=[nb[0]+2*al*ax[0]-v[0],nb[1]+2*al*ax[1]-v[1]];if(trong(m,2))out.push(m);}
+ var pr=[-ax[1],ax[0]];for(var h=-1;h<=1;h+=2){var c=Math.cos(0.52),n=Math.sin(0.52)*h,t2=[nb[0]+(ax[0]*c+pr[0]*n)*0.65,nb[1]+(ax[1]*c+pr[1]*n)*0.65];
+  if(trong(t2,3)&&!out.some(function(q){return ln(sb(q,t2))<0.12;}))out.push(t2);}
+ return out.slice(0,5);}
 function rnLeave(nb,after,felt){return rnLeaves(nb,after,felt)[0];}
 function circInt(c1,r1,c2,r2){var dx=c2[0]-c1[0],dy=c2[1]-c1[1],D=Math.hypot(dx,dy); 
  if(D>r1+r2||D<Math.abs(r1-r2)||D<1e-9)return null;var a=(r1*r1-r2*r2+D*D)/(2*D),h2=r1*r1-a*a;if(h2<0)return null;var h=Math.sqrt(h2);
@@ -1813,11 +1829,11 @@ function rnCombo(cue,ball,others,felt){
   if(sc<bsc){bsc=sc;bc={bx:bxs[xa],by:bys[ya],sp:sps[sa],r:r};}}
  if(!bc)return null;
  return {B:best.B,pk:best.pk,pocket:RN_POCK[best.pk],Bghost:best.Bghost,cueRest:bc.r.cueRest,path:bc.r.cuePath,bx:bc.bx,by:bc.by,speed:bc.sp};}
-function rnAltShot(cue,ball,pocket,leave,others,felt){var s=solveFast(cue,ball,pocket,leave,{felt:felt,others:others,quick2:true});if(s.potFail)return{potFail:true};return{bx:s.bx,by:s.by,speed:s.speed,path:s.path,landing:s.cueRest,rails:s.rails};} 
+function rnAltShot(cue,ball,pocket,leave,others,felt){var s=solveFast(cue,ball,pocket,leave,{felt:felt,others:others,quick2:true,pro:true});if(s.potFail)return{potFail:true};return{bx:s.bx,by:s.by,speed:s.speed,path:s.path,landing:s.cueRest,rails:s.rails};} 
 function placeBIH(seq,felt){ 
  var nb=seq[0]; if(!nb)return[1.27,0.635];
  var after=[],i; for(i=1;i<seq.length;i++)after.push(seq[i]); var nb2=after[0]||null,after2=after.slice(1);
- var angs=[0.30,0.44,0.55],dists=[0.38,0.52,0.66],best=null,bestSc=1e9; 
+ var angs=[0.42,0.52,0.62],dists=[0.38,0.52,0.66],best=null,bestSc=1e9; 
  for(var pk=0;pk<6;pk++){var pocket=RN_POCK[pk]; if(ln(sb(nb,pocket))<0.25)continue; 
   var back=nm(sb(nb,pocket)),perp=[-back[1],back[0]];
   for(var ai=0;ai<3;ai++)for(var sd=-1;sd<=1;sd+=2)for(var di=0;di<3;di++){
@@ -1837,6 +1853,28 @@ function placeBIH(seq,felt){
    var sc=look+thin1+s1.missBy*3+s1.scr+reachPen(C,nb,felt)+(s1.rev||0)*0.4;
    if(sc<bestSc){bestSc=sc;best=C;}}}
  return best||[1.27,0.635];}
+function rnGocKe(L,nb,pk){return Math.acos(Math.max(-1,Math.min(1,dt2(nm(sb(nb,L)),nm(sb(RN_POCK[pk],nb))))));} 
+var RN_MA=0.5236; 
+function rnLechVung(L,v,felt){ 
+ var pk=pickPocket(L,v.nb,v.after);if(pk<0)return 5;var d=ln(sb(L,v.nb)),g=rnGocKe(L,v.nb,pk),x;
+ if(!v.h)x=3.5*Math.max(0,g-0.02);else{x=1.6*Math.max(0,Math.abs(g-RN_MA)-0.14);if(v.h<2&&rnBenMa(L,v.nb,pk)!==v.h)x+=1.5;}
+ var rp=reachPen(L,v.nb,felt);return x+(v.h?0.9*Math.max(0,d-0.38):1.6*Math.max(0,d-0.28))+1.5*Math.max(0,0.2-d)+rp+(rp>0?0.8:0)+0.5*ln(sb(L,[1.27,0.635]));}
+var RN_TRO=0.3; 
+function rnGiaKe(L,nb,pk,after,nb2,after2,felt){ 
+ var v={nb:nb2,after:after2,h:after2.length?2:0},best=4,top=[],aims={};
+ function thu(sp,by){var k=sp.toFixed(2);if(!(k in aims))aims[k]=aimToPot(L,nb,RN_POCK[pk],0,sp);var a=aims[k];if(!a||Math.abs(a.err)>0.03)return;
+  var m=simulate(L,sp,a.aim,0,by,nb,{cushions:true,felt:felt,dt:2e-4,obs:after}),p=m.cuePath,l=0,q,o;for(q=1;q<p.length;q++)l+=ln(sb(p[q],p[q-1]));
+  var c=l*0.25+(m.rails||0)*0.12+Math.max(0,sp-2.4)*0.3;if(c>=best+0.4)return;c+=rnLechVung(m.cueRest,v,felt)*1.6;if(c>=Math.min(4,best+0.4))return;
+  for(q=0;q<6;q++)if(ln(sb(m.cueRest,RN_POCK[q]))<0.08)return;for(o=0;o<after.length;o++)for(q=0;q<p.length;q++)if(ln(sb(p[q],after[o]))<2.2*R)return;
+  if(c<best)best=c;top.push([c,sp,by]);}
+ var ds=v.h?0.26:0.15,db=v.h?0.09:0.05;for(var sp=0.7;sp<3.3;sp+=ds)for(var by=-RN_TRO;by<0.43;by+=db)thu(sp,by); 
+ top.sort(function(x,y){return x[0]-y[0];});top.slice(0,5).forEach(function(t){thu(t[1],Math.max(-RN_TRO,t[2]-0.06));thu(t[1],t[2]+0.06);thu(Math.max(0.6,t[1]-0.16),t[2]);thu(t[1]+0.16,t[2]);});
+ return best;}
+function rnDoiMa(L,nb,pk,after,felt){ 
+ var ax=nm(sb(nb,RN_POCK[pk])),v=sb(L,nb),al=dt2(v,ax),m=[nb[0]+2*al*ax[0]-v[0],nb[1]+2*al*ax[1]-v[1]];
+ return m[0]>felt[0]+2*R&&m[0]<felt[1]-2*R&&m[1]>felt[2]+2*R&&m[1]<felt[3]-2*R&&pickPocket(m,nb,after)>=0?m:null;}
+function rnBenMa(L,nb,pk){var ax=nm(sb(nb,RN_POCK[pk])),v=sb(L,nb);return ax[0]*v[1]-ax[1]*v[0]>=0?1:-1;}
+var RN_SAI_MA=8,RN_VOI=6,RN_CONG=4,RN_THANG=0.0785; 
 function runoutRoute(layout,felt,bao){ 
  var daBao=0;function xong(){if(bao&&steps.length>daBao){daBao=steps.length;bao(steps);}}
  var seq=layout.balls.map(function(b){return b.slice();}),N=seq.length,potted=[],z; for(z=0;z<N;z++)potted.push(false); var cue=(layout.bih?placeBIH(seq,felt):layout.cue.slice()),steps=[],guard=0;
@@ -1848,38 +1886,59 @@ function runoutRoute(layout,felt,bao){
   var nb2i=-1;if(nbi>=0)for(q=nbi+1;q<N;q++){if(!potted[q]){nb2i=q;break;}} var nb2=nb2i>=0?seq[nb2i]:null;
   var after=[],after2=[];for(q=0;q<N;q++){if(potted[q]||q===i)continue;if(q!==nbi)after.push(seq[q]);if(q!==nbi&&q!==nb2i)after2.push(seq[q]);}
   if(last){var pk=pickPocket(cue,ball,others);
-   if(pk<0){var cm0=rnCarom(cue,ball,others,felt,null,[]);if(cm0){steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,isCombo:true,comboMode:'carom',comboB:cm0.B,comboBn:seq.indexOf(cm0.B)+1,caromX:cm0.X,pk:cm0.pk,pocket:cm0.pocket,path:cm0.path,bx:cm0.bx,by:cm0.by,speed:cm0.speed,landing:cm0.cueRest,last:true});potted[i]=true;break;}steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,potFail:true,reason:'kẹt'});break;}
-   var sL=solveFast(cue,ball,RN_POCK[pk],ball,{felt:felt,others:others,quick:true});
-   steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,pocket:RN_POCK[pk],pk:pk,path:sL.potFail?null:sL.path,bx:sL.bx,by:sL.by,speed:sL.speed,rails:sL.rails,landing:sL.potFail?null:sL.cueRest,last:true,potFail:sL.potFail});potted[i]=true;break;}
+   if(pk<0){var cm0=rnCarom(cue,ball,others,felt,null,[]);if(cm0){steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,isCombo:true,comboMode:'carom',comboB:cm0.B,comboBn:seq.indexOf(cm0.B)+1,caromX:cm0.X,pk:cm0.pk,pocket:cm0.pocket,path:cm0.path,bx:cm0.bx,by:cm0.by,speed:cm0.speed,landing:cm0.cueRest,last:true});potted[i]=true;break;}steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,potFail:true,reason:'bi khác chắn đường hoặc góc quá mỏng'});break;}
+   var sL=solveFast(cue,ball,RN_POCK[pk],ball,{felt:felt,others:others,quick:true,pro:true,cuoi:true,truc:true});
+   if(sL.potFail||sL.scr>=2){var sL2=solveFast(cue,ball,RN_POCK[pk],ball,{felt:felt,others:others,quick:true,pro:true,cuoi:true});if(!sL2.potFail&&(sL.potFail||sL2.scr<sL.scr))sL=sL2;} 
+   steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,pocket:RN_POCK[pk],pk:pk,path:sL.potFail?null:sL.path,bx:sL.bx,by:sL.by,speed:sL.speed,rails:sL.rails,cham:sL.cham,landing:sL.potFail?null:sL.cueRest,last:true,potFail:sL.potFail});potted[i]=true;break;}
   var pockets=rnMakeable(cue,ball,others),done=false;
-  if(pockets.length){var leaves=rnLeaves(nb,after,felt);
-   var evalP=function(P,frag,tgt){var s1=solveFast(cue,ball,RN_POCK[P],tgt,{felt:felt,others:others,quick:true});if(s1.potFail)return null;
-    var L1=s1.cueRest,look=0,pk1=pickPocket(L1,nb,after);
+  if(pockets.length){var leaves=rnLeaves2(nb,after,felt),bestC=null,khoLo={}; 
+   var evalP=function(P,frag,tgt,h,truc){var s1=solveFast(cue,ball,RN_POCK[P],tgt,{felt:felt,others:others,quick:true,pro:true,vung:nb2?(h?{nb:nb,after:after,h:h}:null):{nb:nb,after:after,h:0},truc:truc,nhe:truc,kho:khoLo[P]||(khoLo[P]={a:{},s:{}})});if(s1.potFail)return null;
+    var L1=s1.cueRest,look=0,saiMa=false,cong=false,pk1=pickPocket(L1,nb,after);if(!nb2||h){tgt=L1;s1.missBy=0;}
+    var ctr=ln(sb(L1,[1.27,0.635])); 
+    var reach=reachPen(L1,nb,felt),voi=reach>0;if(voi)reach+=RN_VOI; 
+    var cutThis=dt2(nm(sb(ball,cue)),nm(sb(RN_POCK[P],ball))),thinNow=Math.max(0,0.5-cutThis)*2.2; 
+    var nghich=Math.abs(s1.bx)>=0.1&&!!s1.rev,revPen=nghich?s1.rev*3:0; 
+    var pl1=0,ip;for(ip=1;ip<s1.path.length;ip++)pl1+=ln(sb(s1.path[ip],s1.path[ip-1]));
+    var cplx=pl1*0.18+(s1.rails||0)*0.08+Math.max(0,(s1.rails||0)-1)*0.25+(Math.abs(s1.bx)>=0.1?0.5:0)+Math.max(0,-s1.by-RN_TRO)*3+Math.max(0,Math.abs(s1.bx)-0.25)*1.3+Math.max(0,s1.speed-2.6)*0.7+Math.max(0,(s1.rails||0)-2)*0.6; 
+    var farNb=ln(sb(L1,nb)),farPen=farNb>0.82?(farNb-0.82)*1.6:0; 
+    var nen=s1.missBy+s1.scr+frag*0.5+ctr+reach+thinNow+revPen+cplx+farPen; 
+    if(bestC&&nen>=bestC.sc)return null;
+    
+    var G=gaussStream(mulberry32(mcHash(cue[0],cue[1],ball[0],ball[1],s1.bx,s1.by,s1.speed))),ok=0,an=0,kk;
+    for(kk=0;kk<10;kk++){var da=G()*0.007,cd=Math.cos(da),sd=Math.sin(da),am=[s1.aim[0]*cd-s1.aim[1]*sd,s1.aim[0]*sd+s1.aim[1]*cd];
+     var rr=simulate(cue,Math.max(0.4,s1.speed*(1+G()*0.11)),am,Math.max(-0.48,Math.min(0.48,s1.bx+G()*0.022)),Math.max(-0.48,Math.min(0.48,s1.by+G()*0.022)),ball,{cushions:true,felt:felt,dt:2e-4,obs:others,mc:true,pocket:RN_POCK[P]});
+     if(!rr.ninePotted||rr.cueScratch)continue;an++;var pq=pickPocket(rr.cueRest,nb,after);if(pq>=0&&dt2(nm(sb(nb,rr.cueRest)),nm(sb(RN_POCK[pq],nb)))>=0.64)ok++;}
+    var risk=(1-an/10)*3.5+(1-ok/10)*1.5;nen+=risk;if(bestC&&nen>=bestC.sc)return null;
     if(pk1<0)look=14; 
     else{var cutNb=Math.max(0.05,dt2(nm(sb(nb,L1)),nm(sb(RN_POCK[pk1],nb))));var frag1=potFragility(ln(sb(RN_POCK[pk1],nb)),ln(sb(nb,L1)),cutNb);var thin=Math.max(0,0.62-cutNb)*5.5;var pos2=0; 
-     if(nb2){var s2=solveFast(L1,nb,RN_POCK[pk1],rnLeave(nb2,after2,felt),{felt:felt,others:after,quick2:true}); 
-      if(s2.potFail)pos2=4; else{var L2=s2.cueRest,pk2=pickPocket(L2,nb2,after2);
-       if(pk2<0)pos2=4; else{var cut2=Math.max(0.05,dt2(nm(sb(nb2,L2)),nm(sb(RN_POCK[pk2],nb2))));pos2=potFragility(ln(sb(RN_POCK[pk2],nb2)),ln(sb(nb2,L2)),cut2)*0.3+Math.max(0,0.58-cut2)*2.8+ln(sb(L2,[1.27,0.635]))*0.5+s2.missBy*2.5;}}} 
-     look=frag1*0.4+thin+pos2;} 
-    var ctr=ln(sb(L1,[1.27,0.635]))*0.7; 
-    var reach=reachPen(L1,nb,felt); 
-    var cutThis=dt2(nm(sb(ball,cue)),nm(sb(RN_POCK[P],ball))),thinNow=Math.max(0,0.5-cutThis)*2.2; 
-    var revPen=(s1.rev||0)*0.5; 
-    var risk=(s1.sensitivity||0)*0.4; 
-    var cplx=Math.max(0,Math.abs(s1.bx)-0.25)*1.3+Math.max(0,s1.speed-2.6)*0.7+Math.max(0,(s1.rails||0)-2)*0.6; 
-    var farNb=ln(sb(L1,nb)),farPen=farNb>0.82?(farNb-0.82)*1.6:0; 
-    return {s1:s1,P:P,tgt:tgt,sc:s1.missBy+s1.scr+frag*0.25+look+ctr+reach+thinNow+revPen+risk+cplx+farPen,look:look};};
-   var bestC=evalP(pockets[0].pk,pockets[0].frag,leaves[0]); 
-   if(leaves.length>1){var cL=evalP(pockets[0].pk,pockets[0].frag,leaves[1]);if(cL&&(!bestC||cL.sc<bestC.sc))bestC=cL;} 
-   if((!bestC||bestC.look>=1.5)&&pockets.length>1){var c2=evalP(pockets[1].pk,pockets[1].frag,leaves[0]);if(c2&&(!bestC||c2.sc<bestC.sc))bestC=c2;} 
-   if(bestC){var zAlts=[];for(var li=0;li<leaves.length&&zAlts.length<2;li++){if(ln(sb(leaves[li],bestC.tgt))>0.12&&ln(sb(leaves[li],bestC.s1.cueRest))>0.16)zAlts.push(leaves[li]);} 
-    steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,pocket:RN_POCK[bestC.P],pk:bestC.P,target:bestC.tgt,path:bestC.s1.path,bx:bestC.s1.bx,by:bestC.s1.by,speed:bestC.s1.speed,rails:bestC.s1.rails,rev:bestC.s1.rev||0,missBy:bestC.s1.missBy,landing:bestC.s1.cueRest,leaveAlts:zAlts,last:false});cue=bestC.s1.cueRest.slice();potted[i]=true;done=true;}}
+     if(nb2){if(bestC&&nen+frag1*0.4+thin>=bestC.sc)return null;pos2=rnGiaKe(L1,nb,pk1,after,nb2,after2,felt); 
+      if(bestC&&nen+frag1*0.4+thin+pos2>=bestC.sc)return null;
+      var vL=voi?reach-RN_VOI:0,mm=pos2+vL>0.45?rnDoiMa(L1,nb,pk1,after,felt):null;if(mm&&rnGiaKe(mm,nb,pk1,after,nb2,after2,felt)+reachPen(mm,nb,felt)<pos2+vL-0.08){saiMa=true;pos2+=RN_SAI_MA;}} 
+     if(nb2)thin+=2*Math.max(0,Math.abs(rnGocKe(L1,nb,pk1)-RN_MA)-0.14);
+     else{var gc=rnGocKe(L1,nb,pk1);cong=gc>RN_THANG;thin=gc*4+(cong?RN_CONG:0);}
+     look=frag1*(nb2?0.4:1.6)+0.8*ln(sb(nb,L1))*ln(sb(RN_POCK[pk1],nb))/cutNb+thin+pos2;} 
+    return {s1:s1,P:P,tgt:tgt,sc:nen+look,look:look,saiMa:saiMa,voi:voi,cong:cong,loi:saiMa||voi||cong||pk1<0,dep:!(saiMa||voi||cong||pk1<0)&&rnLechVung(L1,{nb:nb,after:after,h:nb2?2:0},felt)<0.55};};
+   for(var pc=0;pc<pockets.length&&pc<4&&(!bestC||bestC.loi||(pc===1&&bestC.sc>1.4));pc++) 
+    for(var luot=1;luot>=0&&(luot||!bestC||!bestC.dep);luot--) 
+     for(var hm=nb2?-1:0;hm<=(nb2?1:0);hm+=2){var c5=evalP(pockets[pc].pk,pockets[pc].frag,leaves[0],hm,!!luot);if(c5&&(!bestC||c5.sc<bestC.sc))bestC=c5;}
+   if(nb2&&(!bestC||bestC.loi)){ 
+    for(var pz=0;pz<pockets.length&&pz<4&&(!bestC||bestC.loi);pz++){var Pz=pockets[pz].pk;
+     if(!khoLo[Pz]){var c3=evalP(Pz,pockets[pz].frag,leaves[0]);if(c3&&(!bestC||c3.sc<bestC.sc))bestC=c3;}
+     var nhom={},kz=khoLo[Pz].s;
+     for(var kk2 in kz){var rz=kz[kk2],z0=rz.cueRest;if(z0[0]<felt[0]+2*R||z0[0]>felt[1]-2*R||z0[1]<felt[2]+2*R||z0[1]>felt[3]-2*R)continue;
+      var pn=pickPocket(z0,nb,after);if(pn<0||reachPen(z0,nb,felt)>0)continue;var cz=dt2(nm(sb(nb,z0)),nm(sb(RN_POCK[pn],nb)));if(cz<0.6)continue;
+      var bz=kk2.split(','),g=pn+'/'+rnBenMa(z0,nb,pn);
+      (nhom[g]=nhom[g]||[]).push({t:z0,d:ln(sb(z0,nb))*0.6+Math.abs(Math.acos(Math.min(1,cz))-RN_MA)*1.5+Math.abs(+bz[0])*0.6+(Math.abs(+bz[0])>=0.1&&rz.rev?0.8:0)+Math.max(0,+bz[2]-2.4)*0.3+(rz.rails||0)*0.05+ln(sb(z0,[1.27,0.635]))*0.4});}
+     for(var g2 in nhom){var ds=nhom[g2].sort(function(x,y){return x.d-y.d;}),lay=[];
+      for(var dz=0;dz<ds.length&&lay.length<3;dz++){if(lay.some(function(t){return ln(sb(t,ds[dz].t))<0.18;}))continue;lay.push(ds[dz].t);var c4=evalP(Pz,pockets[pz].frag,ds[dz].t);if(c4&&(!bestC||c4.sc<bestC.sc))bestC=c4;}}}}
+   if(bestC){var zAlts=[];for(var li=0;li<leaves.length&&zAlts.length<2;li++){var pa=pickPocket(leaves[li],nb,after);if(pa<0||reachPen(leaves[li],nb,felt)>0||(nb2?pa===pickPocket(bestC.s1.cueRest,nb,after)&&rnBenMa(leaves[li],nb,pa)!==rnBenMa(bestC.s1.cueRest,nb,pa):rnGocKe(leaves[li],nb,pa)>RN_THANG))continue;if(ln(sb(leaves[li],bestC.tgt))>0.12&&ln(sb(leaves[li],bestC.s1.cueRest))>0.16)zAlts.push(leaves[li]);} 
+    steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,pocket:RN_POCK[bestC.P],pk:bestC.P,target:bestC.tgt,path:bestC.s1.path,bx:bestC.s1.bx,by:bestC.s1.by,speed:bestC.s1.speed,rails:bestC.s1.rails,rev:bestC.s1.rev||0,thuan:bestC.s1.thuan||0,cham:bestC.s1.cham,missBy:bestC.s1.missBy,landing:bestC.s1.cueRest,leaveAlts:zAlts,saiMa:bestC.saiMa,voi:bestC.voi,last:false});cue=bestC.s1.cueRest.slice();potted[i]=true;done=true;}}
   if(done)continue;
   var cm=rnCarom(cue,ball,others,felt,nb,after); 
   if(cm){steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,isCombo:true,comboMode:'carom',comboB:cm.B,comboBn:seq.indexOf(cm.B)+1,caromX:cm.X,pk:cm.pk,pocket:cm.pocket,path:cm.path,bx:cm.bx,by:cm.by,speed:cm.speed,landing:cm.cueRest,last:false});cue=cm.cueRest.slice();potted[i]=true;continue;}
   var cb=rnCombo(cue,ball,others,felt); 
   if(cb){var gB=seq.indexOf(cb.B);steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,isCombo:true,comboMode:'combo',comboB:cb.B,comboBn:gB+1,comboGhost:cb.Bghost,pk:cb.pk,pocket:cb.pocket,path:cb.path,bx:cb.bx,by:cb.by,speed:cb.speed,landing:cb.cueRest,last:false});potted[gB]=true;seq[i]=cb.Bghost.slice();cue=cb.cueRest.slice();continue;}
-  steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,potFail:true,reason:'kẹt (bi chắn/góc>77°) — cần safety'});break;
+  steps.push({n:i+1,cue:cue.slice(),ballPos:ballPos,remain:remain,potFail:true,reason:'bi khác chắn đường hoặc góc quá mỏng'});break;
  }
  return steps;}
  
@@ -19264,15 +19323,18 @@ function tipLabel(t) {
   
   
   
+  
   const ay = Math.abs(t.y);
   let v = '';
   if (ay >= 0.0625) {
     const lvl = ay >= 0.4375 ? 4 : ay >= 0.3125 ? 3 : ay >= 0.1875 ? 2 : 1; 
-    v = (t.y > 0 ? ['', 'dưới tâm nhẹ (gần stun)', 'dưới tâm · stun-trô', 'trên đáy bi · trô (draw)', 'sát đáy bi · trô tối đa (max draw)'] : ['', 'trên tâm nhẹ (gần stun)', 'trên tâm · stun-cu lê', 'cu lê · theo (follow)', 'sát đỉnh bi · cu lê tối đa (max follow)'])[lvl];
+    v = (t.y > 0
+    
+    ? t.cham > -0.25 ? ['', 'hơi thấp', 'thấp nửa đầu cơ', 'thấp gần một đầu cơ', 'thấp một đầu cơ'].map((c, j) => j > 1 && t.cham <= 0.25 ? c + ' · đứng bi' : c) : ['', 'hơi thấp', 'thấp nửa đầu cơ · trô', 'thấp gần một đầu cơ · trô', 'thấp một đầu cơ · trô hết mức'] : ['', 'hơi cao', 'cao nửa đầu cơ · cu lê', 'cao gần một đầu cơ · cu lê', 'cao một đầu cơ · cu lê hết mức'])[lvl];
   }
   
   let h = '';
-  if (ax >= 0.14) {
+  if (ax >= 0.1) {
     const sx = ax >= 0.34 ? ' nhiều' : ax >= 0.23 ? '' : ' nhẹ';
     h = (t.x < 0 ? 'áp phê trái' : 'áp phê phải') + sx;
   }
@@ -21331,6 +21393,42 @@ function rnDia(layout, steps, ov, altOpt) {
   }
   return dia;
 }
+const rnDauCo = s => tipLabel({
+  x: s.bx,
+  y: -s.by,
+  cham: s.cham
+}); 
+const RN_LUC = v => v < 1.3 ? 'nhẹ' : v < 2.3 ? 'vừa' : 'chắc';
+
+function rnViSao(steps, i) {
+  const s = steps[i],
+    k = steps[i + 1];
+  if (!s || s.potFail || s.isCombo || s.cham == null) return '';
+  const ra = [],
+    m = v => v < 0.95 ? Math.round(v * 10) * 10 + ' cm' : v.toFixed(1).replace('.', ',') + ' mét',
+    xa = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  if (s.last) {
+    return 'Bi cuối chỉ cần ăn chắc' + (Math.abs(s.bx) < 0.1 ? ', cứ đánh trục dọc' : ', thêm áp phê để bi cái khỏi rơi lỗ') + '.';
+  }
+  if (k && !k.potFail && !k.isCombo && k.pocket) {
+    const u = [k.ballPos[0] - s.landing[0], k.ballPos[1] - s.landing[1]],
+      v = [k.pocket[0] - k.ballPos[0], k.pocket[1] - k.ballPos[1]];
+    const goc = Math.round(Math.acos(Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v) || 1)))) * 180 / Math.PI);
+    if (k.last) ra.push(goc <= 5 ? 'Về đây là bi ' + k.n + ' thẳng tắp, chỉ còn việc ăn.' : 'Về đây bi ' + k.n + ' còn lệch ' + goc + ' độ, chưa thẳng hẳn.');else if (k.path && k.path.length > 1) {
+      let d = 0;
+      for (let j = 1; j < k.path.length; j++) d += xa(k.path[j], k.path[j - 1]);
+      d = Math.max(0, d - xa(k.cue, k.ballPos)); 
+      const sau = steps[i + 2] && steps[i + 2].n || k.n + 1;
+      const cu = Math.abs(k.bx) >= 0.1 ? 'thêm áp phê' : k.cham <= -0.25 ? 'trô' + (k.by >= -0.3125 ? ' nhẹ' : '') : k.by > 0.14 ? 'cu lê' : k.cham <= 0.25 ? goc < 7 ? 'đứng bi' : 'đánh stun (đứng bi có góc)' : 'đánh gần tâm';
+      ra.push((s.saiMa ? 'Không có đường sang má thuận của bi ' + k.n + ' nên tạm về má này, ' + goc + ' độ. ' : goc < 7 ? 'Về gần thẳng bi ' + k.n + '. ' : 'Lấy má bi ' + k.n + ' góc ' + goc + ' độ. ') + (d < 0.15 ? 'Cú sau ' + cu + ' là bi cái gần như chết tại chỗ, đã vừa tầm bi ' + sau + '.' : d <= 1.2 && (k.rails || 0) <= 1 ? 'Cú sau ' + cu + ' là ' + (k.rails ? 'chạm 1 băng ' : '') + 'sang bi ' + sau + ', chừng ' + m(d) + '.' : 'Cú sau ' + cu + ', bi cái còn chạy ' + m(d) + (k.rails ? ', qua ' + k.rails + ' băng' : '') + ' mới sang bi ' + sau + ', canh lực cho kỹ.'));
+    }
+    if (s.voi) ra.push('Chỗ này hơi với, có khi phải lấy lết.');
+  } else if (k && k.potFail) ra.push('Từ đây bi ' + k.n + ' bị kẹt, nên tính đánh thủ ngay cú này.');
+  const c = s.cham;
+  ra.push(c >= 0.5 ? s.by > 0.14 ? 'Cu lê để chạm bi xong bi cái còn chạy tới.' : s.by < -0.14 ? 'Đánh thấp để ghìm bớt đà, tới bi thì bi cái đã tự lăn nên chạm xong vẫn chạy tới chứ không giật về.' : 'Tới bi thì bi cái đã tự lăn, chạm xong vẫn chạy tới.' : c <= -0.25 ? 'Trô để kéo bi cái về.' : c > 0.25 ? 'Bi cái vừa bắt đầu lăn, chạm xong đi chếch tới một chút.' : s.by < -0.14 ? 'Đánh thấp để tới bi là vừa hết xoáy, bi cái tách ngang ra.' : 'Bi cái tới nơi chưa kịp lăn nên tách ngang ra.');
+  if (Math.abs(s.bx) >= 0.1) ra.push(!s.rails ? 'Thêm chút áp phê để chỉnh hướng tách.' : s.thuan && !s.rev ? 'Áp phê thuận cho bi cái bật băng rộng và giữ đà.' : s.rev && !s.thuan ? 'Áp phê nghịch cho bi cái bật băng hẹp và chậm lại.' : 'Áp phê để bẻ góc bật băng.');
+  return ra.join(' ');
+}
 function TipFace({
   tip,
   size
@@ -21591,20 +21689,7 @@ function RunoutCoach() {
       type: 'runout',
       layout: layoutSI,
       felt: [0, 2.54, 0, 1.27]
-    }, res => setSteps(Array.isArray(res) ? res.map(s => {
-      let o = typeof s.bx === 'number' ? {
-        ...s,
-        bx: -s.bx
-      } : s;
-      if (o.alts) o = {
-        ...o,
-        alts: o.alts.map(a => typeof a.bx === 'number' ? {
-          ...a,
-          bx: -a.bx
-        } : a)
-      };
-      return o;
-    }) : []));
+    }, res => setSteps(Array.isArray(res) ? res : []));
   }, [layout]); 
   const newRack = n => {
     setEdit(false);
@@ -21765,7 +21850,8 @@ function RunoutCoach() {
     bx: curAlt.bx,
     by: curAlt.by,
     speed: curAlt.speed,
-    rails: curAlt.rails
+    rails: curAlt.rails,
+    cham: curAlt.cham
   } : curStep;
   const computeAlt = zi => {
     if (!curStep || !curStep.leaveAlts || !curStep.leaveAlts[zi] || altBusy) return; 
@@ -21786,12 +21872,13 @@ function RunoutCoach() {
       setAltShot(res && !res.potFail ? {
         forShot: sh,
         zi,
-        bx: -res.bx,
+        bx: res.bx,
         by: res.by,
         speed: res.speed,
         path: res.path,
         landing: res.landing,
-        rails: res.rails
+        rails: res.rails,
+        cham: res.cham
       } : {
         forShot: sh,
         zi,
@@ -21861,7 +21948,7 @@ function RunoutCoach() {
       y: -s.by
     }
   }) :  React.createElement(TipFace, {
-    tip: s.last ? null : {
+    tip: {
       x: s.bx,
       y: -s.by
     }
@@ -21872,15 +21959,11 @@ function RunoutCoach() {
       fontSize: 'var(--f3)',
       lineHeight: 1.4
     }
-  }, s.isCombo ?  React.createElement(React.Fragment, null,  React.createElement("b", null, "Bi ", s.n, " ", s.comboMode === 'combo' ? 'combo bi ' + s.comboBn : 'gãi bi ' + s.comboBn, " → lỗ ", RN_PK[s.pk]), " · đầu cơ ", tipLabel({
-    x: s.bx,
-    y: -s.by
-  }),  React.createElement("br", null),  React.createElement("span", {
+  }, s.isCombo ?  React.createElement(React.Fragment, null,  React.createElement("b", null, "Bi ", s.n, " ", s.comboMode === 'combo' ? 'combo bi ' + s.comboBn : 'gãi bi ' + s.comboBn, " → lỗ ", RN_PK[s.pk]), " · đầu cơ ", rnDauCo(s),  React.createElement("br", null),  React.createElement("span", {
     className: "muted"
-  }, s.comboMode === 'combo' ? 'kẹt → đẩy bi ' + s.comboBn + ' vào lỗ (dọn chắn), bi ' + s.n + ' bắn tiếp' : 'kẹt → gãi (carom) ăn bi ' + s.n, " · lực ", s.speed < 2.3 ? 'vừa' : 'chắc')) : s.last ?  React.createElement("b", null, "Bi ", s.n, " (cuối) → lỗ ", RN_PK[s.pk], ". Bắn vào là xong ván.") :  React.createElement(React.Fragment, null,  React.createElement("b", null, "Bi ", s.n, " → lỗ ", RN_PK[s.pk]), " · đầu cơ ", tipLabel({
-    x: s.bx,
-    y: -s.by
-  }),  React.createElement("br", null),  React.createElement("span", {
+  }, s.comboMode === 'combo' ? 'kẹt → đẩy bi ' + s.comboBn + ' vào lỗ (dọn chắn), bi ' + s.n + ' bắn tiếp' : 'kẹt → gãi (carom) ăn bi ' + s.n, " · lực ", s.speed < 2.3 ? 'vừa' : 'chắc')) : s.last ?  React.createElement(React.Fragment, null,  React.createElement("b", null, "Bi ", s.n, " (cuối) → lỗ ", RN_PK[s.pk]), " · đầu cơ ", rnDauCo(s),  React.createElement("br", null),  React.createElement("span", {
+    className: "muted"
+  }, "lực ", RN_LUC(s.speed), " · ăn là xong ván")) :  React.createElement(React.Fragment, null,  React.createElement("b", null, "Bi ", s.n, " → lỗ ", RN_PK[s.pk]), " · đầu cơ ", rnDauCo(s),  React.createElement("br", null),  React.createElement("span", {
     className: "muted"
   }, "lực ", s.speed < 1.3 ? 'nhẹ' : s.speed < 2.3 ? 'vừa' : 'chắc', s.rails > 0 ? ' · ' + s.rails + ' băng' : '', " · ra bi cho bi ", s.n + 1)))))), busy && steps.length > 0 &&  React.createElement("div", {
     className: "rnstep khungmo",
@@ -22095,13 +22178,7 @@ function RunoutCoach() {
     size: 18
   }))), false && nZones > 0 && computeAlt &&  React.createElement("span", null), shot >= 0 && steps[shot] && !steps[shot].potFail && dispStep &&  React.createElement("div", {
     className: "card rncur"
-  }, !dispStep.last &&  React.createElement(TipFace, {
-    tip: {
-      x: dispStep.bx,
-      y: -dispStep.by
-    },
-    size: 78
-  }), dispStep.last && dispStep.isCombo &&  React.createElement(TipFace, {
+  },  React.createElement(TipFace, {
     tip: {
       x: dispStep.bx,
       y: -dispStep.by
@@ -22117,41 +22194,33 @@ function RunoutCoach() {
     style: {
       marginTop: 4
     }
-  },  React.createElement("b", null, "Combo dọn chắn"), ": bi ", dispStep.comboBn, " đang cản, đánh bi ", dispStep.n, " đẩy bi ", dispStep.comboBn, " vào lỗ ", RN_PK[dispStep.pk], " · đầu cơ ",  React.createElement("b", null, tipLabel({
-    x: dispStep.bx,
-    y: -dispStep.by
-  })), " · lực ", dispStep.speed < 2.3 ? 'vừa' : 'chắc',  React.createElement("br", null),  React.createElement("span", {
+  },  React.createElement("b", null, "Combo dọn chắn"), ": bi ", dispStep.comboBn, " đang cản, đánh bi ", dispStep.n, " đẩy bi ", dispStep.comboBn, " vào lỗ ", RN_PK[dispStep.pk], " · đầu cơ ",  React.createElement("b", null, rnDauCo(dispStep)), " · lực ", dispStep.speed < 2.3 ? 'vừa' : 'chắc',  React.createElement("br", null),  React.createElement("span", {
     className: "muted"
   }, "hợp lệ (chạm bi ", dispStep.n, " trước) · dọn xong bi ", dispStep.n, " thông → bắn tiếp")) :  React.createElement("div", {
     style: {
       marginTop: 4
     }
-  },  React.createElement("b", null, "Gãi bi (carom)"), ": bi ", dispStep.n, " gãi vào bi ", dispStep.comboBn, " rồi lăn vào lỗ ", RN_PK[dispStep.pk], " · đầu cơ ",  React.createElement("b", null, tipLabel({
-    x: dispStep.bx,
-    y: -dispStep.by
-  })), " · lực ", dispStep.speed < 2.3 ? 'vừa' : 'chắc',  React.createElement("br", null),  React.createElement("span", {
+  },  React.createElement("b", null, "Gãi bi (carom)"), ": bi ", dispStep.n, " gãi vào bi ", dispStep.comboBn, " rồi lăn vào lỗ ", RN_PK[dispStep.pk], " · đầu cơ ",  React.createElement("b", null, rnDauCo(dispStep)), " · lực ", dispStep.speed < 2.3 ? 'vừa' : 'chắc',  React.createElement("br", null),  React.createElement("span", {
     className: "muted"
   }, "bi ", dispStep.n, " kẹt (không lỗ trực tiếp) → gãi để ăn", dispStep.last ? '' : ' + ra bi cho bi kế')) : dispStep.last ?  React.createElement("div", {
-    className: "muted",
     style: {
       marginTop: 4
     }
-  }, "Bi cuối, bắn vào là xong ván.") :  React.createElement("div", {
+  }, "đầu cơ ",  React.createElement("b", null, rnDauCo(dispStep)), " · lực ", RN_LUC(dispStep.speed)) :  React.createElement("div", {
     style: {
       marginTop: 4
     }
-  }, "đầu cơ ",  React.createElement("b", null, tipLabel({
-    x: dispStep.bx,
-    y: -dispStep.by
-  })), " · lực ", dispStep.speed < 1.3 ? 'nhẹ' : dispStep.speed < 2.3 ? 'vừa' : 'chắc', dispStep.rails > 0 ? ' · ' + dispStep.rails + ' băng' : '',  React.createElement("br", null),  React.createElement("span", {
+  }, "đầu cơ ",  React.createElement("b", null, rnDauCo(dispStep)), " · lực ", dispStep.speed < 1.3 ? 'nhẹ' : dispStep.speed < 2.3 ? 'vừa' : 'chắc', dispStep.rails > 0 ? ' · ' + dispStep.rails + ' băng' : '',  React.createElement("br", null),  React.createElement("span", {
     className: "muted"
-  }, "ra bi cho bi ", dispStep.n + 1, dispStep.leaveAlts && dispStep.leaveAlts.length ? ' · ' + (dispStep.leaveAlts.length + 1) + ' cách điều, vùng xanh ②' + (dispStep.leaveAlts.length > 1 ? '③' : '') + ' là chỗ để bi khác' : '')))),  React.createElement("div", {
+  }, "ra bi cho bi ", dispStep.n + 1, dispStep.leaveAlts && dispStep.leaveAlts.length ? ' · ' + (dispStep.leaveAlts.length + 1) + ' cách điều, vùng xanh ②' + (dispStep.leaveAlts.length > 1 ? '③' : '') + ' là chỗ để bi khác' : '')), !curAlt && rnViSao(steps, shot) &&  React.createElement("div", {
+    className: "rnvisao"
+  }, rnViSao(steps, shot)))),  React.createElement("div", {
     className: "muted small",
     role: "status",
     style: {
       marginTop: 8
     }
-  }, busy ?  React.createElement(React.Fragment, null,  React.createElement("span", {
+  }, !busy && !steps.length ? null : busy ?  React.createElement(React.Fragment, null,  React.createElement("span", {
     className: "mbar",
     style: {
       display: 'block',
@@ -22242,7 +22311,7 @@ function RunoutCoach() {
   }, "Thế khác →")))), full &&  React.createElement("div", {
     className: "rnfullov theme-felt",
     onClick: () => setFull(false)
-  }, shot >= 0 && steps[shot] && !steps[shot].potFail && !steps[shot].last && !steps[shot].isCombo &&  React.createElement("div", {
+  }, shot >= 0 && steps[shot] && !steps[shot].potFail && !steps[shot].isCombo &&  React.createElement("div", {
     className: "rntipfs",
     onClick: e => e.stopPropagation()
   },  React.createElement(TipFace, {
@@ -22253,10 +22322,7 @@ function RunoutCoach() {
     size: 186
   }),  React.createElement("div", {
     className: "rntiplbl"
-  }, "Bi ", steps[shot].n, " → lỗ ", RN_PK[steps[shot].pk],  React.createElement("br", null), "đầu cơ ", tipLabel({
-    x: steps[shot].bx,
-    y: -steps[shot].by
-  }),  React.createElement("br", null),  React.createElement("small", null, "lực ", steps[shot].speed < 1.3 ? 'nhẹ' : steps[shot].speed < 2.3 ? 'vừa' : 'chắc', steps[shot].rails > 0 ? ' · ' + steps[shot].rails + ' băng' : ''))), shot >= 0 && steps[shot] && steps[shot].isCombo &&  React.createElement("div", {
+  }, "Bi ", steps[shot].n, " → lỗ ", RN_PK[steps[shot].pk],  React.createElement("br", null), "đầu cơ ", rnDauCo(steps[shot]),  React.createElement("br", null),  React.createElement("small", null, "lực ", steps[shot].speed < 1.3 ? 'nhẹ' : steps[shot].speed < 2.3 ? 'vừa' : 'chắc', steps[shot].rails > 0 ? ' · ' + steps[shot].rails + ' băng' : ''))), shot >= 0 && steps[shot] && steps[shot].isCombo &&  React.createElement("div", {
     className: "rntipfs",
     onClick: e => e.stopPropagation()
   },  React.createElement(TipFace, {
@@ -22267,10 +22333,7 @@ function RunoutCoach() {
     size: 186
   }),  React.createElement("div", {
     className: "rntiplbl"
-  }, steps[shot].comboMode === 'combo' ? 'Combo dọn chắn' : 'Gãi bi',  React.createElement("br", null), "Bi ", steps[shot].n, " ", steps[shot].comboMode === 'combo' ? 'combo bi ' + steps[shot].comboBn : 'gãi bi ' + steps[shot].comboBn, " → lỗ ", RN_PK[steps[shot].pk],  React.createElement("br", null), "đầu cơ ", tipLabel({
-    x: steps[shot].bx,
-    y: -steps[shot].by
-  }),  React.createElement("br", null),  React.createElement("small", null, "lực ", steps[shot].speed < 2.3 ? 'vừa' : 'chắc', " · ", steps[shot].comboMode === 'combo' ? 'dọn chắn, bắn tiếp' : 'ăn bi kẹt'))),  React.createElement("div", {
+  }, steps[shot].comboMode === 'combo' ? 'Combo dọn chắn' : 'Gãi bi',  React.createElement("br", null), "Bi ", steps[shot].n, " ", steps[shot].comboMode === 'combo' ? 'combo bi ' + steps[shot].comboBn : 'gãi bi ' + steps[shot].comboBn, " → lỗ ", RN_PK[steps[shot].pk],  React.createElement("br", null), "đầu cơ ", rnDauCo(steps[shot]),  React.createElement("br", null),  React.createElement("small", null, "lực ", steps[shot].speed < 2.3 ? 'vừa' : 'chắc', " · ", steps[shot].comboMode === 'combo' ? 'dọn chắn, bắn tiếp' : 'ăn bi kẹt'))),  React.createElement("div", {
     className: "rnfullinner",
     onClick: e => e.stopPropagation()
   },  React.createElement(CoachTable, {
@@ -22307,10 +22370,7 @@ function RunoutCoach() {
       textAlign: 'center',
       marginTop: 8
     }
-  }, "Cú ", steps[shot].n, ": ", steps[shot].last ? 'bi cuối → lỗ ' + RN_PK[steps[shot].pk] : 'lỗ ' + RN_PK[steps[shot].pk] + ' · đầu cơ ' + tipLabel({
-    x: steps[shot].bx,
-    y: -steps[shot].by
-  }) + ' · lực ' + (steps[shot].speed < 1.3 ? 'nhẹ' : steps[shot].speed < 2.3 ? 'vừa' : 'chắc')))));
+  }, "Cú ", steps[shot].n, ": ", (steps[shot].last ? 'bi cuối → lỗ ' : 'lỗ ') + RN_PK[steps[shot].pk] + ' · đầu cơ ' + rnDauCo(steps[shot]) + ' · lực ' + (steps[shot].speed < 1.3 ? 'nhẹ' : steps[shot].speed < 2.3 ? 'vừa' : 'chắc')))));
 }
 
 function locTu(q, ds, chu) {
