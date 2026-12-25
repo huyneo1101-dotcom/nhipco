@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-uJzbFoiEry0r/6SNiqzliOfvOSfjpneSBAf1Mx0jzPw=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-kyUTrN9tte0OqFpiPITxQEE4L1lPuDGCIE3d1TvUILY=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1b16" />
 <meta name="robots" content="noindex" />
@@ -227,17 +227,26 @@ html{scroll-padding-top:calc(60px + env(safe-area-inset-top))}
 .rbtn:disabled{opacity:.3}
 
  
-.musicgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.musicCard{display:flex;flex-direction:column;gap:2px;padding:16px;border:1px solid var(--line);border-radius:var(--b3);
-  background:var(--card);text-decoration:none;color:var(--text);box-shadow:var(--shadow)}
-.musicCard b{font-size:var(--f5);font-weight:700;margin-top:4px}
-.musicCard small{color:var(--muted);font-size:var(--f1);font-weight:400}
-.musicCard:active{transform:scale(.97)}
+ 
+.nhacmuc+.nhacmuc{border-top:1px solid var(--line)}
+.nhacdong{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px}
+.nhacdong.them{padding-top:12px;padding-bottom:12px}
+.nhacdong .btn{min-height:44px;flex:none}
+.nhacmo{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:44px;color:inherit;text-decoration:none}
+.nhacmo:active .nhachinh{transform:scale(.94)}
+.nhachinh{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:var(--b2);color:var(--gold);
+  background:color-mix(in srgb,var(--gold) 13%,transparent);transition:transform var(--dur) var(--ease)}
+.nhacdong.them .nhachinh{background:none;border:1.5px dashed color-mix(in srgb,var(--gold) 55%,var(--line))}
+.nhacchu{flex:1;min-width:0}
+.nhacchu b,.nhacchu small{display:block}
+.nhacchu b,.nhacchu .cat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nhacchu b{font-size:var(--f5);font-weight:600;line-height:1.3}
+.nhacchu small{margin-top:2px;color:var(--muted);font-size:var(--f2);line-height:1.4}
+.nhacform{padding:4px 16px 16px}
+.nhacform.ke{padding-bottom:0}
 .resetLine{font-family:var(--font-quote);font-style:italic;font-size:var(--f7);font-weight:500;text-align:center;max-width:88%;line-height:1.45;color:var(--soft);text-wrap:balance}
 .mbar{height:6px;border-radius:var(--tron);background:color-mix(in srgb,var(--line) 75%,transparent);overflow:hidden}
 .mbar>div{height:100%;border-radius:var(--tron);background:var(--gold);transition:width .55s var(--ease)}
-.musicRow{display:flex;align-items:center;gap:12px;padding:12px 12px;border:1px solid var(--line);border-radius:var(--b2);background:var(--card)}
-.musicLink{flex:1;min-width:0;color:var(--text);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xbtn{background:transparent;border:none;color:var(--muted);font-size:var(--f6);cursor:pointer;padding:0;flex:none;
   min-width:44px;min-height:44px;border-radius:var(--b2);display:inline-grid;place-items:center}
 .xbtn:active{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
@@ -5813,6 +5822,28 @@ const _IC = {
     rx: "3"
   }),  React.createElement("path", {
     d: "M10.4 9.4v5.2l4.2-2.6z"
+  })),
+  spotify:  React.createElement(React.Fragment, null,  React.createElement("path", {
+    d: "M4.6 8.8c5-1.6 10.4-1.1 14.8 1.3M5.6 12.6c4.2-1.2 8.6-.8 12.2 1.2M6.6 16.2c3.2-.8 6.6-.5 9.4 1"
+  })),
+  youtube:  React.createElement(React.Fragment, null,  React.createElement("rect", {
+    x: "3",
+    y: "5.4",
+    width: "18",
+    height: "13.2",
+    rx: "3.6"
+  }),  React.createElement("path", {
+    d: "M10.4 9.4v5.2l4.2-2.6z",
+    fill: "currentColor"
+  })),
+  dan:  React.createElement(React.Fragment, null,  React.createElement("rect", {
+    x: "5",
+    y: "5",
+    width: "14",
+    height: "15.6",
+    rx: "2.2"
+  }),  React.createElement("path", {
+    d: "M9 5V3.4h6V5M9 11h6M9 15h4"
   })),
   star:  React.createElement(React.Fragment, null,  React.createElement("path", {
     d: "M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"
@@ -36739,9 +36770,7 @@ function PreMatch() {
     onDone: () => setG(false)
   })),  React.createElement("div", null,  React.createElement("div", {
     className: "h"
-  }, "Nhạc"),  React.createElement(GiaiThich, {
-    k: "nhac"
-  }, "Dán đường dẫn danh sách nhạc Spotify hoặc YouTube để mở nhanh trước hoặc giữa trận."),  React.createElement(MusicLinks, null)),  React.createElement("div", {
+  }, "Nhạc"),  React.createElement(MusicLinks, null)),  React.createElement("div", {
     style: {
       height: 6
     }
@@ -37028,65 +37057,148 @@ function MindsetQuotes() {
     size: 18
   }))));
 }
-function platformIco(u) {
-  return  React.createElement(Ico, {
-    n: /youtu/i.test(u) ? 'video' : /spotify/i.test(u) ? 'volume' : 'arrow',
-    size: 20
-  });
-}
+
+
 function platformName(u) {
   if (/spotify/i.test(u)) return 'Spotify';
   if (/youtu/i.test(u)) return 'YouTube';
   return 'Đường dẫn nhạc';
 }
-function MusicLinks({
-  kkey
-}) {
-  const KK = kkey || 'nc.music';
-  const [list, save] = usePersist(KK, []);
-  const [url, setUrl] = useState('');
-  const [label, setLabel] = useState('');
-  const [moNhap, setMoNhap] = useState(false); 
-  const add = () => {
-    let u = url.trim();
-    if (!u) return;
-    setMoNhap(false);
-    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-    save([{
-      id: uid('mu'),
-      url: u,
-      label: label.trim() || platformName(u)
-    }, ...list]);
-    setUrl('');
-    setLabel('');
+function docNhac(url) {
+  const n = platformName(url);
+  if (n === 'Spotify') {
+    const m = /\/(playlist|album|track|artist|show|episode)\//i.exec(url);
+    return {
+      ic: 'spotify',
+      p: n + (m ? ', ' + {
+        playlist: 'danh sách nhạc',
+        album: 'album',
+        track: 'bài hát',
+        artist: 'nghệ sĩ',
+        show: 'podcast',
+        episode: 'podcast'
+      }[m[1].toLowerCase()] : '')
+    };
+  }
+  if (n === 'YouTube') return {
+    ic: 'youtube',
+    p: n + (/[?&]list=|\/playlist/i.test(url) ? ', danh sách phát' : /[?&]v=|youtu\.be\/|\/(live|shorts)\//i.test(url) ? ', video' : '')
   };
-  const del = id => save(list.filter(x => x.id !== id));
+  let h = '';
+  try {
+    h = new URL(url).hostname.replace(/^www\./, '');
+  } catch (e) {}
+  return {
+    ic: 'nghe',
+    p: h || n
+  };
+}
+
+function bocLink(chu) {
+  const s = (chu || '').trim(),
+    m = /https?:\/\/\S+/i.exec(s);
+  let u = m ? m[0] : /^[^\s@]+\.[^\s@]+$/.test(s) ? 'https://' + s : '';
+  try {
+    u = u && new URL(u).hostname.includes('.') ? u : '';
+  } catch (e) {
+    u = '';
+  }
+  return u;
+}
+const tenNhac = m => m.label && m.label !== platformName(m.url) ? m.label : '';
+function HinhNhac({
+  n
+}) {
+  return  React.createElement("span", {
+    className: "nhachinh"
+  },  React.createElement(Ico, {
+    n: n,
+    size: 22
+  }));
+}
+function DongNhac({
+  m,
+  luuTen,
+  xoa
+}) {
+  const [mo, setMo] = useState(false),
+    [ten, setTen] = useState(null); 
+  const d = docNhac(m.url),
+    t = tenNhac(m);
+  const luu = () => {
+    luuTen(m.id, ten.trim());
+    setTen(null);
+    setMo(false);
+  };
   return  React.createElement("div", {
-    style: {
-      marginTop: 8
-    }
-  }, moNhap ?  React.createElement("div", {
-    className: "card",
-    style: {
-      padding: 12,
-      marginBottom: 12
-    }
+    className: "nhacmuc"
+  },  React.createElement("div", {
+    className: "nhacdong"
+  },  React.createElement("a", {
+    href: /^https?:\/\//i.test(m.url || '') ? m.url : undefined,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "nhacmo"
+  },  React.createElement(HinhNhac, {
+    n: d.ic
+  }),  React.createElement("span", {
+    className: "nhacchu"
+  },  React.createElement("b", null, t || 'Chưa đặt tên'),  React.createElement("small", null, d.p))),  React.createElement(RowMenu, {
+    mo: mo,
+    setMo: v => {
+      setTen(null);
+      setMo(v);
+    },
+    ten: t || d.p
+  })), mo && ten === null &&  React.createElement(RowActs, {
+    items: [{
+      t: 'Đổi tên',
+      ic:  React.createElement(Ico, {
+        n: "pencil",
+        size: 16
+      }),
+      f: () => setTen(t)
+    }, {
+      t: 'Xoá',
+      xau: 1,
+      ic:  React.createElement(Ico, {
+        n: "trash",
+        size: 16
+      }),
+      f: () => xoa(m)
+    }]
+  }), mo && ten !== null &&  React.createElement(FormTen, {
+    ten: ten,
+    setTen: setTen,
+    huy: () => setTen(null),
+    luu: luu,
+    nhan: "Tên mới"
+  }));
+}
+function FormTen({
+  ten,
+  setTen,
+  huy,
+  luu,
+  khoa,
+  nhan,
+  cho
+}) {
+  
+  return  React.createElement("div", {
+    className: "nhacform"
   },  React.createElement("div", {
     className: "editrow"
   },  React.createElement("input", {
-    value: url,
-    autoFocus: true,
-    onChange: e => setUrl(e.target.value),
-    placeholder: "Dán đường dẫn Spotify hoặc YouTube"
-  })),  React.createElement("div", {
-    className: "editrow"
-  },  React.createElement("input", {
-    value: label,
-    onChange: e => setLabel(e.target.value),
+    value: ten,
+    autoFocus: !cho,
+    maxLength: 80,
+    "aria-label": nhan,
+    placeholder: "Tên gọi, để trống cũng được",
+    onChange: e => setTen(e.target.value),
     onKeyDown: e => {
-      if (e.key === 'Enter') add();
-    },
-    placeholder: "Tên gọi (không bắt buộc)"
+      if (e.key === 'Enter' && !khoa) luu();
+    }
   })),  React.createElement("div", {
     style: {
       display: 'flex',
@@ -37094,43 +37206,114 @@ function MusicLinks({
     }
   },  React.createElement("button", {
     className: "btn ghost",
-    onClick: () => setMoNhap(false)
+    onClick: huy
   }, "Huỷ"),  React.createElement("button", {
     className: "btn acc",
     style: {
       flex: 1
     },
-    onClick: add
-  }, "Lưu đường dẫn"))) :  React.createElement("button", {
-    className: "btn ghost wide",
-    onClick: () => setMoNhap(true),
-    style: {
-      marginBottom: list.length ? 10 : 0
+    disabled: khoa,
+    onClick: luu
+  }, "Lưu")));
+}
+function MusicLinks() {
+  const [list, save] = usePersist('nc.music', []);
+  const [moi, setMoi] = useState(null); 
+  const url = moi ? bocLink(moi.url) : '',
+    d = url ? docNhac(url) : null;
+  const dan = async () => {
+    let chu = null;
+    try {
+      chu = await navigator.clipboard.readText();
+    } catch (e) {}
+    const u = bocLink(chu);
+    if (!u && chu !== null) baoNho('Chưa thấy đường dẫn nào vừa sao chép.', 1);
+    setMoi({
+      url: u,
+      ten: '',
+      tay: !u
+    });
+  };
+  const them = () => {
+    if (!url) return;
+    if (list.some(x => x.url === url)) {
+      baoNho('Đường dẫn này bạn đã có rồi.', 1);
+      return;
     }
-  },  React.createElement(Ico, {
-    n: "plus",
-    size: 16
-  }), "Thêm đường dẫn nhạc"), list.length === 0 ? null :  React.createElement("div", {
-    className: "list"
-  }, list.map(m =>  React.createElement("div", {
+    save(l => [{
+      id: uid('mu'),
+      url,
+      label: moi.ten.trim() || platformName(url)
+    }, ...l]);
+    setMoi(null);
+  };
+  const luuTen = (id, t) => save(l => l.map(x => x.id === id ? {
+    ...x,
+    label: t || platformName(x.url)
+  } : x));
+  const xoa = async m => {
+    if (await hoiY({
+      t: 'Xoá “' + (tenNhac(m) || docNhac(m.url).p) + '”?',
+      s: 'Chỉ gỡ khỏi CueZen, nhạc ở nơi nghe vẫn còn.',
+      ok: 'Xoá',
+      xau: 1
+    })) save(l => l.filter(x => x.id !== m.id));
+  };
+  return  React.createElement("div", {
+    className: "glist"
+  }, list.map(m =>  React.createElement(DongNhac, {
     key: m.id,
-    className: "musicRow"
-  },  React.createElement("span", {
-    style: {
-      fontSize: 'var(--f6)'
-    }
-  }, platformIco(m.url)),  React.createElement("a", {
-    href: /^https?:\/\//i.test(m.url || '') ? m.url : undefined,
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "musicLink"
-  }, m.label || m.url),  React.createElement("button", {
-    onClick: () => del(m.id),
-    className: "xbtn"
+    m: m,
+    luuTen: luuTen,
+    xoa: xoa
+  })), moi ?  React.createElement("div", {
+    className: "nhacmuc"
+  },  React.createElement("div", {
+    className: "nhacdong"
+  },  React.createElement(HinhNhac, {
+    n: d ? d.ic : 'dan'
+  }),  React.createElement("span", {
+    className: "nhacchu"
+  },  React.createElement("b", null, d ? d.p : 'Thêm nhạc'),  React.createElement("small", {
+    className: "cat"
+  }, url ? url.replace(/^https?:\/\/(www\.)?/i, '') : 'Spotify hoặc YouTube'))), moi.tay &&  React.createElement("div", {
+    className: "nhacform ke"
+  },  React.createElement("div", {
+    className: "editrow"
+  },  React.createElement("input", {
+    value: moi.url,
+    autoFocus: true,
+    inputMode: "url",
+    "aria-label": "Đường dẫn nhạc",
+    placeholder: "Dán đường dẫn vào đây",
+    onChange: e => setMoi({
+      ...moi,
+      url: e.target.value
+    })
+  }))),  React.createElement(FormTen, {
+    ten: moi.ten,
+    setTen: t => setMoi(x => ({
+      ...x,
+      ten: t
+    })),
+    huy: () => setMoi(null),
+    luu: them,
+    khoa: !url,
+    nhan: "Tên gọi",
+    cho: moi.tay
+  })) :  React.createElement("div", {
+    className: "nhacmuc nhacdong them"
+  },  React.createElement(HinhNhac, {
+    n: "plus"
+  }),  React.createElement("span", {
+    className: "nhacchu"
+  },  React.createElement("b", null, "Thêm nhạc"),  React.createElement("small", null, list.length ? 'Từ đường dẫn vừa sao chép' : 'Sao chép đường dẫn Spotify hoặc YouTube rồi bấm Dán')),  React.createElement("button", {
+    className: "btn ton",
+    onClick: dan
   },  React.createElement(Ico, {
-    n: "x",
-    size: 18
-  }))))));
+    n: "dan",
+    size: 16
+  }), "Dán")));
 }
 function MyTips() {
   const [list, save] = usePersist('nc.tips', []);
