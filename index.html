@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-BeyEdoUBmLggZOP7FUt++myGGUNvogElUoqUX8/sKTg=' 'sha256-KVWSNo4aszb1jKNa5uPE80qSaMHWli6LyAyn3GNmPk8=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-BeyEdoUBmLggZOP7FUt++myGGUNvogElUoqUX8/sKTg=' 'sha256-61DlUdgjWFzg9JY1GxgjJwZWQxBjO8B85rRiZQNzxjE=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1b16" />
 <meta name="robots" content="noindex" />
@@ -25656,7 +25656,7 @@ const KNOWLEDGE = [{
     p: 'Tìm đúng điểm trên bi mục tiêu mà bi cái sẽ chạm vào, rồi đưa điểm tương ứng trên bi cái tới đó. Về hình học thì cách này rất chuẩn, nhưng có một cái bẫy: bạn nhìn điểm chạm chéo góc, không nhìn thẳng được, nên hay ước sai, nhất là ở cú cắt mỏng. Nhiều người ngắm kiểu này mà không biết mình lần nào cũng sai một kiểu.'
   }, {
     h: 'Ngắm theo phần bi: hợp nhất với người đang lên trình',
-    p: 'Đừng tính góc, cứ nghĩ cú này dày hay mỏng: chạm đầy bi, ba phần tư, nửa bi, một phần tư, cực mỏng. Chỉ vài mức đó là đủ cho gần hết thế bi, và mỗi mức đi kèm một đường bi cái quen thuộc; riêng cú nửa bi cho góc tự nhiên rộng nhất và dễ lặp lại nhất. Hay ở chỗ nghĩ một lần mà được cả ngắm lẫn điều bi.'
+    p: 'Đừng tính góc, cứ nghĩ cú này dày hay mỏng: chạm đầy bi, ba phần tư, nửa bi, một phần tư, cực mỏng. Chỉ vài mức đó là đủ cho gần hết thế bi, và mỗi mức đi kèm một đường bi cái quen thuộc; riêng cú nửa bi cho góc tự nhiên rộng nhất và dễ lặp lại nhất. Hay ở chỗ nghĩ một lần mà được cả ngắm lẫn điều bi. Muốn có mốc để nhìn lúc đã cúi xuống thì canh mép cơ vào mép bi. (Xem "Shaft to edge: ngắm mép cơ vào mép bi, chia cú cắt ra ba nấc".)'
   }, {
     h: 'Đánh nhiều thì nhìn là biết',
     p: 'Người chơi trình cao cuối cùng đều ngắm bằng mắt quen: nhìn thế bi là biết đặt cơ ở đâu, chẳng tính gì. Họ được thế nhờ hàng nghìn lần lặp với cùng một cách ngắm, ai chịu lặp cũng có thể tới được. Cách ngắm nào cũng chỉ giúp bạn tới đó nhanh hơn; đổi liên tục là lần nào cũng bỏ dở giữa chừng.'
@@ -25672,6 +25672,42 @@ const KNOWLEDGE = [{
   }, {
     h: 'Bài thử xem mình ngắm lệch phía nào',
     p: 'Dựng cùng một cú cắt vừa, đánh 20 lần, ghi lại mỗi lần trượt về phía nào. Từ 15 lần trở lên cùng một phía là bạn ngắm lệch đều một kiểu: cứ chủ động ngắm lệch đi một chút rồi thử lại. Trượt đều hai bên thì quay về bài “Ra cơ thẳng”. Người tự học muốn tự tìm lỗi thì bài thử này quan trọng nhất.'
+  }]
+}, {
+  key: 'tec_shaftedge',
+  tag: 'Kỹ thuật',
+  title: 'Shaft to edge: ngắm mép cơ vào mép bi, chia cú cắt ra ba nấc',
+  intro: 'Ngắm bi ma thì phải tưởng tượng ra một viên bi không có thật. Cách này chỉ dùng hai thứ bạn nhìn thấy: mép bi mục tiêu và bề ngang cây cơ. Cơ nằm gọn trong mép bi là cắt ít, mép bi nằm giữa cơ là cắt vừa, cơ nằm hẳn ra ngoài mép bi là cắt nhiều. Trang của Dr. Dave Alciatore ghi lại cách này theo lời Shane Van Boening mô tả.',
+  body: [{
+    h: 'Ba nấc, lấy cú cắt sang trái làm mẫu',
+    p: 'Cắt bi sang trái thì bi cái phải chạm vào nửa bên phải của bi mục tiêu, nên bạn luôn canh vào mép phải của nó. Đặt cơ qua tâm bi cái rồi hình dung cây cơ kéo dài tới bi mục tiêu. Nấc một: mép phải cơ trùng mép phải bi, cây cơ nằm gọn trong bi, cắt khoảng 23 độ. Nấc hai: giữa cơ trùng mép phải bi, cắt 30 độ, cũng là cú nửa bi quen thuộc. Nấc ba: mép trái cơ trùng mép phải bi, cây cơ nằm hẳn ra ngoài, cắt khoảng 38 độ. Cắt sang phải thì đảo lại: canh vào mép trái bi, mép trái cơ cho nấc một, mép phải cơ cho nấc ba. Mấy con số này bài tự tính với bi 57 mm và ngọn cơ 12,7 mm, chưa kể throw.'
+  }, {
+    h: 'Canh lúc nào, lệch thì nhích cái gì',
+    p: 'Đứng sau bi cái, nhìn đường từ bi mục tiêu tới lỗ rồi quyết luôn cú này nấc mấy. Cúi xuống, đặt đầu cơ vào tâm bi cái, nhìn từ đầu cơ lên mép bi mục tiêu xem đã khớp nấc chưa. Lệch chút ít thì nhích cả người, lệch nhiều thì đứng dậy vào bộ lại. Đừng đứng yên mà lái riêng tay sau, vì lái vậy thì đầu cơ trôi khỏi tâm bi cái. Khớp rồi thì nhấp, mắt chốt ở bi mục tiêu, đánh thẳng qua.'
+  }, {
+    h: 'Cú nằm giữa hai nấc',
+    p: 'Ba nấc cách nhau chừng 7 tới 8 độ nên vẫn còn nhiều cú lọt vào giữa. Có một clip khác, Van Boening chia bề ngang đầu cơ làm bốn phần rồi canh từng vạch chia vào mép bi. Thêm hai vạch một phần tư ấy thì tính ra thêm hai nấc, cỡ 26 và 34 độ. Mới tập thì khoan chia nhỏ vậy, cứ canh nấc gần nhất rồi nhích dày hay mỏng hơn một chút theo mắt.'
+  }, {
+    h: 'Bi gần thẳng và bi mỏng',
+    p: 'Bi thẳng thì giữa cơ chỉ vào giữa bi, khỏi cần mép nào. Góc chừng 13 tới 15 độ có một mốc riêng: vẫn cắt sang trái, mép trái cơ chỉ vào điểm cần chạm trên bi mục tiêu. Góc nhỏ hơn nữa thì theo bài này, xem điểm cần chạm cách giữa bi bao nhiêu rồi chỉ giữa cơ ra xa gấp đôi chừng ấy. Còn mỏng hơn nấc ba thì cơ và bi đã hở nhau, hết chỗ để canh. Thầy Anthony Beeler gặp bi thật mỏng thì chuyển sang nhìn mép bi cái: cắt sang trái thì canh mép trái bi cái lấn vào mép phải bi mục tiêu một chút. Lấn càng ít thì cắt càng mỏng.'
+  }, {
+    h: 'Bi càng xa, nấc một và nấc ba càng xê dịch',
+    p: 'Nấc ba tính trên giấy ra 38 độ, mà Beeler dạy học trò cú ấy là 45 độ. Theo bài này thì chênh nhau nhiều khả năng là do mắt. Trên giấy, hai mép cơ kéo dài song song với nhau. Cúi sau cây cơ mà nhìn thì đầu cơ ở gần mắt, bi mục tiêu ở xa, nên đầu cơ che trên bi một khoảng rộng hơn bề ngang thật của nó. Bi càng xa, khoảng che càng rộng. Thử tính với mắt cách đầu cơ 60 phân: hai bi cách nhau 30 phân thì nấc một còn cỡ 19 độ, nấc ba lên cỡ 42 độ; cách nhau một mét thì thành cỡ 11 và 53 độ. Riêng nấc hai canh bằng giữa cơ, mắt để ngay trên cơ thì xa gần gì cũng 30 độ. Học nấc hai cho chắc trước, hai nấc kia thì tập riêng cho bi gần và bi xa.'
+  }, {
+    h: 'Đừng lẫn với cách canh mép cơ vào điểm chạm',
+    p: 'Có một cách nghe na ná: cú nào cũng chỉ mép cơ vào điểm chạm trên bi mục tiêu, cắt trái dùng mép trái, cắt phải dùng mép phải. Patrick Johnson tính ra cách ấy chỉ khớp ở một góc, 13 độ với ngọn 12,7 mm. Một người khác chụp ảnh thử từng góc thì thấy tới cú 30 độ, canh kiểu đó là chạm dày quá, cắt không đủ góc. Bob Jewett cũng nói nó sai hình học và bản thân ông không tin dùng, nhưng ông công nhận nó bắt bạn để ý điểm chạm với đường cơ, tập nhiều thì cũng quen mà ước ra đường ngắm.'
+  }, {
+    h: 'Có áp phê thì canh xong rồi mới lấy',
+    p: 'Ba nấc chỉ dùng được khi cơ đi qua tâm bi cái. Dịch cơ sang bên lấy áp phê là mép cơ dịch theo, mốc sai hết. Canh xong với tâm bi rồi mới lấy áp phê, bù theo cách bạn đang quen. (Xem "Bù trừ độ lệch: xoay tay sau, xoay tay trước và chốt xoay".) Đánh tâm bi thì bi mục tiêu vẫn bị throw kéo nên đi non góc, nhất là lúc đánh nhẹ, vậy canh mỏng hơn mốc một chút. (Xem "Throw: ngắm đúng mà bi mục tiêu vẫn đi lệch".)'
+  }, {
+    h: 'Tự tìm ba nấc của mình trong 20 phút',
+    p: 'Bài thử này do app đặt. Để bi mục tiêu cách lỗ tít chừng hai chấm, bi cái cách nó khoảng 30 phân. Làm nấc hai trước: canh giữa cơ vào mép bi, đánh 5 cú lực vừa. Bi mục tiêu cứ lệch về một bên lỗ thì dời bi cái sang ngang một chút, vẫn canh y như cũ, tới khi 5 cú vào 4. Dán miếng giấy tròn nhỏ dưới bi cái để nhớ chỗ, rồi làm tiếp nấc một và nấc ba. Xong thì kéo bi cái lùi thẳng theo đường cơ, xa ra chừng một mét, canh lại cả ba. Nấc hai gần như khỏi chỉnh, còn hai nấc kia phải dời bi cái đi chỗ khác mới vào.'
+  }, {
+    h: 'Ai nên thử',
+    p: 'Bạn hay trượt cú cắt vừa vì cúi xuống không biết nhìn vào đâu thì nên thử: mép bi nhìn rõ, và cú nào cũng canh vào một chỗ ấy. Đang ngắm theo phần bi thì càng dễ quen, vì ba nấc này xấp xỉ năm phần tám, nửa bi và ba phần tám bi. Đang ngắm bằng mắt quen mà bi vẫn vào đều thì cứ giữ, lúc nào ngờ ngợ hãy lấy nấc hai ra soát. (Xem "Ngắm: có bốn cách, chọn một cách rồi theo tới cùng".)'
+  }, {
+    h: 'Nguồn',
+    p: 'Trang Dr. Dave Alciatore, mục shaft-edge, có lời Patrick Johnson, Bob Jewett và loạt ảnh thử từng góc https://drdavepoolinfo.com/faq/aiming/shaft-edge/ ; bài No Aim, No Game của Anthony Beeler https://www.spmbilliardsmedia.com/post/no-aim-no-game-~-by-anthony-beeler . Hai clip Van Boening nói về cách ngắm mà trang Dr. Dave dẫn: https://youtu.be/xljm_Aox66Y?t=2199 và https://www.youtube.com/watch?v=3SksjkfHVmg . Bài viết theo hai trang chữ ở trên, chưa đối chiếu với lời anh trong clip. Góc của ba nấc, của hai vạch một phần tư và phần nhìn gần nhìn xa là bài tự tính; cách canh từng bước và bài thử do app đặt.'
   }]
 }, {
   key: 'tec_preshot',
@@ -34137,6 +34173,128 @@ const chuDau = t => {
 };
 
 
+
+
+function HinhMepCo() {
+  const R = 20.57,
+    W = 4.57,
+    X = 46,
+    Y = 46,
+    CY = 142;
+  const o = (k, i) => {
+    const d = R + k * W,
+      c = X + d,
+      s = d / (2 * R),
+      h = Math.sqrt(1 - s * s),
+      my = Y + 2 * R * h,
+      mep = X + R;
+    return  React.createElement("g", {
+      key: k,
+      transform: `translate(${i * 112} 0)`
+    },  React.createElement("line", {
+      x1: X,
+      y1: Y,
+      x2: X - s * (R + 17),
+      y2: Y - h * (R + 17),
+      stroke: "#23282c",
+      strokeWidth: "1.6"
+    }),  React.createElement("path", {
+      d: "M0,-6 L3.4,1 L-3.4,1 Z",
+      fill: "#23282c",
+      transform: `translate(${X - s * (R + 19)} ${Y - h * (R + 19)}) rotate(${-Math.asin(s) * 180 / Math.PI})`
+    }),  React.createElement("circle", {
+      cx: c,
+      cy: my,
+      r: R,
+      fill: "rgba(255,255,255,.34)",
+      stroke: "#5d666c",
+      strokeWidth: ".8",
+      strokeDasharray: "2.6 2.2"
+    }),  React.createElement("circle", {
+      cx: X,
+      cy: Y,
+      r: R,
+      fill: "#e8c020",
+      stroke: "rgba(0,0,0,.45)",
+      strokeWidth: ".7"
+    }),  React.createElement("circle", {
+      cx: c,
+      cy: CY,
+      r: R,
+      fill: "#fbf7ea",
+      stroke: "rgba(0,0,0,.4)",
+      strokeWidth: ".7"
+    }),  React.createElement("rect", {
+      x: c - W,
+      y: CY + R + 1,
+      width: W * 2,
+      height: "3",
+      fill: "#2f6fb0"
+    }),  React.createElement("rect", {
+      x: c - W,
+      y: CY + R + 4,
+      width: W * 2,
+      height: "8",
+      fill: "#f6f3ea"
+    }),  React.createElement("rect", {
+      x: c - W,
+      y: CY + R + 12,
+      width: W * 2,
+      height: "38",
+      fill: "#caa05a"
+    }), [-1, 1].map(m =>  React.createElement("line", {
+      key: m,
+      x1: c + m * W,
+      y1: CY + R + 50,
+      x2: c + m * W,
+      y2: Y,
+      stroke: "#5d666c",
+      strokeWidth: ".7",
+      strokeDasharray: "2 2.4"
+    })),  React.createElement("line", {
+      x1: mep,
+      y1: CY + R + 50,
+      x2: mep,
+      y2: Y,
+      stroke: "#c62828",
+      strokeWidth: "1.6"
+    }),  React.createElement("circle", {
+      cx: mep,
+      cy: Y,
+      r: "2.6",
+      fill: "#c62828"
+    }),  React.createElement("text", {
+      x: "56",
+      y: "232",
+      textAnchor: "middle",
+      fontSize: "13",
+      fontWeight: "700",
+      fill: "#1a1d20"
+    }, 'Nấc ' + (k + 2)),  React.createElement("text", {
+      x: "56",
+      y: "248",
+      textAnchor: "middle",
+      fontSize: "12",
+      fill: "#1a1d20"
+    }, ['Mép phải cơ', 'Giữa cơ', 'Mép trái cơ'][k + 1]),  React.createElement("text", {
+      x: "56",
+      y: "264",
+      textAnchor: "middle",
+      fontSize: "12",
+      fill: "#1a1d20"
+    }, ['Khoảng 23°', '30°', 'Khoảng 38°'][k + 1]));
+  };
+  return  React.createElement("svg", {
+    className: "mtable",
+    viewBox: "0 0 336 274",
+    role: "img",
+    "aria-label": "Ba nấc canh mép cơ vào mép bi, nhìn từ trên xuống"
+  },  React.createElement("rect", {
+    width: "336",
+    height: "274",
+    fill: "#c6ccd0"
+  }), [-1, 0, 1].map(o));
+}
 const HINH_BAI = {
   'tac_makeeasy': [{
     muc: 1,
@@ -34768,6 +34926,12 @@ const HINH_BAI = {
       lines: [[58.43, 29.21, 88.96, 10.27]],
       arrows: [[22.53, 26.6, 56.04, 29.04]]
     }
+  }],
+  'tec_shaftedge': [{
+    muc: 0,
+    h: 'Ba nấc, lấy cú cắt sang trái làm mẫu',
+    cap: 'Nhìn từ trên xuống, cắt bi vàng sang trái. Vạch đỏ là chỗ cây cơ trùng mép phải bi vàng. Vòng nét đứt là chỗ bi cái đứng lúc hai bi chạm nhau.',
+    ve: HinhMepCo
   }]
 };
  
@@ -36141,7 +36305,7 @@ function TrangDoc({
   }), (HINH_BAI[a.key] || []).filter(x => mucCua(a, x) === i).map((x, j) =>  React.createElement("figure", {
     key: j,
     className: "khinh"
-  },  React.createElement(MiniTable, {
+  }, x.ve ?  React.createElement(x.ve, null) :  React.createElement(MiniTable, {
     dia: x.dia
   }),  React.createElement("figcaption", null, x.cap))))),  React.createElement("div", {
     ref: cuoi,
@@ -36316,7 +36480,7 @@ const TECH_SUBCATS = [{
   keys: ['tec_cloth', 'tec_rail', 'tec_equipment']
 }, {
   label: 'Ngắm, vào cú và tự sửa lỗi',
-  keys: ['tec_aiming', 'tec_preshot', 'tec_calibrate', 'tec_diagnose', 'tec_practice']
+  keys: ['tec_aiming', 'tec_shaftedge', 'tec_preshot', 'tec_calibrate', 'tec_diagnose', 'tec_practice']
 }];
 const TECH_INSUB = new Set(TECH_SUBCATS.flatMap(s => s.keys));
 
