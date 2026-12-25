@@ -12481,7 +12481,11 @@ const PRO_GAN = {
   pro_n_onethree: 'quabang nhin',
   pro_n_side2side: 'quabang apphe',
   pro_n_longroll: 'xa binh',
-  pro_n_therack: 'vung letro'
+  pro_n_therack: 'vung letro',
+  pro_l_betweenlines: 'vung',
+  pro_l_weekend15: 'nhin',
+  pro_l_appleton9: 'xa',
+  pro_l_boxcenter12: 'vung'
   
 };
 const nhanPro = d => (PRO_GAN[d.key] || '').split(' ').filter(Boolean);
@@ -18086,6 +18090,130 @@ const PRO_THEM4 = [
       x: 61.2,
       y: 30
     }]
+  }
+},
+
+{
+  key: 'pro_l_betweenlines',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 2,
+  name: 'Giữa hai hàng (Between the Lines)',
+  max: 12,
+  target: '≥8/12',
+  setup: 'Xếp mười hai bi mục tiêu thành hai hàng song song cách đều nhau theo chiều ngang bàn, hàng đầu sáu bi gần một đầu bàn, hàng sau sáu bi ở khoảng giữa bàn; mỗi hàng trải đều từ sát băng dài bên này sang sát băng dài bên kia. Đặt bi cái tự do ngay trong khoảng trống giữa hai hàng. Ăn đủ mười hai bi theo thứ tự, mỗi cú xong bi cái phải băng qua lại đúng khoảng trống ấy để tới bi kế tiếp, không được chạm bi nào ngoài bi đang ăn. Chọn độ khó bằng cách kéo hai hàng lại gần hoặc giãn xa nhau.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự trước khi chạm nhầm bi hoặc hỏng cú, trên 12',
+  why: 'Hai hàng bi ép bi cái phải đi đúng một hành lang hẹp, sai lực hoặc sai hướng một chút là chạm ngay bi hàng bên cạnh. Bài không đòi cú đánh khó, chỉ đòi đúng một việc: dừng bi cái ở đúng chỗ mình định dừng. Margaret Fefilova Styer cho tập từ mức hàng xa tới mức hàng sát nhau, đạt bảy trên mười cú mới lên mức khó hơn.',
+  who: 'Margaret Fefilova Styer, cơ thủ nữ người Mỹ.',
+  src: 'Video "Between the lines" Drill: Improve your cue ball control!, kênh Margaret Fefilova Styer, 1/9/2022, https://www.youtube.com/watch?v=LkRpkBInIDI. Luật lấy nguyên văn mô tả video. Số bi mỗi hàng và khoảng cách hai hàng dựng lại theo đúng ý ảnh trong video, chưa đối chiếu ảnh pixel chính xác. Mục tiêu do app đặt.',
+  fixes: ['Mất vị trí bi cái', 'Bi cái đi quá đường', 'Nóng vội'],
+  dia: {
+    balls: [NB(1, 18, 12.1), NB(2, 18, 19.3), NB(3, 18, 26.4), NB(4, 18, 33.6), NB(5, 18, 40.7), NB(6, 18, 47.9), CB(33, 30), NB(7, 48, 12.1), NB(8, 48, 19.3), NB(9, 48, 26.4), NB(10, 48, 33.6), NB(11, 48, 40.7), NB(12, 48, 47.9)]
+  }
+},
+
+{
+  key: 'pro_l_weekend15',
+  cat: 'pro',
+  nhom: 'don',
+  muc: 2,
+  name: 'Thử thách cuối tuần, mười lăm bi theo thứ tự (Weekend Challenge)',
+  max: 15,
+  target: '≥10/15',
+  setup: 'Đặt bi cái tự do, xếp đủ mười lăm bi theo đúng sơ đồ: bi 1, 13, 8 nằm ngang gần một đầu bàn ở ba mốc một phần tư, một phần hai, ba phần tư bề ngang; lùi vào giữa bàn một chút là cặp bi 2 và 7 nằm sát hai băng dài đối xứng nhau; tới cặp bi 9 và 12 cũng sát hai băng dài; bi 15 đứng một mình giữa bàn, đúng hàng lỗ 10; tới cặp bi 10 và 11 sát hai băng dài; cặp bi 3 và 6 sát hai băng dài; và bi 4, 14, 5 nằm ngang gần đầu bàn còn lại, cũng ở ba mốc một phần tư, một phần hai, ba phần tư. Ăn đủ mười lăm bi từ 1 tới 15, không được chạm bi nào ngoài bi đang ăn.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự trước khi chạm nhầm bi hoặc hỏng cú, trên 15',
+  why: 'Bàn trải kín mười lăm bi nên gần như cú nào cũng có bi cản đường, phải tính trước vài cú, không chỉ lo mỗi cú trước mắt. Thua thì đừng nản, cứ tính xem chạy được bao nhiêu bi rồi hôm sau quay lại phá kỷ lục của chính mình.',
+  who: 'Margaret Fefilova Styer, cơ thủ nữ người Mỹ, lấy cảm hứng từ bài tập của kênh Poolbilliards.co.',
+  src: 'Video Your weekend pool challenge! Rules in description!, kênh Margaret Fefilova Styer, 3/2/2023, https://www.youtube.com/watch?v=A4GA4DiBAgw. Luật lấy nguyên văn mô tả video, thế mười lăm bi đo từ sơ đồ trong ảnh thumbnail (dựng bằng app Cue Lab). Mục tiêu do app đặt.',
+  fixes: ['Mất vị trí bi cái', 'Không tính đường ra bi', 'Nóng vội'],
+  dia: {
+    balls: [NB(1, 14, 20), NB(13, 14, 30), NB(8, 14, 40), CB(19, 30), NB(2, 22, 12.1), NB(7, 22, 47.9), NB(9, 40, 12.1), NB(12, 40, 47.9), NB(15, 50, 30), NB(10, 60, 12.1), NB(11, 60, 47.9), NB(3, 78, 12.1), NB(6, 78, 47.9), NB(4, 86, 20), NB(14, 86, 30), NB(5, 86, 40)]
+  }
+},
+
+{
+  key: 'pro_l_appleton9',
+  cat: 'pro',
+  nhom: 'an',
+  muc: 2,
+  name: 'Chín bi chỉ ăn lỗ tít (Appleton Corner Pockets)',
+  max: 9,
+  target: '≥6/9',
+  setup: 'Đặt bi cái tự do gần bi 1. Xếp chín bi theo một đường chéo gấp khúc: bi 1, 3, 5, 7 nằm chéo dần từ gần một đầu bàn xuống khoảng giữa bàn ở nửa bên trái; bi 9 đứng giữa bàn; bi 8 cũng ở khoảng giữa bàn nhưng lệch sang nửa bên phải; rồi bi 6, 4, 2 nằm chéo tiếp xuống góc đầu bàn còn lại ở nửa bên phải. Ăn từ bi 1 tới bi 9 theo đúng thứ tự, mỗi bi chỉ được đánh vào một trong bốn lỗ tít, không được dùng lỗ 10 hai bên; bi cái không được chạm bi nào ngoài bi đang ăn.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự và đúng lỗ tít trước khi hỏng cú hoặc chạm nhầm bi, trên 9',
+  why: 'Cấm lỗ 10 hai bên nên nhiều bi phải bắn chéo xa hơn mức quen tay, buộc tính kỹ góc cắt, không còn chọn lỗ gần cho an toàn. Đường chéo gấp khúc của chín bi cũng bắt bi cái đổi hướng liên tục, không đi theo một quán tính duy nhất.',
+  who: 'Margaret Fefilova Styer, cơ thủ nữ người Mỹ, lấy cảm hứng từ Darren Appleton, cơ thủ người Anh từng vô địch thế giới 9-bi.',
+  src: 'Video Great position drill inspired by @dynamiteappleton!, kênh Margaret Fefilova Styer, 28/4/2026, https://www.youtube.com/watch?v=Np8bsVvL8YA. Luật lấy nguyên văn mô tả video, thế chín bi đo từ sơ đồ trong ảnh thumbnail. Mục tiêu do app đặt.',
+  fixes: ['Sai góc cắt', 'Mất vị trí bi cái', 'Bắn lỗ xa kém'],
+  dia: {
+    balls: [NB(1, 17, 14), NB(3, 22, 19.5), NB(5, 27.5, 24.5), NB(7, 32, 29.5), CB(52, 14.5), NB(9, 52, 30), NB(8, 72.5, 29.5), NB(6, 78, 34.5), NB(4, 83, 39.5), NB(2, 87.9, 44.5)]
+  }
+},
+
+{
+  key: 'pro_l_boxcenter12',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 2,
+  name: 'Mười hai bi về ô giữa bàn (Savannah Easton)',
+  max: 12,
+  target: '≥8/12',
+  setup: 'Tưởng tượng một ô vuông nhỏ giữa bàn, cạnh chừng một chấm. Xếp mười hai bi mục tiêu, mỗi góc bàn ba bi, rải gần góc nhưng không chạm nhau. Đặt bi cái tự do, bắt đầu trong ô vuông giữa bàn. Ăn mười hai bi theo thứ tự tuỳ chọn, không bắt buộc thứ tự số; sau mỗi cú phải cố đưa bi cái dừng lại trong hoặc sát ô vuông ấy rồi mới bắn cú kế tiếp.',
+  scoring: 'Mỗi bi vào lỗ mà bi cái dừng trong hoặc sát ô vuông giữa bàn được 1 điểm, trên 12',
+  why: 'Bi nằm bốn góc buộc mỗi cú kéo bi cái từ rất xa ngược về đúng giữa bàn, luyện đúng lực để bi cái không đi lố cũng không đứng hụt. Thứ tự tự chọn nên luôn có hơn một đường, cốt để tự đánh giá bản thân có kiểm soát lực tốt tới đâu, không phải để chạy hết bàn thật nhanh.',
+  who: 'Savannah Easton, cơ thủ nữ người Mỹ.',
+  src: 'Video Practice Drills with Savannah Easton (Episode 2) - Simple Cue Ball Control Drill, 25/1/2023, https://www.youtube.com/watch?v=bgUs1XWJ_vM. Luật lấy nguyên văn mô tả video. Vị trí mười hai bi quanh bốn góc và bi cái tại ô giữa bàn do app dựng lại theo đúng ý luật, chưa đối chiếu ảnh pixel chính xác. Mục tiêu do app đặt.',
+  fixes: ['Mất vị trí bi cái', 'Lực quá mạnh', 'Bi cái đi quá đường'],
+  dia: {
+    balls: [{
+      x: 14,
+      y: 14,
+      c: R
+    }, {
+      x: 20,
+      y: 13,
+      c: R
+    }, {
+      x: 14,
+      y: 20,
+      c: R
+    }, {
+      x: 86,
+      y: 14,
+      c: R
+    }, {
+      x: 80,
+      y: 13,
+      c: R
+    }, {
+      x: 86,
+      y: 20,
+      c: R
+    }, {
+      x: 14,
+      y: 46,
+      c: R
+    }, {
+      x: 20,
+      y: 47,
+      c: R
+    }, {
+      x: 14,
+      y: 40,
+      c: R
+    }, {
+      x: 86,
+      y: 46,
+      c: R
+    }, {
+      x: 80,
+      y: 47,
+      c: R
+    }, {
+      x: 86,
+      y: 40,
+      c: R
+    }, CB(50, 30)]
   }
 }];
 PRO_DRILLS.push(...PRO_THEM4);
