@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-kyUTrN9tte0OqFpiPITxQEE4L1lPuDGCIE3d1TvUILY=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r1c+KTKg5ZogUKSAZZwazAlKqLTbGcDNh43kjZgbIc8=' 'sha256-9LlijwPhvRm2iTbyyNsqaaiynP37j1VdG9IdoHoZbJg=' 'sha256-BeyEdoUBmLggZOP7FUt++myGGUNvogElUoqUX8/sKTg=' 'sha256-q0PiADH0R67dJs5qMxbEnpufH0lsaql9F6aqkf8zoz8=' 'sha256-d6C9gBzSiC8PUwnxg/95qDJ4SpNoZec2rTlWIbYcSUQ=' 'sha256-aD1a/hmeGSXomNUAQQxLzo3+YBfcgIxzjLNPcrKJGac=' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://ltmlueqkajqmduoqghdf.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1b16" />
 <meta name="robots" content="noindex" />
@@ -988,6 +988,30 @@ button.cddong:active{background:color-mix(in srgb,var(--text) 6%,transparent)}
 .modau{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--soft);font-size:var(--f4)}
 .modau p{margin:0}
 .modau .ncspin{border-color:var(--line);border-top-color:var(--gold)}
+ 
+.cuavao{position:relative;width:100%;min-height:100vh;min-height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:24px;
+  padding:calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
+.cuavao::before{content:"";position:absolute;left:50%;top:0;width:100vw;height:340px;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(56% 100% at 50% 0,color-mix(in srgb,var(--gold) 26%,transparent),transparent 74%)}
+.cuavao>*{position:relative}
+.cuadau{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cuadau svg{width:112px;height:120px;margin-bottom:16px}
+.cuadau h1{margin:0;font-size:var(--f8);line-height:1.1;font-weight:700;letter-spacing:-.03em;color:var(--text)}
+.cuadau p{margin:8px 0 0;font-family:var(--font-quote);font-style:italic;font-size:var(--f6);line-height:1.4;color:var(--soft)}
+.cuavao form{margin:0}
+.cuavao .field input{width:100%;min-width:0;min-height:52px;padding:12px 16px;font-size:var(--f6)}
+.cuavao .field input[aria-invalid=true]{border-color:var(--danger)}
+.cuamk{position:relative}
+.cuamk input{padding-right:56px!important}
+.cuamk button{position:absolute;right:4px;top:50%;width:44px;height:44px;margin-top:-22px;border:none;background:none;color:var(--muted);border-radius:var(--b2);
+  display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cuabao{display:flex;gap:8px;align-items:flex-start;margin:0 0 16px;font-size:var(--f4);line-height:1.5;color:var(--danger)}
+.cuabao[hidden],.cuagiu[hidden]{display:none}
+.cuabao svg{flex:none;margin-top:1px}
+.cuavao .ncspin{border-color:color-mix(in srgb,var(--on-gold) 35%,transparent);border-top-color:var(--on-gold)}
+.cuagiu{padding:16px;border-radius:var(--b3);background:color-mix(in srgb,var(--warn) 13%,transparent)}
+.cuagiu p{display:flex;gap:8px;margin:0 0 12px;font-size:var(--f3);line-height:1.5;color:var(--text)}
+.cuagiu p svg{flex:none;margin-top:1px;color:var(--warn)}
 
  
 .btn,.chip,.card,.musicCard,.iconbtn,.rbtn,.stat,.mcard,.resetBtn{
@@ -1440,6 +1464,99 @@ h3+.dongsua{border-top:none}
 <script src="./lib/react-dom-18.2.0.min.js"></script>
 <script src="./lib/supabase-2.45.4.min.js"></script>
 <script>if(!window.React||!window.ReactDOM) window.__thieuThuVien();</script>
+<script>
+
+
+
+
+try{ (function(){ var q=new URLSearchParams(location.search), b=q.get('bientap');
+  if(b==='1'||b==='0') localStorage.setItem('nc._bienTap',b);
+  else if(localStorage.getItem('nc._bienTap')==null) localStorage.setItem('nc._bienTap',Object.keys(localStorage).some(function(k){ return k.indexOf('nc.')===0; })?'1':'0');
+  if(b!=null){ q.delete('bientap'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash); } })(); }catch(e){}
+window.CuaVao=(function(){
+  var SB_URL='https://ltmlueqkajqmduoqghdf.supabase.co', SB_KEY='sb_publishable_74Lm6cc0CkoOOzy3A4IRrQ_BX0jHQcg';
+  var DUOI='@cuezen.pages.dev';   
+  var KHOA_PHIEN='sb-'+new URL(SB_URL).hostname.split('.')[0]+'-auth-token';
+  
+  var KHONG_PHAI_DU_LIEU=['nc.theme','nc.themeMay','nc.fontsize','nc.taborder','nc.segorder','nc.breath','nc.rungTho','nc.bpm','nc.metroSound','nc.shotTotal','nc.shotPhases','nc.nhipCu','nc.nghe','nc.cochudoc','nc.daGiai','nc.weekplan'];
+  
+  
+  function goi(u,o){ return fetch(u,o).then(function(r){
+    if(!r.ok && /grant_type=refresh_token/.test(String((u&&u.url)||u)) && (r.status>=500||r.status===429||r.status===408||!/json/i.test(r.headers.get('content-type')||''))) throw new TypeError('Failed to fetch');
+    return r; }); }
+  var sbc=null;
+  
+  try{ if(window.supabase&&window.supabase.createClient) sbc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false},global:{fetch:goi}}); }catch(e){}
+  
+  function nguoi(){ try{ var p=JSON.parse(localStorage.getItem(KHOA_PHIEN)||'null'); return p&&p.refresh_token&&p.user&&p.user.id? p.user : null; }catch(e){ return null; } }
+  function ten(email){ email=String(email||''); return email.slice(-DUOI.length).toLowerCase()===DUOI? email.slice(0,-DUOI.length) : email; }
+  function taiKhoan(go){ var s=String(go||'').normalize('NFC').trim(); if(s.indexOf('@')>=0) return s; s=s.toLowerCase(); return /^[a-z0-9._-]{3,}$/.test(s)? s+DUOI : null; }
+  
+  function chuLoi(err,viec){ var m=(err&&err.message)||'';
+    if(navigator.onLine===false || /failed to fetch|networkerror|load failed|network request|timed? ?out/i.test(m)) return 'Không nối được máy chủ. Kiểm tra mạng rồi thử lại.';
+    if(/rate limit|too many|for security purposes/i.test(m)) return 'Bạn thử quá nhiều lần. Chờ vài phút rồi thử lại.';
+    if(/different from the old/i.test(m)) return 'Mật khẩu mới phải khác mật khẩu đang dùng.';
+    if(/validate email|email.*invalid|invalid.*email/i.test(m)) return 'Email chưa đúng, kiểm tra lại rồi thử.';
+    if(/session.*(missing|expired)|jwt expired/i.test(m)) return 'Phiên đăng nhập đã hết hạn. Đăng xuất rồi đăng nhập lại.';
+    var ma=err&&(err.code||err.status); return viec+'. Thử lại sau ít phút'+(ma?' (mã '+ma+')':'')+'.'; }
+  function khoaMay(){ var d=[]; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k.indexOf('nc.')===0&&k.indexOf('nc._')!==0) d.push(k); } }catch(e){} return d.sort(); }
+  function coDuLieu(){ return khoaMay().some(function(k){ if(KHONG_PHAI_DU_LIEU.indexOf(k)>=0) return false;
+    try{ var v=JSON.parse(localStorage.getItem(k)); return !!v && (Array.isArray(v)? v.length : Object.keys(v).length)>0; }catch(e){ return true; } }); }
+  function xuatFile(){ var d={}; khoaMay().forEach(function(k){ d[k]=localStorage.getItem(k); });
+    var t=new Date(), n=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+    var url=URL.createObjectURL(new Blob([JSON.stringify({app:'nhipco',version:1,exportedAt:n,data:d},null,2)],{type:'application/json'}));
+    var a=document.createElement('a'); a.href=url; a.download='nhipco-backup-'+n+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },1500); }
+
+  function hinh(d,c){ return '<svg viewBox="0 0 24 24" width="'+(c||20)+'" height="'+(c||20)+'" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; }
+  var H={ mat:'<path d="M2.4 12S6 5.4 12 5.4 21.6 12 21.6 12 18 18.6 12 18.6 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="3"/>', nham:'<path d="M3.6 3.6l16.8 16.8M10.2 5.6A9.4 9.4 0 0 1 12 5.4c6 0 9.6 6.6 9.6 6.6a16.6 16.6 0 0 1-2.8 3.6M6.4 7.2C3.9 8.9 2.4 12 2.4 12s3.6 6.6 9.6 6.6a9 9 0 0 0 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>', canh:'<path d="M10.4 4.4 2.8 17.6a1.8 1.8 0 0 0 1.6 2.7h15.2a1.8 1.8 0 0 0 1.6-2.7L13.6 4.4a1.8 1.8 0 0 0-3.2 0z"/><path d="M12 9.6v4M12 16.8h0"/>', tai:'<path d="M12 4v11M7.4 10.6 12 15.2l4.6-4.6M4.6 19.6h14.8"/>' };
+  var BI='<svg viewBox="0 0 112 120" aria-hidden="true"><defs><radialGradient id="cvT" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#fffdf6"/><stop offset=".5" stop-color="#f1ead6"/><stop offset="1" stop-color="#c2b591"/></radialGradient>'
+    +'<linearGradient id="cvV" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f0cf7f"/><stop offset=".5" stop-color="#d9b45f"/><stop offset="1" stop-color="#a98535"/></linearGradient>'
+    +'<radialGradient id="cvB"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
+    +'<radialGradient id="cvS"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><clipPath id="cvC"><circle cx="56" cy="56" r="48"/></clipPath></defs>'
+    +'<ellipse cx="56" cy="107" rx="48" ry="11" fill="url(#cvB)"/><circle cx="56" cy="56" r="48" fill="url(#cvT)"/><path d="M0 31Q56 24.300 112 31V81Q56 87.700 0 81Z" fill="url(#cvV)" clip-path="url(#cvC)"/>'
+    +'<circle cx="56" cy="56" r="20.200" fill="#fbf7ea"/><text x="56" y="56" dy=".355em" text-anchor="middle" font-family="\'Be Vietnam Pro\',Arial,sans-serif" font-weight="700" font-size="29.800" fill="#12261e">9</text>'
+    +'<ellipse cx="38.700" cy="29" rx="14.400" ry="8.200" transform="rotate(-28 38.700 29)" fill="url(#cvS)"/></svg>';
+  var KHUNG='<main class="cuavao"><header class="cuadau">'+BI+'<h1>CueZen</h1><p>Vào bàn, thở đều, từng cú một.</p></header>'
+    +'<form novalidate><div class="field"><label for="cvTen">Tên đăng nhập hoặc email</label>'
+    +'<input id="cvTen" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></div>'
+    +'<div class="field"><label for="cvMk">Mật khẩu</label><div class="cuamk"><input id="cvMk" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">'
+    +'<button type="button" id="cvMat" aria-label="Hiện mật khẩu">'+hinh(H.mat)+'</button></div></div>'
+    +'<div class="cuabao" id="cvBao" role="alert" hidden>'+hinh(H.canh,18)+'<span></span></div>'
+    +'<button type="submit" class="btn acc wide" id="cvNut">Đăng nhập</button></form>'
+    +'<section class="cuagiu" id="cvGiu" hidden><p>'+hinh(H.canh,18)+'<span></span></p><button type="button" class="btn ghost wide" id="cvXuat">'+hinh(H.tai,18)+'Xuất file sao lưu</button></section></main>';
+  var veApp=null, daMo=false;
+  function mo(){ if(daMo) return; daMo=true; veApp(); }
+  function veCua(){
+    var goc=document.getElementById('root'); goc.innerHTML=KHUNG;
+    var g=function(i){ return document.getElementById(i); }, oTen=g('cvTen'), oMk=g('cvMk'), nut=g('cvNut'), bao=g('cvBao'), dang=false;
+    var noi=function(chu,o){ bao.hidden=!chu; bao.lastChild.textContent=chu||''; [oTen,oMk].forEach(function(x){ if(chu&&(o===x||o===1)) x.setAttribute('aria-invalid','true'); else x.removeAttribute('aria-invalid'); }); if(o&&o!==1) o.focus(); };
+    if(coDuLieu()){ var luu=localStorage.getItem('nc._chu')&&localStorage.getItem('nc._syncAt')&&!localStorage.getItem('nc._ban');
+      g('cvGiu').querySelector('span').textContent=luu? 'Máy này đang giữ dữ liệu của lần đăng nhập trước, đã lưu lên mây. Đăng nhập lại là dùng tiếp.'
+        : 'Máy này đang có dữ liệu chưa lưu lên mây. Đăng nhập là app lưu tiếp, không mất gì.';
+      g('cvGiu').hidden=false; g('cvXuat').onclick=xuatFile; }
+    g('cvMat').onclick=function(){ var hien=oMk.type==='password'; oMk.type=hien?'text':'password'; this.setAttribute('aria-label',hien?'Ẩn mật khẩu':'Hiện mật khẩu'); this.innerHTML=hinh(hien?H.nham:H.mat); };
+    var MAT_MANG='Máy đang không có mạng. Đăng nhập cần có mạng.';
+    var mang=function(){ if(dang) return; if(navigator.onLine===false) noi(MAT_MANG); else if(bao.lastChild.textContent===MAT_MANG) noi(''); };
+    window.addEventListener('online',mang); window.addEventListener('offline',mang); mang();
+    if(!sbc) noi('Chưa nối được máy chủ đăng nhập. Đóng app rồi mở lại.');
+    var ban=function(b){ dang=b; nut.disabled=b; oTen.readOnly=oMk.readOnly=b; nut.innerHTML=b?'<span class="ncspin"></span>Đang đăng nhập…':'Đăng nhập'; };
+    goc.querySelector('form').onsubmit=function(e){ e.preventDefault(); if(dang||!sbc) return;
+      if(!oTen.value.trim()) return noi('Nhập tên đăng nhập hoặc email.',oTen);
+      var tk=taiKhoan(oTen.value); if(!tk) return noi('Tên đăng nhập chỉ có chữ không dấu, số và các dấu . _ -, từ 3 ký tự trở lên.',oTen);
+      if(!oMk.value) return noi('Nhập mật khẩu.',oMk);
+      noi(''); ban(true);
+      
+      var cu=localStorage.getItem('nc._moiVao'); localStorage.setItem('nc._moiVao','1');
+      var hong=function(err){ if(cu==null) localStorage.removeItem('nc._moiVao'); ban(false);
+        if(/invalid login credentials/i.test((err&&err.message)||'')) noi('Tên đăng nhập hoặc mật khẩu chưa đúng.',1); else noi(chuLoi(err,'Chưa đăng nhập được')); };
+      sbc.auth.signInWithPassword({email:tk,password:oMk.value}).then(function(r){ if(r.error) hong(r.error); else mo(); },hong); };
+    
+    window.addEventListener('storage',function(e){ if(e.key===KHOA_PHIEN&&nguoi()&&!daMo) location.reload(); });
+  }
+  return { sbc:sbc, KHOA_PHIEN:KHOA_PHIEN, nguoi:nguoi, ten:ten, chuLoi:chuLoi, coDuLieu:coDuLieu,
+    vao:function(ve){ veApp=ve; if(nguoi()) mo(); else veCua(); } };
+})();
+</script>
 
 <script type="text/js-worker" id="dieubi-engine">
  
@@ -1794,16 +1911,6 @@ function usePersist(key, def) {
 }
 
 
-
-try {
-  const q = new URLSearchParams(location.search),
-    b = q.get('bientap');
-  if (b === '1' || b === '0') localStorage.setItem('nc._bienTap', b);else if (localStorage.getItem('nc._bienTap') == null) localStorage.setItem('nc._bienTap', Object.keys(localStorage).some(k => k.indexOf('nc.') === 0) ? '1' : '0');
-  if (b != null) {
-    q.delete('bientap');
-    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
-  }
-} catch (e) {}
 const bienTap = () => {
   try {
     return localStorage.getItem('nc._bienTap') === '1';
@@ -1813,20 +1920,11 @@ const bienTap = () => {
 };
 
  
-const SB_URL = 'https://ltmlueqkajqmduoqghdf.supabase.co';
-const SB_KEY = 'sb_publishable_74Lm6cc0CkoOOzy3A4IRrQ_BX0jHQcg';
 
-let sbc = null;
-try {
-  if (window.supabase && window.supabase.createClient) sbc = window.supabase.createClient(SB_URL, SB_KEY, {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: false
-    }
-  });
-} catch (e) {}
-const SB_OK = !!sbc;
+const sbc = CuaVao.sbc,
+  SB_OK = !!sbc,
+  tenTk = CuaVao.ten,
+  chuLoi = CuaVao.chuLoi;
 let cloudUser = null,
   cloudStatus = 'off';
 const cloudSubs = [];
@@ -1916,11 +2014,12 @@ const xoaMay = () => [...PREF_KEYS, ...DATA_KEYS, ...KHOA_RIENG].forEach(k => {
 window.addEventListener('storage', e => {
   if (e.key === 'nc._chu' && e.oldValue && e.oldValue !== e.newValue) taiLai();
 });
+let daSo = false; 
 const schedulePush = () => {
   if (!sbc || !dungChu()) return;
   setStatus('syncing');
   clearTimeout(pushT);
-  pushT = setTimeout(cloudPush, 1500);
+  pushT = setTimeout(() => daSo ? cloudPush() : cloudSoKhop(), 1500);
 };
 const chuCua = v => v == null ? '' : typeof v === 'string' ? v : JSON.stringify(v);
 const cungLuc = (a, b) => {
@@ -1964,7 +2063,17 @@ async function cloudBanSao(loai, data) {
   });
   if (error) throw error;
 }
-const cloudGiu = data => cloudBanSao('giu-' + new Date().toTimeString().slice(0, 8).replace(/:/g, ''), data);
+let giuCu = ''; 
+const cloudGiu = data => {
+  let t = Date.now(),
+    ten;
+  do {
+    ten = 'giu-' + new Date(t).toTimeString().slice(0, 8).replace(/:/g, '');
+    t += 1000;
+  } while (ten === giuCu);
+  giuCu = ten;
+  return cloudBanSao(ten, data);
+};
 
 async function giuTruoc(viec) {
   if (!sbc || !cloudUser || !cloudHasLocal()) return true;
@@ -1980,12 +2089,28 @@ async function giuTruoc(viec) {
     });
   }
 }
-async function cloudPush() {
+
+
+async function cloudPush(ep, mocCu) {
   if (!sbc || !dungChu()) return false;
   const lan = banLan;
   try {
-    const at = new Date().toISOString();
-    const snap = cloudSnap();
+    if (!ep) {
+      const moc = mocCu === undefined ? localStorage.getItem('nc._syncAt') : mocCu;
+      const r = await sbc.from('nhipco_state').select('updated_at').eq('user_id', cloudUser.id).maybeSingle();
+      if (r.error) throw r.error;
+      if (r.data && !cungLuc(moc, r.data.updated_at)) {
+        const row = await cloudRow();
+        if (row === undefined) throw new Error('mất mạng');
+        if (!mayTrong(row) && !giongNhau(row.data)) {
+          if (mocCu === undefined) return await cloudSoKhop(), false;
+          await cloudGiu(row.data);
+        }
+      }
+    }
+    if (!dungChu() || dangTai) return false;
+    const at = new Date().toISOString(),
+      snap = cloudSnap();
     const {
       error
     } = await sbc.from('nhipco_state').upsert({
@@ -2012,9 +2137,16 @@ async function cloudPush() {
   }
 }
 
+
 async function cloudRow() {
   if (!sbc || !cloudUser) return null;
   try {
+    const {
+      data: {
+        session
+      }
+    } = await sbc.auth.getSession();
+    if (!session || !cloudUser || session.user.id !== cloudUser.id) return undefined;
     const {
       data,
       error
@@ -2053,13 +2185,15 @@ async function cloudChon(row, ra) {
     });
     return false;
   }
-  if (!layMay) return (await cloudPush()) ? 'day' : false;
+  if (!layMay) return (await cloudPush(1)) ? 'day' : false;
   if (!ra) cloudLayVe(row);
   return 'lay';
 }
 
+let dangRa = false;
 async function raPhien() {
   let loi = 1;
+  dangRa = true;
   try {
     loi = (await Promise.race([sbc.auth.signOut({
       scope: 'local'
@@ -2067,12 +2201,12 @@ async function raPhien() {
       error: 1
     }), 6000))])).error;
   } catch (e) {}
-  if (loi) localStorage.removeItem('sb-' + new URL(SB_URL).hostname.split('.')[0] + '-auth-token');
-  return !!loi;
+  if (loi) localStorage.removeItem(CuaVao.KHOA_PHIEN);
 }
 const raGiuMay = async () => {
-  if (await raPhien()) taiLai();
-};
+  await raPhien();
+  taiLai();
+}; 
 
 
 async function cloudNhanChu(row) {
@@ -2094,7 +2228,7 @@ async function cloudNhanChu(row) {
     if (moc && (!localStorage.getItem('nc._moiVao') || row && cungLuc(moc, row.updated_at))) return nhan();
     if (await hoiY({
       t: 'Đưa dữ liệu trên máy này vào tài khoản?',
-      s: 'Tài khoản: ' + cloudUser.email + '.\nMáy này đang có ' + tomChu(tomTat(cloudSnap())) + '.\n\nDữ liệu của người khác, hoặc gõ nhầm email, thì chọn Đăng xuất. Máy vẫn giữ nguyên.',
+      s: 'Tài khoản: ' + tenTk(cloudUser.email) + '.\nMáy này đang có ' + tomChu(tomTat(cloudSnap())) + '.\n\nDữ liệu của người khác, hoặc vào nhầm tài khoản, thì chọn Đăng xuất. Máy vẫn giữ nguyên.',
       ok: 'Đưa vào',
       huy: 'Đăng xuất',
       khoa: 1
@@ -2109,7 +2243,7 @@ async function cloudNhanChu(row) {
   if (localStorage.getItem('nc._ban') || !moc) {
     await hoiY({
       t: 'Máy này còn dữ liệu của tài khoản khác',
-      s: 'Phần đó chưa lưu hết lên mây nên app giữ nguyên, tài khoản ' + cloudUser.email + ' chưa dùng ở máy này được.\n\nChủ cũ đăng nhập lại là app lưu nốt. Muốn bỏ hẳn thì dùng Xoá toàn bộ dữ liệu ở cuối Cài đặt.',
+      s: 'Phần đó chưa lưu hết lên mây nên app giữ nguyên, tài khoản ' + tenTk(cloudUser.email) + ' chưa dùng ở máy này được.\n\nChủ cũ đăng nhập lại là app lưu nốt. Muốn bỏ hẳn thì bấm Xuất file sao lưu ở màn đăng nhập trước, rồi xoá dữ liệu của trang này trong cài đặt trình duyệt.',
       ok: 'Đã hiểu',
       huy: null,
       khoa: 1
@@ -2119,7 +2253,7 @@ async function cloudNhanChu(row) {
   }
   if (!(await hoiY({
     t: 'Máy này đang có dữ liệu của tài khoản khác',
-    s: 'Dữ liệu đó đã lưu đủ trên mây của chủ cũ. Tiếp tục thì app gỡ nó khỏi máy này, không đưa vào tài khoản ' + cloudUser.email + '.',
+    s: 'Dữ liệu đó đã lưu đủ trên mây của chủ cũ. Tiếp tục thì app gỡ nó khỏi máy này, không đưa vào tài khoản ' + tenTk(cloudUser.email) + '.',
     ok: 'Gỡ và tiếp tục',
     huy: 'Đăng xuất',
     xau: 1,
@@ -2138,13 +2272,21 @@ async function cloudNhanChu(row) {
   return false;
 }
 let dangSo = false;
+let choDay = false; 
 async function cloudSoKhop() {
-  if (dangSo) return;
+  if (dangSo) {
+    choDay = true;
+    return;
+  }
   dangSo = true;
   try {
     await soKhop();
   } finally {
     dangSo = false;
+    if (choDay) {
+      choDay = false;
+      if (daSo && localStorage.getItem('nc._ban')) schedulePush();
+    }
   }
 }
 async function soKhop() {
@@ -2155,9 +2297,10 @@ async function soKhop() {
     return;
   }
   if (!(await cloudNhanChu(row))) return;
+  daSo = true;
   const mayCo = cloudHasLocal();
   if (mayTrong(row)) {
-    if (mayCo) await cloudPush();else setStatus('synced');
+    if (mayCo) await cloudPush(1);else setStatus('synced');
     return;
   }
   const moc = localStorage.getItem('nc._syncAt'),
@@ -2165,13 +2308,11 @@ async function soKhop() {
     khac = !giongNhau(row.data);
   
   if (moc && cungLuc(moc, row.updated_at)) {
-    if ((ban || khac) && mayCo) await cloudPush();else setStatus('synced');
+    if ((ban || khac) && mayCo) await cloudPush(1);else setStatus('synced');
     return;
   }
   if (mayCo && (ban || !moc) && khac) await cloudChon(row);else cloudLayVe(row);
 }
-const cloudPullOnMount = cloudSoKhop,
-  cloudFreshLogin = cloudSoKhop;
 async function cloudPullManual() {
   if (!dungChu()) return cloudSoKhop();
   setStatus('syncing');
@@ -2207,12 +2348,13 @@ async function cloudQuayLai(b) {
   } = await sbc.from('nhipco_ban_sao').select('data').eq('user_id', cloudUser.id).eq('ngay', b.ngay).eq('loai', b.loai).maybeSingle();
   if (error || !data || !data.data || !Object.keys(data.data).length) throw error || new Error('trống');
   await cloudGiu(cloudSnap());
+  const moc = localStorage.getItem('nc._syncAt');
   DATA_KEYS.forEach(k => {
     if (!(k in data.data)) localStorage.removeItem(k);
   });
   cloudApply(data.data);
   danhDauBan();
-  await cloudPush();
+  await cloudPush(0, moc);
   taiLai();
 }
 async function cloudSignIn(email, pass) {
@@ -2220,17 +2362,6 @@ async function cloudSignIn(email, pass) {
     data,
     error
   } = await sbc.auth.signInWithPassword({
-    email,
-    password: pass
-  });
-  if (error) throw error;
-  return data;
-}
-async function cloudSignUp(email, pass) {
-  const {
-    data,
-    error
-  } = await sbc.auth.signUp({
     email,
     password: pass
   });
@@ -2248,49 +2379,40 @@ async function cloudChangePassword(newPass) {
   return data;
 }
 
-const chuLoi = (err, viec) => {
-  const m = err && err.message || '';
-  if (navigator.onLine === false || /failed to fetch|networkerror|load failed|network request|timed? ?out/i.test(m)) return 'Không nối được máy chủ. Kiểm tra mạng rồi thử lại.';
-  if (/rate limit|too many|for security purposes/i.test(m)) return 'Bạn thử quá nhiều lần. Chờ vài phút rồi thử lại.';
-  if (/different from the old/i.test(m)) return 'Mật khẩu mới phải khác mật khẩu đang dùng.';
-  if (/validate email|email.*invalid|invalid.*email/i.test(m)) return 'Email chưa đúng, kiểm tra lại rồi thử.';
-  if (/session.*(missing|expired)|jwt expired/i.test(m)) return 'Phiên đăng nhập đã hết hạn. Đăng xuất rồi đăng nhập lại.';
-  const ma = err && (err.code || err.status);
-  return viec + '. Thử lại sau ít phút' + (ma ? ' (mã ' + ma + ')' : '') + '.';
-};
 
 async function luuHet() {
   const lan = banLan,
+    yen = () => lan === banLan || null,
     row = await cloudRow();
   if (row === undefined || !dungChu()) return false;
   const cat = async () => {
     try {
       await cloudGiu(cloudSnap());
-      return lan === banLan;
+      return yen();
     } catch (e) {
       return false;
     }
   }; 
   if (!mayTrong(row)) {
-    if (khopMay(row.data)) return lan === banLan;
+    if (khopMay(row.data)) return yen();
     if (!cloudHasLocal()) return conDauVet() ? cat() : true; 
     const moc = localStorage.getItem('nc._syncAt');
     if (!moc || !cungLuc(moc, row.updated_at)) {
       
       if (moc && !localStorage.getItem('nc._ban')) return cat();
       const kq = await cloudChon(row, 1);
-      if (kq !== 'day') return kq === 'lay' && lan === banLan;
-    } else if (!(await cloudPush())) return false;
-  } else if (!(await cloudPush())) return false;
+      if (kq !== 'day') return kq === 'lay' && yen();
+    } else if (!(await cloudPush(1))) return false;
+  } else if (!(await cloudPush(1))) return false;
   const lai = await cloudRow();
-  return !!lai && !mayTrong(lai) && khopMay(lai.data) && lan === banLan;
+  return !!lai && !mayTrong(lai) && (khopMay(lai.data) || null) && yen();
 }
 async function cloudSignOut() {
   if (!cloudUser) return;
   if (!dungChu()) {
     if (await hoiY({
       t: 'Đăng xuất?',
-      s: cloudHasLocal() ? 'Dữ liệu trên máy này chưa lưu vào tài khoản ' + cloudUser.email + ' nên app giữ nguyên trên máy.' : '',
+      s: cloudHasLocal() ? 'Dữ liệu trên máy này chưa lưu vào tài khoản ' + tenTk(cloudUser.email) + ' nên app giữ nguyên trên máy.' : '',
       ok: 'Đăng xuất'
     })) await raGiuMay();
     return;
@@ -2302,7 +2424,12 @@ async function cloudSignOut() {
   }))) return;
   clearTimeout(pushT);
   setStatus('syncing');
-  if (!(await luuHet())) {
+  let du = null;
+  for (let i = 0; i < 4 && du === null; i++) {
+    if (i) await new Promise(r => setTimeout(r, 300));
+    du = await luuHet();
+  }
+  if (!du) {
     danhDauBan();
     setStatus('error');
     if (await hoiY({
@@ -2317,22 +2444,22 @@ async function cloudSignOut() {
   if (lan === banLan) xoaMay();else danhDauBan(); 
   taiLai();
 }
+
+
 function cloudInit() {
   if (!sbc) return;
-  sbc.auth.getSession().then(({
-    data
-  }) => {
-    cloudUser = data.session ? data.session.user : null;
-    cloudNotify();
-    if (cloudUser) {
-      cloudPullOnMount();
-    }
-  });
   sbc.auth.onAuthStateChange((ev, session) => {
-    cloudUser = session ? session.user : null;
-    if (!cloudUser) setStatus('off');
+    if (dangRa || dangTai) return;
+    const u = session ? session.user : CuaVao.nguoi();
+    if (!u || cloudUser && u.id !== cloudUser.id) return taiLai();
+    cloudUser = u;
     cloudNotify();
+    if (session && ev === 'TOKEN_REFRESHED' && !daSo) setTimeout(cloudSoKhop, 0);
   });
+  window.addEventListener('online', () => {
+    if (!daSo) cloudSoKhop();else if (localStorage.getItem('nc._ban')) schedulePush();
+  });
+  cloudSoKhop();
 }
 
  
@@ -7469,10 +7596,6 @@ function Settings({
   close
 }) {
   const fileRef = useRef(null);
-  const [email, setEmail] = useState('');
-  const [pass, setPass] = useState('');
-  const [amsg, setAmsg] = useState('');
-  const [busy, setBusy] = useState(false);
   const [showPass, setShowPass] = useState(false);
   const [chOpen, setChOpen] = useState(false);
   const [cupass, setCupass] = useState('');
@@ -7530,63 +7653,6 @@ function Settings({
     };
     setSego(next);
     store.set('nc.segorder', next);
-  };
-  const doAuth = async () => {
-    const e = email.trim();
-    if (!e || !pass) {
-      setAmsg('Nhập email và mật khẩu.');
-      return;
-    }
-    if (pass.length < 6) {
-      setAmsg('Mật khẩu tối thiểu 6 ký tự.');
-      return;
-    }
-    setBusy(true);
-    setAmsg('');
-    localStorage.setItem('nc._moiVao', '1');
-    try {
-      await cloudSignIn(e, pass);
-      setAmsg('');
-      cloudFreshLogin();
-    } catch (err) {
-      if (/invalid login credentials/i.test(err.message || '')) {
-        
-        if (!(await hoiY({
-          t: 'Tạo tài khoản mới?',
-          s: 'Email: ' + e + '\n\nEmail này chưa có tài khoản, hoặc mật khẩu chưa đúng. Đã có tài khoản rồi thì bấm Quay lại, xem lại email và mật khẩu.',
-          ok: 'Tạo tài khoản',
-          huy: 'Quay lại'
-        }))) {
-          setAmsg('Chưa đăng nhập. Xem lại email và mật khẩu.');
-          setBusy(false);
-          return;
-        }
-        if (pass.length < MK_MOI) {
-          setAmsg('Tài khoản mới cần mật khẩu từ ' + MK_MOI + ' ký tự.');
-          setBusy(false);
-          return;
-        }
-        try {
-          const d = await cloudSignUp(e, pass);
-          if (d.session) {
-            setAmsg('Đã tạo tài khoản.');
-            cloudFreshLogin();
-          } else {
-            
-            try {
-              await cloudSignIn(e, pass);
-              setAmsg('Đã tạo tài khoản.');
-              cloudFreshLogin();
-            } catch (e3) {
-              setAmsg('Email này đã có tài khoản. Kiểm tra lại mật khẩu rồi thử lại.');
-            }
-          }
-        } catch (e2) {
-          if (/already|registered|exists/i.test(e2.message || '')) setAmsg('Email đã có tài khoản. Nhập đúng mật khẩu để đăng nhập.');else setAmsg(chuLoi(e2, 'Chưa tạo được tài khoản'));
-        }
-      } else setAmsg(chuLoi(err, 'Chưa đăng nhập được'));
-    }
-    setBusy(false);
   };
   const statusTxt = {
     syncing: ['reset', 'đang đồng bộ…'],
@@ -7646,9 +7712,10 @@ function Settings({
         }))) return;
         if (!(await giuTruoc('Nhập'))) return;
         keys.forEach(k => localStorage.setItem(k, typeof data[k] === 'string' ? data[k] : JSON.stringify(data[k])));
+        const moc = localStorage.getItem('nc._syncAt');
         danhDauBan();
         localStorage.removeItem('nc._syncAt'); 
-        if (cuser) cloudPush().finally(taiLai);else taiLai();
+        if (cuser) cloudPush(0, moc).finally(taiLai);else taiLai();
       } catch (err) {
         baoNho('File này không phải bản sao lưu của CueZen.', 1);
       }
@@ -7805,8 +7872,9 @@ function Settings({
     merge('nc.positions', P);
     merge('nc.training', T);
     if (cuser) {
+      const moc = localStorage.getItem('nc._syncAt');
       localStorage.removeItem('nc._syncAt');
-      cloudPush().finally(taiLai);
+      cloudPush(0, moc).finally(taiLai);
     } else taiLai();
   };
   const clearAll = async () => {
@@ -7818,10 +7886,11 @@ function Settings({
       xau: 1
     }))) return;
     if (!(await giuTruoc('Xoá'))) return;
+    const moc = localStorage.getItem('nc._syncAt');
     DATA_KEYS.forEach(k => localStorage.removeItem(k));
     localStorage.removeItem('nc._syncAt');
     
-    if (cuser) cloudPush().finally(taiLai);else {
+    if (cuser) cloudPush(0, moc).finally(taiLai);else {
       ['nc._chu', 'nc._ban'].forEach(k => localStorage.removeItem(k));
       taiLai();
     }
@@ -7840,7 +7909,7 @@ function Settings({
     style: {
       color: 'var(--soft)'
     }
-  }, cuser.email), " ", statusTxt &&  React.createElement("span", {
+  }, tenTk(cuser.email)), " ", statusTxt &&  React.createElement("span", {
     role: "status"
   }, " · ",  React.createElement(Ico, {
     n: statusTxt[0],
@@ -7870,7 +7939,7 @@ function Settings({
       marginTop: 8,
       lineHeight: 1.5
     }
-  }, "Dữ liệu tự lưu lên mây khi bạn thay đổi. Đăng nhập cùng email trên máy khác để dùng chung."), !chOpen ?  React.createElement("button", {
+  }, "Dữ liệu tự lưu lên mây khi bạn thay đổi. Đăng nhập cùng tài khoản trên máy khác để dùng chung."), !chOpen ?  React.createElement("button", {
     className: "btn ghost",
     style: {
       marginTop: 8,
@@ -7900,7 +7969,7 @@ function Settings({
     style: {
       color: 'var(--soft)'
     }
-  }, cuser.email), ". Các máy khác đăng nhập lại bằng mật khẩu mới."),  React.createElement("input", {
+  }, tenTk(cuser.email)), ". Các máy khác đăng nhập lại bằng mật khẩu mới."),  React.createElement("input", {
     type: showPass ? 'text' : 'password',
     autoComplete: "current-password",
     value: cupass,
@@ -7977,74 +8046,7 @@ function Settings({
       marginTop: 8,
       lineHeight: 1.5
     }
-  }, npMsg))) :  React.createElement(React.Fragment, null, cloudHasLocal() &&  React.createElement("div", {
-    className: "nhacmay"
-  },  React.createElement(Ico, {
-    n: "warn",
-    size: 18
-  }),  React.createElement("span", null, "Dữ liệu đang chỉ nằm trên máy này. Mất máy hoặc xoá trình duyệt là mất hết.")),  React.createElement("div", {
-    className: "muted small",
-    style: {
-      marginBottom: 8
-    }
-  }, "Đăng nhập để tự lưu lên mây mỗi ngày một bản và dùng chung giữa các máy."),  React.createElement("input", {
-    type: "email",
-    autoComplete: "email",
-    value: email,
-    onChange: e => setEmail(e.target.value),
-    placeholder: "Email",
-    style: {
-      marginBottom: 8
-    }
-  }),  React.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: 8,
-      alignItems: 'stretch'
-    }
-  },  React.createElement("input", {
-    type: showPass ? 'text' : 'password',
-    autoComplete: "current-password",
-    value: pass,
-    onChange: e => setPass(e.target.value),
-    placeholder: "Mật khẩu",
-    style: {
-      flex: 1,
-      minWidth: 0
-    }
-  }),  React.createElement("button", {
-    type: "button",
-    className: "btn ghost",
-    onClick: () => setShowPass(s => !s),
-    style: {
-      padding: '0 12px',
-      fontSize: 'var(--f5)'
-    },
-    "aria-label": showPass ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'
-  },  React.createElement(Ico, {
-    n: showPass ? 'eyeoff' : 'eye',
-    size: 18
-  }))),  React.createElement("button", {
-    className: "btn acc wide",
-    style: {
-      marginTop: 8
-    },
-    disabled: busy,
-    onClick: doAuth
-  }, busy ? 'Đang đăng nhập…' : 'Đăng nhập / Tạo tài khoản'), amsg &&  React.createElement("div", {
-    className: "muted small",
-    role: "status",
-    style: {
-      marginTop: 8
-    }
-  }, amsg),  React.createElement("div", {
-    className: "muted",
-    style: {
-      fontSize: 'var(--f2)',
-      marginTop: 8,
-      lineHeight: 1.5
-    }
-  }, "Quên mật khẩu thì hiện chưa tự lấy lại được, hãy lưu vào trình quản lý mật khẩu. Không có tài khoản vẫn dùng app bình thường.")))),  React.createElement(NhomCD, {
+  }, npMsg))) : null)),  React.createElement(NhomCD, {
     t: "Hiển thị"
   },  React.createElement("button", {
     type: "button",
@@ -33050,6 +33052,255 @@ const KNOWLEDGE = [{
     h: 'Nguồn',
     p: 'Kênh Bullseye Billiards, loạt Shot of the Week, người dẫn của kênh nói một mình. Mốc phút lấy theo phụ đề tự sinh tiếng Anh. Câu nào đứng sau mốc phút là ý thêm của bài, cả mục Ba việc làm ngay cũng do bài tự đặt. Phụ đề không tả rõ chỗ từng viên bi, muốn bày đúng thế trong clip thì xem hình ở video gốc.\nClip số 21: Shot of the Week #21 - Use Sidespin to Pocket a Ball that is Frozen to a Rail, dài 1 phút 41 giây, https://www.youtube.com/watch?v=B3TTJmDYwMw'
   }]
+}, {
+  key: 'oth_fb_tq_osullivan_touch',
+  tag: 'Kiến thức khác',
+  title: 'O\'Sullivan đánh bàn Trung: tay rất nhẹ, xoáy nhiều hay ít nằm ở đưa cơ ngắn hay dài',
+  intro: 'Ronnie O\'Sullivan là cơ thủ snooker, thỉnh thoảng sang đánh bi 8 kiểu Trung Quốc. Một thầy Trung xem lại vài cú của ông rồi giảng vì sao tay nhẹ như không mà bi cái vẫn xoáy. Bài ghi lại lời giảng ấy, kèm chỗ nào nên hiểu theo nghĩa cảm giác tay.',
+  body: [{
+    h: 'Nhìn tay thì nhẹ, bi cái vẫn về đúng chỗ',
+    p: 'Cú đầu thầy chỉ cho xem: O\'Sullivan đánh thong thả, gần như không dùng lực, bi cái vẫn trô về đúng chỗ đẹp để ăn bi 8 (phút 0:19-0:26). Cú sau cần nhiều xoáy hơn, tay ông cũng nhẹ y như vậy (phút 0:27-0:29). Lần tới xem ông đánh, bạn thử để ý cây cơ sau lúc chạm bi, xem nó đi tới đâu mới dừng.'
+  }, {
+    h: 'Cần ít hay nhiều xoáy thì đưa cơ ngắn hay dài',
+    p: 'Thầy bảo O\'Sullivan đánh bi không nhờ sức. Ông đưa cơ dài hay ngắn để chỉnh độ xoáy của bi cái, và khi đánh bi 8 bàn Trung thì phần lớn chỉ dùng lực rất nhỏ (phút 0:30-0:38).'
+  }, {
+    h: 'Muốn bi cái chạy ngắn: đưa ngắn',
+    p: 'Muốn bi cái chỉ nhích một đoạn thì đừng đưa cơ dài. Thầy tả là cơ chỉ đi theo bi cái 1 mm, còn đi theo thêm 1 cm thì bi cái xoáy nhanh gấp 10 lần (phút 0:39-0:50). Theo bài này thì mấy con số ấy chỉ là cách nói cho dễ hình dung. Đầu cơ chạm bi cái khoảng một phần nghìn giây rồi bi đi mất, chẳng ai canh được từng milimet. Định trước là đưa ngắn thì tay tự đánh nhẹ đi, định đưa dài thì cơ tới bi nhanh hơn, xoáy nhiều hay ít là từ đó mà ra. (Xem "Các cách ra ngọn: pop stroke, smooth stroke, rút ngắn rút dài, đưa ngắn đưa dài".)'
+  }, {
+    h: 'Muốn bi cái chạy xa: đưa dài, bắp tay hạ theo',
+    p: 'Cần bi cái đi xa hơn thì đánh cao hay đánh thấp ông cũng đưa cơ thật dài. Muốn đưa dài được thì bắp tay phải hạ xuống (phút 0:51-1:00). Mấy bài khác trong app lại dạy giữ yên bắp tay. Theo bài này thì người mới cứ giữ yên đã: hạ bắp tay thì đầu cơ dễ chệch lên chệch xuống, tay chưa đều mà làm theo là trượt điểm chạm ngay. (Xem "Tay sau kiểu thầy Trung Quốc: bắp tay giữ hướng, cẳng tay ra lực, kéo cơ bằng khuỷu".)'
+  }, {
+    h: 'Vì sao mình cũng đưa dài mà bi cứ đơ',
+    p: 'Bạn hạ bắp tay, đưa cơ dài y như ông mà cú đánh vẫn thành cú chọc. Thầy nói là do dùng lực mạnh quá, cơ đi nhanh quá, đầu cơ vừa chạm đã hất bi cái văng đi. Nhìn thì tưởng cơ chạy cùng bi, thật ra bi chạy trước, cơ lẽo đẽo theo sau (phút 1:01-1:17).'
+  }, {
+    h: 'Thêm lực từ ngón tay',
+    p: 'Hạ bắp tay thôi chưa đủ. Thầy bảo phải thêm lực ngón tay, tức là lúc ra cơ có động tác hất ngón tay lên. Ngón tay vừa mềm vừa có độ đàn hồi, ra lực bằng ngón thì cú đánh mới hết đơ (phút 1:18-1:33). Theo bài này thì muốn hất được ngón, tay phải đang cầm lỏng sẵn. (Xem "Tay cầm cơ: nắm càng chặt, bi cái càng lệch".)'
+  }, {
+    h: 'Bài thử 15 cú',
+    p: 'Bài này do app đặt. Đặt bi mục tiêu cách bi cái hai gang tay, thẳng vào lỗ tít, đánh thấp cả 15 cú và giữ tay nhẹ như nhau. Năm cú đầu dừng cơ sớm, năm cú giữa đưa vừa, năm cú cuối đưa hết cơ. Sau mỗi cú đo bi cái lùi về được mấy gang rồi ghi lại. Ba nhóm ra ba quãng khác nhau rõ là bạn đã bắt đầu điều được bi cái bằng độ dài đưa cơ.'
+  }, {
+    h: 'Nguồn',
+    p: 'Clip “Đánh nhẹ mà xoáy nhiều: bí mật ra cơ của Rocket O\'Sullivan”, có phụ đề Việt trên trang Bi Em Ơi (TikTok biemoi6789) https://www.tiktok.com/@biemoi6789/video/7721939053393874194 . Câu nào đứng sau mốc phút là ý thêm của bài.'
+  }]
+}, {
+  key: 'oth_fb_tq_new_cue',
+  tag: 'Kiến thức khác',
+  title: 'Cơ mới về tay: thử độ to của cán, độ cân bằng, áp phê hai bên rồi mới tính chuyện hợp hay không',
+  intro: 'Cầm cây cơ mới, nhiều người đánh vài bi thẳng, thấy vào là gật. Chu Bingjie thử theo thứ tự hẳn hoi: cầm tay trước, cúi xuống nhấp, rồi đánh áp phê từng bên. Trong clip, anh thử một cây cơ mới lắp ngọn carbon mà trước đó anh chưa dùng bao giờ.',
+  body: [{
+    h: 'Cầm lên xem cán có vừa tay không',
+    p: 'Nhận cơ là anh cầm thử trước, xem cán to hay nhỏ. Tay anh hơi nhỏ nên cán to quá là cầm thấy khó chịu ngay (phút 0:17-0:28). Bạn thử ở quán cũng vậy, cầm đúng chỗ tay hay nắm lúc đánh, đừng cầm ở giữa cây.'
+  }, {
+    h: 'Cúi xuống nhấp, xem nặng đầu hay nặng đuôi',
+    p: 'Cán vừa tay rồi thì cúi xuống ra cơ để cảm nhận trọng lượng, xem cơ nặng về đầu hay về đuôi. Nhấp vài lần mà không thấy bên nào nặng hơn thì cây cơ cân bằng tốt (phút 0:32-0:51). Đứng thẳng cầm cơ thì khó thấy, phải vào bộ thật mới ra.'
+  }, {
+    h: 'Đánh áp phê phải trước, rồi tới áp phê trái',
+    p: 'Tới lúc đánh thật, anh thử những cú có áp phê. Cú đầu áp phê phải, xem bi cái lệch đi bao nhiêu, rồi cú thứ hai sang áp phê trái (phút 0:52-1:23). Cây cơ anh thử hôm đó dễ tìm điểm áp phê, anh thấy không khác gì (phút 1:30-1:33). Theo bài này thì đổi ngọn là độ lệch đổi theo, nên hai cú này nói cho bạn biết nhiều hơn mười bi thẳng. (Xem "Tự đo xem tay mình, cơ mình lệch bao nhiêu".)'
+  }, {
+    h: 'Đánh bi thẳng để nghe lực dội về cán',
+    p: 'Nhiều người hay hỏi cơ có đầm tay không. Cái đó phải đánh bi thẳng mới biết: đầu cơ chạm bi cái, tay sau nghe lực dội về ở cán. Cây nào mềm quá hoặc lực kém thì tay sau chẳng thấy gì dội lại (phút 1:36-2:01).'
+  }, {
+    h: 'Ngọn carbon khác ngọn gỗ phong ở đâu',
+    p: 'Được hỏi câu này, anh nói thứ thấy đầu tiên là màu. Cúi xuống ngắm, ngọn gỗ phong màu sáng, ngọn này thì rất đậm, khâu đầu cơ bình thường màu trắng mà cây này lại màu đen. Anh bảo mình cần thời gian làm quen (phút 2:09-2:34). Còn cảm giác đánh thì anh thấy không khác gì (phút 2:51-2:52). Theo bài này thì đó là tay một cơ thủ chuyên nghiệp với đúng cây cơ ấy; bạn đổi từ gỗ sang carbon vẫn nên đo lại độ lệch khi đánh áp phê.'
+  }, {
+    h: 'Năm phút thử cơ ở cửa hàng',
+    p: 'Phần này là ý thêm của bài. Cầm đúng chỗ tay hay nắm. Vào bộ, nhấp 10 lần. Đánh 5 bi thẳng, nghe tay sau. Đánh 5 cú áp phê phải, 5 cú áp phê trái ở cùng một thế bi. Cuối cùng lấy cây cơ cũ của bạn đánh lại đúng những cú ấy, có cây cũ để so thì mới biết mình thích thật hay chỉ thấy lạ. Mua về rồi thì đánh nó vài tuần hẵng chê. (Xem "Cơ, đầu cơ và lơ: lo cho xong trước khi vào bàn".)'
+  }, {
+    h: 'Nguồn',
+    p: 'Clip “Chu Bingjie chia sẻ khi có cơ mới thì nên để ý những gì?”, có phụ đề Việt trên trang Bi Em Ơi (TikTok biemoi6789) https://www.tiktok.com/@biemoi6789/video/7719201028968844562 . Câu nào đứng sau mốc phút là ý thêm của bài.'
+  }]
+}, {
+  key: 'oth_fb_tq_cue_weight',
+  tag: 'Kiến thức khác',
+  title: 'Cơ thủ dùng cơ nặng bao nhiêu: Filler đánh cây 17,90 oz, Zheng Xiaohuai đánh cây 19,13 oz',
+  intro: 'Joshua Filler tự đặt cả cây đánh lẫn cây phá lên cân cho xem tận mắt. Cây cơ bàn Trung của Zheng Xiaohuai thì một thợ cơ đo hộ rồi ghi số lên hình. Hai người chênh nhau hơn một ounce, nên đừng tìm một con số chuẩn; đáng học là cách Filler chọn cơ.',
+  body: [{
+    h: 'Cơ đánh của Filler: 17,90 oz',
+    p: 'Filler nói mình thích cơ thật nhẹ. Riêng cán nặng 14,35 oz, khoảng 407 gram; lắp thêm ngọn thì cả cây 17,90 oz, khoảng 507 gram (clip cơ đánh, phút 0:06-0:25). Cây trước còn nhẹ hơn một chút, sau đó anh phải thay cán (phút 0:27-0:34).'
+  }, {
+    h: 'Cơ phá của Filler còn nhẹ hơn: 17,55 oz',
+    p: 'Cây phá là BK Rush của hãng Predator. Cán 13,35 oz, khoảng 378 gram, cả cây 17,55 oz, khoảng 498 gram, không gắn cục tạ nào ở đuôi (clip cơ phá, phút 0:07-0:43). Anh kể cơ thủ khác cầm thử toàn kêu nhẹ khó tin. Từ hồi nhỏ mới chơi anh đã tháo hết tạ ra, quen tới giờ (phút 0:45-1:03).'
+  }, {
+    h: 'Cơ của Zheng Xiaohuai: 19,13 oz',
+    p: 'Zheng Xiaohuai là cơ thủ bàn Trung. Ngọn của anh nặng 4,11 oz, khoảng 117 gram, cán 15,02 oz, khoảng 426 gram, cả cây 19,13 oz, khoảng 542 gram. Ngọn gỗ, đường kính 12,8 mm, đầu tẩy 12,4 mm, điểm cân bằng cách đuôi cơ 48 cm (clip Zheng Xiaohuai, phút 0:00-0:16). Nặng hơn cây của Filler chừng 35 gram.'
+  }, {
+    h: 'Điểm cân bằng làm cây nặng cầm thấy nhẹ',
+    p: 'Filler để ý cả trọng lượng lẫn điểm cân bằng. Cây đang dùng nặng hơn cây cũ một chút mà cầm không thấy nặng hơn mấy, anh bảo nhờ điểm cân bằng của nó quá hợp (clip cơ đánh, phút 1:00-1:15). Bạn tự tìm được điểm này: gác cây cơ lên một ngón tay, dịch qua dịch lại tới khi nó nằm ngang, chỗ ngón tay chính là điểm cân bằng.'
+  }, {
+    h: 'Filler chọn cơ thế nào',
+    p: 'Cây cơ cũng phải hợp mắt, nhưng chủ yếu là lúc cầm lên tay: anh lắp ngọn vào, xem điểm cân bằng có chuẩn không, nặng nhẹ trên tay ra sao (clip cơ đánh, phút 1:16-1:27). Anh không nói phải bao nhiêu ounce mới được.'
+  }, {
+    h: 'Tay ra mồ hôi thì quấn cán',
+    p: 'Cây cơ của anh quấn cán giống vợt tennis. Tay anh ra mồ hôi rất nhiều, nhiều cây cơ anh không đánh nổi, nên phải quấn. Anh đùa là không phải vì thần tượng Earl Strickland đâu, dù ông ấy cũng quấn (clip cơ đánh, phút 0:35-0:58). Tay bạn cũng hay ướt thì quấn thử, rẻ hơn đổi cơ nhiều.'
+  }, {
+    h: 'Bạn thích nặng hơn thì sao',
+    p: 'Filler nói nhẹ là sở thích riêng của anh. Ai thích cơ nặng hoặc muốn chỉnh điểm cân bằng thì gắn ốc tạ vào đuôi, thử tới khi thấy vừa tay (clip cơ phá, phút 0:16-0:17 và 1:12-1:24). Theo bài này thì gắn tạ ở đuôi, điểm cân bằng cũng lùi về phía tay cầm. Mỗi lần chỉ đổi một nấc tạ, đánh vài buổi rồi hẵng đổi tiếp. (Xem "Cơ, đầu cơ và lơ: lo cho xong trước khi vào bàn".)'
+  }, {
+    h: 'Cân thử cơ của mình',
+    p: 'Phần này là ý thêm của bài. Lấy cái cân nhà bếp, cân riêng cán, riêng ngọn rồi cộng lại, ghi thêm điểm cân bằng cách đuôi cơ bao nhiêu phân. Sau này mua cơ khác, bạn có số để so, khỏi phải nhớ mang máng cây cũ nặng nhẹ thế nào.'
+  }, {
+    h: 'Nguồn',
+    p: 'Clip Filler cân cơ đánh https://www.tiktok.com/@biemoi6789/video/7710290179600305415 , clip Filler cân cơ phá https://www.tiktok.com/@biemoi6789/video/7709153753873566984 (nguồn kênh KillerFillers), clip cân nặng và cỡ cơ của Zheng Xiaohuai https://www.tiktok.com/@biemoi6789/video/7711398351299726600 , đều có trên trang Bi Em Ơi (TikTok biemoi6789) . Câu nào đứng sau mốc phút là ý thêm của bài.'
+  }]
+}, {
+  key: 'oth_fb_tq_warped_cue',
+  tag: 'Kiến thức khác',
+  title: 'Cơ gỗ bị cong: hơi cong vẫn đánh được, cong nặng thì nắn tạm thế nào',
+  intro: 'Trời nồm mà để cơ dựa tường vài tuần, lăn thử trên bàn thấy đầu cơ nhấp nhô là chuyện hay gặp. Một thợ cơ Trung Quốc chỉ cách xem cơ cong chỗ nào, cách nắn tạm ở nhà và cách cất cho đỡ cong. Cách này dành cho cơ gỗ.',
+  body: [{
+    h: 'Cơ gỗ ít nhiều cũng hơi cong',
+    p: 'Người thợ ở miền Nam Trung Quốc, trời ẩm, khách hỏi chuyện cơ cong rất nhiều. Anh khuyên đừng căng thẳng. Cơ làm bằng gỗ nên ít nhiều sẽ hơi cong, nắn xong cũng không thẳng được 100%, và hơi cong thì vẫn dùng bình thường (phút 0:04-0:38). Anh kể cơ thủ chuyên nghiệp như Zhang Taiyi hay Zheng Yubo cũng nói cơ của họ có thể hơi cong (phút 0:39-0:47).'
+  }, {
+    h: 'App từng bảo cơ cong là bỏ, vậy nghe ai',
+    p: 'Một bài khác trong app viết cơ đã cong thì khó đánh chuẩn, coi như bỏ. Hai ý khác nhau ở mức cong. Cong chút xíu, phải lăn trên bàn mới thấy, thì cứ đánh. Cong tới mức ngắm dọc thân cơ đã thấy vẹo thì ngắm sai theo nó, nên nắn hoặc thay ngọn. Mức chia này là ý của bài. (Xem "Cơ, đầu cơ và lơ: lo cho xong trước khi vào bàn".)'
+  }, {
+    h: 'Tìm chỗ cong',
+    p: 'Đặt cơ lên mặt bàn phẳng. Cơ thẳng thì đầu cơ áp sát mặt bàn, cơ cong thì đầu cơ vênh lên, hở một khe. Tìm chỗ vênh cao nhất rồi đánh dấu, tìm tiếp chỗ bắt đầu cong và cũng đánh dấu, ở mặt sau của cây cơ (phút 1:10-1:31).'
+  }, {
+    h: 'Lật lại, nhún thật nhẹ',
+    p: 'Lật cho mặt đã đánh dấu quay xuống dưới, đầu cơ tì lên bàn, một tay giữ đuôi cơ, tay kia ấn nhẹ vào chỗ đang vồng lên rồi nhún nhún. Người thợ dặn đi dặn lại là phải nhẹ tay, đừng ấn mạnh, vì cơ có độ đàn hồi sẵn (phút 1:32-1:41).'
+  }, {
+    h: 'Nắn tạm thì được tới đâu',
+    p: 'Nắn xong cây cơ có thể đỡ cong một chút, không thẳng tắp được, nhưng dùng tạm thì đủ (phút 1:43-1:48). Cách này anh dành cho cây cong nặng, kiểu đã thành hình chữ C, cần xử lý tạm ở nhà (phút 1:03-1:08). Mang ra chỗ anh thì anh cũng chỉ nắn đơn giản cho một lần, không thẳng được 100% (phút 0:27-0:34).'
+  }, {
+    h: 'Cất cơ: treo lên',
+    p: 'Anh khuyên về nhà thì treo cơ lên giá treo (phút 0:48-0:58). Bài này thêm một ý: chưa có giá treo thì tháo cơ ra cất trong bao cứng, để chỗ khô, tránh dựa tường và tránh để trong cốp xe nóng.'
+  }, {
+    h: 'Khi nào đừng tự nắn',
+    p: 'Phần này là ý thêm của bài. Ngọn carbon thì đừng nắn, nó không uốn lại như gỗ. Ngọn đắt tiền hoặc còn bảo hành thì mang ra thợ, tự ấn mà gãy hay nứt là mất luôn bảo hành. Lăn thử mà thấy nhấp nhô thì tháo ra lăn riêng cán, riêng ngọn trước đã; có khi cả hai đều thẳng, chỉ khớp nối bị lệch hoặc chưa vặn chặt.'
+  }, {
+    h: 'Nguồn',
+    p: 'Clip “Thợ Trung xử lý gậy cong như thế nào?”, có phụ đề Việt trên trang Bi Em Ơi (TikTok biemoi6789) https://www.tiktok.com/@biemoi6789/video/7720854943653039368 . Câu nào đứng sau mốc phút là ý thêm của bài.'
+  }]
+}, {
+  key: 'oth_fb_tq_ko_stance',
+  tag: 'Kiến thức khác',
+  title: 'Ko Pin-Yi đổi thế đứng khi sang bàn Trung: người vuông hơn cho khỏi lắc, không đưa cơ dài nữa',
+  intro: 'Trong loạt clip kể chuyện chuyển sang bàn Trung, Ko Pin-Yi nói về chân trước tiên. Anh bảo thế đứng là chỗ mình đổi nhiều nhất, cũng khổ nhất. Bài này ghi lại anh đứng khác đi thế nào, vì sao, và bạn đang đánh bàn 9 bi thì có nên theo không.',
+  body: [{
+    h: 'Trước đây: đứng nghiêng, hai chân gần thẳng hàng',
+    p: 'Hồi đánh bàn Mỹ, Ko Pin-Yi đứng hơi nghiêng người, hai bàn chân gần như nằm trên một đường (phút 1:07-1:15).'
+  }, {
+    h: 'Bây giờ: chân phải lên đường ngắm, chân trái bước sang trái',
+    p: 'Giờ anh đặt chân phải lên đường ngắm trước, rồi bước chân trái sang bên trái, cho người quay thẳng về phía trước hơn (phút 1:16-1:29). Anh cầm cơ tay phải; bạn thuận tay trái thì đổi ngược lại. (Xem "Vào bộ kiểu bàn Trung: đặt chân theo chiều cao, xoay vai khi cúi, khuỷu nằm ngay trên đầu".)'
+  }, {
+    h: 'Đổi để người hết lắc',
+    p: 'Với thế đứng cũ, lúc cúi xuống người anh hơi lắc. Bàn Mỹ không đòi chính xác tới mức ấy nên lắc chút cũng không sao (phút 1:39-1:49). Theo bài này thì sang bàn Trung lỗ hẹp, miệng lỗ bo tròn, lắc một chút là bi dễ bật ra.'
+  }, {
+    h: 'Đứng nghiêng có cái lợi của nó: chỗ để đưa cơ dài',
+    p: 'Đánh bàn Mỹ thì cần đưa cơ dài sau khi chạm bi. Anh nói đứng nghiêng mới có khoảng trống cho tay đi, và chuyện này rất quan trọng ở bàn Mỹ (phút 1:50-2:02). Sang bàn Trung anh không cần đưa cơ dài nữa. Đứng vuông rồi thì người hết lắc, cơ ra tới đó là khoá lại, nên chính xác hơn (phút 2:03-2:18).'
+  }, {
+    h: 'Anh học từ clip trên mạng, có lúc đi đường vòng',
+    p: 'Ba anh em nhà Ko ngày nào cũng lướt Douyin, thấy cách nào có vẻ ổn thì mang ra thử. Có người dạy mà chính họ cũng chưa chắc hiểu, nên anh em anh đi vòng một đoạn rồi mới quay lại đường thẳng (phút 0:28-0:51). Theo bài này thì bạn học qua clip cũng nên vậy, kể cả clip này: thử, đếm bi, thấy khá hơn thì giữ.'
+  }, {
+    h: 'Bạn đánh bàn 9 bi thì có nên đổi',
+    p: 'Phần này là ý thêm của bài. Theo lời anh thì bàn 9 bi vẫn cần đứng nghiêng để có chỗ đưa cơ, nên đang đánh ổn thì cứ giữ. Hay lắc người lúc cúi thì thử xoay người vuông thêm một chút, chân trái mở sang trái nửa bàn chân, rồi xem cơ còn chỗ chạy qua hông không. Đặt điện thoại quay từ phía sau, đánh 10 bi xa bằng thế cũ, 10 bi bằng thế mới, so số bi vào và xem người có nhúc nhích lúc ra cơ không.'
+  }, {
+    h: 'Đổi chân rồi thì tay cũng phải đổi',
+    p: 'Ở clip kế tiếp anh kể tiếp phần tay: khuỷu mở rộng hơn, nhịp kéo cuối ngắn lại. Chân với tay đi cùng nhau, nhưng anh dặn sửa xong một thứ rồi hẵng sang thứ khác. (Xem "Ko Pin-Yi sang bàn Trung sửa gì ở tay: khuỷu mở hơn 90 độ, nhịp kéo cuối ngắn còn một nửa".)'
+  }, {
+    h: 'Nguồn',
+    p: 'Clip Ko Pin-Yi chia sẻ về việc thay đổi bộ đứng khi chuyển qua chơi bàn Trung (P1), hình ghi kênh Ko Brothers Billiards, có phụ đề Việt trên trang Bi Em Ơi (TikTok biemoi6789) https://www.tiktok.com/@biemoi6789/video/7706972598478982452 . Câu nào đứng sau mốc phút là ý thêm của bài.'
+  }]
+}, {
+  key: 'oth_fb_tq_rail_aim',
+  tag: 'Kiến thức khác',
+  title: 'Bi sát băng bàn Trung ngắm vào đâu: mép trong miệng lỗ phía băng ngang, đừng ngắm giữa lỗ',
+  intro: 'Bi nằm sát băng dọc, ngắm giữa lỗ tít mà đánh, bi rung ở miệng lỗ rồi bật ra. Một thầy Trung gỡ bằng ba việc: bỏ áp phê, dời điểm ngắm sang mép trong của lỗ, đánh hơi dưới tâm bi cái. Bài này nói riêng chuyện ngắm vào đâu; chọn lực nhẹ hay chắc thì có bài khác.',
+  body: [{
+    h: 'Bỏ áp phê trước đã',
+    p: 'Thêm áp phê là phải bù điểm ngắm (phút 0:10-0:12). Theo bài này thì bi sát băng vốn đã khó, bù thêm một thứ nữa thì sai chỗ nào cũng không biết đường sửa.'
+  }, {
+    h: 'Đừng ngắm giữa miệng lỗ',
+    p: 'Thầy nói ngắm giữa miệng lỗ mà đánh thì nhiều khả năng bi không vào (phút 0:16-0:18). Theo bài này thì do miệng lỗ bàn Trung bo tròn, bi chạy dọc băng quệt vào phần bo phía băng dọc là văng ra ngay.'
+  }, {
+    h: 'Ngắm vào mép trong phía băng ngang',
+    p: 'Phải cho bi mục tiêu chạm mép trong góc lỗ trước rồi mới bật vào, thầy bảo làm vậy tỉ lệ vào cao nhất (phút 0:21-0:28). Nhìn hình thì đó là mép lỗ ở phía băng ngang, tức là bên đối diện với băng mà viên bi đang nằm sát. Bi chạm chỗ ấy, bật sang thành lỗ bên kia rồi rơi.'
+  }, {
+    h: 'Không cần chạy bi cái thì đánh hơi dưới tâm',
+    p: 'Thầy gọi đây là cách đánh đơn giản nhất: chạm hơi dưới tâm bi cái thì ra cơ không dễ dính áp phê, nên bi dễ vào hơn. Chu Bingjie cũng từng nói vậy (phút 0:29-0:41). Theo bài này thì cần đưa bi cái đi xa là phải tính cách khác, lúc đó chấp nhận khó hơn một chút.'
+  }, {
+    h: 'Ghép với chuyện chọn lực',
+    p: 'Phần này là ý thêm của bài. Trước khi ngắm, cúi nhìn xem bi dính hẳn băng hay còn hở, vì hai thế đó cần hai mức lực khác nhau. Bi dính hẳn băng thì đường đi gần như men theo băng, bạn khó dời được nhiều; bi hở ra một chút thì mới có chỗ để nhắm sang mép bên kia. (Xem "Bi sát băng trên bàn Trung: dính hẳn băng thì đẩy nhẹ, hở một chút thì đánh chắc lực".)'
+  }, {
+    h: 'Sang bàn 9 bi',
+    p: 'Phần này là ý thêm của bài. Lỗ bàn 9 bi rộng hơn, miệng lỗ cắt góc, bi quệt băng nhẹ vẫn hay rơi, nên bạn có dư chỗ. Ngắm lệch sang phía băng ngang một chút vẫn có lợi, vì hỏng bên đó thường còn vào, hỏng bên băng dọc thì hay kẹt ở miệng lỗ. (Xem "Bi khó: bi sát băng, bi kê, bi dính".)'
+  }, {
+    h: 'Bài thử 20 cú',
+    p: 'Bài này do app đặt. Đặt bi mục tiêu hở băng dọc chừng một đốt ngón tay, cách lỗ tít hai chấm, bi cái phía sau hơi chếch ra ngoài. Đánh 10 cú ngắm giữa lỗ, 10 cú ngắm mép trong phía băng ngang, cùng một lực, đều đánh hơi dưới tâm. Ghi số bi vào, và ghi cả bi trượt văng từ mép nào.'
+  }, {
+    h: 'Nguồn',
+    p: 'Clip “Vì sao Chu Bingjie đánh bi sát băng dễ như chơi” (clip không ghi tên người giảng), có phụ đề Việt trên trang Bi Em Ơi (TikTok biemoi6789) https://www.tiktok.com/@biemoi6789/video/7713772467113708808 . Câu nào đứng sau mốc phút là ý thêm của bài.'
+  }]
+}, {
+  key: 'oth_fb_tq_get_down',
+  tag: 'Kiến thức khác',
+  title: 'Cúi xuống là cơ lệch: giữ đường đánh ở giữa tầm nhìn, vào bộ bằng một tay rồi mới đặt cầu tay',
+  intro: 'Đứng nhìn thì thấy thẳng, cúi xuống lại thấy cơ xiên. Hai thầy Trung chỉ hai chỗ hay hỏng trong quãng cúi ấy: mắt rời khỏi đường đánh, và tay trái chống xuống bàn sớm quá làm vai kẹt lại. Hướng trái phải ở đây tính cho người cầm cơ tay phải.',
+  body: [{
+    h: 'Dóng bằng mắt, khỏi dóng bằng rốn',
+    p: 'Có người hỏi vào bộ có phải để cơ thẳng với lỗ rốn không. Thầy thứ nhất cười: phải dùng mắt, có mắt mới nhìn rõ được đường đánh (clip mắt và tay, phút 0:01-0:12).'
+  }, {
+    h: 'Đứng sao cho đường đánh chia đôi tầm nhìn',
+    p: 'Mắt mỗi người mỗi khác. Thầy đứng vào, mở cả hai mắt, dịch người tới khi đường đánh nằm chính giữa mọi thứ mình thấy, chia tầm nhìn làm hai nửa. Người ngoài nhìn có thể tưởng thầy ngắm bằng mắt phải hay mắt trái, chính thầy cũng không biết là mắt nào, chỉ cần thấy đường ấy ở giữa là được (phút 0:13-0:51). Muốn biết mắt nào của mình khoẻ hơn thì có bài riêng. (Xem "Khoá ngắm bốn buổi: tìm mắt chủ, đánh trúng tâm bi cái rồi ngắm bằng cả thân bi".)'
+  }, {
+    h: 'Hạ xuống từng chút, mắt không rời đường',
+    p: 'Chỗ hỏng nằm ở quãng từ trên cúi xuống. Bước chân vào mà mắt lệch đi thì đường đánh trong mắt bạn thành xiên. Lúc ấy bạn lại đang đặt cơ, nhìn sai thì đặt cũng sai theo. Thầy dặn hạ từ từ, lúc nào cũng thấy đường đánh ở giữa (phút 1:17-1:55).'
+  }, {
+    h: 'Tay đặt lệch thì chỉnh dần',
+    p: 'Mắt đã đúng thì tay cứ theo mắt mà chỉnh. Từ từ đặt tay lên bàn, thấy lệch trái thì nhích sang phải, lệch phải thì nhích sang trái, từng chút một tới khi vào giữa (phút 2:02-2:19).'
+  }, {
+    h: 'Đặt cơ lên đường đánh, rồi mới bước chân',
+    p: 'Thầy thứ hai xưng là Billiards Nội Tham. Thầy bảo nhiều người xem cơ thủ dùng hai tay nâng cơ đặt lên đường đánh rồi bắt chước theo, làm y vậy mà chẳng được gì (clip xuống bộ, phút 0:15-0:28). Bước đầu của thầy là đặt cơ lên đường đánh, bốn ngón đỡ nhẹ, cầm thật tự nhiên, tìm đúng khoảng cầm cơ của mình. Rồi chân phải bước lên, mắt không được lệch (phút 0:41-0:59).'
+  }, {
+    h: 'Chân trái bước thì tay trái khoan chống xuống bàn',
+    p: 'Đặt tay trái lên bàn trước, lúc vai chưa vào chỗ, thì xoay người kiểu gì khuỷu sau cũng bị khép vào trong (phút 1:01-1:07 và 1:21-1:27). Thầy vào bộ chỉ bằng tay cầm cơ, để vai trái dẫn cả người xoay (phút 1:10-1:15).'
+  }, {
+    h: 'Tay trái vươn về phía chân phải',
+    p: 'Cách nhớ của thầy: chân phải đang nằm trên đường đánh, nên cho tay trái vươn về phía chân phải, vai trái sẽ đi theo vào đúng chỗ. Cúi xuống xong khuỷu sau đã thẳng, lúc này mới đưa tay trái lên bàn làm cầu. Tay trái mà đặt lên gối trái là sai, vì vai trái chưa vào. Thầy ví vai trái như cái vô lăng (phút 1:33-2:10).'
+  }, {
+    h: 'Tập không cần bi',
+    p: 'Phần này là ý thêm của bài. Dán một dải băng dính thẳng trên bàn hoặc dùng luôn vạch phát. Đứng vào, đưa đường ấy ra giữa tầm nhìn, cúi xuống tay trái vươn về chân phải, dừng, rồi đặt cầu tay. Nhìn xuống xem cơ có nằm trên vạch không. Làm 20 lần, đếm số lần khỏi phải chỉnh. Khuỷu vẫn khép hay chìa thì xem lại vai. (Xem "Ngắm chuẩn mà ra cơ vẫn lệch: xem lại vai, bắp tay và chỗ đặt cơ dưới mắt".)'
+  }, {
+    h: 'Nguồn',
+    p: 'Hai clip tiếng Trung có phụ đề Việt trên trang Bi Em Ơi (TikTok biemoi6789). Clip mắt và tay (không ghi tên người dạy) https://www.tiktok.com/@biemoi6789/video/7715029541336386834 ; clip xuống bộ của thầy xưng là Billiards Nội Tham https://www.tiktok.com/@biemoi6789/video/7710357492508675335 . Câu nào đứng sau mốc phút là ý thêm của bài.'
+  }]
+}, {
+  key: 'oth_fb_tq_beginner_setup',
+  tag: 'Kiến thức khác',
+  title: 'Người mới cầm cơ chỗ nào, cúi ra sao: tìm trọng tâm rồi lùi 10 phân, chân phải vào chỗ rồi hạ đầu',
+  intro: 'Buổi đầu ra quán, câu hay hỏi nhất là cầm cơ chỗ nào và cúi thế nào cho khỏi vướng. Bài ghép hai clip dạy học trò mới: một cô giáo chỉ chỗ cầm cơ, thầy Bao Zhichao sửa thứ tự cúi xuống. Hướng trái phải tính cho người cầm cơ tay phải.',
+  body: [{
+    h: 'Tìm trọng tâm cơ, lùi về sau 10 phân',
+    p: 'Đặt cây cơ nằm ngang trên tay, dịch tới khi nó thăng bằng, chỗ ấy là trọng tâm. Từ đó lùi về phía đuôi cơ 10 phân là chỗ cầm tốt nhất cho người mới (clip cô giáo, phút 0:00-0:07). Theo bài này thì người cao, tay dài sau này sẽ tự cầm lùi thêm; cứ bắt đầu ở mốc ấy.'
+  }, {
+    h: 'Cẳng tay sau vuông góc với mặt đất',
+    p: 'Khuỷu và tay cầm lệch nhau quá thì tay không có lực. Cô bảo cẳng tay sau phải buông thẳng xuống, vuông góc với mặt đất (phút 0:14-0:21). (Xem "Tay sau kiểu thầy Trung Quốc: bắp tay giữ hướng, cẳng tay ra lực, kéo cơ bằng khuỷu".)'
+  }, {
+    h: 'Chân sau thẳng hàng với tay cầm cơ',
+    p: 'Học trò đứng lùi xa quá, cô bảo nhích chân lên, cho chân và tay cầm cơ nằm trên cùng một đường (phút 0:22-0:33).'
+  }, {
+    h: 'Chân phải vào chỗ trước, đừng bước dài quá',
+    p: 'Sang clip thầy Bao Zhichao. Chân phải đặt vào vị trí trước, chỉnh khoảng cách cho vừa. Bước dài quá, thấy chân bị căng thì mở mũi chân ra một chút, không sao cả, và lúc hạ người đừng gồng cứng (clip thầy Bao, phút 0:06-0:20).'
+  }, {
+    h: 'Hạ đầu trước, theo đường đánh',
+    p: 'Đặt chân phải xong thì đầu xuống trước, theo đúng đường thẳng của cú đánh. Thầy giải thích vì mắt nằm trên đầu, nên đầu phải đi theo đường ấy (phút 0:50-0:59 và 1:20-1:24).'
+  }, {
+    h: 'Tay và chân trái đi cùng lúc',
+    p: 'Đầu xuống thì tay và chân cùng di chuyển, người mới làm vậy mới cúi xuống được. Đứng vững rồi thì lúc ra cơ tay phải được thả lỏng (phút 1:25-1:32).'
+  }, {
+    h: 'Lỗi của cậu học trò',
+    p: 'Cậu bước chân trái lên trước, đặt tay lên bàn, sau cùng mới hạ đầu. Làm theo thứ tự ấy thì người nghiêng đi, thân không duỗi ra được, có cúi cũng không xuống nổi (phút 0:21-0:29 và 0:38-0:46, 1:04-1:12). Bạn hay thấy vướng ngực, vướng vai thì quay lại một lần cúi của mình mà xem, xem đầu đi trước hay đi sau.'
+  }, {
+    h: 'Thầy khác dạy hơi khác',
+    p: 'Phần này là ý thêm của bài. Có thầy bảo tay trái đặt lên bàn sau cùng, khi vai đã vào chỗ. Thầy Bao thì cho tay và chân đi cùng lúc. Hai thầy gặp nhau ở một điểm: đừng chống tay trái xuống bàn khi người còn chưa vào chỗ. Người mới cứ nhớ câu đó, còn nhịp nào thuận người thì theo nhịp ấy. (Xem "Cúi xuống là cơ lệch: giữ đường đánh ở giữa tầm nhìn, vào bộ bằng một tay rồi mới đặt cầu tay".)'
+  }, {
+    h: 'Mười phút đầu buổi',
+    p: 'Bài này do app đặt. Đánh dấu chỗ cầm cơ bằng một mẩu băng dính. Vào bộ 20 lần không cần đánh, đọc thầm: chân phải, đầu, tay với chân trái. Sau đó đặt bi thẳng ở khoảng cách ngắn, đánh 10 bi, lần nào cũng đứng dậy vào bộ lại từ đầu. (Xem "Tư thế: đứng đúng thì cơ tự đi thẳng".)'
+  }, {
+    h: 'Nguồn',
+    p: 'Hai clip tiếng Trung có phụ đề Việt trên trang Bi Em Ơi (TikTok biemoi6789). Clip cô giáo chỉ cách tìm trọng tâm cơ (không ghi tên) https://www.tiktok.com/@biemoi6789/video/7714523700573359378 ; clip thầy Bao Zhichao https://www.tiktok.com/@biemoi6789/video/7712291522070236417 . Câu nào đứng sau mốc phút là ý thêm của bài.'
+  }]
 }];
 const IconArchive = () =>  React.createElement("svg", {
   viewBox: "0 0 24 24",
@@ -37882,7 +38133,12 @@ function AnchorRun({
     className: "scHint"
   }, key === 'xa' ? 'Xả căng…' : 'Neo mắt · giữ yên'));
 }
-ReactDOM.createRoot(document.getElementById('root')).render( React.createElement(App, null));
+
+
+CuaVao.vao(() => {
+  cloudUser = CuaVao.nguoi();
+  ReactDOM.createRoot(document.getElementById('root')).render( React.createElement(App, null));
+});
 </script>
 <script>
  
