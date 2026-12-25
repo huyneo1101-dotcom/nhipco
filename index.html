@@ -12485,7 +12485,13 @@ const PRO_GAN = {
   pro_l_betweenlines: 'vung',
   pro_l_weekend15: 'nhin',
   pro_l_appleton9: 'xa',
-  pro_l_boxcenter12: 'vung'
+  pro_l_boxcenter12: 'vung',
+  pro_l_jornrail15: 'satbang',
+  pro_l_spotpickcut: 'mong',
+  pro_l_matryoshka15: 'xa',
+  pro_l_drawlong15: 'letro',
+  pro_l_norail14: 'vung',
+  pro_l_baulkback15: 'vung'
   
 };
 const nhanPro = d => (PRO_GAN[d.key] || '').split(' ').filter(Boolean);
@@ -18214,6 +18220,242 @@ const PRO_THEM4 = [
       y: 40,
       c: R
     }, CB(50, 30)]
+  }
+},
+
+{
+  key: 'pro_l_jornrail15',
+  cat: 'pro',
+  nhom: 'an',
+  muc: 2,
+  name: 'Mười lăm bi quanh băng (Jörn 15 Ball Rail Drill)',
+  max: 15,
+  target: '≥10/15',
+  setup: 'Đặt bi cái tự do. Xếp mười hai bi dính sát hai băng dài, mỗi bên sáu bi đúng các chấm băng: bi 1, 2, 3 ở ba chấm gần một góc bàn, bi 4, 5, 6 ở ba chấm gần góc còn lại trên cùng băng; bi 7, 8, 9 và 10, 11, 12 xếp y hệt trên băng dài đối diện. Bi 13, 14, 15 đặt tự do gần giữa bàn. Ăn từ bi 1 tới bi 15 theo đúng thứ tự, không được chạm bi nào ngoài bi đang ăn; bi 1 tới 3 phải vào cùng một lỗ, bi 4 tới 6 vào cùng một lỗ khác, cứ thế theo từng bộ ba; riêng cú từ bi 2 sang bi 3 cấm dùng băng ngắn, phải cắt thẳng.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự trước khi chạm nhầm bi hoặc hỏng cú, trên 15',
+  why: 'Bi nằm sát băng nên góc cắt hẹp, sai một chút là dội băng trước khi tới lỗ. Cấm dùng băng ngắn ở đúng một cú buộc phải cắt thẳng ngay cả khi né băng có vẻ dễ hơn, lộ ra ai chỉ quen giải cứu bằng băng.',
+  who: 'Ina Kaplan, cơ thủ nữ người Đức, đặt theo tên huấn luyện viên Jörn.',
+  src: 'Video Jörn 15 Ball Rail Drill, kênh Ina Kaplan, 3/1/2021, https://www.youtube.com/watch?v=jj64aX2NpHc. Luật lấy nguyên văn mô tả video (tiếng Đức), vị trí mười hai bi đầu dựng theo đúng hệ chấm băng chuẩn của app, ba bi cuối và mục tiêu do app đặt.',
+  fixes: ['Sai góc cắt', 'Mất vị trí bi cái', 'Bỏ lỡ cú dễ'],
+  dia: {
+    balls: [NB(1, 20, 12.1), NB(2, 30, 12.1), NB(3, 40, 12.1), NB(4, 60, 12.1), NB(5, 70, 12.1), NB(6, 80, 12.1), NB(7, 20, 47.9), NB(8, 30, 47.9), NB(9, 40, 47.9), NB(10, 60, 47.9), NB(11, 70, 47.9), NB(12, 80, 47.9), NB(13, 45, 20), NB(14, 50, 30), NB(15, 55, 40), CB(35, 30)]
+  }
+},
+
+{
+  key: 'pro_l_spotpickcut',
+  cat: 'pro',
+  nhom: 'an',
+  muc: 2,
+  name: 'Chấm tâm, chọn bi, cắt góc (Spot, Pick and Cut)',
+  max: 15,
+  target: '≥10/15',
+  setup: 'Rải mười lăm bi quanh bàn, đủ góc cắt từ 40 tới 70 độ so với tâm bàn. Đặt bi cái đúng tâm bàn. Mỗi cú tự chọn một bi bất kỳ còn lại trên bàn rồi ăn. Sau khi ăn, đặt lại bi cái đúng tâm bàn trước khi chọn bi kế tiếp. Hỏng cú, chết cái hoặc chạm bi khác thì dừng, đếm lại từ đầu.',
+  scoring: 'Số bi ăn liên tục trước khi hỏng cú, chết cái hoặc chạm nhầm bi, trên 15',
+  why: 'Cùng một điểm xuất phát nhưng mỗi bi lại đòi một góc cắt khác hẳn, nên bài không cho quen tay theo một kiểu ngắm cố định. Ralph Eckert, người nghĩ ra bài này, muốn người tập phải đọc lại góc từ đầu ở từng cú dù đứng đúng một chỗ.',
+  who: 'Ralph Eckert, huấn luyện viên và cơ thủ người Đức, nghĩ ra bài. Thorsten Hohmann, cơ thủ người Đức từng vô địch thế giới 9-bi, trình diễn trong video.',
+  src: 'Video Spot, Pick and Cut! played by Thorsten Hohmann, kênh Thorsten Hohmann, 26/5/2020, https://www.youtube.com/watch?v=IrpwX8T5ogA. Luật lấy nguyên văn mô tả video, vị trí mười lăm bi mô phỏng theo đúng kiểu rải trong ảnh video, không sao chép từng bi. Mục tiêu do app đặt.',
+  fixes: ['Sai góc cắt', 'Cắt mỏng hỏng', 'Mất vị trí bi cái'],
+  dia: {
+    balls: [{
+      x: 18,
+      y: 16,
+      c: R
+    }, {
+      x: 26,
+      y: 44,
+      c: R
+    }, {
+      x: 34,
+      y: 16,
+      c: R
+    }, {
+      x: 42,
+      y: 44,
+      c: R
+    }, {
+      x: 50,
+      y: 16,
+      c: R
+    }, {
+      x: 58,
+      y: 44,
+      c: R
+    }, {
+      x: 66,
+      y: 16,
+      c: R
+    }, {
+      x: 74,
+      y: 44,
+      c: R
+    }, {
+      x: 82,
+      y: 16,
+      c: R
+    }, {
+      x: 20,
+      y: 30,
+      c: R
+    }, {
+      x: 82,
+      y: 30,
+      c: R
+    }, {
+      x: 30,
+      y: 38,
+      c: R
+    }, {
+      x: 70,
+      y: 22,
+      c: R
+    }, {
+      x: 45,
+      y: 34,
+      c: R
+    }, {
+      x: 58,
+      y: 26,
+      c: R
+    }, CB(50, 30)]
+  }
+},
+
+{
+  key: 'pro_l_matryoshka15',
+  cat: 'pro',
+  nhom: 'an',
+  muc: 2,
+  name: 'Búp bê Nga (Matryoshka)',
+  max: 15,
+  target: '≥10/15',
+  setup: 'Chọn một lỗ tít làm lỗ duy nhất được ăn (kiểu One Pocket). Rải mười lăm bi quanh lỗ đó thành ba lớp: lớp trong năm bi (1 tới 5) gần lỗ nhất, lớp giữa năm bi (6 tới 10) xa hơn, lớp ngoài năm bi (11 tới 15) xa nhất. Đặt bi cái tự do ở phía xa lỗ. Ăn hết lớp trong theo thứ tự tuỳ chọn trong lớp, rồi mới sang lớp giữa, cuối cùng mới tới lớp ngoài; mọi bi đều phải vào đúng lỗ đã chọn.',
+  scoring: 'Số bi ăn liên tục đúng lỗ và đúng lớp trước khi hỏng cú, trên 15',
+  why: 'Lớp trong dễ vào nhưng dọn xong lại mất hết bi cản, nên lớp giữa và lớp ngoài phải bắn xa hơn qua một bàn trống trải. Giống búp bê Nga lồng nhau, ăn hết lớp nhỏ mới lộ ra lớp lớn hơn đứng chờ.',
+  who: 'Chris Hogan nghĩ ra bài, Thorsten Hohmann, cơ thủ người Đức từng vô địch thế giới 9-bi, trình diễn và đặt tên Matryoshka.',
+  src: 'Video Matryoshka - One Pocket Drill by Thorsten Hohmann, kênh Thorsten Hohmann, 19/5/2020, https://www.youtube.com/watch?v=EWbE8yzHDao. Luật lấy nguyên văn mô tả video, vị trí từng bi trong ba lớp đo theo đúng ảnh video. Mục tiêu do app đặt.',
+  fixes: ['Bắn lỗ xa kém', 'Sai góc cắt', 'Mất vị trí bi cái'],
+  dia: {
+    balls: [NB(1, 20, 42), NB(2, 25, 47), NB(3, 18, 35), NB(4, 28, 38), NB(5, 22, 30), NB(6, 35, 30), NB(7, 40, 40), NB(8, 32, 20), NB(9, 45, 25), NB(10, 38, 15), NB(11, 55, 35), NB(12, 60, 20), NB(13, 50, 12.5), NB(14, 65, 30), NB(15, 58, 45), CB(70, 15)]
+  }
+},
+
+{
+  key: 'pro_l_drawlong15',
+  cat: 'pro',
+  nhom: 'co',
+  muc: 1,
+  name: 'Mười lăm cú trô xa (Draw Shot Exercise 15b)',
+  max: 10,
+  target: '≥7/10',
+  setup: 'Đặt một bi mục tiêu sát băng dài, cách góc bàn một đoạn vừa phải. Đặt bi cái cũng sát băng dài ấy, thẳng hàng với bi mục tiêu và lỗ tít gần đó, cách bi mục tiêu khoảng bốn mươi đơn vị. Bắn thẳng vào bi mục tiêu cho rơi lỗ tít, dùng lực trô để bi cái giật ngược lại sau khi chạm. Tập mười cú liền. Muốn khó hơn thì lùi bi cái ra xa thêm; muốn dễ hơn thì kéo bi cái lại gần bi mục tiêu.',
+  scoring: 'Số cú vừa vào lỗ vừa đúng kiểu trô, trên 10',
+  why: 'Cú thẳng dài sát băng là cú cơ thủ chuyên nghiệp cũng hay trượt nhất, vì đưa cơ chỉ cần lệch một chút là bi mục tiêu đi chệch khỏi đường băng. Thêm lực trô bắt phải giữ cơ thẳng suốt cú đánh, không chỉ lúc chạm bi.',
+  who: 'Thorsten Hohmann, cơ thủ người Đức từng vô địch thế giới 9-bi.',
+  src: 'Video Draw shot exercise 15b, kênh Thorsten Hohmann, 7/3/2009, https://www.youtube.com/watch?v=Z4InO42OBLY. Luật lấy nguyên văn mô tả video. Khoảng cách và số cú do app đặt theo đúng ý mô tả.',
+  fixes: ['Cú trô (draw) kém', 'Cú thẳng dài hỏng', 'Lực quá mạnh'],
+  dia: {
+    balls: [CB(30, 47.9), {
+      x: 70,
+      y: 47.9,
+      c: R
+    }],
+    arrows: [[72, 47.9, 88, 49.5]]
+  }
+},
+
+{
+  key: 'pro_l_norail14',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 2,
+  name: 'Không chạm băng, mỗi màu một lỗ (The No Rail Routine)',
+  max: 14,
+  target: '≥10/14',
+  setup: 'Rải bảy bi đỏ ở nửa bàn bên phải, bảy bi vàng ở nửa bàn bên trái, bi cái tự do ở giữa. Ăn hết bảy bi đỏ vào lỗ tít chân bàn bên phải, bảy bi vàng vào lỗ tít chân bàn bên trái, thứ tự trong mỗi màu tuỳ chọn. Suốt cả mười bốn cú, bi cái không được chạm bất kỳ băng nào, kể cả khi dừng lại.',
+  scoring: 'Số bi ăn liên tục đúng màu đúng lỗ mà bi cái không chạm băng, trên 14',
+  why: 'Cấm chạm băng buộc tính lực sao cho bi cái luôn dừng lại giữa khoảng trống, không được nhờ băng đỡ khi lỡ tay mạnh. Tách hẳn hai màu về hai lỗ khác nhau cũng buộc tính trước cả quãng đường dài, không chỉ lo cú ngay trước mắt.',
+  who: 'Gareth Potts, cơ thủ người Anh chơi bi-a Anh (English 8-ball).',
+  src: 'Video The No rail routine, kênh Gareth Potts, 29/1/2023, https://www.youtube.com/watch?v=gw8VsQ8we64. Luật lấy nguyên văn mô tả video, vị trí từng bi do app đặt theo đúng ý rải hai màu hai bên. Mục tiêu do app đặt.',
+  fixes: ['Lực quá mạnh', 'Mất vị trí bi cái', 'Bi cái đi quá đường'],
+  dia: {
+    balls: [{
+      x: 58,
+      y: 18,
+      c: R
+    }, {
+      x: 65,
+      y: 25,
+      c: R
+    }, {
+      x: 72,
+      y: 15,
+      c: R
+    }, {
+      x: 78,
+      y: 35,
+      c: R
+    }, {
+      x: 60,
+      y: 42,
+      c: R
+    }, {
+      x: 82,
+      y: 22,
+      c: R
+    }, {
+      x: 68,
+      y: 45,
+      c: R
+    }, {
+      x: 42,
+      y: 18,
+      c: Y
+    }, {
+      x: 35,
+      y: 25,
+      c: Y
+    }, {
+      x: 28,
+      y: 15,
+      c: Y
+    }, {
+      x: 22,
+      y: 35,
+      c: Y
+    }, {
+      x: 40,
+      y: 42,
+      c: Y
+    }, {
+      x: 18,
+      y: 22,
+      c: Y
+    }, {
+      x: 32,
+      y: 45,
+      c: Y
+    }, CB(50, 30)]
+  }
+},
+
+{
+  key: 'pro_l_baulkback15',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 2,
+  name: 'Mười lăm bi từ chấm, bi cái về sau vạch báng (Toughest 8-Ball Drill)',
+  max: 15,
+  target: '≥10/15',
+  setup: 'Đặt bi cái đúng chấm chân bàn (nơi bi đen thường đứng khi rack). Rải mười bốn bi còn lại cùng bi đen quanh nửa bàn phía chân bàn, phía bên kia vạch báng (vạch ngang cách đầu bàn một đoạn). Ăn bi theo thứ tự tuỳ chọn, bi đen ăn cuối cùng. Sau mỗi cú, bi cái phải băng qua vạch báng và dừng lại ở phía sau vạch (phía đầu bàn) rồi mới đặt lại đúng chấm chân bàn cho cú kế tiếp.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự mà bi cái dừng đúng phía sau vạch báng, trên 15, bi đen chỉ tính khi ăn cuối cùng',
+  why: 'Mỗi cú bi cái phải đi trọn chiều dài bàn hai lượt, một lượt ra ăn bi và một lượt lùi về sau vạch, nên sai lực một chút là hỏng ngay cả khi bi đã vào lỗ. Để bi đen lại cuối buộc tính trước đường đi của toàn bộ ván, không được ăn bừa bi dễ trước.',
+  who: 'Gareth Potts, cơ thủ người Anh chơi bi-a Anh (English 8-ball).',
+  src: 'Video The toughest 8ball practise drill, kênh Gareth Potts, 22/1/2023, https://www.youtube.com/watch?v=-vzuF85wkLQ. Luật lấy nguyên văn mô tả video, vị trí từng bi do app đặt theo đúng ý rải quanh nửa bàn chân bàn. Mục tiêu do app đặt.',
+  fixes: ['Mất vị trí bi cái', 'Lực quá mạnh', 'Bi cái đi quá đường'],
+  dia: {
+    balls: [NB(1, 38, 20), NB(2, 45, 15), NB(3, 52, 22), NB(4, 60, 16), NB(5, 68, 20), NB(6, 75, 15), NB(7, 82, 20), NB(9, 38, 42), NB(10, 45, 46), NB(11, 52, 40), NB(12, 60, 46), NB(13, 68, 42), NB(14, 75, 46), NB(15, 82, 40), NB(8, 58, 30), CB(70, 30)],
+    line: [30, 10, 30, 50]
   }
 }];
 PRO_DRILLS.push(...PRO_THEM4);
