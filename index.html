@@ -12497,7 +12497,8 @@ const PRO_GAN = {
   pro_l_bottomcorners10: 'xa',
   pro_l_sidetoside15: 'quabang',
   pro_l_onepocket10rail: 'xa',
-  pro_l_cornerdrill9: 'xa'
+  pro_l_cornerdrill9: 'xa',
+  pro_l_level10rail: 'quabang'
   
 };
 const nhanPro = d => (PRO_GAN[d.key] || '').split(' ').filter(Boolean);
@@ -18576,6 +18577,49 @@ const PRO_THEM4 = [
   fixes: ['Bắn lỗ xa kém', 'Sai góc cắt', 'Mất vị trí bi cái'],
   dia: {
     balls: [NB(1, 70, 20), NB(2, 55, 15), NB(3, 40, 25), NB(4, 25, 15), NB(5, 60, 35), NB(6, 35, 40), NB(7, 75, 40), NB(8, 45, 45), NB(9, 20, 35), CB(50, 30)]
+  }
+},
+
+{
+  key: 'pro_l_level10rail',
+  cat: 'pro',
+  nhom: 'dieu',
+  muc: 2,
+  name: 'Cú nào bi cái cũng phải chạm băng cuối (Level 10)',
+  max: 7,
+  target: '≥5/7',
+  setup: 'Xếp bảy bi thành một hàng sát băng dài: hai bi đỏ, rồi một bi đen, rồi bốn bi vàng, theo đúng thứ tự trái sang phải. Đặt bi cái tự do ở đầu bàn còn lại, xa hàng bi. Ăn từng bi theo đúng thứ tự đã xếp, không được chạm bi nào ngoài bi đang ăn. Sau mọi cú, bi cái phải băng tới chạm đúng băng ở đầu bàn xa (phía bi cái xuất phát) rồi mới được dừng lại.',
+  scoring: 'Số bi ăn liên tục đúng thứ tự mà bi cái chạm đúng băng xa, trên 7',
+  why: 'Hàng bi gần mà băng bắt buộc lại ở tít đầu bàn kia, nên mọi cú đều phải tính thêm một đoạn đường dài sau khi ăn bi, không được rút cơ nhẹ cho an toàn. Sai lực một chút là bi cái dừng hụt trước băng, cú tưởng dễ hoá khó.',
+  who: 'Gareth Potts, cơ thủ người Anh chơi bi-a Anh (English 8-ball).',
+  src: 'Video Level 10 pool drill, kênh Gareth Potts, 23/10/2022, https://www.youtube.com/watch?v=AFqvv8evcio. Luật lấy nguyên văn mô tả video, vị trí bảy bi đo theo đúng ảnh video (hai đỏ, một đen, bốn vàng xếp hàng). Mục tiêu do app đặt.',
+  fixes: ['Căn băng kém', 'Mất vị trí bi cái', 'Lực quá mạnh'],
+  dia: {
+    balls: [{
+      x: 20,
+      y: 47.9,
+      c: R
+    }, {
+      x: 30,
+      y: 47.9,
+      c: R
+    }, NB(8, 40, 47.9), {
+      x: 50,
+      y: 47.9,
+      c: Y
+    }, {
+      x: 60,
+      y: 47.9,
+      c: Y
+    }, {
+      x: 70,
+      y: 47.9,
+      c: Y
+    }, {
+      x: 80,
+      y: 47.9,
+      c: Y
+    }, CB(50, 15)]
   }
 }];
 PRO_DRILLS.push(...PRO_THEM4);
