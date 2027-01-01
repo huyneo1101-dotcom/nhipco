@@ -1,11 +1,11 @@
-const CACHE = 'nhipco-v283';
+const CACHE = 'nhipco-v284';
 
 const CORE = ['./index.html', './manifest.json', './icon.svg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png', './icons/icon-ios-180.png',
   './fonts/bvp-Regular.woff2', './fonts/bvp-SemiBold.woff2', './fonts/bvp-Bold.woff2', './fonts/lora-italic.woff2', './fonts/lora.woff2', './fonts/nunito.woff2',
   './lib/react-18.2.0.min.js', './lib/react-dom-18.2.0.min.js', './lib/supabase-2.45.4.min.js'];
 const TRANG = './index.html';
-const CHO_MANG = 1500;       
+const CHO_MANG = 400;        
 const BO_TAI = 120000;       
 
 const soKho = (k) => +(/^nhipco-v(\d+)$/.exec(k) || [])[1] || 0;
