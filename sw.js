@@ -1,4 +1,4 @@
-const CACHE = 'nhipco-v298';
+const CACHE = 'nhipco-v299';
 
 const CORE = ['./index.html', './manifest.json', './icon.svg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png', './icons/icon-ios-180.png', './icons/the-ban-bi.webp',
